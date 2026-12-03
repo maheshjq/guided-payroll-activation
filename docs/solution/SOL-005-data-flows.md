@@ -4,10 +4,11 @@
 
 - Artifact: SOL-005
 - Task: Task 04, activity 4.5 (Data Flows)
-- Version: 0.1
-- Status: DRAFT. Working analysis. Ready for human review. Nothing has been approved.
+- Version: 0.2
+- Status: DRAFT. Working analysis. Accepted as a working draft for progression in the Task 04.5 review. This is not formal approval.
 - Approval record: None.
 - Date: 2026-12-03
+- Change in 0.2 (2026-12-03): records the Task 04.5 review decisions (section 2.4); marks DFF-01, DFF-03 and DFF-06 resolved; records the AD-02 working assumption as A. All other decisions, assumptions and gaps keep their statuses.
 - Author: AI-generated draft (Claude Code) for review by the architecture team.
 - Inputs: SOL-004 (draft, immediate input), SOL-003, SOL-002 and SOL-001 (draft), BIZ-005, BIZ-007, BIZ-008, ARC-006 (working baselines), OPS-002, OPS-003 and OPS-009 (draft, review pending), the Task 4 learning guide. `tech-stack.md` and `docs/solution-architecture.svg` were not used as a basis (DEC-022, prompt rule 6).
 
@@ -20,7 +21,7 @@ Main conclusions [W unless stated]:
 - Sensitive employee data (IC-01 to IC-05) enters only through I-4 and leaves only through I-1, I-2, I-3 and, if a provider exists, I-7. No flow carries historical payroll data (CON-007) [C].
 - Every value that reaches validation or commit is produced or confirmed by a deterministic operation or a named human step. AI output enters only as a marked suggestion through LBB-11 and becomes data only after a person accepts it and deterministic validation runs again (AIB-002, AIB-004).
 - Six concepts that cross the boundary are unnamed (eligible profile, activated cohort, operational and support data, decision request, identity and role attributes, statutory data) [G]. Two more internal concepts lack a name in the baseline: the structural inspection result and the masked AI input set [G].
-- Four source inconsistencies affect the data view, chiefly two conflicting producers for IC-08 in SOL-003, and the I-4 direction of client pay codes (IC-06), which SOL-004 section 8 omits. Neither is resolved silently here (section 14).
+- Twelve source findings were recorded (section 14). The review resolved three of them in version 0.2: the IC-08 producer (DFF-01), the I-4 route of client pay codes (DFF-03) and the status of DEC-022 (DFF-06).
 - No flow can be assigned a residency, retention period, owner or schema until DEC-001, DEC-008, AD-02 and G-15 are decided.
 
 The three programme targets remain targets: 65 percent faster activation, 75 percent fewer support touchpoints per 1,000 activations and a 99.8 percent first-time-right rate. Baselines are not agreed (DEC-005).
@@ -33,7 +34,7 @@ Repository: guided-payroll-activation. Branch: `claude/magical-mayer-itgbof`. Gi
 
 Authority conflicts checked, as rule 8 requires:
 
-- The prompt cites "DEC-022 as decided" as an example of confirmed evidence. BIZ-005 records DEC-022 with status OPEN and notes that CLAUDE.md once described the stack as selected. CLAUDE.md now calls the stack "a proposal, not a constraint, per DEC-022". The conflict does not block this task: under either reading no technology is selected, so the narrower rule of the prompt is followed. DEC-022 is treated here as D, not C (DFF-06).
+- Version 0.1 found that the prompt cites "DEC-022 as decided" while BIZ-005 recorded DEC-022 as OPEN (DFF-06). The Task 04.5 review resolved this: DEC-022 is decided and is now C (section 2.4).
 - CLAUDE.md asks that Mermaid diagrams stay consistent with the SVG. The diagrams here are logical and do not depict the physical stack in the SVG, so no consistency claim is made against it.
 
 ### 2.2 Source register
@@ -82,6 +83,27 @@ Assessment-local references introduced here. They are local to SOL-005, are not 
 | DFF | Data-flow finding or source inconsistency | DFF-01 to DFF-12 |
 | DPC | Proposed change raised here, recorded in this document only | DPC-01 to DPC-07 |
 
+### 2.4 Review decisions recorded in version 0.2
+
+The Task 04.5 review (2026-12-03) accepted this document as a working draft for progression. It is not formal approval.
+
+| Item | Decision or status | Effect in this document | Status |
+| :-- | :-- | :-- | :-- |
+| DEC-022 | PCR-006 accepted. The technology stack in `tech-stack.md` is a proposal, not a constraint. BIZ-005 updated to DECIDED | DFF-06 resolved | C |
+| IC-08 producer | LBB-06 produces IC-08. LBB-02 contributes the initial inspection result but does not own batch status. SOL-003 section 9.1 updated (version 0.2) | DFF-01 resolved | C |
+| IC-06 route | Client pay codes (IC-06) also arrive through I-4. SOL-004 section 8 updated (version 0.2) | DFF-03 resolved | C |
+| AD-02 working assumption | The payroll management system (XC-P01 or XC-P04) remains the system of record for activated profiles, and the solution holds batch working state only until commit. AD-02 itself stays open | Used as a working assumption only | A |
+
+Decisions kept open, with the owners named in the review. No answer is assumed for any of them:
+
+| Item | Owner named in the review | Status |
+| :-- | :-- | :-- |
+| DEC-001 jurisdiction | STK-010 | D |
+| DEC-007 approval authority | STK-003 | D |
+| DEC-008 recording and retention | STK-011, with STK-003 | D |
+| DEC-015, DEC-016 statutory engine and dry run | STK-003, with the engine owners | D |
+| G-15, PCR-013 security and data protection owners | STK-011 and STK-012 proposed, pending confirmation | G; owners A |
+
 Rules applied to every flow: a dependency (one step must precede another) is not an information exchange; an IC name is not a payload or schema; an LBB is not an application, service or store; an XC-P is not a verified system; an arrow shows no ordering, concurrency, transactionality or guarantee beyond what the cited step states.
 
 ## 3. Information Concept Catalogue, IC-01 to IC-16
@@ -97,7 +119,7 @@ Names, origins, supported capabilities and candidate sensitivity are taken exact
 | IC-05 | Benefit data | XC-P05 | CAP-037 | High, for STK-011 to classify | STK-007; STK-011 | CON-004 |
 | IC-06 | Pay-code reference and client pay codes | XC-P07 and XC-P05 | CAP-014 | To be classified | STK-003 for the reference; STK-007 for client codes | ASM-010, DEP-002 |
 | IC-07 | Organisational entity data and hierarchy | XC-P08 and XC-P05 | CAP-016, CAP-017 | To be classified | STK-003 for the hierarchy; STK-007 for client entities | ASM-005, DEP-003, DEC-013 |
-| IC-08 | Batch and lifecycle status | Solution | CAP-010, CAP-022 | To be classified | STK-004 | States G-16; producer conflict DFF-01 |
+| IC-08 | Batch and lifecycle status | Solution | CAP-010, CAP-022 | To be classified | STK-004 | States G-16; producer LBB-06 (DFF-01 resolved) |
 | IC-09 | Activation context | Solution, from STK-001 | CAP-012 | To be classified | STK-004 | Content D (DEC-010); no story (PCR-011) |
 | IC-10 | Mappings and review decisions, entity and jurisdiction assignments | Solution | CAP-013 to CAP-018 | To be classified | STK-004; STK-003 accountable for outcomes (OPS-002 PRC-02 roles) | Effective value and source (PRC-02 S7, S9) |
 | IC-11 | Validation findings with severity, and dry-run results with stated limitations | Solution, with XC-P03 | CAP-019 to CAP-021 | Inherits sensitivity of the record it describes | STK-004; STK-003 owns rules and severity (PRC-03 roles) | DEP-001, DEP-004, DEP-008 |
@@ -121,7 +143,7 @@ The inventory is split into four tables that share the DF reference, so each flo
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | DF-01 | IC-01 to IC-07 as admitted, including client pay codes and client entities | Admit external payroll exports for a batch (CAP-011) | External: XC-P05 [A, ASM-004]. Actor STK-001 or STK-002 provides it | Logical consumer LBB-02 through LBB-16 (I-4) [W] | Inbound (SOL-004 5.4, SOL-003 section 10) [W]. Who initiates the movement G | PRC-01 S3, human [W] |
 | DF-02 | IC-09 Activation context | Record the client organisation and entity scope for the batch | Actor STK-001 at PRC-01 S2 [W] | LBB-02 [W] | Internal [W] | PRC-01 S2 [W]; required content D (DEC-010) |
-| DF-03 | IC-08 Batch and lifecycle status | Identify the batch and keep it findable and resumable | Process step PRC-01 S1, S6; logical producer LBB-06 (SOL-003 9.2, catalogue) or LBB-02 (SOL-003 9.1) [W, conflict DFF-01] | LBB-01, LBB-15 (SOL-003 9.2); held in LBB-13 [W] | Internal [W] | PRC-01 S1, S6; every stage transition (LBB-06) [W] |
+| DF-03 | IC-08 Batch and lifecycle status | Identify the batch and keep it findable and resumable | Process step PRC-01 S1, S6; logical producer LBB-06; LBB-02 contributes the initial inspection result only [C, review decision; DFF-01 resolved] | LBB-01, LBB-15 (SOL-003 9.2); held in LBB-13 [W] | Internal [W] | PRC-01 S1, S6; every stage transition (LBB-06) [W] |
 | DF-04 | Structural inspection result, unnamed [G]; inspects IC-01 to IC-07 at file level | Separate file problems from record problems | LBB-02 at PRC-01 S4, D1 [W] | Actor STK-001 through LBB-01 at PRC-01 S5 [W] | Internal [W] | PRC-01 S4 [W] |
 | DF-05 | IC-01 to IC-07, IC-09 | Hand structurally usable records and context to mapping | LBB-02 [W] | LBB-13 working state; LBB-03 consumer [W] | Internal [W] | PRC-01 D1 usable and D2 continue; handoff PRC-01 to PRC-02 [W] |
 | DF-06 | IC-06, reference part | Provide authoritative pay codes for mapping | External: XC-P07 [A, ASM-010] | LBB-03 through LBB-16 (I-5) [W need] | Inbound, read only [W need, A source] | PRC-02 S4 [W] |
@@ -219,7 +241,7 @@ Attribute order: origin, destination, direction, trigger, content, transformatio
 | :-- | :-- | :-- | :-- |
 | DF-01 | A, W, W, W, G, W, W, P, C, G, W | SOL-004 5.4, 6.4; SOL-003 10; OPS-002 PRC-01 | DEC-009, DEC-003; who initiates; how historical content is detected |
 | DF-02 | W, W, W, W, D, W, G, P, D, D, G | OPS-002 PRC-01 S2; SOL-003 9.2 | DEC-010, PCR-011 |
-| DF-03 | W (conflict), W, W, W, G, W, G, W, W, D, D | SOL-003 9.1, 9.2, 5.2; OPS-002 PRC-01 S1, S6 | DFF-01; G-16; DEC-011 |
+| DF-03 | C, W, W, W, G, W, G, W, W, D, D | SOL-003 9.1, 9.2, 5.2; OPS-002 PRC-01 S1, S6; Task 04.5 review | G-16; DEC-011 |
 | DF-04 | W, W, W, W, W, W, A, P, P, G, W | OPS-002 PRC-01 S4, D1, S5, outputs | Whether the inspection result is a named concept (DPC-02) |
 | DF-05 | W, W, W, W, G, W, W, W, W, D, G | OPS-002 PRC-01 handoff; SOL-003 9.1 | AD-02 |
 | DF-06 | A, W, W, W, A, W, A, P, W, G, W | SOL-004 5.5; SOL-003 10 | G-11, DEC-012 |
@@ -269,9 +291,9 @@ Producers and consumers are taken from SOL-003 sections 5.2, 9.1 and 9.2 and SOL
 | IC-03 | XC-P05 via LBB-02 | LBB-05 | LBB-13 | I-4 in; I-1, I-2 out | W | As IC-01 | As IC-01; jurisdiction DEC-001 |
 | IC-04 | XC-P05 via LBB-02 | LBB-05 | LBB-13 | I-4 in; I-1 out; I-7 out only if a provider exists | W; I-7 G | As IC-01 | Provider G-12; masking in I-1 G (DFF-11) |
 | IC-05 | XC-P05 via LBB-02 | LBB-05 | LBB-13 | I-4 in; I-1 out | W | As IC-01 | As IC-01 |
-| IC-06 | XC-P07 (reference); XC-P05 (client codes) | LBB-03; LBB-11 masked | LBB-13 | I-5 in (A, ASM-010); client codes in through I-4 (SOL-004 5.4, SOL-002 4.2) | W, A; I-4 part omitted in SOL-004 8 (DFF-03) | SOL-002 4.2; SOL-003 9.2 | Catalogue owner G-11 |
+| IC-06 | XC-P07 (reference); XC-P05 (client codes) | LBB-03; LBB-11 masked | LBB-13 | I-5 in (A, ASM-010); client codes in through I-4 | W, A; I-4 route C, review decision (DFF-03 resolved) | SOL-002 4.2; SOL-003 9.2 | Catalogue owner G-11 |
 | IC-07 | XC-P08 (hierarchy); XC-P05 (client entities) | LBB-03 | LBB-13 | I-6 in; I-4 in for client entities (A, ASM-005) | W, A | As IC-06 | Hierarchy source DEC-013; jurisdiction source IAF-09 |
-| IC-08 | LBB-06 (SOL-003 9.2) or LBB-02 (SOL-003 9.1) | LBB-01, LBB-15 | LBB-13 | None | W; producer conflict (DFF-01) | SOL-003 9.1, 9.2 | States G-16 |
+| IC-08 | LBB-06; LBB-02 contributes the initial inspection result | LBB-01, LBB-15 | LBB-13 | None | C for producer, review decision (DFF-01 resolved) | SOL-003 9.1, 9.2 | States G-16 |
 | IC-09 | LBB-02, from STK-001 | LBB-03, LBB-05 | LBB-13 | None; shaping of I-1 to I-3 content P | W | SOL-003 9.2 | Content D (DEC-010) |
 | IC-10 | LBB-03, with STK-001 decisions | LBB-04, LBB-05, LBB-14 | LBB-13 | None; shaping of I-1 to I-3 content P | W | SOL-003 9.2; OPS-002 PRC-02 | DEC-012, DEC-013 |
 | IC-11 | LBB-05 with XC-P03; LBB-04 adds severity and eligibility | LBB-06, LBB-08, LBB-01; LBB-04 and LBB-07 for eligibility (SOL-003 5.2, 7.5) | LBB-13 | I-1, I-2 in; I-7 result P | W | SOL-003 9.2, 5.2; SOL-004 8 | Severity classes DEC-006; completeness signal P need |
@@ -639,7 +661,7 @@ Information direction and dependency direction are kept apart. "Information" sta
 
 Unmodelled routes from SOL-004 section 6.12 remain G and appear only as DF-C1 to DF-C4. The open questions of SOL-004 section 6.13 remain open as DF-C5 (XC-P06), DF-24 with IAF-02 (XC-P11, no relationship ID) and DF-C6 (model location, IAF-06).
 
-Section 8 of SOL-004 is preserved with one qualification: client pay codes (IC-06) and client entities (IC-07) also arrive through I-4, as SOL-002 section 4.2 and SOL-004 section 5.4 state; the SOL-004 section 8 table lists only the I-6 and I-4 route for IC-07 and only I-5 for IC-06 (DFF-03).
+Section 8 of SOL-004 is preserved. Client pay codes (IC-06) arrive through I-4 as well as I-5, and client entities (IC-07) through I-4 as well as I-6. SOL-004 version 0.2 now shows the I-4 route for IC-06 (DFF-03 resolved).
 
 ## 9. Security, Privacy and Information Governance
 
@@ -719,7 +741,7 @@ Further failure paths without an FS: identity provider unavailable (DF-23: no ac
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | DF-01 | IC-01 to IC-07 | LBB-02, LBB-16 | AR-01 | CAP-011 | VS-01 | PRC-01 S3 | I-4 | SG-08, CON-004, CON-007 | FS-06, EXC-01 | W, A |
 | DF-02 | IC-09 | LBB-02, LBB-01 | AR-01 | CAP-012 | VS-01 | PRC-01 S2 | None | None specific | None | W, D |
-| DF-03 | IC-08 | LBB-06, LBB-02, LBB-13 | AR-01, AR-05 | CAP-010, CAP-022 | VS-01 to VS-06 | PRC-01 S1, S6 | None | BR-002 | EXC-20 | W, conflict |
+| DF-03 | IC-08 | LBB-06, LBB-13; LBB-02 contributes | AR-01, AR-05 | CAP-010, CAP-022 | VS-01 to VS-06 | PRC-01 S1, S6 | None | BR-002 | EXC-20 | W; producer C |
 | DF-04 | Inspection result (G) | LBB-02, LBB-01 | AR-01 | CAP-011 | VS-01 | PRC-01 S4, D1, S5 | None | CON-001 | EXC-01 | W |
 | DF-05 | IC-01 to IC-07, IC-09 | LBB-02, LBB-13 | AR-01 | CAP-011 | VS-01 | PRC-01 D1, D2 | None | CON-004, BR-002 | None | W |
 | DF-06 | IC-06 | LBB-03, LBB-16 | AR-02 | CAP-014 | VS-02 | PRC-02 S4 | I-5 | SG-07, BR-004 | FS-07, EXC-03 | A |
@@ -770,7 +792,7 @@ Coverage checks, by reading:
 
 ### 13.1 Assumptions [A]
 
-ASM-004 (I-4 exports exist), ASM-005 (hierarchy source exists), ASM-006 (dry run possible), ASM-010 (catalogue exists), ASM-011 (outcomes measurable from records); A-02 (roles follow ARC-004), A-04 (STK-005 recovers), A-05 (approval before processing), A-06 (history recorded throughout). The steward categories of SOL-002 section 4.4 are A.
+AD-02 working assumption from the Task 04.5 review: the payroll management system (XC-P01 or XC-P04) remains the system of record for activated profiles, and the solution holds batch working state only until commit. AD-02 itself stays open (D). ASM-004 (I-4 exports exist), ASM-005 (hierarchy source exists), ASM-006 (dry run possible), ASM-010 (catalogue exists), ASM-011 (outcomes measurable from records); A-02 (roles follow ARC-004), A-04 (STK-005 recovers), A-05 (approval before processing), A-06 (history recorded throughout). The steward categories of SOL-002 section 4.4 are A.
 
 ### 13.2 Proposed interpretations introduced here [P]
 
@@ -787,7 +809,7 @@ ASM-004 (I-4 exports exist), ASM-005 (hierarchy source exists), ASM-006 (dry run
 
 ### 13.3 Decisions requiring approval [D]
 
-AD-01, AD-02; DEC-001, DEC-003 to DEC-017, DEC-019 to DEC-023; DEC-022 status (DFF-06); Q-01 to Q-10. The most material for data flows are AD-02 (where working state sits and which system of record holds the profile), DEC-001 (residency), DEC-008 (recorded events, viewing, retention, export), DEC-007 (approval authority) and DEC-014 (whether AI is used).
+AD-01, AD-02; DEC-001, DEC-003 to DEC-017, DEC-019 to DEC-021, DEC-023; Q-01 to Q-10. DEC-022 is decided (section 2.4) and is no longer D. Owners named in the review for DEC-001, DEC-007, DEC-008, DEC-015 and DEC-016 are listed in section 2.4. The most material for data flows are AD-02 (where working state sits and which system of record holds the profile), DEC-001 (residency), DEC-008 (recorded events, viewing, retention, export), DEC-007 (approval authority) and DEC-014 (whether AI is used).
 
 ### 13.4 Dependencies
 
@@ -803,10 +825,10 @@ Findings are listed in section 14. Proposed changes, recorded here only and not 
 
 | DPC | Proposed change | Rationale |
 | :-- | :-- | :-- |
-| DPC-01 | Reconcile the producer of IC-08 in SOL-003 sections 9.1 and 9.2 | DFF-01 |
+| DPC-01 | Reconcile the producer of IC-08 in SOL-003 sections 9.1 and 9.2. Applied in SOL-003 version 0.2 by review authorisation | DFF-01, resolved |
 | DPC-02 | Decide whether the eight unnamed concepts become named information concepts, without creating repository IDs until reviewed | Section 3; SOL-004 section 16 |
-| DPC-03 | Correct SOL-004 section 8 so that IC-06 and IC-07 show their I-4 route and use the SOL-002 concept names | DFF-02, DFF-03 |
-| DPC-04 | Record the actual status of DEC-022 in future task prompts, or have STK-004 decide it | DFF-06 |
+| DPC-03 | Correct SOL-004 section 8 so that IC-06 and IC-07 show their I-4 route and use the SOL-002 concept names. The IC-06 I-4 route was applied in SOL-004 version 0.2; the name alignment (DFF-02) remains open | DFF-02 open, DFF-03 resolved |
+| DPC-04 | Record the actual status of DEC-022. Resolved: DEC-022 decided and BIZ-005 updated | DFF-06, resolved |
 | DPC-05 | Ask the security owners to define per-flow minimisation for I-1, I-2, I-3 and I-7, including whether banking values are masked when sent to I-1 | P-d, DFF-11, CON-004 |
 | DPC-06 | Include rejected input, inspection results and masked AI inputs in the DEC-008 decision | Section 10 |
 | DPC-07 | Identify how historical payroll content in an input is detected and rejected | TV-02, CON-007 |
@@ -819,12 +841,12 @@ Carried and still open: PCR-010, PCR-011, PCR-012, PCR-013; EPC-05; SAF-07, SAF-
 
 | DFF | Finding | Sources |
 | :-- | :-- | :-- |
-| DFF-01 | SOL-003 section 9.1 states that LBB-02 creates IC-08, while section 9.2 and the LBB catalogue name LBB-06 as producer and list IC-08 only under LBB-06 | SOL-003 5.2, 9.1, 9.2 |
+| DFF-01 | Resolved in version 0.2. SOL-003 section 9.1 stated that LBB-02 creates IC-08, while section 9.2 and the LBB catalogue named LBB-06. The review decided that LBB-06 produces IC-08, and SOL-003 version 0.2 was corrected | SOL-003 5.2, 9.1, 9.2; Task 04.5 review |
 | DFF-02 | IC-06 and IC-07 names differ: SOL-002 uses "Pay-code reference and client pay codes" and "Organisational entity data and hierarchy"; SOL-003 9.2, SOL-004 8 and the prompt use shorter names. This document uses the SOL-002 names | SOL-002 4.2; SOL-003 9.2; SOL-004 8 |
-| DFF-03 | SOL-004 section 5.4 lists IC-01 to IC-07 as arriving through I-4, but section 8 shows IC-06 arriving only through I-5 | SOL-004 5.4, 8; SOL-002 4.2 |
+| DFF-03 | Resolved in version 0.2. SOL-004 section 5.4 listed IC-01 to IC-07 as arriving through I-4, but section 8 showed IC-06 arriving only through I-5. The review decided that client pay codes also arrive through I-4, and SOL-004 version 0.2 was corrected | SOL-004 5.4, 8; SOL-002 4.2; Task 04.5 review |
 | DFF-04 | SOL-003 section 9.2 omits LBB-04 and LBB-07 as consumers of IC-11, although sections 5.2 and 7.5 have LBB-04 classify findings and LBB-07 confirm eligibility | SOL-003 5.2, 7.5, 9.2 |
 | DFF-05 | SOL-003 section 10 gives IX-01 triggers as PRC-02 D3, PRC-04 S2 and PRC-05 S6; SOL-004 adds PRC-03 D2 if reserved. This document follows SOL-004 and marks PRC-03 D2 conditional | SOL-003 10; SOL-004 5.10 |
-| DFF-06 | The prompt treats DEC-022 as decided; BIZ-005 records DEC-022 as OPEN | BIZ-005; prompt evidence table |
+| DFF-06 | Resolved in version 0.2. The prompt treated DEC-022 as decided while BIZ-005 recorded it as OPEN. The review accepted PCR-006, and BIZ-005 now records DEC-022 as DECIDED | BIZ-005; prompt evidence table; Task 04.5 review |
 | DFF-07 | BIZ-007 states AIB-007 as "AI cannot approve, activate or commit"; the "no write path to XC-P01 to XC-P04 or to any system of record" wording is SOL-003's structural interpretation [W draft], not the AIB text | BIZ-007; SOL-003 3.2, 10 |
 | DFF-08 | IC-16 consumers are stakeholders (STK-004, STK-003), not blocks; how measures reach them is not stated | SOL-003 9.2 |
 | DFF-09 | OPS-002 lists "Jurisdiction context" as information used in PRC-02 and PRC-03, but no IC names it separately; it is treated here as part of IC-10 assignments [P] | OPS-002 PRC-02, PRC-03; SOL-002 4.2 |
@@ -864,7 +886,7 @@ Highest priority first:
 4. Decide DEC-008, including rejected input and masked AI inputs (DPC-06), and SPC-05 for FS-14.
 5. Decide DEC-007 and Q-01 so that the IX-01 decision request and IC-14 have an authority model.
 6. Decide DEC-015 and DEC-016 with the statutory engine owners (G-02), and Q-06 and Q-07 for the dry-run gate and repeat.
-7. Resolve the source findings DFF-01, DFF-03 and DFF-06 (DPC-01, DPC-03, DPC-04).
+7. Resolve the remaining source findings, chiefly DFF-02, DFF-04 and DFF-11. DFF-01, DFF-03 and DFF-06 were resolved in the Task 04.5 review.
 8. Decide whether the eight unnamed concepts become named concepts (DPC-02), then DEC-009 and DEC-012 for field-level content.
 9. Decide DEC-014 and where any model runs (IAF-06, IPC-02), and DEC-004, DEC-021 and DEC-023 for I-7, I-8 and I-9.
 10. Decide IPC-05 for the DF-C1 to DF-C4 routes and confirm XC-P06 (IPC-08).
@@ -878,8 +900,8 @@ The Task 4 learning guide (section 6, activity 4.6) states: "Create diagrams for
 | Carry forward for end-to-end data movement | Models 1 to 6 in section 7, the flow inventory in section 4 and the traceability matrix in section 12 |
 | Labels to keep consistent | IC names from SOL-002 section 4.2; DF, DF-C and TV references local to SOL-005; relationship references I-1 to I-9, IX-01 to IX-03 |
 | Must not be drawn as established | Any DF-C route; I-7 return; I-8 as designed; an IX-03 hold rule; any AI edge beyond LBB-11; repetition of the dry run for corrected records |
-| Inconsistencies to resolve or carry | DFF-01 to DFF-12 |
-| Open before physical diagrams | AD-01, AD-02, AD-03, DEC-001, DEC-008, DEC-022 |
+| Inconsistencies to resolve or carry | DFF-02, DFF-04, DFF-05 and DFF-07 to DFF-12; DFF-01, DFF-03 and DFF-06 resolved |
+| Open before physical diagrams | AD-01, AD-02 (working assumption A, section 2.4), AD-03, DEC-001, DEC-008 |
 
 ## Task 04.5, Data Flows
 
@@ -887,8 +909,8 @@ The Task 4 learning guide (section 6, activity 4.6) states: "Create diagrams for
 | :-- | :-- |
 | Status | Task 04.5 working data-flow analysis |
 | Authority | Task 04 working analysis under CLAUDE.md and DEC-022; no separate authorisation record exists |
-| Formal human approval | Not obtained |
-| Repository modifications | One new file, SOL-005. No existing file changed |
+| Formal human approval | Not obtained. Accepted as a working draft for progression in the Task 04.5 review |
+| Repository modifications | Version 0.1: one new file, SOL-005. Version 0.2, by review authorisation: BIZ-005 (DEC-022), SOL-003 section 9.1, SOL-004 section 8 and SOL-005 |
 | Implementation and deployment | Not performed |
 | Technology, vendor, protocol, database or hosting selection | None |
 | Physical data architecture and schema design | Not defined |
