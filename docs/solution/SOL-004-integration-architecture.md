@@ -4,10 +4,11 @@
 
 - Artifact: SOL-004
 - Task: Task 04, activity 4.4 (Integration Architecture)
-- Version: 0.1
+- Version: 0.2
 - Status: DRAFT. Working analysis. Ready for human review. Nothing has been approved.
 - Approval record: None.
 - Date: 2026-11-27
+- Change in 0.2 (2026-12-03): section 8 now shows I-4 as an inbound route for IC-06 (client pay codes), per the Task 04.5 review decision (resolves SOL-005 DFF-03). No other change.
 - Author: AI-generated draft (Claude Code) for review by the architecture team.
 - Inputs: SOL-003 (draft, immediate input), SOL-002 and SOL-001 (draft), BIZ-001 to BIZ-008 and ARC-001 to ARC-007 (working baselines), OPS-002, OPS-003 and OPS-009 (draft, review pending), `Problem statement.md`, the Business Model Canvas blueprint, `product-backlog.md`, epic-01 to epic-06. `tech-stack.md` and `docs/solution-architecture.svg` were treated as context only (DEC-022).
 
@@ -428,7 +429,7 @@ Logical expectations that hold whatever pattern is chosen [W]: a result must ide
 | IC-03 | Tax withholding data | I-4 in; I-1, I-2 out | In and out | W |
 | IC-04 | Banking data | I-4 in; I-1, I-7 out | In and out | W; I-7 G |
 | IC-05 | Benefit data | I-4 in; I-1 out | In and out | W |
-| IC-06 | Pay-code reference | I-5 in | In | A (ASM-010) |
+| IC-06 | Pay-code reference | I-5 in; I-4 in for client pay codes | In | A (ASM-010); I-4 route W |
 | IC-07 | Entity data and hierarchy | I-6 in (and I-4 for client entities) | In | A (ASM-005) |
 | IC-11 | Findings; dry-run results with limitations | I-1, I-2 in; I-7 result [P] | In | W |
 | IC-12 | Per-record activation outcome | I-3 in | In | W |
