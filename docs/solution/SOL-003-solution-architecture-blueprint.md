@@ -4,10 +4,11 @@
 
 - Artifact: SOL-003
 - Task: Task 04, activity 4.3 (Solution Architecture Blueprint)
-- Version: 0.1
+- Version: 0.2
 - Status: DRAFT. Working analysis. Ready for human review. Nothing has been approved.
 - Approval record: None.
 - Date: 2026-11-27
+- Change in 0.2 (2026-12-03): section 9.1 now names LBB-06, not LBB-02, as the producer of IC-08, per the Task 04.5 review decision (resolves SOL-005 DFF-01). LBB-02 contributes the initial inspection result but does not own batch status. No other change.
 - Author: AI-generated draft (Claude Code) for review by the architecture team.
 - Inputs: SOL-002 (draft, immediate input), SOL-001 (draft), BIZ-001 to BIZ-008 and ARC-001 to ARC-007 (working baselines), OPS-002, OPS-003 and OPS-009 (draft, review pending), `Problem statement.md`, the Business Model Canvas blueprint, `product-backlog.md`, epic-01 to epic-06. `tech-stack.md` and `docs/solution-architecture.svg` were treated as context only (DEC-022) and are not a source of building blocks.
 
@@ -268,7 +269,7 @@ Rejected uses AI-005 to AI-009 do not appear as any block's responsibility. LBB-
 
 ### 9.1 Creation, consumption and holding
 
-LBB-02 creates IC-08 and IC-09 and admits IC-01 to IC-07. LBB-03 creates IC-10. LBB-04 and LBB-05 create IC-11. LBB-07 creates IC-12 from XC-P01 outcomes. LBB-08 creates IC-13. LBB-09 creates IC-14. LBB-14 creates IC-15. LBB-15 creates IC-16 if DEC-023 includes it. [W proposed]
+LBB-06 creates IC-08. LBB-02 creates IC-09, admits IC-01 to IC-07 and contributes the initial inspection result, but does not own batch status. LBB-03 creates IC-10. LBB-04 and LBB-05 create IC-11. LBB-07 creates IC-12 from XC-P01 outcomes. LBB-08 creates IC-13. LBB-09 creates IC-14. LBB-14 creates IC-15. LBB-15 creates IC-16 if DEC-023 includes it. [W proposed]
 
 Batch working state (IC-08 to IC-13) is held by LBB-13 until commit. Where LBB-13 sits depends on AD-02 [D]:
 
