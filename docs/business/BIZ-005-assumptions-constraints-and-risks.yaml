@@ -425,7 +425,10 @@ decisions:
     source: README.md and tech-stack.md describe it as proposed; CLAUDE.md describes it as selected; Blueprint section 5 excludes architecture selection before technical discovery
     decide_by: STK-004
     blocks_business_case_approval: false
-    status: OPEN
+    status: DECIDED
+    decision: The technology stack in tech-stack.md is a proposal, not a constraint
+    decided_on: '2026-12-03'
+    decision_source: Task 04.5 review decision, accepting PCR-006 (ARC-007)
   - id: DEC-023
     question: Is operational reporting against the target metrics in scope, given that epic-06 excludes a general-purpose analytics or reporting product
     source: Task 01 prompt section 4 stage 7; epic-06 out of scope
