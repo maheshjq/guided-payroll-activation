@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UISpec Contract Overview</title>
+<style>
+/* Layout: a three-column poster (types, contract, example) over a takeaways band; stacks to one column on narrow screens. */
+:root {
+  --bg: #F4F7FB; --surface: #FFFFFF; --ink: #10233A; --muted: #4E6074; --line: #D3DDE8;
+  --brand: #0B3C7A; --brand-ink: #FFFFFF; --brand-soft: #E7EFF9; --accent: #1F6FD1; --ok: #1E8A4C; --warn: #B42318;
+  --c1: #2F7BD8; --c2: #7A55C9; --c3: #2E8B47; --c4: #E8892B; --c5: #1A9AA6; --c6: #2F6FC4; --c7: #6656D8; --c8: #C9378A;
+  --tint: 92%;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1724; --surface: #142235; --ink: #E4ECF5; --muted: #9DB0C4; --line: #2A3D55;
+  --brand: #12325E; --brand-ink: #FFFFFF; --brand-soft: #18304F; --accent: #6FA8F0; --ok: #4CC17E; --warn: #F08A80; --tint: 78%; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0D1724; --surface: #142235; --ink: #E4ECF5; --muted: #9DB0C4; --line: #2A3D55;
+  --brand: #12325E; --brand-ink: #FFFFFF; --brand-soft: #18304F; --accent: #6FA8F0; --ok: #4CC17E; --warn: #F08A80; --tint: 78%; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.45;
+  padding-block: 20px 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+header.hero { background: var(--brand); color: var(--brand-ink); border-radius: 14px; padding: 20px 24px; text-align: center; }
+header.hero h1 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 2rem); text-wrap: balance; }
+header.hero p { margin: 8px auto 0; max-width: 70ch; opacity: .92; }
+header.hero .src { font-size: 13px; margin-top: 10px; }
+header.hero .src a { color: var(--brand-ink); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+@media (max-width: 1080px) { .grid { grid-template-columns: minmax(0,1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+.panel h2 { margin: 0 0 4px; font-size: 1.2rem; text-wrap: balance; }
+.panel .sub { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+ul.types, ul.els { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.type { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  text-decoration: none; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--k) 10%, var(--surface)); }
+.type:hover { border-color: var(--k); }
+.badge { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 9px; background: var(--k); color: #fff; display: grid; place-items: center; }
+.badge.sm { width: 26px; height: 26px; border-radius: 6px; flex: none; }
+.badge .ic { width: 22px; height: 22px; } .badge.sm .ic { width: 16px; height: 16px; }
+.tname { font-weight: 700; letter-spacing: .02em; }
+.tdesc { grid-column: 2; color: var(--muted); font-size: 13.5px; }
+.tcount { grid-row: 1 / 3; grid-column: 3; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--k); font-size: 1.15rem; text-align: right; }
+.tcount::after { content: " specs"; font-size: 11px; font-weight: 500; color: var(--muted); }
+.c1 { --k: var(--c1); } .c2 { --k: var(--c2); } .c3 { --k: var(--c3); } .c4 { --k: var(--c4); } .c5 { --k: var(--c5); } .c6 { --k: var(--c6); } .c7 { --k: var(--c7); } .c8 { --k: var(--c8); }
+.total { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.mid { display: flex; flex-direction: column; gap: 14px; }
+.trace h2 { display: flex; gap: 10px; align-items: center; }
+.trace h2 .ic { width: 26px; height: 26px; color: var(--accent); }
+ul.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ul.checks li { display: flex; gap: 8px; align-items: baseline; }
+ul.checks li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.uispec { border: 2px solid var(--brand); padding: 0; overflow: hidden; }
+.uispec .head { background: var(--brand); color: var(--brand-ink); padding: 16px; display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.uispec .head .ic { width: 46px; height: 46px; flex: none; }
+.uispec .head strong { font-size: 1.6rem; display: block; letter-spacing: .03em; }
+.uispec .head span { font-size: 13.5px; opacity: .92; }
+.uispec .body { padding: 14px 16px 16px; }
+.uispec .body > p { margin: 0 0 12px; text-align: center; }
+ul.els { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+@media (max-width: 520px) { ul.els { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.el { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line); text-decoration: none; height: 100%; background: var(--brand-soft); }
+.el:hover { border-color: var(--accent); }
+.eic { width: 28px; height: 28px; color: var(--accent); }
+.ename { font-weight: 600; font-size: 13.5px; }
+.enote { font-size: 11.5px; color: var(--muted); }
+.example h2 { display: flex; gap: 10px; align-items: center; }
+.example h2 .ic { width: 28px; height: 28px; color: var(--accent); flex: none; }
+.tablewrap { overflow-x: auto; }
+table.ex { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.ex thead th { background: var(--brand); color: var(--brand-ink); text-align: left; padding: 8px 10px; font-weight: 600; }
+table.ex th[scope=row] { width: 34%; padding: 6px 8px 6px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.ex td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.extype { display: flex; gap: 8px; align-items: center; font-weight: 700; text-decoration: none; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--k) 10%, var(--surface)); font-size: 12.5px; letter-spacing: .02em; }
+.extype:hover { outline: 1px solid var(--k); }
+.ref { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.mock { margin-top: 14px; border: 2px solid var(--brand); border-radius: 12px; overflow: hidden; }
+.mock .bar { background: var(--brand); color: var(--brand-ink); padding: 10px 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.mock .bar a { color: var(--brand-ink); font-size: 12.5px; }
+.mock .ui { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); }
+@media (max-width: 560px) { .mock .ui { grid-template-columns: minmax(0,1fr); } }
+.steps { list-style: none; margin: 0; padding: 12px; border-right: 1px solid var(--line); display: grid; gap: 9px; font-size: 12.5px; color: var(--muted); align-content: start; }
+.steps li { display: flex; gap: 8px; align-items: center; }
+.steps li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+.steps li.done::before { background: var(--ok); border-color: var(--ok); }
+.steps li.now { color: var(--accent); font-weight: 700; }
+.steps li.now::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2px var(--surface); }
+.screen { padding: 12px 14px 14px; display: grid; gap: 10px; }
+.screen .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.screen .top strong { font-size: 1.05rem; }
+.pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--surface)); }
+.cards { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+@media (max-width: 460px) { .cards { grid-template-columns: minmax(0,1fr); } }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; }
+.card h3 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.card h3 .ic { width: 16px; height: 16px; color: var(--c7); }
+.card.ai { background: color-mix(in srgb, var(--c7) 8%, var(--surface)); }
+.ghost { height: 7px; border-radius: 4px; background: var(--line); margin: 6px 0; }
+.ghost.s { width: 70%; }
+dl.kv { margin: 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 3px 10px; }
+dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); cursor: default; }
+.btn.ok { border-color: var(--ok); color: var(--ok); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+.takeaways { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 0; padding: 0; overflow: hidden; }
+@media (max-width: 700px) { .takeaways { grid-template-columns: minmax(0,1fr); } }
+.takeaways .lab { background: var(--brand); color: var(--brand-ink); display: flex; gap: 12px; align-items: center; padding: 16px; font-size: 1.3rem; font-weight: 700; }
+.takeaways .lab .ic { width: 40px; height: 40px; flex: none; }
+.takeaways ul { margin: 0; padding: 14px 18px 14px 18px; list-style: none; display: grid; gap: 8px; }
+.takeaways li { display: flex; gap: 10px; align-items: baseline; }
+.takeaways li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.links { font-size: 13px; color: var(--muted); }
+.links a { color: var(--accent); }
+footer { font-size: 12.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>From Specifications to User Interaction: UISpec as the Integrated Contract</h1>
+  <p>Eight specification types define the guided payroll activation solution's behaviour, information and constraints. Together they compose the Unified User Interaction Specification (UISpec), the user-interaction contract.</p>
+  <p class="src">Source: <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md" target="_blank" rel="noopener">SPEC-001 Structured Specifications and UISpec Contract</a> (version 0.1, DRAFT, not approved). Every block below links to its section.</p>
+</header>
+
+<div class="grid">
+  <section class="panel" aria-labelledby="t-types">
+    <h2 id="t-types">The Eight Specification Types</h2>
+    <p class="sub">Business and solution specifications, with the count in SPEC-001</p>
+    <ul class="types"><li><a class="type c1" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#71-rule-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tname">RULE</span><span class="tdesc">Validation and constraints</span><span class="tcount">27</span></a></li><li><a class="type c2" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#72-decision-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/></svg></span><span class="tname">DECISION</span><span class="tdesc">Decision rights and outcomes</span><span class="tcount">16</span></a></li><li><a class="type c3" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#73-workflow-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span><span class="tname">WORKFLOW</span><span class="tdesc">Stages, tasks and transitions</span><span class="tcount">6</span></a></li><li><a class="type c4" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#81-component-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 2.3v4.6L12 12 8 9.9V5.3z"/><path d="M8 12l4 2.3v4.6L8 21l-4-2.1v-4.6zM16 12l4 2.3v4.6L16 21l-4-2.1"/></svg></span><span class="tname">COMPONENT</span><span class="tdesc">Capabilities and responsibilities</span><span class="tcount">16</span></a></li><li><a class="type c5" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#82-integration-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0zM12 16v5"/></svg></span><span class="tname">INTEGRATION</span><span class="tdesc">External dependencies and results</span><span class="tcount">12</span></a></li><li><a class="type c6" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#83-information-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span><span class="tname">INFORMATION</span><span class="tdesc">Data and information concepts</span><span class="tcount">16</span></a></li><li><a class="type c7" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#91-ai_capability-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.7 4.7 4.3 8.3 9 9-4.7.7-8.3 4.3-9 9-.7-4.7-4.3-8.3-9-9 4.7-.7 8.3-4.3 9-9z"/></svg></span><span class="tname">AI_CAPABILITY</span><span class="tdesc">AI assistance and boundaries</span><span class="tcount">9</span></a></li><li><a class="type c8" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#92-kpi-specifications" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V12M22 20V4M2 20h20"/></svg></span><span class="tname">KPI</span><span class="tdesc">Performance and monitoring</span><span class="tcount">22</span></a></li></ul>
+    <p class="total">124 specifications in total. <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1-executive-summary-and-status" target="_blank" rel="noopener">Status by type</a> · <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#5-common-metamodel-p" target="_blank" rel="noopener">Common metamodel</a> · <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#6-specification-taxonomy-and-conventions-p" target="_blank" rel="noopener">Taxonomy</a></p>
+  </section>
+
+  <div class="mid">
+    <section class="panel trace" aria-labelledby="t-trace">
+      <h2 id="t-trace"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Traceability, Composition and Interaction Mapping</h2>
+      <ul class="checks">
+        <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#101-conceptual-model-p" target="_blank" rel="noopener">Combine the eight specifications into screens</a></li>
+        <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#108-contract-rules-for-every-screen" target="_blank" rel="noopener">Keep them consistent through contract rules</a></li>
+        <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#12-traceability" target="_blank" rel="noopener">Trace every element to its sources and tests</a></li>
+      </ul>
+    </section>
+    <section class="panel uispec" aria-labelledby="t-ui">
+      <a class="head" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#10-uispec-contract-and-illustrative-model" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span><strong id="t-ui">UISPEC</strong><span>Unified User Interaction Specification</span></span></a>
+      <div class="body">
+        <p>The user-interaction contract, derived from and aligned with the eight specifications. Technology-neutral: 15 screens from batch start to history review.</p>
+        <ul class="els"><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#103-journey-and-screen-inventory" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="ename">Screens</span><span class="enote">15 screens, UI-SCR-01 to 15</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#102-property-dictionary-p" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span class="ename">Fields</span><span class="enote">Defined; lists wait on DEC-009, DEC-012</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#104-actions" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l11 4-5 2-2 5z"/><path d="M4 4l2 2M9 2v3M2 9h3"/></svg><span class="ename">Actions</span><span class="enote">No action is triggered by AI</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#107-permissions" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/></svg><span class="ename">Roles</span><span class="enote">Approver unresolved, DEC-007</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#105-states" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="ename">States</span><span class="enote">State model is a gap, G-16</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#106-messages" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="ename">Messages</span><span class="enote">Record, field and recovery guidance</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#108-contract-rules-for-every-screen" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c.5 3.3 2.7 5.5 6 6-3.3.5-5.5 2.7-6 6-.5-3.3-2.7-5.5-6-6 3.3-.5 5.5-2.7 6-6z"/><path d="M18 14c.3 1.7 1.3 2.7 3 3-1.7.3-2.7 1.3-3 3-.3-1.7-1.3-2.7-3-3 1.7-.3 2.7-1.3 3-3z"/></svg><span class="ename">AI advisory panels</span><span class="enote">Advisory, never pre-accepted</span></a></li><li><a class="el" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#108-contract-rules-for-every-screen" target="_blank" rel="noopener"><svg class="eic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10l2 2 4-4"/></svg><span class="ename">Feedback</span><span class="enote">Every AI decision recorded, UI-CR-11</span></a></li></ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel example" aria-labelledby="t-ex">
+    <h2 id="t-ex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Example: Field Mapping Review UI</h2>
+    <p class="sub">How each specification contributes to <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1010-illustrative-screen-ui-scr-03-field-mapping-review-illustrative" target="_blank" rel="noopener">screen UI-SCR-03</a> (the payroll equivalent of the bank's screening review)</p>
+    <div class="tablewrap"><table class="ex">
+      <thead><tr><th>Specification</th><th>What it determines on this screen</th></tr></thead>
+      <tbody><tr><th scope="row"><a class="extype c1" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#71-rule-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>RULE</a></th><td>Each source field shows mapped, unmapped or requiring review. Ambiguity is never silently guessed, and a required unmapped field is flagged.<span class="ref">SP-RULE-04, SP-RULE-22, PA-03</span></td></tr><tr><th scope="row"><a class="extype c2" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#72-decision-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z"/></svg></span>DECISION</a></th><td>The administrator (STK-001) accepts, edits or rejects each mapping. The decision is attributed and recorded.<span class="ref">SP-DEC-03</span></td></tr><tr><th scope="row"><a class="extype c3" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#73-workflow-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span>WORKFLOW</a></th><td>The screen sits at PRC-02 S1 to S3. Next is pay-code review; release to validation waits for SP-DEC-05.<span class="ref">SP-WF-02</span></td></tr><tr><th scope="row"><a class="extype c4" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#81-component-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 2.3v4.6L12 12 8 9.9V5.3z"/><path d="M8 12l4 2.3v4.6L8 21l-4-2.1v-4.6zM16 12l4 2.3v4.6L16 21l-4-2.1"/></svg></span>COMPONENT</a></th><td>LBB-03 provides deterministic mapping, LBB-11 mediates any AI, and LBB-01 hosts the screen.<span class="ref">SP-CMP-01, 03, 11</span></td></tr><tr><th scope="row"><a class="extype c5" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#82-integration-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0zM12 16v5"/></svg></span>INTEGRATION</a></th><td>Source data arrives through I-4; the result is readable input or a file-level reason.<span class="ref">SP-INT-04</span></td></tr><tr><th scope="row"><a class="extype c6" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#83-information-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>INFORMATION</a></th><td>Mappings and review decisions (IC-10); identity data in samples is masked (IC-01).<span class="ref">SP-INF-10, SP-INF-01</span></td></tr><tr><th scope="row"><a class="extype c7" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#91-ai_capability-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.7 4.7 4.3 8.3 9 9-4.7.7-8.3 4.3-9 9-.7-4.7-4.3-8.3-9-9 4.7-.7 8.3-4.3 9-9z"/></svg></span>AI_CAPABILITY</a></th><td>The AI-001 suggestion panel is marked advisory, shows uncertainty, is never pre-accepted, and always has a manual path.<span class="ref">SP-AI-01, UI-CR-01, UI-CR-03</span></td></tr><tr><th scope="row"><a class="extype c8" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#92-kpi-specifications" target="_blank" rel="noopener"><span class="badge sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V12M22 20V4M2 20h20"/></svg></span>KPI</a></th><td>Informs, without gating, mapping effort (KPI-006) and mapping correction rate (KPI-007).<span class="ref">SP-KPI-06, SP-KPI-07</span></td></tr></tbody>
+    </table></div>
+
+    <div class="mock" role="img" aria-label="Illustrative field mapping review screen: step list, an advisory AI suggestion panel, mapping details with placeholder values, and accept, edit and reject buttons">
+      <div class="bar"><strong>Field Mapping Review UI (illustrative)</strong><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1010-illustrative-screen-ui-scr-03-field-mapping-review-illustrative" target="_blank" rel="noopener">SPEC-001 section 10.10</a></div>
+      <div class="ui">
+        <ol class="steps">
+          <li class="done">Batch start and context</li>
+          <li class="done">Input and inspection</li>
+          <li class="now">Field mapping review</li>
+          <li>Pay-code mapping review</li>
+          <li>Entity and jurisdiction</li>
+          <li>Release to validation</li>
+        </ol>
+        <div class="screen">
+          <div class="top"><strong>Field mapping review</strong><span class="pill">Requires review</span></div>
+          <div class="cards">
+            <div class="card ai"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.7 4.7 4.3 8.3 9 9-4.7.7-8.3 4.3-9 9-.7-4.7-4.3-8.3-9-9 4.7-.7 8.3-4.3 9-9z"/></svg>Suggestion (advisory)</h3><div class="ghost"></div><div class="ghost s"></div><div class="ghost"></div><p class="note">Uncertainty shown. Never pre-accepted.</p></div>
+            <div class="card"><h3>Mapping details</h3><dl class="kv"><dt>Source</dt><dd>[source column A]</dd><dt>Target</dt><dd>[payroll field]</dd><dt>Status</dt><dd>requires review</dd></dl></div>
+          </div>
+          <div class="btns" aria-hidden="true"><span class="btn ok">✓ Accept</span><span class="btn">Edit</span><span class="btn primary">Reject</span></div>
+          <p class="note">Placeholder values only, no real employee data. The administrator decides; a manual path works without AI (UI-CR-01, UI-CR-03).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="panel takeaways" aria-labelledby="t-key">
+  <div class="lab" id="t-key"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Key Takeaways</div>
+  <ul>
+    <li><span>UISpec is not a stand-alone ninth specification type. <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#6-specification-taxonomy-and-conventions-p" target="_blank" rel="noopener">Section 6</a></span></li>
+    <li><span>It is the unified user-interaction contract, derived from and aligned with the eight specifications. <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#101-conceptual-model-p" target="_blank" rel="noopener">Section 10.1</a></span></li>
+    <li><span>Each specification contributes specific UI requirements, which UISpec composes into one end-to-end interaction design. <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#103-journey-and-screen-inventory" target="_blank" rel="noopener">Section 10.3</a></span></li>
+    <li><span>UISpec guides the UI implementation in any channel, subject to approved technology and implementation decisions. <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#109-elements-dependent-on-open-decisions" target="_blank" rel="noopener">Open decisions, section 10.9</a> · <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#15-task-07-handover" target="_blank" rel="noopener">Task 07 handover</a></span></li>
+  </ul>
+</section>
+
+<p class="links">Also in SPEC-001: <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">schema and validation results</a> · <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#13-conflicts-assumptions-gaps-and-decisions" target="_blank" rel="noopener">conflicts, assumptions, gaps and decisions</a> · <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#14-quality-findings-and-recommendations" target="_blank" rel="noopener">quality findings</a></p>
+<footer>Mirror of the "Eight Specifications to UISpec Contract" diagram, adapted to Guided Payroll Activation. Draft content; nothing here is approved.</footer>
+</div>
+</body>
+</html>
