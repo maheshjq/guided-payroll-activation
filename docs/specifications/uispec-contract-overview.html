@@ -152,6 +152,13 @@ table.vt code { font-size: 12px; overflow-wrap: anywhere; }
 .illus { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 nav.parts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 13.5px; }
 nav.parts a { color: var(--accent); }
+
+table.mx th, table.mx td { text-align: center; padding: 6px 4px; font-size: 12px; }
+table.mx th[scope=row] { text-align: left; white-space: nowrap; font-weight: 600; }
+table.mx thead th { font-size: 10.5px; letter-spacing: .02em; }
+.yes { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: 6px; font-weight: 700; color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.yes.pro { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+.na { display: inline-block; padding: 2px 6px; border-radius: 6px; color: var(--muted); border: 1px dashed var(--line); font-size: 11px; }
 </style>
 </head>
 <body>
@@ -159,7 +166,7 @@ nav.parts a { color: var(--accent); }
 <header class="hero">
   <h1>From Specifications to User Interaction: UISpec as the Integrated Contract</h1>
   <p>Eight specification types define the guided payroll activation solution's behaviour, information and constraints. Together they compose the Unified User Interaction Specification (UISpec), the user-interaction contract.</p>
-  <p class="src">Source: <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md" target="_blank" rel="noopener">SPEC-001 Structured Specifications and UISpec Contract</a> (version 0.1, DRAFT, not approved). Every block below links to its section.</p>
+  <p class="src">Source: <a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md" target="_blank" rel="noopener">SPEC-001 Structured Specifications and UISpec Contract</a> (version 0.2, DRAFT, not approved). Every block below links to its section.</p>
 </header>
 <nav class="parts" aria-label="Page parts"><a href="#t-types">Part 1: Specifications to UISpec</a><a href="#envelope">Part 2: Envelope and schema</a></nav>
 
@@ -175,7 +182,7 @@ nav.parts a { color: var(--accent); }
     <section class="panel trace" aria-labelledby="t-trace">
       <h2 id="t-trace"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Traceability, Composition and Interaction Mapping</h2>
       <ul class="checks">
-        <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#101-conceptual-model-p" target="_blank" rel="noopener">Combine the eight specifications into screens</a></li>
+        <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#101-conceptual-model-p" target="_blank" rel="noopener">Combine the eight specifications into screens</a> (<a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1031-composition-matrix-screens-against-the-eight-specification-types" target="_blank" rel="noopener">composition matrix</a>)</li>
         <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#108-contract-rules-for-every-screen" target="_blank" rel="noopener">Keep them consistent through contract rules</a></li>
         <li><a class="" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#12-traceability" target="_blank" rel="noopener">Trace every element to its sources and tests</a></li>
       </ul>
@@ -236,12 +243,12 @@ nav.parts a { color: var(--accent); }
 
 <section class="part2" id="envelope" aria-labelledby="p2">
   <div class="ptitle"><h2 id="p2">Part 2: UISpec Envelope and Schema, a Practical Example</h2>
-  <p>How a specification is structured (envelope), validated (schema) and applied, using the Field mapping review screen. The envelope rules come from <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#51-envelope" target="_blank" rel="noopener">SPEC-001 section 5.1</a>; the schema and checks below are an illustration built from them and are not part of SPEC-001.</p></div>
+  <p>How a specification is structured (envelope), validated (schema) and applied, using SPEC-001's own UI-SPEC-01 example for the Field mapping review screen. Everything here is from SPEC-001 version 0.2 sections <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1011-uispec-envelope-and-payload-ui-scr-03-illustrative" target="_blank" rel="noopener">10.11</a> and <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">11</a>, except the independent check in panels 8 and 9. The format is still a proposal (<a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#53-format-proposal-d" target="_blank" rel="noopener">SP-D-01</a>).</p></div>
 
   <div class="g3">
     <section class="panel"><h2 class="n"><span class="num">1</span>Key Concepts</h2>
       <a class="concept c1" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#51-envelope" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><strong>Envelope</strong><span class="d">The common structure that identifies, classifies and governs every specification: ID, type, sources, evidence, lifecycle and approval status.</span></span></a>
-      <a class="concept c3" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span><span><strong>Schema</strong><span class="d">A formal set of rules, such as a JSON Schema, for required structure and allowed values. SPEC-001 defines the rules (V-01 to V-11) but no executable schema yet.</span></span></a>
+      <a class="concept c3" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#111-json-schema-proposal-simplified" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span><span><strong>Schema</strong><span class="d">A JSON Schema (draft 2020-12) that checks the required structure and allowed values. Proposed in SPEC-001 section 11.1, pending approval.</span></span></a>
       <a class="concept c7" href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#10-uispec-contract-and-illustrative-model" target="_blank" rel="noopener"><span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.7 4.7 4.3 8.3 9 9-4.7.7-8.3 4.3-9 9-.7-4.7-4.3-8.3-9-9 4.7-.7 8.3-4.3 9-9z"/></svg></span><span><strong>UISpec</strong><span class="d">The user-interaction contract derived from and aligned with the eight specifications.</span></span></a>
     </section>
     <section class="panel"><h2 class="n"><span class="num">2</span>Overall Relationship</h2>
@@ -249,107 +256,160 @@ nav.parts a { color: var(--accent); }
       <p class="illus">See <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#101-conceptual-model-p" target="_blank" rel="noopener">the conceptual model</a> and <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#15-task-07-handover" target="_blank" rel="noopener">the Task 07 handover</a>.</p>
     </section>
     <section class="panel"><h2 class="n"><span class="num">3</span>UISpec in the Programme</h2>
-      <ul class="checks"><li>UISpec is not an independent ninth specification type.</li><li>The envelope gives every specification a common identity and governance structure.</li><li>The schema checks that a UISpec, and its payload, is correctly structured.</li><li>Evidence, lifecycle and approval status are kept separate. Nothing is beyond DRAFT and NOT_APPROVED.</li></ul>
+      <ul class="checks"><li>UISpec is not an independent ninth specification type.</li><li>The envelope gives every specification a common identity and governance structure.</li><li>The schema checks that a UISpec, and its payload, is correctly structured.</li><li>Every screen states all eight types, or n/a with a reason (stricter V-09).</li></ul>
     </section>
   </div>
 
   <div class="g3">
-    <section class="panel"><h2 class="n"><span class="num">4</span>Envelope, Example (YAML)</h2><pre class="code"># Illustrative only. Envelope properties from SPEC-001 section 5.1.
-specification_id: UI-SCR-03
+    <section class="panel"><h2 class="n"><span class="num">4</span>Envelope, Example (YAML)</h2><pre class="code"># Illustrative only. Envelope proposal pending SP-D-01.
+specification_id: UI-SPEC-01
 specification_type: UISPEC
 name: Field mapping review
 version: &quot;0.1&quot;
-purpose: Review, accept, edit or reject source-to-payroll field mappings
-scope: PRC-02 S1 to S3
-source_references: [OPS-002 PRC-02, PA-03, PA-06, SPEC-001 10.3]
+purpose: Let the client payroll administrator review, accept, edit or reject source-to-payroll field mappings
+source_references:
+  - OPS-002 PRC-02 S1 to S3   # workflow steps
+  - PA-03                     # business requirement (story)
+  - PA-06                     # optional suggestions story
+  - SOL-007 T5-DP-03          # decision point
+  - SOL-007 T5-AI-01          # AI use case
 evidence_status: P
 lifecycle_status: DRAFT
 approval_status: NOT_APPROVED
-decision_references: [DEC-009, DEC-012, DEC-014]
-change_history:
-  - version: &quot;0.1&quot;
-    change: Illustrative example for the overview page
+decision_references: [DEC-009, DEC-012, DEC-014, DEC-008, PCR-013, Q-08]
 payload:
-  # UISpec payload, below
-</pre><p class="illus">Illustrative. The YAML format is a proposal awaiting a decision (<a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#53-format-proposal-d" target="_blank" rel="noopener">SP-D-01</a>).</p></section>
+  # UISpec-specific content below
+</pre><p class="illus">From <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1011-uispec-envelope-and-payload-ui-scr-03-illustrative" target="_blank" rel="noopener">SPEC-001 section 10.11</a>. Illustrative, P.</p></section>
     <section class="panel"><h2 class="n"><span class="num">5</span>UISpec Payload, Example (YAML)</h2><pre class="code">payload:
-  journey: Guided activation, VS-02 map and resolve
-  contributing_specifications: [SP-WF-02, SP-DEC-03, SP-RULE-04, SP-RULE-22, SP-CMP-03, SP-CMP-11, SP-INT-04, SP-INF-10, SP-AI-01, SP-KPI-06, SP-KPI-07]
   screens:
     - screen_id: UI-SCR-03
       name: Field mapping review
       workflow_steps: [PRC-02 S1, PRC-02 S2, PRC-02 S3]
       roles: [STK-001]
+      contributing_specifications:
+        RULE: [SP-RULE-04, SP-RULE-22, SP-RULE-27]
+        DECISION: [SP-DEC-03]
+        WORKFLOW: [SP-WF-02]
+        COMPONENT: [SP-CMP-01, SP-CMP-03, SP-CMP-11, SP-CMP-12]
+        INTEGRATION: [SP-INT-04]
+        INFORMATION: [SP-INF-01, SP-INF-10]
+        AI_CAPABILITY: [SP-AI-01]
+        KPI: [SP-KPI-06, SP-KPI-07]
       fields:
-        - id: F1            # local to this example
-          label_key: source_column
+        - field_id: UI-FLD-01
+          label_key: mapping.source_column
           concept: IC-10
-          type: UNKNOWN (DEC-009)
-          requiredness: UNKNOWN (DEC-012)
-        - id: F2
-          label_key: target_payroll_field
+          data_type: UNKNOWN (DEC-009)
+          required: UNKNOWN (DEC-012)
+          sensitivity: To be classified (STK-011)
+        - field_id: UI-FLD-02
+          label_key: mapping.target_field
           concept: IC-10
-          type: UNKNOWN (DEC-009)
-          requiredness: UNKNOWN (DEC-012)
+          data_type: UNKNOWN (DEC-012)
+          required: UNKNOWN (DEC-012)
+          sensitivity: To be classified (STK-011)
+        - field_id: UI-FLD-03
+          label_key: mapping.status
+          concept: IC-10
+          data_type: &quot;enumeration: mapped, unmapped, requiring review&quot;   # OPS-002 PRC-02 S1
+          required: true
+          sensitivity: To be classified (STK-011)
+        - field_id: UI-FLD-04
+          label_key: mapping.sample_value
+          concept: IC-01
+          data_type: UNKNOWN (DEC-009)
+          required: false
+          sensitivity: High, masked (CON-004, AIB-006 pending PCR-013)
       actions:
-        - {id: UI-ACT-04, label: Accept suggestion, triggering_role: STK-001, decision: SP-DEC-03}
-        - {id: UI-ACT-05, label: Edit mapping, triggering_role: STK-001, decision: SP-DEC-03}
-        - {id: UI-ACT-06, label: Reject suggestion, triggering_role: STK-001, decision: SP-DEC-03}
-        - {id: UI-ACT-19, label: Use manual path, triggering_role: STK-001}
-      states: [UI-ST-05]
-      messages: [UI-MSG-02, UI-MSG-03]
-      ai_panels:
-        - ai_spec: SP-AI-01
-          marking: advisory
-          shows_uncertainty: true
-          pre_accepted: false
-          manual_path: UI-ACT-19
-      feedback:
-        - {trigger: accept, edit or reject of a suggestion, recorded_to: IC-15}
-</pre><p class="illus">Screen, actions, states and messages are real SPEC-001 IDs (<a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#103-journey-and-screen-inventory" target="_blank" rel="noopener">10.3</a>, <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#104-actions" target="_blank" rel="noopener">10.4</a>). Field IDs F1 and F2 are local to this example; field types stay UNKNOWN until DEC-009 and DEC-012.</p></section>
+        - {action_id: UI-ACT-04, label_key: mapping.accept_suggestion, triggering_role: STK-001, decision: SP-DEC-03}
+        - {action_id: UI-ACT-05, label_key: mapping.edit, triggering_role: STK-001, decision: SP-DEC-03}
+        - {action_id: UI-ACT-06, label_key: mapping.reject_suggestion, triggering_role: STK-001, decision: SP-DEC-03}
+        - {action_id: UI-ACT-19, label_key: mapping.manual_path, triggering_role: STK-001, decision: SP-DEC-03}
+      states: [UI-ST-01, UI-ST-05]
+      messages: [UI-MSG-02, UI-MSG-03, UI-MSG-11, UI-MSG-12]
+      ai_advisory:
+        ai_spec: SP-AI-01
+        marked_as_suggestion: true
+        pre_accepted: false
+        uncertainty_shown: true
+        manual_path: true
+        decision_authority: HUMAN (STK-001, SP-DEC-03)
+        feedback_recorded_to: IC-15 (AIB-010)
+</pre><p class="illus">Field data types stay UNKNOWN until DEC-009 and DEC-012. Label keys are placeholders.</p></section>
     <section class="panel"><h2 class="n"><span class="num">6</span>JSON Schema, Simplified</h2><pre class="code">{
   &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
-  &quot;title&quot;: &quot;Specification envelope with UISpec payload (illustrative)&quot;,
+  &quot;title&quot;: &quot;SPEC-001 specification envelope with UISpec payload (proposal, pending SP-D-01)&quot;,
   &quot;type&quot;: &quot;object&quot;,
-  &quot;required&quot;: [&quot;specification_id&quot;, &quot;specification_type&quot;, &quot;name&quot;, &quot;version&quot;, &quot;purpose&quot;, &quot;scope&quot;, &quot;source_references&quot;, &quot;evidence_status&quot;, &quot;lifecycle_status&quot;, &quot;approval_status&quot;, &quot;change_history&quot;, &quot;payload&quot;],
+  &quot;required&quot;: [&quot;specification_id&quot;, &quot;specification_type&quot;, &quot;name&quot;, &quot;version&quot;, &quot;purpose&quot;, &quot;source_references&quot;,
+               &quot;evidence_status&quot;, &quot;lifecycle_status&quot;, &quot;approval_status&quot;, &quot;payload&quot;],
   &quot;properties&quot;: {
-    &quot;specification_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^(SP-(RULE|DEC|WF|CMP|INT|INF|AI|KPI)|UI-(SCR|ACT|ST|MSG|CR))-[0-9]{2}$&quot; },
+    &quot;specification_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^(SP-(RULE|DEC|WF|CMP|INT|INF|AI|KPI)|UI-SPEC)-[0-9]{2}$&quot; },
     &quot;specification_type&quot;: { &quot;enum&quot;: [&quot;RULE&quot;, &quot;DECISION&quot;, &quot;WORKFLOW&quot;, &quot;COMPONENT&quot;, &quot;INTEGRATION&quot;, &quot;INFORMATION&quot;, &quot;AI_CAPABILITY&quot;, &quot;KPI&quot;, &quot;UISPEC&quot;] },
-    &quot;version&quot;: { &quot;type&quot;: &quot;string&quot; },
-    &quot;source_references&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1 },
+    &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 },
+    &quot;version&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^[0-9]+\\.[0-9]+$&quot; },
+    &quot;purpose&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1 },
+    &quot;source_references&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; } },
     &quot;evidence_status&quot;: { &quot;enum&quot;: [&quot;C&quot;, &quot;W&quot;, &quot;A&quot;, &quot;G&quot;, &quot;D&quot;, &quot;P&quot;] },
     &quot;lifecycle_status&quot;: { &quot;enum&quot;: [&quot;DRAFT&quot;, &quot;IN_REVIEW&quot;, &quot;BASELINED&quot;, &quot;SUPERSEDED&quot;] },
     &quot;approval_status&quot;: { &quot;enum&quot;: [&quot;NOT_APPROVED&quot;, &quot;APPROVED&quot;] },
-    &quot;payload&quot;: {
-      &quot;type&quot;: &quot;object&quot;,
-      &quot;required&quot;: [&quot;contributing_specifications&quot;, &quot;screens&quot;],
-      &quot;properties&quot;: {
-        &quot;contributing_specifications&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1 },
-        &quot;screens&quot;: {
-          &quot;type&quot;: &quot;array&quot;,
-          &quot;minItems&quot;: 1,
-          &quot;items&quot;: {
-            &quot;type&quot;: &quot;object&quot;,
-            &quot;required&quot;: [&quot;screen_id&quot;, &quot;name&quot;, &quot;roles&quot;, &quot;actions&quot;],
-            &quot;properties&quot;: {
-              &quot;actions&quot;: {
-                &quot;type&quot;: &quot;array&quot;,
-                &quot;items&quot;: {
+    &quot;decision_references&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; } },
+    &quot;payload&quot;: { &quot;type&quot;: &quot;object&quot; }
+  },
+  &quot;if&quot;: { &quot;properties&quot;: { &quot;specification_type&quot;: { &quot;const&quot;: &quot;UISPEC&quot; } } },
+  &quot;then&quot;: {
+    &quot;properties&quot;: {
+      &quot;specification_id&quot;: { &quot;pattern&quot;: &quot;^UI-SPEC-[0-9]{2}$&quot; },
+      &quot;payload&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [&quot;screens&quot;],
+        &quot;properties&quot;: {
+          &quot;screens&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;minItems&quot;: 1,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;required&quot;: [&quot;screen_id&quot;, &quot;name&quot;, &quot;workflow_steps&quot;, &quot;contributing_specifications&quot;, &quot;fields&quot;, &quot;actions&quot;],
+              &quot;properties&quot;: {
+                &quot;screen_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^UI-SCR-[0-9]{2}$&quot; },
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;workflow_steps&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; } },
+                &quot;contributing_specifications&quot;: {
                   &quot;type&quot;: &quot;object&quot;,
-                  &quot;required&quot;: [&quot;id&quot;, &quot;triggering_role&quot;],
-                  &quot;properties&quot;: {
-                    &quot;triggering_role&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^(STK-[0-9]{3}|UNRESOLVED)&quot; }
+                  &quot;required&quot;: [&quot;RULE&quot;, &quot;DECISION&quot;, &quot;WORKFLOW&quot;, &quot;COMPONENT&quot;, &quot;INTEGRATION&quot;, &quot;INFORMATION&quot;, &quot;AI_CAPABILITY&quot;, &quot;KPI&quot;],
+                  &quot;additionalProperties&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: 1, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; } }
+                },
+                &quot;fields&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;required&quot;: [&quot;field_id&quot;, &quot;label_key&quot;, &quot;concept&quot;, &quot;data_type&quot;, &quot;required&quot;, &quot;sensitivity&quot;],
+                    &quot;properties&quot;: {
+                      &quot;field_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^UI-FLD-[0-9]{2}$&quot; },
+                      &quot;concept&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^IC-[0-9]{2}$&quot; }
+                    }
                   }
-                }
-              },
-              &quot;ai_panels&quot;: {
-                &quot;type&quot;: &quot;array&quot;,
-                &quot;items&quot;: {
+                },
+                &quot;actions&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;minItems&quot;: 1,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;required&quot;: [&quot;action_id&quot;, &quot;label_key&quot;, &quot;triggering_role&quot;, &quot;decision&quot;],
+                    &quot;properties&quot;: {
+                      &quot;action_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^UI-ACT-[0-9]{2}$&quot; },
+                      &quot;triggering_role&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^(STK-[0-9]{3}|UNRESOLVED \\(DEC-007\\))$&quot; }
+                    }
+                  }
+                },
+                &quot;ai_advisory&quot;: {
                   &quot;type&quot;: &quot;object&quot;,
-                  &quot;required&quot;: [&quot;marking&quot;, &quot;pre_accepted&quot;, &quot;manual_path&quot;],
+                  &quot;required&quot;: [&quot;ai_spec&quot;, &quot;marked_as_suggestion&quot;, &quot;pre_accepted&quot;, &quot;uncertainty_shown&quot;, &quot;manual_path&quot;, &quot;decision_authority&quot;],
                   &quot;properties&quot;: {
-                    &quot;marking&quot;: { &quot;const&quot;: &quot;advisory&quot; },
-                    &quot;pre_accepted&quot;: { &quot;const&quot;: false }
+                    &quot;marked_as_suggestion&quot;: { &quot;const&quot;: true },
+                    &quot;pre_accepted&quot;: { &quot;const&quot;: false },
+                    &quot;uncertainty_shown&quot;: { &quot;const&quot;: true },
+                    &quot;manual_path&quot;: { &quot;const&quot;: true },
+                    &quot;decision_authority&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^HUMAN&quot; }
                   }
                 }
               }
@@ -359,26 +419,34 @@ payload:
       }
     }
   }
-}</pre><p class="illus">Illustrative schema built from the envelope rules in 5.1 and validation rules V-01, V-02, V-03, V-04, V-07 and V-09.</p></section>
+}
+</pre><p class="illus">From <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#111-json-schema-proposal-simplified" target="_blank" rel="noopener">SPEC-001 section 11.1</a>. A proposal, not an approved schema.</p></section>
   </div>
 
   <section class="panel"><h2 class="n"><span class="num">7</span>How Schema Validation Works</h2>
     <div class="flow"><div class="step"><strong>UISpec</strong><br>YAML file</div><span class="arrow">→</span><div class="step"><strong>YAML parser</strong><br>Converts to structured data</div><span class="arrow">→</span><div class="step"><strong>JSON Schema validator</strong><br>Checks against the schema</div><span class="arrow">→</span><div class="res"><span class="v ok">✓ Valid: structure satisfies the schema</span><span class="v bad">✗ Invalid: errors must be corrected</span></div></div>
-    <p class="illus">Section 8 was actually run: the example and eight broken copies were parsed with PyYAML and checked with the Python jsonschema validator (draft 2020-12). In SPEC-001 itself, only the cross-reference check was run by a tool (<a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">section 11</a>).</p>
+    <p class="illus">SPEC-001 <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#113-results-actually-obtained" target="_blank" rel="noopener">section 11.3</a> validated a JSON copy of the example with a minimal hand-written validator and did not parse the YAML. For this page, the YAML in section 10.11 was parsed with PyYAML and checked with the full Python jsonschema library (draft 2020-12) against the section 11.1 schema. The schema itself passed the library's meta-schema check.</p>
   </section>
 
-  <section class="panel"><h2 class="n"><span class="num">8</span>Validation Examples, Real Results</h2>
-    <div class="tablewrap"><table class="vt"><thead><tr><th>Check</th><th>What was tested</th><th>Result</th><th>Why, and the validator message</th></tr></thead><tbody><tr><td>Valid example</td><td><code>The example above</code></td><td><span class="v ok">✓ Valid</span></td><td>Built only from SPEC-001 properties and real IDs.<span class="ref">Passes every rule in the schema.</span></td></tr><tr><td>ID pattern (V-03)</td><td><code>specification_id: UISPEC-001</code></td><td><span class="v bad">✗ Invalid</span></td><td>Our IDs follow SP-TYPE-NN or UI-KIND-NN (SPEC-001 section 5.1); the bank-style UISPEC-001 does not.<span class="ref">specification_id: &#x27;UISPEC-001&#x27; does not match &#x27;^(SP-(RULE|DEC|WF|CMP|INT|INF|AI|KPI)|UI-(SCR|ACT|ST|MSG|CR))-[0-9]{2}$&#x27;</span></td></tr><tr><td>Type is one of nine (V-02)</td><td><code>specification_type: SCREEN</code></td><td><span class="v bad">✗ Invalid</span></td><td>SCREEN is not one of the eight types or UISPEC.<span class="ref">specification_type: &#x27;SCREEN&#x27; is not one of [&#x27;RULE&#x27;, &#x27;DECISION&#x27;, &#x27;WORKFLOW&#x27;, &#x27;COMPONENT&#x27;, &#x27;INTEGRATION&#x27;, &#x27;INFORMATION&#x27;, &#x27;AI_CAPABILITY&#x27;, &#x27;KPI&#x27;, &#x27;UISPEC&#x27;]</span></td></tr><tr><td>Lifecycle enumeration (V-04)</td><td><code>lifecycle_status: APPROVED</code></td><td><span class="v bad">✗ Invalid</span></td><td>APPROVED is an approval status, not a lifecycle status. SPEC-001 keeps them separate.<span class="ref">lifecycle_status: &#x27;APPROVED&#x27; is not one of [&#x27;DRAFT&#x27;, &#x27;IN_REVIEW&#x27;, &#x27;BASELINED&#x27;, &#x27;SUPERSEDED&#x27;]</span></td></tr><tr><td>Screens is a list of screens</td><td><code>screens: &quot;Field mapping review&quot; (text)</code></td><td><span class="v bad">✗ Invalid</span></td><td>Screens must be a list of screen objects, not text.<span class="ref">payload/screens: &#x27;Field mapping review&#x27; is not of type &#x27;array&#x27;</span></td></tr><tr><td>No AI-triggered action (V-07)</td><td><code>an action with triggering_role: AI</code></td><td><span class="v bad">✗ Invalid</span></td><td>Only a stakeholder role, or UNRESOLVED, may trigger an action. AI never can.<span class="ref">payload/screens/0/actions/0/triggering_role: &#x27;AI&#x27; does not match &#x27;^(STK-[0-9]{3}|UNRESOLVED)&#x27;</span></td></tr><tr><td>AI never pre-accepted (UI-CR-01)</td><td><code>ai panel with pre_accepted: true</code></td><td><span class="v bad">✗ Invalid</span></td><td>An AI suggestion panel must never start accepted.<span class="ref">payload/screens/0/ai_panels/0/pre_accepted: False was expected</span></td></tr><tr><td>Composed from the eight (V-09)</td><td><code>contributing_specifications: []</code></td><td><span class="v bad">✗ Invalid</span></td><td>A UISpec must reference at least one of the eight specifications.<span class="ref">payload/contributing_specifications: [] should be non-empty</span></td></tr><tr><td>Provenance present (V-01, V-05)</td><td><code>source_references removed</code></td><td><span class="v bad">✗ Invalid</span></td><td>Every specification needs at least one source reference.<span class="ref">(root): &#x27;source_references&#x27; is a required property</span></td></tr></tbody></table></div>
+  <section class="panel"><h2 class="n"><span class="num">8</span>Validation Examples, Independently Re-run</h2>
+    <p class="sub">The ten cases from <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#112-validation-examples" target="_blank" rel="noopener">SPEC-001 section 11.2</a>. Valid example: <span class="v ok">✓ Accepted</span> All ten invalid cases were rejected for the stated reason, which confirms the 11 of 11 result in section 11.3.</p>
+    <div class="tablewrap"><table class="vt"><thead><tr><th>Check</th><th>Valid example</th><th>Invalid example</th><th>Result and validator message</th></tr></thead><tbody><tr><td>specification_id pattern</td><td><code>UI-SPEC-01</code></td><td><code>001</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">specification_id: &#x27;001&#x27; does not match &#x27;^(SP-(RULE|DEC|WF|CMP|INT|INF|AI|KPI)|UI-SPEC)-[0-9]{2}$&#x27;</span></td></tr><tr><td>specification_type</td><td><code>UISPEC</code></td><td><code>SCREEN</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">specification_type: &#x27;SCREEN&#x27; is not one of [&#x27;RULE&#x27;, &#x27;DECISION&#x27;, &#x27;WORKFLOW&#x27;, &#x27;COMPONENT&#x27;, &#x27;INTEGRATION&#x27;, &#x27;INFORMATION&#x27;, &#x27;AI_CAPABILITY&#x27;, &#x27;KPI&#x27;, &#x27;UISPEC&#x27;]</span></td></tr><tr><td>lifecycle_status</td><td><code>DRAFT</code></td><td><code>COMPLETED</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">lifecycle_status: &#x27;COMPLETED&#x27; is not one of [&#x27;DRAFT&#x27;, &#x27;IN_REVIEW&#x27;, &#x27;BASELINED&#x27;, &#x27;SUPERSEDED&#x27;]</span></td></tr><tr><td>screens</td><td><code>A list of screens</code></td><td><code>A text string</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">payload/screens: &#x27;Field mapping review&#x27; is not of type &#x27;array&#x27;</span></td></tr><tr><td>screens</td><td><code>One or more screens</code></td><td><code>An empty list</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">payload/screens: [] should be non-empty</span></td></tr><tr><td>contributing_specifications</td><td><code>All eight types present</code></td><td><code>KPI omitted</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">payload/screens/0/contributing_specifications: &#x27;KPI&#x27; is a required property</span></td></tr><tr><td>ai_advisory.pre_accepted</td><td><code>false</code></td><td><code>true</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">payload/screens/0/ai_advisory/pre_accepted: False was expected</span></td></tr><tr><td>ai_advisory.decision_authority</td><td><code>HUMAN (STK-001, SP-DEC-03)</code></td><td><code>AI</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">payload/screens/0/ai_advisory/decision_authority: &#x27;AI&#x27; does not match &#x27;^HUMAN&#x27;</span></td></tr><tr><td>actions.triggering_role</td><td><code>STK-001</code></td><td><code>AI</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">payload/screens/0/actions/0/triggering_role: &#x27;AI&#x27; does not match &#x27;^(STK-[0-9]{3}|UNRESOLVED \\(DEC-007\\))$&#x27;</span></td></tr><tr><td>source_references</td><td><code>At least one source</code></td><td><code>An empty list</code></td><td><span class="v bad">✗ Rejected, as expected</span><span class="ref">source_references: [] should be non-empty</span></td></tr></tbody></table></div>
   </section>
 
-  <section class="panel"><h2 class="n"><span class="num">9</span>What SPEC-001 Already Has</h2>
-    <div class="tablewrap"><table class="vt"><thead><tr><th>Part of the envelope and schema picture</th><th>In SPEC-001</th><th>Where, or what is missing</th></tr></thead><tbody><tr><td>Key concepts: envelope, schema, UISpec</td><td><span class="cv yes">Yes</span></td><td>5.1 envelope; 11 validation rules; 10 UISpec <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#5-common-metamodel-p" target="_blank" rel="noopener">section</a></td></tr><tr><td>Overall relationship: eight specifications, UISpec, UI implementation</td><td><span class="cv yes">Yes</span></td><td>6 taxonomy; 10.1 model; 15 handover <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#6-specification-taxonomy-and-conventions-p" target="_blank" rel="noopener">section</a></td></tr><tr><td>UISpec in the programme context</td><td><span class="cv yes">Yes</span></td><td>UISpec is &quot;not a ninth peer type&quot; <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#6-specification-taxonomy-and-conventions-p" target="_blank" rel="noopener">section</a></td></tr><tr><td>Envelope example (YAML)</td><td><span class="cv partly">Partly</span></td><td>5.3 shows one illustrative envelope, for a DECISION, not a UISpec <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#53-format-proposal-d" target="_blank" rel="noopener">section</a></td></tr><tr><td>UISpec payload example (YAML)</td><td><span class="cv no">No</span></td><td>Payload properties are listed (5.2, 10.2), with no worked example <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#102-property-dictionary-p" target="_blank" rel="noopener">section</a></td></tr><tr><td>JSON Schema</td><td><span class="cv no">No</span></td><td>&quot;No executable schema&quot;; the format itself is open (SP-D-01) <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">section</a></td></tr><tr><td>How schema validation works</td><td><span class="cv partly">Partly</span></td><td>Rules V-01 to V-11 exist; validation was not run by a tool <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">section</a></td></tr><tr><td>Validation examples (valid and invalid)</td><td><span class="cv no">No</span></td><td>None in SPEC-001 <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">section</a></td></tr><tr><td>Key takeaways</td><td><span class="cv yes">Yes</span></td><td>Sections 1, 5, 6 and 11 <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1-executive-summary-and-status" target="_blank" rel="noopener">section</a></td></tr></tbody></table></div>
-    <p class="illus">Two differences from the bank example are deliberate: IDs follow SP-TYPE-NN or UI-KIND-NN, and lifecycle (DRAFT, IN_REVIEW, BASELINED, SUPERSEDED) is separate from approval (NOT_APPROVED).</p>
-  </section>
+  <div class="g2">
+    <section class="panel"><h2 class="n"><span class="num">9</span>Findings From the Independent Check</h2>
+      <p class="sub">Extra probes beyond section 11.2. These are review points for the SPEC-001 authors; SPEC-001 was not changed.</p>
+      <div class="tablewrap"><table class="vt"><thead><tr><th>Finding</th><th>What happens</th><th>Suggested change</th></tr></thead><tbody><tr><td>Unknown type key accepted</td><td>A contribution under a key that is not one of the eight, such as SECURITY, passes, because additionalProperties allows any key.</td><td>Restrict the keys to the eight types.</td></tr><tr><td>Screen without an AI advisory block accepted</td><td>A screen whose composition lists an advisory AI specification still passes with no ai_advisory block.</td><td>Require ai_advisory when AI_CAPABILITY lists an advisory specification, or record this as a reading check.</td></tr><tr><td>scope and change_history not enforced</td><td>Section 5.1 marks scope and change_history as mandatory, but the schema does not require them and the 10.11 example omits them.</td><td>Add both to the schema and the example, or change 5.1.</td></tr><tr><td>Reasoned n/a works as designed</td><td>KPI: [&quot;n/a: reason&quot;] passes and an empty list fails, as the 11.1 design notes intend.</td><td>None.</td></tr></tbody></table></div>
+    </section>
+    <section class="panel"><h2 class="n"><span class="num">10</span>Composition Matrix</h2>
+      <p class="sub">Each of the 15 screens against the eight types, from <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1031-composition-matrix-screens-against-the-eight-specification-types" target="_blank" rel="noopener">section 10.3.1</a>. Numbers count contributing specifications; n/a is a reasoned exclusion; red marks a prohibition (a rejected AI use). Hover a cell for the detail.</p>
+      <div class="tablewrap"><table class="vt mx"><thead><tr><th>Screen</th><th>RULE</th><th>DECISION</th><th>WORKFLOW</th><th>COMPONENT</th><th>INTEGRATION</th><th>INFORMATION</th><th>AI</th><th>KPI</th></tr></thead><tbody><tr><th scope="row">UI-SCR-01</th><td><span class="na" title="n/a: context rules not defined (DEC-010)">n/a</span></td><td><span class="na" title="n/a: no decision point at S1, S2">n/a</span></td><td><span class="yes" title="SP-WF-01">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-13">2</span></td><td><span class="yes" title="SP-INT-11 (sign-in)">1</span></td><td><span class="yes" title="SP-INF-08, SP-INF-09">2</span></td><td><span class="na" title="n/a: no AI use at JS-01, JS-02">n/a</span></td><td><span class="yes" title="SP-KPI-04">1</span></td></tr><tr><th scope="row">UI-SCR-02</th><td><span class="yes" title="SP-RULE-17">1</span></td><td><span class="yes" title="SP-DEC-01, SP-DEC-02">2</span></td><td><span class="yes" title="SP-WF-01">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-02">2</span></td><td><span class="yes" title="SP-INT-04">1</span></td><td><span class="yes" title="SP-INF-08">1</span></td><td><span class="na" title="n/a: no AI use at intake">n/a</span></td><td><span class="yes" title="SP-KPI-04, SP-KPI-05">2</span></td></tr><tr><th scope="row">UI-SCR-03</th><td><span class="yes" title="SP-RULE-04, SP-RULE-22, SP-RULE-27">3</span></td><td><span class="yes" title="SP-DEC-03">1</span></td><td><span class="yes" title="SP-WF-02">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-03, SP-CMP-11, SP-CMP-12">4</span></td><td><span class="yes" title="SP-INT-04">1</span></td><td><span class="yes" title="SP-INF-01, SP-INF-10">2</span></td><td><span class="yes" title="SP-AI-01 (advisory)">1</span></td><td><span class="yes" title="SP-KPI-06, SP-KPI-07">2</span></td></tr><tr><th scope="row">UI-SCR-04</th><td><span class="yes" title="SP-RULE-04, SP-RULE-22">2</span></td><td><span class="yes" title="SP-DEC-03">1</span></td><td><span class="yes" title="SP-WF-02">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-03, SP-CMP-11, SP-CMP-12">4</span></td><td><span class="yes" title="SP-INT-04, SP-INT-05">2</span></td><td><span class="yes" title="SP-INF-06, SP-INF-10">2</span></td><td><span class="yes" title="SP-AI-02 (advisory)">1</span></td><td><span class="yes" title="SP-KPI-07">1</span></td></tr><tr><th scope="row">UI-SCR-05</th><td><span class="yes" title="SP-RULE-04, SP-RULE-13, SP-RULE-23">3</span></td><td><span class="yes" title="SP-DEC-04">1</span></td><td><span class="yes" title="SP-WF-02">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-03">2</span></td><td><span class="yes" title="SP-INT-06">1</span></td><td><span class="yes" title="SP-INF-03, SP-INF-07, SP-INF-10">3</span></td><td><span class="yes pro" title="SP-AI-05 (prohibition)">1</span></td><td><span class="yes" title="SP-KPI-08">1</span></td></tr><tr><th scope="row">UI-SCR-06</th><td><span class="yes" title="SP-RULE-04, SP-RULE-24">2</span></td><td><span class="yes" title="SP-DEC-05">1</span></td><td><span class="yes" title="SP-WF-02">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-09">2</span></td><td><span class="yes" title="SP-INT-10">1</span></td><td><span class="yes" title="SP-INF-10, SP-INF-14">2</span></td><td><span class="na" title="n/a: no AI use at release (AIB-007)">n/a</span></td><td><span class="na" title="n/a: no measure defined for release">n/a</span></td></tr><tr><th scope="row">UI-SCR-07</th><td><span class="yes" title="SP-RULE-06, SP-RULE-10, SP-RULE-18, SP-RULE-21, SP-RULE-26">5</span></td><td><span class="yes" title="SP-DEC-06, SP-DEC-07">2</span></td><td><span class="yes" title="SP-WF-03">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-04, SP-CMP-05">3</span></td><td><span class="yes" title="SP-INT-01, SP-INT-02">2</span></td><td><span class="yes" title="SP-INF-11">1</span></td><td><span class="yes pro" title="SP-AI-06, SP-AI-07 (prohibitions)">2</span></td><td><span class="yes" title="SP-KPI-09, SP-KPI-10, SP-KPI-11">3</span></td></tr><tr><th scope="row">UI-SCR-08</th><td><span class="yes" title="SP-RULE-01, SP-RULE-03, SP-RULE-24">3</span></td><td><span class="yes" title="SP-DEC-08">1</span></td><td><span class="yes" title="SP-WF-04">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-09">2</span></td><td><span class="yes" title="SP-INT-10">1</span></td><td><span class="yes" title="SP-INF-14">1</span></td><td><span class="yes pro" title="SP-AI-08 (prohibition)">1</span></td><td><span class="yes" title="SP-KPI-21">1</span></td></tr><tr><th scope="row">UI-SCR-09</th><td><span class="yes" title="SP-RULE-02, SP-RULE-11, SP-RULE-19">3</span></td><td><span class="yes" title="SP-DEC-09, SP-DEC-10">2</span></td><td><span class="yes" title="SP-WF-04">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-06, SP-CMP-07">3</span></td><td><span class="yes" title="SP-INT-03">1</span></td><td><span class="yes" title="SP-INF-08, SP-INF-12">2</span></td><td><span class="na" title="n/a: no AI use in processing">n/a</span></td><td><span class="yes" title="SP-KPI-12, SP-KPI-13">2</span></td></tr><tr><th scope="row">UI-SCR-10</th><td><span class="yes" title="SP-RULE-08">1</span></td><td><span class="yes" title="SP-DEC-11">1</span></td><td><span class="yes" title="SP-WF-04">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-07">2</span></td><td><span class="yes" title="SP-INT-03">1</span></td><td><span class="yes" title="SP-INF-12">1</span></td><td><span class="na" title="n/a: no AI use in recovery">n/a</span></td><td><span class="yes" title="SP-KPI-14">1</span></td></tr><tr><th scope="row">UI-SCR-11</th><td><span class="yes" title="SP-RULE-05">1</span></td><td><span class="yes" title="SP-DEC-12">1</span></td><td><span class="yes" title="SP-WF-05">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-08, SP-CMP-11, SP-CMP-12">4</span></td><td><span class="na" title="n/a: no external exchange; revalidation runs on UI-SCR-07">n/a</span></td><td><span class="yes" title="SP-INF-11, SP-INF-13">2</span></td><td><span class="yes" title="SP-AI-03 (advisory), SP-AI-04 (deferred)">2</span></td><td><span class="yes" title="SP-KPI-15">1</span></td></tr><tr><th scope="row">UI-SCR-12</th><td><span class="yes" title="SP-RULE-07, SP-RULE-20">2</span></td><td><span class="yes" title="SP-DEC-13">1</span></td><td><span class="yes" title="SP-WF-05">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-08">2</span></td><td><span class="na" title="n/a: preview is internal">n/a</span></td><td><span class="yes" title="SP-INF-13">1</span></td><td><span class="yes pro" title="SP-AI-09 (prohibition)">1</span></td><td><span class="yes" title="SP-KPI-16">1</span></td></tr><tr><th scope="row">UI-SCR-13</th><td><span class="yes" title="SP-RULE-07, SP-RULE-09, SP-RULE-24">3</span></td><td><span class="yes" title="SP-DEC-14">1</span></td><td><span class="yes" title="SP-WF-05">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-09">2</span></td><td><span class="yes" title="SP-INT-10">1</span></td><td><span class="yes" title="SP-INF-13, SP-INF-14">2</span></td><td><span class="na" title="n/a: no AI use in authorisation (AIB-007)">n/a</span></td><td><span class="na" title="n/a: no measure defined for authorisation">n/a</span></td></tr><tr><th scope="row">UI-SCR-14</th><td><span class="yes" title="SP-RULE-02">1</span></td><td><span class="yes" title="SP-DEC-16">1</span></td><td><span class="yes" title="SP-WF-06">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-06">2</span></td><td><span class="na" title="n/a: I-8 hand-off not designed (DEC-021)">n/a</span></td><td><span class="yes" title="SP-INF-08, SP-INF-12">2</span></td><td><span class="na" title="n/a: no AI use in outcome review">n/a</span></td><td><span class="yes" title="SP-KPI-18, SP-KPI-19">2</span></td></tr><tr><th scope="row">UI-SCR-15</th><td><span class="yes" title="SP-RULE-09, SP-RULE-12">2</span></td><td><span class="yes" title="SP-DEC-15">1</span></td><td><span class="yes" title="SP-WF-06">1</span></td><td><span class="yes" title="SP-CMP-01, SP-CMP-10, SP-CMP-14">3</span></td><td><span class="yes" title="SP-INT-12">1</span></td><td><span class="yes" title="SP-INF-14, SP-INF-15">2</span></td><td><span class="na" title="n/a: AI suggestions appear only as recorded history (IC-15)">n/a</span></td><td><span class="yes" title="SP-KPI-20">1</span></td></tr></tbody></table></div>
+    </section>
+  </div>
 
   <section class="panel takeaways" aria-labelledby="t-key2">
     <div class="lab" id="t-key2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Key Takeaways</div>
-    <ul><li><span>Envelope: the common identity and governance structure. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#51-envelope" target="_blank" rel="noopener">Section 5.1</a></span></li><li><span>Schema: rules that validate structure and allowed values. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#11-schema-and-validation-approach-and-actual-results" target="_blank" rel="noopener">Section 11</a></span></li><li><span>UISpec: the integrated interaction contract derived from the eight specifications. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#10-uispec-contract-and-illustrative-model" target="_blank" rel="noopener">Section 10</a></span></li><li><span>Validation: consistency, traceability and readiness for governed implementation, once the format and schema are approved.</span></li></ul>
+    <ul><li><span>Envelope: the common identity and governance structure. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#51-envelope" target="_blank" rel="noopener">Section 5.1</a></span></li><li><span>Schema: rules that validate structure and allowed values. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#111-json-schema-proposal-simplified" target="_blank" rel="noopener">Section 11.1</a></span></li><li><span>UISpec: the integrated interaction contract derived from the eight specifications. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#1031-composition-matrix-screens-against-the-eight-specification-types" target="_blank" rel="noopener">Section 10.3.1</a></span></li><li><span>Validation: consistency, traceability and readiness for governed implementation, once the format and schema are approved. <a href="https://github.com/maheshjq/guided-payroll-activation/blob/claude/magical-mayer-itgbof/docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md#113-results-actually-obtained" target="_blank" rel="noopener">Section 11.3</a></span></li></ul>
   </section>
 </section>
 
