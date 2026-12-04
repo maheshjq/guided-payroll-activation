@@ -1,10 +1,10 @@
-# Project Recap: From the First Prompt to Task 04.6
+# Project Recap: From the First Prompt to Task 06
 
 A plain-language summary of what was done, in order, and why. Written for readers who were not in the conversation.
 
 ## The short version
 
-We started with a problem statement and used AI prompts to build a structured picture of the solution. First came epics and a backlog. Then came a proposed Google Cloud stack and architecture diagrams. Then we adopted a disciplined method: one controlled task at a time, each with a prompt, a validation step and a human approval gate. Task 01 turned the prose documents into structured, traceable business artifacts. Task 02 used those to define what the business must be able to do. Task 03 Part 1 described how the work is actually carried out: the processes, who does each step, and what happens when something goes wrong. Task 04 then moved from the business to the solution, one activity at a time: the architecture requirements (SOL-001), how the solution fits into the enterprise (SOL-002), the logical solution blueprint (SOL-003), the integrations (SOL-004) and the data flows (SOL-005). A review after Task 04.5 recorded the first decisions on these drafts, and the architecture diagrams prompt (Task 04.6) is ready to run next. Each task prompt is adapted from a course learning guide in docs/learning. Everything is still a draft that people need to review.
+We started with a problem statement and used AI prompts to build a structured picture of the solution. First came epics and a backlog. Then came a proposed Google Cloud stack and architecture diagrams. Then we adopted a disciplined method: one controlled task at a time, each with a prompt, a validation step and a human approval gate. Task 01 turned the prose documents into structured, traceable business artifacts. Task 02 used those to define what the business must be able to do. Task 03 Part 1 described how the work is actually carried out: the processes, who does each step, and what happens when something goes wrong. Task 04 then moved from the business to the solution, one activity at a time: the architecture requirements (SOL-001), how the solution fits into the enterprise (SOL-002), the logical solution blueprint (SOL-003), the integrations (SOL-004) and the data flows (SOL-005). A review after Task 04.5 recorded the first decisions on these drafts, and Task 04.6 drew the architecture as a consistent diagram pack (SOL-006). The team then moved into Phase 2: Task 05 set out the rules, analytics and AI decision framework (SOL-007), and Task 06 turned everything into 124 structured specifications and a UISpec contract for 15 screens (SPEC-001). Task 04.7, Architecture Review, was skipped by decision, so Tasks 05 and 06 rest on unreviewed drafts. Each task prompt is adapted from a course learning guide in docs/learning. Everything is still a draft that people need to review.
 
 ## 1. The journey so far
 
@@ -24,7 +24,10 @@ flowchart TB
     M --> N["Task 04.4 run<br/>SOL-004 integration architecture"]
     N --> O["Task 04.5 run<br/>SOL-005 data flows"]
     O --> R["Human review<br/>Task 04.5 decisions"]
-    R --> H["Next: Task 04.6<br/>architecture diagrams, prompt ready"]
+    R --> S["Task 04.6 run<br/>SOL-006 diagram pack"]
+    S -.->|"Task 04.7 skipped"| T5["Task 05 run<br/>SOL-007 rules, analytics and AI"]
+    T5 --> T6["Task 06 run<br/>SPEC-001 specifications and UISpec"]
+    T6 --> H["Next: review SPEC-001<br/>then Task 07"]
     J -.-> H2["Later: Task 03 Part 2<br/>waits for its learning guide"]
 ```
 
@@ -43,7 +46,10 @@ flowchart TB
 - Task 04.4, integration architecture: describe each connection to an outside system, what triggers it, what it carries and how it fails, without naming any protocol or product.
 - Task 04.5, data flows: trace where each piece of information comes from, where it goes, how it is checked or changed, and what protects it.
 - Task 04.5 review: decide the small things we own (document fixes and one recorded decision) and keep the business decisions open with named owners.
-- Task 04.6, architecture diagrams (prompt ready, not yet run): pull the Task 04 work into one consistent pack of eight logical diagrams.
+- Task 04.6, architecture diagrams: pull the Task 04 work into one consistent pack of eight logical diagrams.
+- Task 05, rules, analytics and AI decision framework: list every business rule, measure and AI use, and say who decides what, so nothing is left to the AI by accident.
+- Task 06, structured specifications and UISpec contract: write the solution down as structured, checkable specifications, and define every screen the user will see as a contract built from them.
+- UISpec overview page: a one-page picture of how the specifications become the screen contract, with links into SPEC-001, so people can understand it without reading 900 lines.
 
 ## 3. How each task led to the next
 
@@ -81,9 +87,13 @@ flowchart LR
         S3["Solution blueprint<br/>SOL-003"]
         S4["Integration architecture<br/>SOL-004"]
         S5["Data flows<br/>SOL-005"]
-        S6["Architecture diagrams<br/>SOL-006, not yet run"]
+        S6["Architecture diagrams<br/>SOL-006"]
     end
-    IN --> T1 --> G1 --> T2 --> G2 --> T3 --> T4
+    subgraph P2["Phase 2: decisions and specifications"]
+        D5["Rules, analytics and AI framework<br/>SOL-007"]
+        D6["Specifications and UISpec<br/>SPEC-001, 124 specs, 15 screens"]
+    end
+    IN --> T1 --> G1 --> T2 --> G2 --> T3 --> T4 --> P2
 ```
 
 ## 4. How the pieces connect (traceability)
@@ -154,6 +164,22 @@ Task 04.5 review (recorded in BIZ-005, SOL-003, SOL-004 and SOL-005):
 - Kept open, with owners: jurisdiction (DEC-001), approval authority (DEC-007), recording and retention (DEC-008), the statutory engine and dry run (DEC-015, DEC-016), and the security and data protection owners.
 - The SOL-005 diagrams were rendered here and draw without errors.
 
+Task 04.6 (docs/solution):
+
+- SOL-006, architecture diagrams (version 0.1): the Task 04 architecture as eight logical diagrams in fifteen Mermaid views. It confirms the main rules hold in every view: one write path to the payroll system, AI reached only through its mediation block, validity decided only by rules and the statutory engines, and every reserved human decision through the approval block. Unresolved items are drawn as unresolved. It raises 6 diagram findings (DGF-01 to DGF-06), the most important being a layer interaction in SOL-003 that its catalogue does not support (DGF-01). Its diagrams have not been rendered.
+
+Task 05 and Task 06 (docs/solution and the new docs/specifications folder):
+
+- SOL-007, rules, analytics and AI decision framework (version 0.1, accepted as a working draft): 9 business rules, 8 constraints, 16 decision points, 22 KPIs and 9 AI uses, of which 4 are kept and 5 rejected. No rule content, threshold, approval authority or metric baseline is confirmed; they stay open, mainly under DEC-005 to DEC-008, DEC-014 and DEC-015.
+- SPEC-001, structured specifications and UISpec contract (version 0.2): 124 specifications across eight types (27 rules, 16 decisions, 6 workflows, 16 components, 12 integrations, 16 information concepts, 9 AI capabilities, 22 KPIs) and a technology-neutral UISpec of 15 screens. Version 0.2 adds a composition matrix (every screen against all eight types), a full envelope and payload example for the field mapping review screen, a JSON Schema proposal and ten validation examples. It calls itself a contract skeleton: most rule content, decision authority, state models, field lists and KPI baselines are still open.
+- The specification format itself (YAML with a JSON Schema) is still a proposal awaiting a decision (SP-D-01).
+
+UISpec overview page (docs/specifications/uispec-contract-overview.html, also published as a private claude.ai page):
+
+- Part 1 mirrors the "Eight Specifications to UISpec Contract" diagram, with an illustrative field mapping review screen.
+- Part 2 mirrors the "UISpec Envelope and Schema" diagram using SPEC-001's own examples. Its YAML was parsed and validated here with the full jsonschema library: the example passes and all ten invalid cases are rejected, confirming SPEC-001's result.
+- Three schema review points for the SPEC-001 authors: unknown type names are accepted, a screen with an advisory AI use can omit its AI block, and scope and change_history are mandatory in section 5.1 but not enforced.
+
 ## 6a. What the operation looks like
 
 The six processes in a simple line. Corrected records go back to validation on their own, and the two approval gates wait on DEC-007.
@@ -182,7 +208,10 @@ Each task follows the same pattern: a course learning guide in docs/learning sup
 | Task 04.3 | Task_4 part 6 guide, section 10 | task-04-3-solution-architecture-blueprint-prompt.md | docs/solution/SOL-003 | Done, draft version 0.2 |
 | Task 04.4 | Task4 part 4 guide, activity 4.4 definition | task-04-4-integration-architecture-prompt.md | docs/solution/SOL-004 | Done, draft version 0.2 |
 | Task 04.5 | Task_4 part 8 data flows guide, Part II | task-04-5-data-flows-prompt.md | docs/solution/SOL-005 | Done, draft version 0.2, reviewed |
-| Task 04.6 | Task_4_9 architecture diagrams guide, Part IV | task-04-6-architecture-diagrams-prompt.md | docs/solution/SOL-006 | Prompt ready, not yet run |
+| Task 04.6 | Task_4_9 architecture diagrams guide, Part IV | task-04-6-architecture-diagrams-prompt.md | docs/solution/SOL-006 | Done, draft, not reviewed |
+| Task 04.7 | Task4 part 4 guide, activity 4.7 | Not written | None | Skipped by decision |
+| Task 05 | Task 5 learning guide, not in the repository | task-05-rules-analytics-ai-decision-framework-prompt.md | docs/solution/SOL-007 | Done, draft, accepted for progression |
+| Task 06 | Task 6 learning guide, not in the repository | task-06-structured-specifications-uispec-contract-prompt.md | docs/specifications/SPEC-001 | Done, draft version 0.2 |
 | Task 03 Part 2 | Not yet available | Not written | docs/operations | Waiting |
 
 ## 7. Terms and IDs
@@ -202,18 +231,22 @@ Each task follows the same pattern: a course learning guide in docs/learning sup
 - DF, DF-C, TV: in SOL-005, a data flow, a candidate route that is not yet established, and a validation or transformation step.
 - SAF, IAF, DFF and SPC, IPC, DPC: findings and proposed changes raised in SOL-003, SOL-004 and SOL-005. All of these are local to their documents, not repository IDs.
 - C, W, A, G, D, P: evidence labels meaning confirmed, working baseline, assumption, gap, decision needed, and a proposal made inside an analysis.
+- DGF and DGC: findings and proposed changes raised in SOL-006.
+- T5 references: local to SOL-007, such as T5-DP decision points and T5-AI uses.
+- SP- and UI- references: local to SPEC-001, such as SP-RULE-04 (a rule specification), UI-SCR-03 (a screen) and UI-ACT-04 (an action). SPEC-001 is the file series for Task 06.
 - DRAFT: nothing here is approved yet.
 
 ## 8. Where we are now
 
-- Done as drafts: Task 01, Task 02, Task 03 Part 1, and Task 04.1 to 04.5 (SOL-001 to SOL-005). SOL-003 to SOL-005 were reviewed after Task 04.5 and are at version 0.2.
-- Ready to run: the Task 04.6 architecture diagrams prompt, which will create SOL-006 with eight logical diagrams.
+- Done as drafts: Task 01, Task 02, Task 03 Part 1, Task 04.1 to 04.6 (SOL-001 to SOL-006), Task 05 (SOL-007) and Task 06 (SPEC-001 version 0.2). SOL-003 to SOL-005 were reviewed after Task 04.5.
+- Skipped: Task 04.7, Architecture Review. SOL-001, SOL-002 and SOL-006 have never been reviewed, and Tasks 05 and 06 were built on them.
 - Decided so far: DEC-022 (the stack is a proposal), plus the document fixes from the Task 04.5 review.
-- Still open: jurisdiction (DEC-001), KPI baselines (DEC-005), the blocking policy (DEC-006), approval authority (DEC-007), recording and retention (DEC-008), the statutory engine and dry run (DEC-015, DEC-016), the business sponsor, the security and data protection owners, AD-01 to AD-03, and the 17 information gaps, mostly about the existing payroll systems and the statutory engines.
-- Known gaps: the data protection capability supports no objective yet, three capabilities have no backlog story, and Task 03 Part 2 (state model, rules, requirements) has not been written.
+- Still open: jurisdiction (DEC-001), KPI baselines (DEC-005), the blocking policy (DEC-006), approval authority (DEC-007), recording and retention (DEC-008), mapping approach (DEC-014), the statutory engine and dry run (DEC-015, DEC-016), the specification format (SP-D-01), the business sponsor, the security and data protection owners, AD-01 to AD-03, and the 17 information gaps.
+- Known gaps: Task 03 Part 2 (state model, rules, requirements) has not been written; the Task 5 and Task 6 learning guides are not in the repository; the SOL-006 diagrams have not been rendered; the three SPEC-001 schema review points are unresolved.
 - Small follow-ups: mark PCR-006 as applied in ARC-007, and update the outdated source note on DEC-022 in BIZ-005.
 - Next, in order:
-  1. Run the Task 04.6 prompt to produce SOL-006, and check that its diagrams render.
-  2. Review SOL-006, then move to Task 04.7, Architecture Review.
-  3. Review SOL-001 and SOL-002, which have not been reviewed yet.
-  4. Write and run the Task 03 Part 2 prompt once its learning guide is available.
+  1. Review SPEC-001 and decide the three schema review points and the format decision SP-D-01.
+  2. Decide whether to run Task 04.7 now, to review SOL-006 and the earlier drafts that Tasks 05 and 06 depend on.
+  3. Add the Task 5 and Task 6 learning guides to docs/learning, so the prompts can be checked against their sources.
+  4. Render the SOL-006 diagrams.
+  5. Write the Task 07 prompt once its learning guide is available, and Task 03 Part 2 once its guide arrives.

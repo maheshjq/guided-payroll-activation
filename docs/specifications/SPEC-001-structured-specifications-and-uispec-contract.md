@@ -4,8 +4,9 @@
 
 - Artifact: SPEC-001
 - Task: Task 06 (Structured Specifications and UISpec Contract)
-- Version: 0.1
+- Version: 0.2
 - Date: 2026-12-04
+- Change history: 0.1 first draft. 0.2 adds the screen composition matrix (10.3.1), the missing workflow links on six screens, the UISpec envelope and payload example (10.11), the JSON Schema proposal and validation examples (11.1, 11.2), schema validation results (11.3) and a stricter V-09, following the diagram "UISpec Envelope and Schema, A Practical Example".
 - Status: DRAFT. Working analysis. Ready for human review. Nothing has been approved.
 - Approval record: None.
 - Basis: docs/prompts/task-06-structured-specifications-uispec-contract-prompt.md, derived from the Task 6 learning guide Part II and the diagram "Eight Specifications to UISpec Contract".
@@ -31,7 +32,7 @@ Status by type:
 | KPI | SP-KPI-01 to SP-KPI-22 | 22 | Names W; baselines and targets PENDING |
 | UISPEC | UI-SCR-01 to UI-SCR-15 | 15 screens | Composed contract P on W sources |
 
-The metamodel, the type taxonomy, the local ID scheme, the YAML format proposal and every UISpec screen boundary are P. Validation actually run: an automated cross-reference check of every repository identifier cited in this file against the repository (section 11). No schema validator was run.
+The metamodel, the type taxonomy, the local ID scheme, the YAML format proposal and every UISpec screen boundary are P. Validation actually run (section 11.3): a cross-reference check of every repository identifier cited in this file; a completeness check of the screen composition matrix; and validation of the illustrative UISpec example and ten invalid variants against the proposed JSON Schema, using a minimal standard-library validator. No full JSON Schema validator and no YAML parser were run.
 
 ## 2. Authorisation and execution boundary
 
@@ -376,23 +377,49 @@ A journey contains screens. A screen realises one or more workflow steps and sho
 
 The journey follows PRC-01 to PRC-06. Entry is a batch start by STK-001; exit is the VSB-01 boundary after SP-DEC-16. Permitted navigation: forward by the transitions in section 7.3; back to remediation from outcomes; resume of a saved batch is D (DEC-011, Q-02).
 
-| Screen | Purpose | Steps | Roles | Contributing specifications | Stories | Class |
+The contributing specifications column below is a summary. The composition matrix in section 10.3.1 is authoritative.
+
+| Screen | Purpose | Steps | Roles | Contributing specifications (summary) | Stories | Class |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | UI-SCR-01 Batch start and context | Start a batch and capture context | PRC-01 S1, S2 | STK-001 | SP-WF-01, SP-CMP-01, SP-INF-08, SP-INF-09 | PA-01; S2 has no story (PCR-011) | W; context D (DEC-010) |
 | UI-SCR-02 Input and inspection | Provide input, read inspection, continue | PRC-01 S3 to S6 | STK-001; STK-002 consulted | SP-WF-01, SP-DEC-01, SP-DEC-02, SP-RULE-17, SP-CMP-02, SP-INT-04, SP-INF-08, SP-KPI-04 | PA-02 | W |
 | UI-SCR-03 Field mapping review | Review, accept, edit or reject field mappings | PRC-02 S1 to S3 | STK-001 | SP-WF-02, SP-DEC-03, SP-RULE-04, SP-RULE-22, SP-RULE-27, SP-CMP-03, SP-CMP-11, SP-INT-04, SP-INF-10, SP-AI-01, SP-KPI-06, SP-KPI-07 | PA-03, PA-06 | W; illustrated in 10.10 |
 | UI-SCR-04 Pay-code mapping review | Review and resolve pay-code mappings | PRC-02 S4 to S6 | STK-001 | SP-WF-02, SP-DEC-03, SP-RULE-04, SP-CMP-03, SP-INT-05, SP-INF-06, SP-AI-02, SP-KPI-07 | PA-04, PA-06 | W |
 | UI-SCR-05 Entity and jurisdiction review | Review assignments with effective value and source | PRC-02 S7 to S9 | STK-001; STK-003 accountable (A) | SP-WF-02, SP-DEC-04, SP-RULE-13, SP-RULE-23, SP-INT-06, SP-INF-07, SP-INF-10, SP-AI-05 (prohibition), SP-KPI-08 | PA-05 | W |
-| UI-SCR-06 Release to validation | Confirm reviewed mappings and assignments | PRC-02 S10 | UNRESOLVED (DEC-007) | SP-DEC-05, SP-RULE-24, SP-CMP-09, SP-INT-10, SP-INF-14 | None specific (T5-CF-04) | D |
+| UI-SCR-06 Release to validation | Confirm reviewed mappings and assignments | PRC-02 S10 | UNRESOLVED (DEC-007) | SP-WF-02, SP-DEC-05, SP-RULE-24, SP-CMP-09, SP-INT-10, SP-INF-14 | None specific (T5-CF-04) | D |
 | UI-SCR-07 Validation and dry-run results | Run validation and dry run; review findings and limitations | PRC-03 S1, S8 to S11 | STK-001 | SP-WF-03, SP-DEC-06, SP-DEC-07, SP-RULE-06, SP-RULE-10, SP-RULE-18, SP-RULE-21, SP-RULE-26, SP-CMP-05, SP-INT-01, SP-INT-02, SP-INF-11, SP-AI-06, SP-AI-07 (prohibitions), SP-KPI-09, SP-KPI-11 | PA-07, PA-08 | W; gate D |
-| UI-SCR-08 Activation request and approval | Request activation; approver decides | PRC-04 S1, S2 | STK-001 requests; approver UNRESOLVED | SP-DEC-08, SP-RULE-01, SP-RULE-24, SP-CMP-09, SP-INT-10, SP-INF-14, SP-AI-08 (prohibition) | None (PCR-012) | D |
+| UI-SCR-08 Activation request and approval | Request activation; approver decides | PRC-04 S1, S2 | STK-001 requests; approver UNRESOLVED | SP-WF-04, SP-DEC-08, SP-RULE-01, SP-RULE-24, SP-CMP-09, SP-INT-10, SP-INF-14, SP-AI-08 (prohibition) | None (PCR-012) | D |
 | UI-SCR-09 Batch progress | Show asynchronous progress and per-record outcomes | PRC-04 S3 to S6 | STK-001 | SP-WF-04, SP-DEC-09, SP-DEC-10, SP-RULE-02, SP-RULE-11, SP-RULE-19, SP-CMP-06, SP-CMP-07, SP-INT-03, SP-INF-08, SP-INF-12, SP-KPI-12, SP-KPI-13 | PA-09, PA-10 | W |
-| UI-SCR-10 Recovery | Check safe retry and recover interrupted processing | PRC-04 S7 | STK-005; STK-004 accountable (A) | SP-DEC-11, SP-RULE-08, SP-INT-03, SP-INF-12, SP-KPI-14 | PA-11 | A; Q-05 |
+| UI-SCR-10 Recovery | Check safe retry and recover interrupted processing | PRC-04 S7 | STK-005; STK-004 accountable (A) | SP-WF-04, SP-DEC-11, SP-RULE-08, SP-CMP-07, SP-INT-03, SP-INF-12, SP-KPI-14 | PA-11 | A; Q-05 |
 | UI-SCR-11 Record exception and correction | Read record and field reason; correct; resubmit | PRC-05 S1 to S4, S8 | STK-001 | SP-WF-05, SP-DEC-12, SP-RULE-05, SP-CMP-08, SP-CMP-11, SP-INF-11, SP-INF-13, SP-AI-03, SP-AI-04 (deferred), SP-KPI-15 | PA-12, PA-13 | W |
-| UI-SCR-12 Bulk-fix preview | Prepare a bulk fix and preview affected records and fields | PRC-05 S5, S7 | STK-001 | SP-DEC-13, SP-RULE-07, SP-RULE-20, SP-CMP-08, SP-INF-13, SP-AI-09 (prohibition), SP-KPI-16 | PA-14 | W; eligible fields D |
-| UI-SCR-13 Change authorisation | Authorise a sensitive change or bulk fix | PRC-05 S6 | UNRESOLVED (DEC-007) | SP-DEC-14, SP-RULE-07, SP-RULE-09, SP-RULE-24, SP-CMP-09, SP-INT-10, SP-INF-14 | PA-14 partly | D |
+| UI-SCR-12 Bulk-fix preview | Prepare a bulk fix and preview affected records and fields | PRC-05 S5, S7 | STK-001 | SP-WF-05, SP-DEC-13, SP-RULE-07, SP-RULE-20, SP-CMP-08, SP-INF-13, SP-AI-09 (prohibition), SP-KPI-16 | PA-14 | W; eligible fields D |
+| UI-SCR-13 Change authorisation | Authorise a sensitive change or bulk fix | PRC-05 S6 | UNRESOLVED (DEC-007) | SP-WF-05, SP-DEC-14, SP-RULE-07, SP-RULE-09, SP-RULE-24, SP-CMP-09, SP-INT-10, SP-INF-14 | PA-14 partly | D |
 | UI-SCR-14 Batch outcome summary | Summarise activated, failed and attention-required records; mark reviewed | PRC-06 S1, S2, S8 | STK-001 | SP-WF-06, SP-DEC-16, SP-RULE-02, SP-INF-08, SP-INF-12, SP-KPI-18, SP-KPI-19 | PA-15 | W; cohort D |
-| UI-SCR-15 Activation history review | Review changes and decisions | PRC-06 S3 to S5 | STK-006 | SP-DEC-15, SP-RULE-09, SP-CMP-14, SP-INT-12, SP-INF-14, SP-INF-15, SP-KPI-20 | PA-16 | W; events D (DEC-008) |
+| UI-SCR-15 Activation history review | Review changes and decisions | PRC-06 S3 to S5 | STK-006 | SP-WF-06, SP-DEC-15, SP-RULE-09, SP-CMP-14, SP-INT-12, SP-INF-14, SP-INF-15, SP-KPI-20 | PA-16 | W; events D (DEC-008) |
+
+#### 10.3.1 Composition matrix: screens against the eight specification types
+
+Every cell states either the contributing specifications or "n/a" with a reason. An empty cell is invalid (V-09). LBB-01 (SP-CMP-01) hosts every screen.
+
+| Screen | RULE | DECISION | WORKFLOW | COMPONENT | INTEGRATION | INFORMATION | AI_CAPABILITY | KPI |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| UI-SCR-01 | n/a: context rules not defined (DEC-010) | n/a: no decision point at S1, S2 | SP-WF-01 | SP-CMP-01, SP-CMP-13 | SP-INT-11 (sign-in) | SP-INF-08, SP-INF-09 | n/a: no AI use at JS-01, JS-02 | SP-KPI-04 |
+| UI-SCR-02 | SP-RULE-17 | SP-DEC-01, SP-DEC-02 | SP-WF-01 | SP-CMP-01, SP-CMP-02 | SP-INT-04 | SP-INF-08 | n/a: no AI use at intake | SP-KPI-04, SP-KPI-05 |
+| UI-SCR-03 | SP-RULE-04, SP-RULE-22, SP-RULE-27 | SP-DEC-03 | SP-WF-02 | SP-CMP-01, SP-CMP-03, SP-CMP-11, SP-CMP-12 | SP-INT-04 | SP-INF-01, SP-INF-10 | SP-AI-01 (advisory) | SP-KPI-06, SP-KPI-07 |
+| UI-SCR-04 | SP-RULE-04, SP-RULE-22 | SP-DEC-03 | SP-WF-02 | SP-CMP-01, SP-CMP-03, SP-CMP-11, SP-CMP-12 | SP-INT-04, SP-INT-05 | SP-INF-06, SP-INF-10 | SP-AI-02 (advisory) | SP-KPI-07 |
+| UI-SCR-05 | SP-RULE-04, SP-RULE-13, SP-RULE-23 | SP-DEC-04 | SP-WF-02 | SP-CMP-01, SP-CMP-03 | SP-INT-06 | SP-INF-03, SP-INF-07, SP-INF-10 | SP-AI-05 (prohibition) | SP-KPI-08 |
+| UI-SCR-06 | SP-RULE-04, SP-RULE-24 | SP-DEC-05 | SP-WF-02 | SP-CMP-01, SP-CMP-09 | SP-INT-10 | SP-INF-10, SP-INF-14 | n/a: no AI use at release (AIB-007) | n/a: no measure defined for release |
+| UI-SCR-07 | SP-RULE-06, SP-RULE-10, SP-RULE-18, SP-RULE-21, SP-RULE-26 | SP-DEC-06, SP-DEC-07 | SP-WF-03 | SP-CMP-01, SP-CMP-04, SP-CMP-05 | SP-INT-01, SP-INT-02 | SP-INF-11 | SP-AI-06, SP-AI-07 (prohibitions) | SP-KPI-09, SP-KPI-10, SP-KPI-11 |
+| UI-SCR-08 | SP-RULE-01, SP-RULE-03, SP-RULE-24 | SP-DEC-08 | SP-WF-04 | SP-CMP-01, SP-CMP-09 | SP-INT-10 | SP-INF-14 | SP-AI-08 (prohibition) | SP-KPI-21 |
+| UI-SCR-09 | SP-RULE-02, SP-RULE-11, SP-RULE-19 | SP-DEC-09, SP-DEC-10 | SP-WF-04 | SP-CMP-01, SP-CMP-06, SP-CMP-07 | SP-INT-03 | SP-INF-08, SP-INF-12 | n/a: no AI use in processing | SP-KPI-12, SP-KPI-13 |
+| UI-SCR-10 | SP-RULE-08 | SP-DEC-11 | SP-WF-04 | SP-CMP-01, SP-CMP-07 | SP-INT-03 | SP-INF-12 | n/a: no AI use in recovery | SP-KPI-14 |
+| UI-SCR-11 | SP-RULE-05 | SP-DEC-12 | SP-WF-05 | SP-CMP-01, SP-CMP-08, SP-CMP-11, SP-CMP-12 | n/a: no external exchange; revalidation runs on UI-SCR-07 | SP-INF-11, SP-INF-13 | SP-AI-03 (advisory), SP-AI-04 (deferred) | SP-KPI-15 |
+| UI-SCR-12 | SP-RULE-07, SP-RULE-20 | SP-DEC-13 | SP-WF-05 | SP-CMP-01, SP-CMP-08 | n/a: preview is internal | SP-INF-13 | SP-AI-09 (prohibition) | SP-KPI-16 |
+| UI-SCR-13 | SP-RULE-07, SP-RULE-09, SP-RULE-24 | SP-DEC-14 | SP-WF-05 | SP-CMP-01, SP-CMP-09 | SP-INT-10 | SP-INF-13, SP-INF-14 | n/a: no AI use in authorisation (AIB-007) | n/a: no measure defined for authorisation |
+| UI-SCR-14 | SP-RULE-02 | SP-DEC-16 | SP-WF-06 | SP-CMP-01, SP-CMP-06 | n/a: I-8 hand-off not designed (DEC-021) | SP-INF-08, SP-INF-12 | n/a: no AI use in outcome review | SP-KPI-18, SP-KPI-19 |
+| UI-SCR-15 | SP-RULE-09, SP-RULE-12 | SP-DEC-15 | SP-WF-06 | SP-CMP-01, SP-CMP-10, SP-CMP-14 | SP-INT-12 | SP-INF-14, SP-INF-15 | n/a: AI suggestions appear only as recorded history (IC-15) | SP-KPI-20 |
+
+Result: all eight types contribute directly or are explicitly not applicable on every screen. RULE, DECISION, WORKFLOW, COMPONENT and INFORMATION contribute to every screen except where stated. AI_CAPABILITY contributes advisory behaviour to three screens (UI-SCR-03, UI-SCR-04, UI-SCR-11) and prohibitions to four (UI-SCR-05, UI-SCR-07, UI-SCR-08, UI-SCR-12). COMPONENT, INTEGRATION and KPI contribute indirectly: they name the responsible block, the result states of an external dependency, and the measures a screen informs without gating.
 
 PRC-06 S6 (retention) has no screen; it is system behaviour, D (DEC-008). PRC-06 S7 (report against target metrics) has no screen because in-product measurement is conditional on DEC-023 and OOS-018 excludes a general reporting product (T5-CF-11).
 
@@ -538,6 +565,95 @@ Tests from PA-03 and PA-06 acceptance criteria:
 | PA-06 AC2 | An uncertain or conflicting suggestion shows uncertainty and requires manual review |
 | PA-06 AC3 | An unreviewed suggestion does not count as an approved mapping |
 
+### 10.11 UISpec envelope and payload: UI-SCR-03 (illustrative)
+
+This is the UISpec for the illustrative screen in section 10.10, written in the proposed format. It is illustrative and P: the format is pending SP-D-01, and every field type and requiredness waits on DEC-009 and DEC-012. UI-SPEC-NN identifies a UISpec document and UI-FLD-NN a field; both are local to SPEC-001.
+
+Envelope, the common identity and governance structure shared by all nine specification types:
+
+```yaml
+# Illustrative only. Envelope proposal pending SP-D-01.
+specification_id: UI-SPEC-01
+specification_type: UISPEC
+name: Field mapping review
+version: "0.1"
+purpose: Let the client payroll administrator review, accept, edit or reject source-to-payroll field mappings
+source_references:
+  - OPS-002 PRC-02 S1 to S3   # workflow steps
+  - PA-03                     # business requirement (story)
+  - PA-06                     # optional suggestions story
+  - SOL-007 T5-DP-03          # decision point
+  - SOL-007 T5-AI-01          # AI use case
+evidence_status: P
+lifecycle_status: DRAFT
+approval_status: NOT_APPROVED
+decision_references: [DEC-009, DEC-012, DEC-014, DEC-008, PCR-013, Q-08]
+payload:
+  # UISpec-specific content below
+```
+
+Payload, the user-interaction definition, composed from the eight specification types:
+
+```yaml
+payload:
+  screens:
+    - screen_id: UI-SCR-03
+      name: Field mapping review
+      workflow_steps: [PRC-02 S1, PRC-02 S2, PRC-02 S3]
+      roles: [STK-001]
+      contributing_specifications:
+        RULE: [SP-RULE-04, SP-RULE-22, SP-RULE-27]
+        DECISION: [SP-DEC-03]
+        WORKFLOW: [SP-WF-02]
+        COMPONENT: [SP-CMP-01, SP-CMP-03, SP-CMP-11, SP-CMP-12]
+        INTEGRATION: [SP-INT-04]
+        INFORMATION: [SP-INF-01, SP-INF-10]
+        AI_CAPABILITY: [SP-AI-01]
+        KPI: [SP-KPI-06, SP-KPI-07]
+      fields:
+        - field_id: UI-FLD-01
+          label_key: mapping.source_column
+          concept: IC-10
+          data_type: UNKNOWN (DEC-009)
+          required: UNKNOWN (DEC-012)
+          sensitivity: To be classified (STK-011)
+        - field_id: UI-FLD-02
+          label_key: mapping.target_field
+          concept: IC-10
+          data_type: UNKNOWN (DEC-012)
+          required: UNKNOWN (DEC-012)
+          sensitivity: To be classified (STK-011)
+        - field_id: UI-FLD-03
+          label_key: mapping.status
+          concept: IC-10
+          data_type: "enumeration: mapped, unmapped, requiring review"   # OPS-002 PRC-02 S1
+          required: true
+          sensitivity: To be classified (STK-011)
+        - field_id: UI-FLD-04
+          label_key: mapping.sample_value
+          concept: IC-01
+          data_type: UNKNOWN (DEC-009)
+          required: false
+          sensitivity: High, masked (CON-004, AIB-006 pending PCR-013)
+      actions:
+        - {action_id: UI-ACT-04, label_key: mapping.accept_suggestion, triggering_role: STK-001, decision: SP-DEC-03}
+        - {action_id: UI-ACT-05, label_key: mapping.edit, triggering_role: STK-001, decision: SP-DEC-03}
+        - {action_id: UI-ACT-06, label_key: mapping.reject_suggestion, triggering_role: STK-001, decision: SP-DEC-03}
+        - {action_id: UI-ACT-19, label_key: mapping.manual_path, triggering_role: STK-001, decision: SP-DEC-03}
+      states: [UI-ST-01, UI-ST-05]
+      messages: [UI-MSG-02, UI-MSG-03, UI-MSG-11, UI-MSG-12]
+      ai_advisory:
+        ai_spec: SP-AI-01
+        marked_as_suggestion: true
+        pre_accepted: false
+        uncertainty_shown: true
+        manual_path: true
+        decision_authority: HUMAN (STK-001, SP-DEC-03)
+        feedback_recorded_to: IC-15 (AIB-010)
+```
+
+Label keys are placeholders; no label text is authored (no content-key convention exists in the repository, section 10.9). The diagram's banking example cites banking-scenario rule and decision identifiers that do not exist in this repository; this example uses repository identifiers instead.
+
 ## 11. Schema and validation approach and actual results
 
 Proposed validation rules (P):
@@ -552,18 +668,132 @@ Proposed validation rules (P):
 | V-06 | Relationship targets exist and have the right type |
 | V-07 | No AI_CAPABILITY output or UISpec action grants approval, activation, commit or validity |
 | V-08 | No DECISION with UNRESOLVED authority has a default outcome |
-| V-09 | Every UISpec element has at least one contributing specification |
+| V-09 | Every UISpec screen states, for each of the eight specification types, at least one contributing specification or "n/a" with a reason; an omitted type is invalid |
 | V-10 | Every element depending on an open decision lists it in decision_references |
 | V-11 | No KPI carries a baseline or target beyond the three programme targets |
 
-Results actually obtained:
+### 11.1 JSON Schema proposal (simplified)
+
+A simplified JSON Schema (draft 2020-12) for the common envelope, with the UISpec payload rules applied when specification_type is UISPEC. It is a proposal pending SP-D-01, not an approved schema. It enforces V-01 to V-04, the UISpec part of V-07 and V-09; V-05, V-06, V-08, V-10 and V-11 need cross-document checks that a schema cannot express.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SPEC-001 specification envelope with UISpec payload (proposal, pending SP-D-01)",
+  "type": "object",
+  "required": ["specification_id", "specification_type", "name", "version", "purpose", "source_references",
+               "evidence_status", "lifecycle_status", "approval_status", "payload"],
+  "properties": {
+    "specification_id": { "type": "string", "pattern": "^(SP-(RULE|DEC|WF|CMP|INT|INF|AI|KPI)|UI-SPEC)-[0-9]{2}$" },
+    "specification_type": { "enum": ["RULE", "DECISION", "WORKFLOW", "COMPONENT", "INTEGRATION", "INFORMATION", "AI_CAPABILITY", "KPI", "UISPEC"] },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "purpose": { "type": "string", "minLength": 1 },
+    "source_references": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "evidence_status": { "enum": ["C", "W", "A", "G", "D", "P"] },
+    "lifecycle_status": { "enum": ["DRAFT", "IN_REVIEW", "BASELINED", "SUPERSEDED"] },
+    "approval_status": { "enum": ["NOT_APPROVED", "APPROVED"] },
+    "decision_references": { "type": "array", "items": { "type": "string" } },
+    "payload": { "type": "object" }
+  },
+  "if": { "properties": { "specification_type": { "const": "UISPEC" } } },
+  "then": {
+    "properties": {
+      "specification_id": { "pattern": "^UI-SPEC-[0-9]{2}$" },
+      "payload": {
+        "type": "object",
+        "required": ["screens"],
+        "properties": {
+          "screens": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["screen_id", "name", "workflow_steps", "contributing_specifications", "fields", "actions"],
+              "properties": {
+                "screen_id": { "type": "string", "pattern": "^UI-SCR-[0-9]{2}$" },
+                "name": { "type": "string" },
+                "workflow_steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                "contributing_specifications": {
+                  "type": "object",
+                  "required": ["RULE", "DECISION", "WORKFLOW", "COMPONENT", "INTEGRATION", "INFORMATION", "AI_CAPABILITY", "KPI"],
+                  "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["field_id", "label_key", "concept", "data_type", "required", "sensitivity"],
+                    "properties": {
+                      "field_id": { "type": "string", "pattern": "^UI-FLD-[0-9]{2}$" },
+                      "concept": { "type": "string", "pattern": "^IC-[0-9]{2}$" }
+                    }
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["action_id", "label_key", "triggering_role", "decision"],
+                    "properties": {
+                      "action_id": { "type": "string", "pattern": "^UI-ACT-[0-9]{2}$" },
+                      "triggering_role": { "type": "string", "pattern": "^(STK-[0-9]{3}|UNRESOLVED \\(DEC-007\\))$" }
+                    }
+                  }
+                },
+                "ai_advisory": {
+                  "type": "object",
+                  "required": ["ai_spec", "marked_as_suggestion", "pre_accepted", "uncertainty_shown", "manual_path", "decision_authority"],
+                  "properties": {
+                    "marked_as_suggestion": { "const": true },
+                    "pre_accepted": { "const": false },
+                    "uncertainty_shown": { "const": true },
+                    "manual_path": { "const": true },
+                    "decision_authority": { "type": "string", "pattern": "^HUMAN" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Design notes (P):
+
+- An "n/a" composition cell is written as a one-item list, for example `KPI: ["n/a: no measure defined for release"]`, so an omitted type fails while a reasoned exclusion passes.
+- The triggering_role pattern admits only BIZ-003 roles or the unresolved approver, so an action bound to AI fails. This enforces UI-CR-07 structurally.
+- The ai_advisory constants enforce UI-CR-01 and UI-CR-03: a suggestion that is pre-accepted, unmarked, without uncertainty or without a manual path fails, and decision authority must be human.
+- Field data_type and required accept the UNKNOWN value with a decision reference, so the schema does not force invented types.
+
+### 11.2 Validation examples
+
+| Check | Valid example | Invalid example | Why it is invalid |
+| :-- | :-- | :-- | :-- |
+| specification_id pattern | UI-SPEC-01 | 001 | Does not match the local pattern |
+| specification_type | UISPEC | SCREEN | Not one of the nine allowed types |
+| lifecycle_status | DRAFT | COMPLETED | Not in DRAFT, IN_REVIEW, BASELINED, SUPERSEDED |
+| screens | A list of screens | A text string | Must be a list |
+| screens | One or more screens | An empty list | At least one screen required |
+| contributing_specifications | All eight types present | KPI omitted | Every type must be stated, or marked n/a (V-09) |
+| ai_advisory.pre_accepted | false | true | Suggestions are never pre-accepted (UI-CR-01) |
+| ai_advisory.decision_authority | HUMAN (STK-001, SP-DEC-03) | AI | Decision authority must be human (AIB-007) |
+| actions.triggering_role | STK-001 | AI | No action may be triggered by AI (UI-CR-07) |
+| source_references | At least one source | An empty list | Every specification needs provenance |
+
+### 11.3 Results actually obtained
 
 | Level | Status |
 | :-- | :-- |
-| Schema designed | Yes, as tables in section 5; no executable schema |
-| Syntax checked | Not performed; no YAML specification files were produced, and the YAML module is not installed |
-| Sample validated | Not performed by tool; the illustrative envelope was checked by reading only |
-| Full catalogue validated against V-01 to V-11 | Not performed by tool; V-07, V-08 and V-09 were checked by reading |
+| Schema designed | Yes: tables in section 5 and the JSON Schema in section 11.1 |
+| Syntax checked | JSON Schema and the JSON form of the example: parsed by Python's standard JSON module without error. YAML in sections 5.3 and 10.11: not parsed, because the YAML module is not installed |
+| Sample validated | Yes, with limits: the JSON equivalent of the UI-SPEC-01 example in section 10.11 was validated against the section 11.1 schema, together with the ten invalid cases in section 11.2. The valid example passed and all ten invalid cases failed for the stated reason (11 of 11 as expected). The YAML text was transcribed by hand from that JSON and was not machine-compared |
+| Validator used | A minimal validator written for this check with Python's standard library, supporting only the keywords the schema uses (type, required, properties, additionalProperties, items, minItems, minLength, pattern, enum, const, if and then). It is not a full JSON Schema 2020-12 implementation; the jsonschema package is not installed and was not installed |
+| Full catalogue validated against V-01 to V-11 | Not performed by tool; the catalogue is in tables, not YAML files. V-07, V-08 and V-09 were checked by reading, and V-09 for the composition matrix was checked by script (section 12.2) |
 | Cross-reference check (V-05) | Performed: a Python standard-library script, run from the session scratchpad, extracted every repository identifier cited in this file and searched the repository for each. Result in section 12.3 |
 | Renderer or runtime tests | Not applicable; no diagram or UI produced |
 
@@ -592,7 +822,7 @@ Results actually obtained:
 | Every retained AI use case has an advisory specification | Met: SP-AI-01 to SP-AI-03; AI-004 deferred as SP-AI-04 |
 | Every rejected AI use case appears as a prohibition | Met: SP-AI-05 to SP-AI-09, each with a test |
 | Every LBB, I, IX and IC has a specification | Met |
-| Every UISpec screen has contributing specifications | Met (V-09 by reading) |
+| Every UISpec screen states all eight specification types (V-09) | Met: the composition matrix (section 10.3.1) has 15 screen rows and 120 non-empty cells, checked by script |
 
 ### 12.3 Cross-reference check result
 
@@ -600,7 +830,7 @@ The script removed SPEC-001 local identifiers, extracted every remaining reposit
 
 First run: 288 distinct repository identifiers cited; one not found, a two-digit typing error for KPI-005 in section 6. It was corrected, and the check was run again.
 
-Final run: 287 distinct repository identifiers cited; none not found.
+Final run on version 0.1: 287 distinct repository identifiers cited; none not found. Run on version 0.2: see section 16.
 
 Limits of this check: it proves that each identifier appears somewhere in the repository, not that it is cited with the right meaning or from the right section. Meaning was checked by reading only.
 
@@ -683,6 +913,6 @@ File created: docs/specifications/SPEC-001-structured-specifications-and-uispec-
 
 Files modified: none.
 
-Commands: read-only git branch and status; read-only grep, sed and awk extraction; a Python standard-library cross-reference script run from the session scratchpad outside the repository. No dependency installed, no setting changed, nothing staged, committed or pushed.
+Commands: read-only git branch and status; read-only grep, sed and awk extraction; Python standard-library scripts run from the session scratchpad outside the repository: the cross-reference check (version 0.2 result: all cited repository identifiers found), the composition matrix check (15 rows, 120 non-empty cells, all 106 matrix specification IDs defined), a comparison confirming the JSON Schema in section 11.1 is identical to the one validated, and the minimal schema validator (11 of 11 cases as expected). No dependency installed, no setting changed, nothing staged, committed or pushed.
 
 Governance statement: only SPEC-001 was created. No existing file was changed. No proposed change (PCR, EPC, SPC, IPC, DPC, DGC) was applied. Nothing was committed. No formal approval was made or claimed.
