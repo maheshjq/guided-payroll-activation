@@ -251,3 +251,88 @@ records:
       - No acceptance date is stated. The document date is 2026-12-04.
     status: RECORDED
     cross_references: [AUTH-001]
+
+  - id: HRD-010
+    type: HRD
+    title: Repository Assurance Assistant design decisions RAA-D1 to RAA-D6
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - Conversational, the session that prepared docs/prompts/task-08-3-raa-governance-recording-prompt.md
+      - docs/prompts/task-08-3-raa-governance-recording-prompt.md, "Human decisions behind this prompt", items 1 to 6
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, findings E81-F-10, E81-F-11, E81-F-16 and E81-F-28
+    scope:
+      - Design boundaries for the initial Repository Assurance Assistant (RAA) only.
+      - RAA-D1, scope. The RAA is a set of engineering-time harness capabilities, built from reviewed Rules and Skills, that runs inside the main Claude Code session. It helps a person inspect this repository's governance, specifications, traceability and gaps. It is not a standalone application or an autonomous agent. Guided Payroll Activation remains the project. The RAA is tooling for working on its documents, not a product of the project.
+      - RAA-D2, CLAUDE.md. This narrow scope needs no exception to, and no change of, CLAUDE.md. Its existing rules still apply, in particular "What this repository is" (documents and diagrams only, no application code) and "Git".
+      - RAA-D3, implementation form. Text-only SKILL.md procedures. No validator scripts or check scripts in the initial scope.
+      - RAA-D4, governance traceability. The accepted governance basis for this engineering-time tooling is the least-privilege policy (H-01, HRD-002) and the operating-mode policy (H-03, HRD-003), as recorded in GOV-001 by HD-01, together with the CLAUDE.md rules named in RAA-D2.
+      - RAA-D5, output. Assurance reports stay in the Claude Code session. The RAA writes no persistent report to the repository.
+      - RAA-D6, PCR authority. The RAA may identify findings that could warrant a project change request (PCR) and recommend that a person consider one. It must not create, register, approve or change the status of any PCR.
+    exclusions:
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or storing files under .claude/skills/ or anywhere else in .claude/
+      - Rules, Hooks, Plugins, or settings changes at project, user or managed level
+      - Validator scripts, check scripts, or dependency installation
+      - Agent SDK work (Task 09)
+      - Application implementation (Tasks 10 to 12)
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - The six decisions are approved design decisions, not implementation authorisation.
+    limitations:
+      - Approval is recorded, but no RAA capability exists yet and none has been verified.
+      - CLAUDE.md has no section on harness governance (RAA-D4). This is recorded as a limitation, not as a basis.
+      - RAA-D1 to RAA-D6 are also defined in docs/learning/Task_8_3_RAA_Governance_Recording_Beginner_Guide.docx.md. That guide is not authoritative, and this record holds the authoritative definitions. Its RAA-D2 wording (a "CLAUDE.md §4" exception) and RAA-D4 wording ("CLAUDE.md §8 and §9" as the basis) differ from the decisions above and are not adopted. CLAUDE.md has no numbered sections.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003, HRD-004, HRD-011, AUTH-002]
+
+  - id: HRD-011
+    type: HRD
+    title: Reconciliation of HD-01 decision 4 (HRD-004) with RAA-D1
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-3-raa-governance-recording-prompt.md, "Human decisions behind this prompt", closing paragraph, and section 2B
+      - docs/governance/GOV-001-decision-and-baseline-log.yaml, HRD-004 scope item 3
+    scope:
+      - RAA-D1 (HRD-010) supersedes the part of HD-01 decision 4, recorded in HRD-004, that said the learning guide's Repository Assurance Assistant is not adopted.
+      - The rest of HD-01 decision 4 stands. Guided Payroll Activation remains the project.
+      - Landing-page decisions HD-03, HD-04, HD-09, HD-10 and HD-15 are not applicable. A repository search on 2026-12-10 found no decision record with those identifiers. They appear only in the Task 8.2 and Task 8.3 learning guides, which are not decision records. No placeholder records are created.
+    exclusions:
+      - Does not edit, delete or change the status of HRD-004. The reconciliation lives in this record only.
+      - Does not close any other HRD record or any open Task 06 decision.
+      - Does not adopt the learning guides' treatment of HD-03, HD-04, HD-09, HD-10 and HD-15.
+    limitations:
+      - HRD-004 stays RECORDED, not SUPERSEDED, because only part of it is superseded and the original record is not changed. Readers of HRD-004 must also read this record.
+    status: RECORDED
+    cross_references: [HRD-004, HRD-010, AUTH-002]
+
+  - id: AUTH-002
+    type: AUTH
+    title: Additions-only GOV-001 update recording the RAA design decisions
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-3-raa-governance-recording-prompt.md, Objective and sections 2C, 3 and 4
+    scope:
+      - Append HRD-010, HRD-011 and AUTH-002 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or storing files under .claude/skills/ or anywhere else in .claude/
+      - Rules, Hooks, Plugins, or settings changes at project, user or managed level
+      - Validator scripts, check scripts, or dependency installation
+      - Agent SDK work (Task 09)
+      - Application implementation (Tasks 10 to 12)
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+      - The six RAA decisions are approved design decisions, not implementation authorisation.
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - At the reviewer's direction, YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-010, HRD-011]
