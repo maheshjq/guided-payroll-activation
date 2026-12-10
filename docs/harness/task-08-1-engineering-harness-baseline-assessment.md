@@ -9,7 +9,7 @@
 - Date: 2026-12-10
 - Prompt: docs/prompts/task-08-1-engineering-harness-baseline-prompt.md
 - Baseline: docs/repository/REPO-001-repository-architecture-and-maps.md, version 0.1 (working baseline, not approved)
-- Related: docs/harness/task-08-1-engineering-harness-baseline-assessment.md, the earlier run on a local Windows machine. This re-run ran in a cloud container, so its environment findings do not replace the earlier ones; both describe different environments.
+- Related: the earlier run on a local Windows machine, which this file replaced at this path at the reviewer's request. That earlier version remains in Git history at commit 4d8a136 (docs/harness/task-08-1-engineering-harness-baseline-assessment.md). It describes a different environment, so its environment findings are not superseded by this one; "the earlier Task 08.1 document" below refers to it.
 - Run: executed by a Claude Code sub-agent (Opus, medium effort) at the repository owner's request, on branch claude/task-08-1-baseline-rerun at commit 4d8a136.
 - Note: The assessment was produced read-only and returned in the session. This file records it at the reviewer's request, unchanged in substance. It does not authorise Task 08.2, Task 09 or any implementation. All Task 06 open items and all Task 07 findings and review questions stay open. Like the earlier run, this file uses no new identifier prefix in its name, because prefix registration is still an open decision (Task 06 handover item 1).
 
