@@ -336,3 +336,55 @@ records:
       - At the reviewer's direction, YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
     status: RECORDED
     cross_references: [HRD-010, HRD-011]
+
+  - id: HRD-012
+    type: HRD
+    title: HD-05 disposition, Active-Scope Manifest deferred (Option C)
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-4-hd-05-active-scope-manifest-assessment-prompt.md
+      - Conversational, the Task 08.4 HD-05 read-only assessment report returned in the Claude Code session on 2026-12-10 (session-only, per RAA-D5), and the reviewer's selection of Option C in that session
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, findings E81-F-10, E81-F-11, E81-F-16 and E81-F-28, decision requests E81-DR-01, E81-DR-05 to E81-DR-08
+    scope:
+      - HD-05 is the learning guide's label for the question whether the proposed Active-Scope Manifest (.claude/harness/active-scope.yaml) is necessary for the Repository Assurance Assistant (RAA).
+      - Option C is selected. The manifest is deferred and is not created.
+      - The existing Claude Code permission controls and the GOV-001 authorisation records remain the basis for scope. GOV-001 stays the single source of authority for authorised scope.
+      - The manifest is revisited only if a demonstrated control gap needs it and a hook-based scope check is approved (E81-DR-06, E81-DR-07).
+    exclusions:
+      - Does not create the manifest, .claude/ or any file under it.
+      - Does not change settings, permissions, Rules, Skills, Hooks or CLAUDE.md.
+      - Does not decide E81-DR-01, E81-DR-05, E81-DR-06, E81-DR-07 or E81-DR-08.
+      - Does not authorise Task 08.3 implementation or any RAA capability.
+    limitations:
+      - A manifest file would not enforce permissions. Claude Code does not read it, and enforcement would need a hook script, which RAA-D3 and the HRD-010 exclusions do not allow.
+      - The read-only boundary still rests on the session mode (HRD-003) and prompt authorisations. The assessment found no deny, ask or allow permission rules at project, user or managed level in the local environment (Claude Code 2.1.332, Windows). Cloud environment values were not re-verified.
+      - The assessment found managed hooks (source zscaler-ai-protect) whose effect on tool calls is not known.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003, HRD-010, AUTH-002, AUTH-003]
+
+  - id: AUTH-003
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-05 disposition
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's authorisation in the Task 08.4 session on 2026-12-10, given in Default (manual) mode
+    scope:
+      - Append HRD-012 and AUTH-003 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating the Active-Scope Manifest, or any file under .claude/
+      - Rules, Hooks, Plugins, Skills, or settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-012]
