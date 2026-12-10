@@ -388,3 +388,55 @@ records:
       - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
     status: RECORDED
     cross_references: [HRD-012]
+
+  - id: HRD-013
+    type: HRD
+    title: HD-06 disposition, Rules mechanism Option C (root CLAUDE.md only)
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-5-hd-06-rules-mechanism-assessment-prompt.md
+      - Conversational, the Task 08.5 HD-06 read-only assessment report returned in the Claude Code session on 2026-12-10 (session-only, per RAA-D5), and the reviewer's acceptance of the recommended approach in that session
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, decision requests E81-DR-04, E81-DR-06 and E81-DR-11
+    scope:
+      - HD-06 is the learning guide's label for the question of how governance Rules for the Repository Assurance Assistant (RAA) are organised.
+      - Option C is selected for the current RAA scope. No nested CLAUDE.md files and no .claude/rules/ files are used.
+      - The root CLAUDE.md stays the governing project instruction file and is not changed (RAA-D2).
+      - RAA constraints are stated in the text-only SKILL.md procedures (RAA-D3). They cite GOV-001 records and do not restate authorised scope, so GOV-001 stays the single source of authority (HRD-012).
+      - Option B (.claude/rules/) is revisited when two or more RAA skills share the same constraint text, after a session test confirms Rules loading and precedence.
+    exclusions:
+      - Does not create or change any Rules file, nested CLAUDE.md, Skill, .claude/ directory or CLAUDE.md.
+      - Does not decide E81-DR-01, E81-DR-04, E81-DR-06, E81-DR-08 or E81-DR-11.
+      - Does not authorise Task 08.3 implementation or any RAA capability.
+    limitations:
+      - Rules capabilities were identified only from strings in the Claude Code 2.1.335 binary and its bundled settings schema. No local documentation covered them, and no loading or precedence behaviour was exercised.
+      - The CLI on PATH is 2.1.332 and the VS Code extension bundles 2.1.335. Behaviour may differ between them.
+      - The managed hooks (source zscaler-ai-protect) include an InstructionsLoaded event whose effect is not known.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-010, HRD-012, AUTH-004]
+
+  - id: AUTH-004
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-06 disposition
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's approval of the recording plan in the Task 08.5 session on 2026-12-10, applied in Default (manual) mode
+    scope:
+      - Append HRD-013 and AUTH-004 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating any Rules file, nested CLAUDE.md, Skill, or any file under .claude/
+      - Hooks, Plugins, or settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-013]
