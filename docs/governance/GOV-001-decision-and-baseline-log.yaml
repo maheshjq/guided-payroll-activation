@@ -493,3 +493,59 @@ records:
       - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
     status: RECORDED
     cross_references: [HRD-014]
+
+  - id: HRD-015
+    type: HRD
+    title: HD-11 disposition, Option B, project-local Plugin selected as the RAA distribution strategy; building it not authorised
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-7-hd-11-plugin-distribution-strategy-assessment-prompt.md
+      - Conversational, the Task 08.7 HD-11 read-only assessment report returned in the Claude Code session on 2026-12-11 (session-only, per RAA-D5), which recommended Option A, and the reviewer's selection of Option B in that session
+      - docs/repository/REPO-001-repository-architecture-and-maps.md, section 14 questions 3 and 5
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, findings E81-F-18 and E81-F-19 and decision requests E81-DR-05, E81-DR-06 and E81-DR-07
+    scope:
+      - HD-11 is the learning guide's label for the question of whether the Repository Assurance Assistant (RAA) is distributed as a Claude Code Plugin.
+      - The reviewer selected Option B, packaging the RAA as a project-local Plugin within this repository. The assessment recommended Option A (no Plugin); the reviewer chose otherwise.
+      - Any such Plugin is limited to text-only Skills, consistent with RAA-D3. It carries no Hooks, MCP servers or scripts, consistent with HRD-002 and HRD-014.
+      - A Plugin manifest must not describe scope or authorisation. GOV-001 remains the single governance authority (HRD-012). The root CLAUDE.md remains the only Rules file (HRD-013).
+      - Creating the Plugin, its manifest or any .claude/ or .claude-plugin/ file needs a separate HRD and AUTH record that lifts the Plugin exclusion in HRD-010.
+      - Adding a Plugin manifest to this documents-only repository depends on REPO-001 question 3 and E81-DR-06. Any later Hook or script content would depend on HD-07a, E81-DR-05 and E81-DR-07.
+    exclusions:
+      - Does not create any Plugin, manifest, Skill, Hook, script or file under .claude/ or .claude-plugin/.
+      - Does not install, enable, disable, update or sync any Plugin, or change settings, permissions or operating mode.
+      - Does not change CLAUDE.md, README.md or REPO-001.
+      - Does not decide REPO-001 question 3, HD-07a, E81-DR-05, E81-DR-06 or E81-DR-07.
+      - Does not authorise Task 08.3 implementation, any RAA capability, or Task 09 onward.
+    limitations:
+      - Plugin structure was taken from local documentation in the cached plugin-dev Plugin of the claude-plugins-official marketplace. Local documentation does not cover project-scope installation or enablement, which are unverified.
+      - The CLI on PATH reported 2.1.337 and the VS Code extension directory is 2.1.340, which differ from the versions in HRD-013 and HRD-014. Plugin behaviour across them was not compared. The cloud environment was not inspected.
+      - Plugins enabled with Hooks or MCP servers start them automatically. Managed hooks (source zscaler-ai-protect) on 27 events have an unknown effect and would run alongside any Plugin.
+      - No second project or team that needs the RAA procedures has been identified.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-010, HRD-012, HRD-013, HRD-014, AUTH-006]
+
+  - id: AUTH-006
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-11 disposition
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's confirmation "yes" to recording HD-11 as Option B in the Task 08.7 session on 2026-12-11, applied in Default (manual) mode
+    scope:
+      - Append HRD-015 and AUTH-006 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating any Plugin, manifest, Hook configuration, script, validator, Skill, or any file under .claude/ or .claude-plugin/
+      - Settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+    status: RECORDED
+    cross_references: [HRD-015]
