@@ -1,0 +1,551 @@
+# GOV-001 Decision and baseline log
+# Status DRAFT. Records human decisions and authorisations with their evidence and limits.
+# Recording a decision here approves no artifact, enforces no control and authorises no later task.
+artifact_id: GOV-001
+title: Decision and baseline log
+status: DRAFT
+version: '0.1'
+task: Task 08.2, HD-01 governance reconciliation
+prompt: docs/prompts/task-08-2-hd-01-governance-reconciliation-prompt.md
+note: >-
+  Created at the reviewer's request on 2026-12-10. Retrospective records restate their
+  sources only. Each one is a pointer to an AI-authored document, not an independent
+  human sign-off (R07-F-05). The HRD and AUTH prefixes are introduced here. A
+  repository-wide prefix registry is still an open decision (REPO-001 section 11 item 1,
+  REPO-001 question 1).
+sources:
+  - docs/prompts/task-08-2-hd-01-governance-reconciliation-prompt.md
+  - docs/prompts/task-08-1-engineering-harness-baseline-prompt.md
+  - docs/harness/task-08-1-engineering-harness-baseline-assessment.md
+  - docs/learning/Task_8_1_Authorization_Learning_Guide_and_Complete_Prompt.docx.md
+  - docs/repository/REPO-001-repository-architecture-and-maps.md
+  - docs/business/README.md
+  - docs/business/BIZ-005-assumptions-constraints-and-risks.yaml
+  - docs/solution/SOL-005-data-flows.md
+  - docs/solution/SOL-007-rules-analytics-ai-decision-framework.md
+  - docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md
+record_types:
+  HRD: >-
+    Human review or decision record. Captures what the reviewer decided and the
+    boundaries of that decision.
+  AUTH: >-
+    Authorisation record. States exactly what work was permitted and what was excluded.
+conventions:
+  - IDs are zero-padded and sequential, are never reused, and are defined only in this file.
+  - date is present only where a source states it.
+  - decided_by names a role, never a person.
+  - origin is conversational, document or both.
+  - Record status values are RECORDED (the decision is recorded, with no approval implied)
+    and SUPERSEDED. No record sets any artifact to APPROVED.
+records:
+  - id: AUTH-001
+    type: AUTH
+    title: Task 08.1 Engineering Harness Baseline Assessment and Architecture Planning
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-1-engineering-harness-baseline-prompt.md, "TASK 08.1 HUMAN AUTHORISATION" block, items 1 to 11
+    scope:
+      - Read-only inspection of the repository and the accessible engineering environment
+      - Response-only analysis, findings, architecture proposals and readiness recommendations
+      - Preservation of REPO-001 as the working baseline and of all unresolved Task 06 decisions
+    exclusions:
+      - Repository file creation, modification, deletion, movement or renaming
+      - Scratch or temporary files on disk
+      - Installing or changing dependencies, packages, plugins or tools, including through npx
+      - Changes to settings, permissions, environment variables or configuration
+      - Running hooks, plugins, generators, builds or deployments
+      - Git write operations or remote Git operations
+      - Implementation, validation execution, or any Task 08.2 or Task 09 activity
+      - Any assumed permission policy or permission-mode decision
+    limitations:
+      - Retrospective. Given in the session and written into the prompt text. The source is undated.
+      - Applies only to Task 08.1. It covers no later task.
+    status: RECORDED
+    cross_references: [HRD-001]
+
+  - id: HRD-001
+    type: HRD
+    title: Task 08.1 authorisation and the later decisions to save the assessment
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-1-engineering-harness-baseline-prompt.md, authorisation block
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, Document control (Status, Related, Run, Note)
+      - Git history of claude/magical-mayer-itgbof, commits 4d8a136, 9eec08d, b873f37 and 4d02cd0
+    scope:
+      - The reviewer authorised Task 08.1 within the limits of AUTH-001.
+      - The cloud re-run was recorded at the reviewer's request and, at the same request, replaced the local-run version at docs/harness/task-08-1-engineering-harness-baseline-assessment.md (commits 9eec08d and b873f37) on claude/magical-mayer-itgbof. The earlier local-run version remains in Git history at commit 4d8a136.
+    exclusions:
+      - Saving the assessment does not accept or approve it. The assessment remains DRAFT, submitted for review.
+      - No authorisation of Task 08.2, Task 08.3, Task 09 or any implementation.
+    limitations:
+      - Retrospective. The decisions to save were conversational and are evidenced only by the document control block and by Git history.
+      - The cloud re-run ran on branch claude/task-08-1-baseline-rerun. No merge commit from that branch was found. The commits appear directly on claude/magical-mayer-itgbof.
+      - No date is stated for the authorisation or the save decisions. The assessment's own date is 2026-12-10.
+    status: RECORDED
+    cross_references: [AUTH-001, HRD-002, HRD-003]
+
+  - id: HRD-002
+    type: HRD
+    title: Least-privilege permission policy accepted as a design decision (learning guide H-01)
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-2-hd-01-governance-reconciliation-prompt.md, Human decisions item 2 and section 2B
+      - docs/learning/Task_8_1_Authorization_Learning_Guide_and_Complete_Prompt.docx.md, section 5.3 (H-01)
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, Deliverable 2 (E81-F-10, E81-F-16), Deliverable 8, Deliverable 10 (E81-DR-01, E81-DR-03, E81-DR-08)
+    scope:
+      - Least-privilege permissions are the governing design direction for governed work in this repository.
+      - Answers the design question in E81-DR-01, and E81-DR-03 for H-01.
+    exclusions:
+      - Does not establish that the policy is enforced or configured.
+      - Does not answer E81-DR-08 (values and effect of the deny, ask and autoMode lists and the policy limits).
+      - Does not authorise any change to permissions or settings.
+    limitations:
+      - Technical enforcement and verification are pending.
+      - Known state, from the Task 08.1 assessment. User-level deny and ask lists exist, but their values were not read (E81-F-10). No project-level permission settings exist (E81-F-16).
+    status: RECORDED
+    cross_references: [HRD-003, HRD-004]
+
+  - id: HRD-003
+    type: HRD
+    title: Operating-mode policy accepted as a design decision (learning guide H-03)
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-2-hd-01-governance-reconciliation-prompt.md, Human decisions item 3 and section 2C
+      - docs/learning/Task_8_1_Authorization_Learning_Guide_and_Complete_Prompt.docx.md, section 5.3 (H-03)
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, Deliverable 1 risk 1, Deliverable 2 (E81-F-11), Deliverable 4 (E81-F-28), Deliverable 10 (E81-DR-02, E81-DR-03, E81-DR-05)
+      - CLAUDE.md, Git section (push rule)
+    scope:
+      - Plan mode for inspection and design.
+      - Default mode with permission prompts for separately authorised implementation and validation.
+      - Auto mode is not used for governed work until the environment mismatch is resolved.
+      - Answers the design question in E81-DR-02, and E81-DR-03 for H-03.
+    exclusions:
+      - Does not establish that modes are enforced technically.
+      - Does not decide E81-DR-05 (change or override of the user-level Stop hook) and does not change CLAUDE.md.
+      - Does not authorise any change to settings, hooks or configuration.
+    limitations:
+      - Environment correction and technical verification are pending.
+      - Known mismatch, from the Task 08.1 assessment. The Task 08.1 cloud re-run ran in Auto mode (assessment Deliverable 1 risk 1). A user-level Stop hook asks for commit and push when changes are present (E81-F-11). CLAUDE.md requires a push to the assigned branch (E81-F-28).
+    status: RECORDED
+    cross_references: [HRD-002, HRD-004]
+
+  - id: HRD-004
+    type: HRD
+    title: Creation of GOV-001 and no practical-project direction adopted
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-2-hd-01-governance-reconciliation-prompt.md, Human decisions items 1 and 4, and section 2D
+      - docs/repository/REPO-001-repository-architecture-and-maps.md, section 9 (authorisation register not located), section 11 item 1, section 12, section 14 questions 1 and 5
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, Deliverable 1 (Major gaps), Deliverable 8 (Human authorisation)
+    scope:
+      - Create this register at docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - Introduce the HRD and AUTH prefixes, defined only in GOV-001.
+      - Guided Payroll Activation remains the project. The learning guide's Repository Assurance Assistant is not adopted.
+    exclusions:
+      - Does not decide the repository-wide prefix registry (REPO-001 question 1, Task 06 handover item 1).
+      - Does not fully answer REPO-001 question 5 (where approvals are recorded). Approval records remain absent.
+      - Does not adopt the REPO-001 section 13 candidate layout for docs/governance/.
+    limitations:
+      - GOV-001 is DRAFT and is not yet listed in README.md, CLAUDE.md or the REPO-001 maps.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003]
+
+  - id: HRD-005
+    type: HRD
+    title: DEC-022, the technology stack is a proposal, not a constraint
+    date: '2026-12-03'
+    decided_by: the repository owner, as reviewer
+    origin: document
+    evidence:
+      - docs/business/BIZ-005-assumptions-constraints-and-risks.yaml, DEC-022 (status DECIDED, decided_on 2026-12-03, decision_source "Task 04.5 review decision, accepting PCR-006 (ARC-007)")
+      - docs/solution/SOL-005-data-flows.md, section 2.4
+    scope:
+      - The technology stack in tech-stack.md is a proposal, not a constraint.
+    exclusions:
+      - Selects no technology.
+    limitations:
+      - Retrospective. Recorded only in AI-authored documents (R07-F-05).
+      - BIZ-005 names STK-004 as decide_by. The sources do not say who made the decision in the review.
+    status: RECORDED
+    cross_references: [HRD-006]
+
+  - id: HRD-006
+    type: HRD
+    title: Task 04.5 review decisions
+    date: '2026-12-03'
+    decided_by: the repository owner, as reviewer
+    origin: document
+    evidence:
+      - docs/solution/SOL-005-data-flows.md, Document control and section 2.4
+    scope:
+      - SOL-005 accepted as a working draft for progression. Not formal approval.
+      - PCR-006 accepted (see HRD-005). DFF-06 resolved.
+      - LBB-06 produces IC-08. LBB-02 contributes the initial inspection result but does not own batch status. DFF-01 resolved.
+      - Client pay codes (IC-06) also arrive through I-4. DFF-03 resolved.
+      - AD-02 used as a working assumption only. AD-02 itself stays open.
+    exclusions:
+      - DEC-001, DEC-007, DEC-008, DEC-015, DEC-016, G-15 and PCR-013 kept open with their named owners. No answer assumed.
+    limitations:
+      - Retrospective. Recorded only in an AI-authored document (R07-F-05).
+    status: RECORDED
+    cross_references: [HRD-005]
+
+  - id: HRD-007
+    type: HRD
+    title: SOL-007 accepted as a working draft for progression
+    date: '2026-12-03'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/solution/SOL-007-rules-analytics-ai-decision-framework.md, Document control (Status, Approval record, Prompt)
+    scope:
+      - SOL-007 version 0.1 accepted as a working draft for progression and recorded as a file after acceptance.
+    exclusions:
+      - Not formal approval. The approval record is None.
+    limitations:
+      - Retrospective. Recorded only in an AI-authored document (R07-F-05). The source says "the user".
+    status: RECORDED
+    cross_references: []
+
+  - id: HRD-008
+    type: HRD
+    title: Authorisation to proceed with Task 06 without Task 04.7 and to write SPEC-001
+    date: '2026-12-04'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/specifications/SPEC-001-structured-specifications-and-uispec-contract.md, Document control (Authorisation, Status, Approval record)
+    scope:
+      - Proceed with Task 06 without Task 04.7 having run.
+      - Write the one file SPEC-001.
+    exclusions:
+      - No commit was authorised.
+      - SPEC-001 is not approved. SP-D-01 to SP-D-03 remain open.
+    limitations:
+      - Retrospective. Given in the session of 2026-12-04 and recorded only in an AI-authored document (R07-F-05). The source says "the user".
+    status: RECORDED
+    cross_references: []
+
+  - id: HRD-009
+    type: HRD
+    title: REPO-001 accepted as the working reconnaissance baseline for Task 08.1
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/repository/REPO-001-repository-architecture-and-maps.md, Document control (Status, Approval record, Note)
+    scope:
+      - REPO-001 version 0.1 accepted for progression as the working reconnaissance baseline for Task 08.1, and recorded at the reviewer's request.
+    exclusions:
+      - Not formally approved. The approval record is None.
+      - All Task 06 open items, including SP-D-01 to SP-D-03, stay open. No proposed target structure in section 13 is adopted.
+    limitations:
+      - Retrospective. Recorded only in an AI-authored document (R07-F-05).
+      - No acceptance date is stated. The document date is 2026-12-04.
+    status: RECORDED
+    cross_references: [AUTH-001]
+
+  - id: HRD-010
+    type: HRD
+    title: Repository Assurance Assistant design decisions RAA-D1 to RAA-D6
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - Conversational, the session that prepared docs/prompts/task-08-3-raa-governance-recording-prompt.md
+      - docs/prompts/task-08-3-raa-governance-recording-prompt.md, "Human decisions behind this prompt", items 1 to 6
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, findings E81-F-10, E81-F-11, E81-F-16 and E81-F-28
+    scope:
+      - Design boundaries for the initial Repository Assurance Assistant (RAA) only.
+      - RAA-D1, scope. The RAA is a set of engineering-time harness capabilities, built from reviewed Rules and Skills, that runs inside the main Claude Code session. It helps a person inspect this repository's governance, specifications, traceability and gaps. It is not a standalone application or an autonomous agent. Guided Payroll Activation remains the project. The RAA is tooling for working on its documents, not a product of the project.
+      - RAA-D2, CLAUDE.md. This narrow scope needs no exception to, and no change of, CLAUDE.md. Its existing rules still apply, in particular "What this repository is" (documents and diagrams only, no application code) and "Git".
+      - RAA-D3, implementation form. Text-only SKILL.md procedures. No validator scripts or check scripts in the initial scope.
+      - RAA-D4, governance traceability. The accepted governance basis for this engineering-time tooling is the least-privilege policy (H-01, HRD-002) and the operating-mode policy (H-03, HRD-003), as recorded in GOV-001 by HD-01, together with the CLAUDE.md rules named in RAA-D2.
+      - RAA-D5, output. Assurance reports stay in the Claude Code session. The RAA writes no persistent report to the repository.
+      - RAA-D6, PCR authority. The RAA may identify findings that could warrant a project change request (PCR) and recommend that a person consider one. It must not create, register, approve or change the status of any PCR.
+    exclusions:
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or storing files under .claude/skills/ or anywhere else in .claude/
+      - Rules, Hooks, Plugins, or settings changes at project, user or managed level
+      - Validator scripts, check scripts, or dependency installation
+      - Agent SDK work (Task 09)
+      - Application implementation (Tasks 10 to 12)
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - The six decisions are approved design decisions, not implementation authorisation.
+    limitations:
+      - Approval is recorded, but no RAA capability exists yet and none has been verified.
+      - CLAUDE.md has no section on harness governance (RAA-D4). This is recorded as a limitation, not as a basis.
+      - RAA-D1 to RAA-D6 are also defined in docs/learning/Task_8_3_RAA_Governance_Recording_Beginner_Guide.docx.md. That guide is not authoritative, and this record holds the authoritative definitions. Its RAA-D2 wording (a "CLAUDE.md §4" exception) and RAA-D4 wording ("CLAUDE.md §8 and §9" as the basis) differ from the decisions above and are not adopted. CLAUDE.md has no numbered sections.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003, HRD-004, HRD-011, AUTH-002]
+
+  - id: HRD-011
+    type: HRD
+    title: Reconciliation of HD-01 decision 4 (HRD-004) with RAA-D1
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-3-raa-governance-recording-prompt.md, "Human decisions behind this prompt", closing paragraph, and section 2B
+      - docs/governance/GOV-001-decision-and-baseline-log.yaml, HRD-004 scope item 3
+    scope:
+      - RAA-D1 (HRD-010) supersedes the part of HD-01 decision 4, recorded in HRD-004, that said the learning guide's Repository Assurance Assistant is not adopted.
+      - The rest of HD-01 decision 4 stands. Guided Payroll Activation remains the project.
+      - Landing-page decisions HD-03, HD-04, HD-09, HD-10 and HD-15 are not applicable. A repository search on 2026-12-10 found no decision record with those identifiers. They appear only in the Task 8.2 and Task 8.3 learning guides, which are not decision records. No placeholder records are created.
+    exclusions:
+      - Does not edit, delete or change the status of HRD-004. The reconciliation lives in this record only.
+      - Does not close any other HRD record or any open Task 06 decision.
+      - Does not adopt the learning guides' treatment of HD-03, HD-04, HD-09, HD-10 and HD-15.
+    limitations:
+      - HRD-004 stays RECORDED, not SUPERSEDED, because only part of it is superseded and the original record is not changed. Readers of HRD-004 must also read this record.
+    status: RECORDED
+    cross_references: [HRD-004, HRD-010, AUTH-002]
+
+  - id: AUTH-002
+    type: AUTH
+    title: Additions-only GOV-001 update recording the RAA design decisions
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-3-raa-governance-recording-prompt.md, Objective and sections 2C, 3 and 4
+    scope:
+      - Append HRD-010, HRD-011 and AUTH-002 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or storing files under .claude/skills/ or anywhere else in .claude/
+      - Rules, Hooks, Plugins, or settings changes at project, user or managed level
+      - Validator scripts, check scripts, or dependency installation
+      - Agent SDK work (Task 09)
+      - Application implementation (Tasks 10 to 12)
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+      - The six RAA decisions are approved design decisions, not implementation authorisation.
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - At the reviewer's direction, YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-010, HRD-011]
+
+  - id: HRD-012
+    type: HRD
+    title: HD-05 disposition, Active-Scope Manifest deferred (Option C)
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-4-hd-05-active-scope-manifest-assessment-prompt.md
+      - Conversational, the Task 08.4 HD-05 read-only assessment report returned in the Claude Code session on 2026-12-10 (session-only, per RAA-D5), and the reviewer's selection of Option C in that session
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, findings E81-F-10, E81-F-11, E81-F-16 and E81-F-28, decision requests E81-DR-01, E81-DR-05 to E81-DR-08
+    scope:
+      - HD-05 is the learning guide's label for the question whether the proposed Active-Scope Manifest (.claude/harness/active-scope.yaml) is necessary for the Repository Assurance Assistant (RAA).
+      - Option C is selected. The manifest is deferred and is not created.
+      - The existing Claude Code permission controls and the GOV-001 authorisation records remain the basis for scope. GOV-001 stays the single source of authority for authorised scope.
+      - The manifest is revisited only if a demonstrated control gap needs it and a hook-based scope check is approved (E81-DR-06, E81-DR-07).
+    exclusions:
+      - Does not create the manifest, .claude/ or any file under it.
+      - Does not change settings, permissions, Rules, Skills, Hooks or CLAUDE.md.
+      - Does not decide E81-DR-01, E81-DR-05, E81-DR-06, E81-DR-07 or E81-DR-08.
+      - Does not authorise Task 08.3 implementation or any RAA capability.
+    limitations:
+      - A manifest file would not enforce permissions. Claude Code does not read it, and enforcement would need a hook script, which RAA-D3 and the HRD-010 exclusions do not allow.
+      - The read-only boundary still rests on the session mode (HRD-003) and prompt authorisations. The assessment found no deny, ask or allow permission rules at project, user or managed level in the local environment (Claude Code 2.1.332, Windows). Cloud environment values were not re-verified.
+      - The assessment found managed hooks (source zscaler-ai-protect) whose effect on tool calls is not known.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003, HRD-010, AUTH-002, AUTH-003]
+
+  - id: AUTH-003
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-05 disposition
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's authorisation in the Task 08.4 session on 2026-12-10, given in Default (manual) mode
+    scope:
+      - Append HRD-012 and AUTH-003 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating the Active-Scope Manifest, or any file under .claude/
+      - Rules, Hooks, Plugins, Skills, or settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-012]
+
+  - id: HRD-013
+    type: HRD
+    title: HD-06 disposition, Rules mechanism Option C (root CLAUDE.md only)
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-5-hd-06-rules-mechanism-assessment-prompt.md
+      - Conversational, the Task 08.5 HD-06 read-only assessment report returned in the Claude Code session on 2026-12-10 (session-only, per RAA-D5), and the reviewer's acceptance of the recommended approach in that session
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, decision requests E81-DR-04, E81-DR-06 and E81-DR-11
+    scope:
+      - HD-06 is the learning guide's label for the question of how governance Rules for the Repository Assurance Assistant (RAA) are organised.
+      - Option C is selected for the current RAA scope. No nested CLAUDE.md files and no .claude/rules/ files are used.
+      - The root CLAUDE.md stays the governing project instruction file and is not changed (RAA-D2).
+      - RAA constraints are stated in the text-only SKILL.md procedures (RAA-D3). They cite GOV-001 records and do not restate authorised scope, so GOV-001 stays the single source of authority (HRD-012).
+      - Option B (.claude/rules/) is revisited when two or more RAA skills share the same constraint text, after a session test confirms Rules loading and precedence.
+    exclusions:
+      - Does not create or change any Rules file, nested CLAUDE.md, Skill, .claude/ directory or CLAUDE.md.
+      - Does not decide E81-DR-01, E81-DR-04, E81-DR-06, E81-DR-08 or E81-DR-11.
+      - Does not authorise Task 08.3 implementation or any RAA capability.
+    limitations:
+      - Rules capabilities were identified only from strings in the Claude Code 2.1.335 binary and its bundled settings schema. No local documentation covered them, and no loading or precedence behaviour was exercised.
+      - The CLI on PATH is 2.1.332 and the VS Code extension bundles 2.1.335. Behaviour may differ between them.
+      - The managed hooks (source zscaler-ai-protect) include an InstructionsLoaded event whose effect is not known.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-010, HRD-012, AUTH-004]
+
+  - id: AUTH-004
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-06 disposition
+    date: '2026-12-10'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's approval of the recording plan in the Task 08.5 session on 2026-12-10, applied in Default (manual) mode
+    scope:
+      - Append HRD-013 and AUTH-004 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating any Rules file, nested CLAUDE.md, Skill, or any file under .claude/
+      - Hooks, Plugins, or settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-013]
+
+  - id: HRD-014
+    type: HRD
+    title: HD-07 disposition, no Hooks or supporting scripts for the current RAA scope; location decision split and deferred
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-6-hd-07-harness-script-hook-location-assessment-prompt.md
+      - Conversational, the Task 08.6 HD-07 read-only assessment report returned in the Claude Code session on 2026-12-11 (session-only, per RAA-D5), and the reviewer's acceptance of the proposed disposition in that session
+      - docs/repository/REPO-001-repository-architecture-and-maps.md, section 8 (R07-F-04), section 11 item 3, section 13 open item 3 and section 14 question 3
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, finding E81-F-11 and decision requests E81-DR-05, E81-DR-06 and E81-DR-07
+    scope:
+      - HD-07 is the learning guide's label for the question of where harness Hooks and supporting scripts for the Repository Assurance Assistant (RAA) are located, and whether they are needed.
+      - No Hooks and no supporting scripts are used for the current RAA scope, consistent with RAA-D3 and HRD-013. No location is chosen.
+      - HD-07a, supporting scripts. Deferred until REPO-001 question 3 and E81-DR-06 are decided.
+      - HD-07b, Hook configuration. Deferred until a demonstrated control gap needs it, and considered with E81-DR-05 and E81-DR-07. An inline project-level Hook command with no script file is the first candidate for consideration, not an approved option.
+    exclusions:
+      - Does not create any Hook configuration, script, validator, Skill or file under .claude/.
+      - Does not change settings, permissions, operating mode, CLAUDE.md, README.md or REPO-001.
+      - Does not decide REPO-001 question 3, E81-DR-04, E81-DR-05, E81-DR-06 or E81-DR-07.
+      - Does not authorise Task 08.3 implementation or any RAA capability.
+    limitations:
+      - Hook capabilities were identified from the settings schema and binary strings bundled with Claude Code 2.1.335, not from documentation or execution. Handler types other than command, and whether Hook input carries the operating mode, were not verified.
+      - Managed hooks (source zscaler-ai-protect) are configured on 27 events as an inline command, cannot be disabled, and have an unknown effect. Any future project Hook would run alongside them.
+      - The user-level Stop hook (E81-F-11) is absent on the local machine and was not re-verified in the cloud environment.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-010, HRD-012, HRD-013, AUTH-005]
+
+  - id: AUTH-005
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-07 disposition
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's instruction "record HD-07" in the Task 08.6 session on 2026-12-11, applied in Default (manual) mode
+    scope:
+      - Append HRD-014 and AUTH-005 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating any Hook configuration, script, validator, Skill, or any file under .claude/
+      - Plugins, or settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-014]
+
+  - id: HRD-015
+    type: HRD
+    title: HD-11 disposition, Option B, project-local Plugin selected as the RAA distribution strategy; building it not authorised
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-7-hd-11-plugin-distribution-strategy-assessment-prompt.md
+      - Conversational, the Task 08.7 HD-11 read-only assessment report returned in the Claude Code session on 2026-12-11 (session-only, per RAA-D5), which recommended Option A, and the reviewer's selection of Option B in that session
+      - docs/repository/REPO-001-repository-architecture-and-maps.md, section 14 questions 3 and 5
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, findings E81-F-18 and E81-F-19 and decision requests E81-DR-05, E81-DR-06 and E81-DR-07
+    scope:
+      - HD-11 is the learning guide's label for the question of whether the Repository Assurance Assistant (RAA) is distributed as a Claude Code Plugin.
+      - The reviewer selected Option B, packaging the RAA as a project-local Plugin within this repository. The assessment recommended Option A (no Plugin); the reviewer chose otherwise.
+      - Any such Plugin is limited to text-only Skills, consistent with RAA-D3. It carries no Hooks, MCP servers or scripts, consistent with HRD-002 and HRD-014.
+      - A Plugin manifest must not describe scope or authorisation. GOV-001 remains the single governance authority (HRD-012). The root CLAUDE.md remains the only Rules file (HRD-013).
+      - Creating the Plugin, its manifest or any .claude/ or .claude-plugin/ file needs a separate HRD and AUTH record that lifts the Plugin exclusion in HRD-010.
+      - Adding a Plugin manifest to this documents-only repository depends on REPO-001 question 3 and E81-DR-06. Any later Hook or script content would depend on HD-07a, E81-DR-05 and E81-DR-07.
+    exclusions:
+      - Does not create any Plugin, manifest, Skill, Hook, script or file under .claude/ or .claude-plugin/.
+      - Does not install, enable, disable, update or sync any Plugin, or change settings, permissions or operating mode.
+      - Does not change CLAUDE.md, README.md or REPO-001.
+      - Does not decide REPO-001 question 3, HD-07a, E81-DR-05, E81-DR-06 or E81-DR-07.
+      - Does not authorise Task 08.3 implementation, any RAA capability, or Task 09 onward.
+    limitations:
+      - Plugin structure was taken from local documentation in the cached plugin-dev Plugin of the claude-plugins-official marketplace. Local documentation does not cover project-scope installation or enablement, which are unverified.
+      - The CLI on PATH reported 2.1.337 and the VS Code extension directory is 2.1.340, which differ from the versions in HRD-013 and HRD-014. Plugin behaviour across them was not compared. The cloud environment was not inspected.
+      - Plugins enabled with Hooks or MCP servers start them automatically. Managed hooks (source zscaler-ai-protect) on 27 events have an unknown effect and would run alongside any Plugin.
+      - No second project or team that needs the RAA procedures has been identified.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-010, HRD-012, HRD-013, HRD-014, AUTH-006]
+
+  - id: AUTH-006
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-11 disposition
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's confirmation "yes" to recording HD-11 as Option B in the Task 08.7 session on 2026-12-11, applied in Default (manual) mode
+    scope:
+      - Append HRD-015 and AUTH-006 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating any Plugin, manifest, Hook configuration, script, validator, Skill, or any file under .claude/ or .claude-plugin/
+      - Settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+    status: RECORDED
+    cross_references: [HRD-015]

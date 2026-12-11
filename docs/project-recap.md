@@ -1,10 +1,10 @@
-# Project Recap: From the First Prompt to Task 06
+# Project Recap: From the First Prompt to Task 08.6
 
 A plain-language summary of what was done, in order, and why. Written for readers who were not in the conversation.
 
 ## The short version
 
-We started with a problem statement and used AI prompts to build a structured picture of the solution. First came epics and a backlog. Then came a proposed Google Cloud stack and architecture diagrams. Then we adopted a disciplined method: one controlled task at a time, each with a prompt, a validation step and a human approval gate. Task 01 turned the prose documents into structured, traceable business artifacts. Task 02 used those to define what the business must be able to do. Task 03 Part 1 described how the work is actually carried out: the processes, who does each step, and what happens when something goes wrong. Task 04 then moved from the business to the solution, one activity at a time: the architecture requirements (SOL-001), how the solution fits into the enterprise (SOL-002), the logical solution blueprint (SOL-003), the integrations (SOL-004) and the data flows (SOL-005). A review after Task 04.5 recorded the first decisions on these drafts, and Task 04.6 drew the architecture as a consistent diagram pack (SOL-006). The team then moved into Phase 2: Task 05 set out the rules, analytics and AI decision framework (SOL-007), and Task 06 turned everything into 124 structured specifications and a UISpec contract for 15 screens (SPEC-001). Task 04.7, Architecture Review, was skipped by decision, so Tasks 05 and 06 rest on unreviewed drafts. Each task prompt is adapted from a course learning guide in docs/learning. Everything is still a draft that people need to review.
+We started with a problem statement and used AI prompts to build a structured picture of the solution. First came epics and a backlog. Then came a proposed Google Cloud stack and architecture diagrams. Then we adopted a disciplined method: one controlled task at a time, each with a prompt, a validation step and a human approval gate. Task 01 turned the prose documents into structured, traceable business artifacts. Task 02 used those to define what the business must be able to do. Task 03 Part 1 described how the work is actually carried out: the processes, who does each step, and what happens when something goes wrong. Task 04 then moved from the business to the solution, one activity at a time: the architecture requirements (SOL-001), how the solution fits into the enterprise (SOL-002), the logical solution blueprint (SOL-003), the integrations (SOL-004) and the data flows (SOL-005). A review after Task 04.5 recorded the first decisions on these drafts, and Task 04.6 drew the architecture as a consistent diagram pack (SOL-006). The team then moved into Phase 2: Task 05 set out the rules, analytics and AI decision framework (SOL-007), and Task 06 turned everything into 124 structured specifications and a UISpec contract for 15 screens (SPEC-001). Task 04.7, Architecture Review, was skipped by decision, so Tasks 05 and 06 rest on unreviewed drafts. Phase 3 then turned to the engineering harness, the controls around how AI works in the repository. Task 07 mapped the repository (REPO-001), and Task 08.1 assessed the Claude Code environment and planned a harness without building one. Task 08.2 (HD-01) created the first governance register, GOV-001, which now records the human decisions and authorisations. The team approved the design of a Repository Assurance Assistant (RAA), a read-only helper made of text-only skills, and then decided its open design questions one at a time: no active-scope manifest (HD-05) and no new rules files (HD-06). The hook and script location question (HD-07) has a prompt ready. Nothing in Phase 3 authorises building the RAA. Each task prompt is adapted from a course learning guide in docs/learning. Everything is still a draft that people need to review.
 
 ## 1. The journey so far
 
@@ -27,7 +27,13 @@ flowchart TB
     R --> S["Task 04.6 run<br/>SOL-006 diagram pack"]
     S -.->|"Task 04.7 skipped"| T5["Task 05 run<br/>SOL-007 rules, analytics and AI"]
     T5 --> T6["Task 06 run<br/>SPEC-001 specifications and UISpec"]
-    T6 --> H["Next: review SPEC-001<br/>then Task 07"]
+    T6 --> T7["Task 07 run<br/>REPO-001 repository maps"]
+    T7 --> T81["Task 08.1 run<br/>harness baseline assessment"]
+    T81 --> T82["Task 08.2 HD-01 run<br/>GOV-001 created"]
+    T82 --> T83["Task 08.3 preparation<br/>RAA design decisions recorded"]
+    T83 --> T84["Task 08.4 HD-05<br/>manifest deferred"]
+    T84 --> T85["Task 08.5 HD-06<br/>root CLAUDE.md only"]
+    T85 --> H["Next: Task 08.6 HD-07<br/>hook and script location"]
     J -.-> H2["Later: Task 03 Part 2<br/>waits for its learning guide"]
 ```
 
@@ -49,6 +55,11 @@ flowchart TB
 - Task 04.6, architecture diagrams: pull the Task 04 work into one consistent pack of eight logical diagrams.
 - Task 05, rules, analytics and AI decision framework: list every business rule, measure and AI use, and say who decides what, so nothing is left to the AI by accident.
 - Task 06, structured specifications and UISpec contract: write the solution down as structured, checkable specifications, and define every screen the user will see as a contract built from them.
+- Task 07, repository architecture and maps: take stock of what the repository holds and how its documents link, before any tooling is added.
+- Task 08.1, engineering harness baseline: find out what controls the AI actually works under (permissions, modes, hooks, plugins), and plan a harness without building it.
+- Task 08.2 HD-01, governance reconciliation: give human decisions and authorisations one home, GOV-001, so approvals are recorded instead of scattered.
+- Task 08.3 preparation, RAA design decisions: fix the boundaries of the Repository Assurance Assistant before anyone builds it.
+- Tasks 08.4 to 08.6, HD-05 to HD-07: answer the RAA's open design questions one at a time, each as a read-only assessment followed by a recorded human decision.
 - UISpec overview page: a one-page picture of how the specifications become the screen contract, with links into SPEC-001, so people can understand it without reading 900 lines.
 
 ## 3. How each task led to the next
@@ -93,7 +104,12 @@ flowchart LR
         D5["Rules, analytics and AI framework<br/>SOL-007"]
         D6["Specifications and UISpec<br/>SPEC-001, 124 specs, 15 screens"]
     end
-    IN --> T1 --> G1 --> T2 --> G2 --> T3 --> T4 --> P2
+    subgraph P3["Phase 3: engineering harness and governance"]
+        R7["Repository maps<br/>REPO-001"]
+        H81["Harness baseline<br/>Task 08.1 assessment"]
+        GV["Decision and baseline log<br/>GOV-001"]
+    end
+    IN --> T1 --> G1 --> T2 --> G2 --> T3 --> T4 --> P2 --> P3
 ```
 
 ## 4. How the pieces connect (traceability)
@@ -180,6 +196,25 @@ UISpec overview page (docs/specifications/uispec-contract-overview.html, also pu
 - Part 2 mirrors the "UISpec Envelope and Schema" diagram using SPEC-001's own examples. Its YAML was parsed and validated here with the full jsonschema library: the example passes and all ten invalid cases are rejected, confirming SPEC-001's result.
 - Three schema review points for the SPEC-001 authors: unknown type names are accepted, a screen with an advisory AI use can omit its AI block, and scope and change_history are mandatory in section 5.1 but not enforced.
 
+Task 07 (docs/repository):
+
+- REPO-001, repository architecture and maps (version 0.1, accepted as the working baseline for Task 08.1): 78 tracked files of documents and diagrams, with no code, tests, CI, validators or Claude Code configuration. It raises 12 findings (R07-F-01 to R07-F-12) and 6 review questions. The most important are that no authorisation register existed, that checks cannot be re-run from the repository (R07-F-04), and whether validators and schemas should ever be committed (question 3).
+
+Task 08.1 (docs/harness):
+
+- The engineering harness baseline assessment (version 0.1, submitted for review): 31 findings (E81-F-01 to E81-F-31) and 12 decision requests (E81-DR-01 to E81-DR-12). The repository has no project-level harness. The cloud environment carries user-level controls: a Stop hook that asks for commit and push, a SessionStart hook, permission and Auto-mode settings, and three synced plugins whose connectors fail.
+- It was first run on a local Windows machine, then re-run in a cloud session. The re-run replaced the file at the same path; the local version stays in Git history at commit 4d8a136.
+
+Task 08.2 to 08.5 (docs/governance):
+
+- GOV-001, decision and baseline log (DRAFT): the repository's first governance register. It holds two record types, HRD (a human decision) and AUTH (an authorisation), with HRD-001 to HRD-013 and AUTH-001 to AUTH-004 so far. Records name the decider as "the repository owner, as reviewer", never a person.
+- HD-01 (Task 08.2) created it and recorded the Task 08.1 authorisation, the least-privilege policy H-01 (HRD-002) and the operating-mode policy H-03 (HRD-003) as design decisions with verification pending, and earlier decisions already in the documents, such as DEC-022 and the Task 04.5 review (HRD-005 to HRD-009).
+- Task 08.3 preparation recorded the six RAA design decisions, RAA-D1 to RAA-D6 (HRD-010): an engineering-time helper inside the Claude Code session, built from text-only SKILL.md procedures, writing session-only reports, with no authority over PCRs and no change to CLAUDE.md. HRD-011 reverses the earlier HD-01 position that the RAA was not adopted.
+- Task 08.4 (HD-05) assessed the proposed active-scope manifest. The reviewer chose Option C: defer it, because a file that describes scope does not enforce it, and GOV-001 stays the single authority for scope (HRD-012).
+- Task 08.5 (HD-06) compared ways to organise RAA rules. The reviewer chose Option C: the root CLAUDE.md only, unchanged, with RAA constraints inside the skills and citing GOV-001 (HRD-013).
+- The Task 08.4 and 08.5 reports were session-only, as RAA-D5 requires; GOV-001 records their conclusions.
+- Task 08.6 (HD-07), where any hooks and supporting scripts would live and whether they are needed, has a prompt but has not been run.
+
 ## 6a. What the operation looks like
 
 The six processes in a simple line. Corrected records go back to validation on their own, and the two approval gates wait on DEC-007.
@@ -212,7 +247,16 @@ Each task follows the same pattern: a course learning guide in docs/learning sup
 | Task 04.7 | Task4 part 4 guide, activity 4.7 | Not written | None | Skipped by decision |
 | Task 05 | Task 5 learning guide, not in the repository | task-05-rules-analytics-ai-decision-framework-prompt.md | docs/solution/SOL-007 | Done, draft, accepted for progression |
 | Task 06 | Task 6 learning guide, not in the repository | task-06-structured-specifications-uispec-contract-prompt.md | docs/specifications/SPEC-001 | Done, draft version 0.2 |
+| Task 07 | Task_7 repository architecture guide | task-07-repository-architecture-maps-prompt.md | docs/repository/REPO-001 | Done, draft, accepted for progression |
+| Task 08.1 | Task_8_1 authorization guide | task-08-1-engineering-harness-baseline-prompt.md | docs/harness | Done, draft, cloud re-run, not reviewed |
+| Task 08.2 HD-01 | Task_8_2 HD-01 governance guide | task-08-2-hd-01-governance-reconciliation-prompt.md | docs/governance/GOV-001 | Done, HRD-001 to HRD-009, AUTH-001 |
+| Task 08.3 preparation | Task_8_3 RAA governance guide | task-08-3-raa-governance-recording-prompt.md | GOV-001 | Done, HRD-010, HRD-011, AUTH-002 |
+| Task 08.4 HD-05 | Task_8_4 active-scope manifest guide | task-08-4-hd-05-active-scope-manifest-assessment-prompt.md | Session report, GOV-001 | Done, deferred, HRD-012, AUTH-003 |
+| Task 08.5 HD-06 | Task_8_5 rules mechanism guide | task-08-5-hd-06-rules-mechanism-assessment-prompt.md | Session report, GOV-001 | Done, Option C, HRD-013, AUTH-004 |
+| Task 08.6 HD-07 | Task_8_6 hook location guide | task-08-6-hd-07-harness-script-hook-location-assessment-prompt.md | Session report | Prompt ready, not run |
 | Task 03 Part 2 | Not yet available | Not written | docs/operations | Waiting |
+
+From Task 08.2 on, the learning guides come from a banking project and cite its record numbers (for example HRD-027 to HRD-031). Each prompt maps them to this repository's own records instead of copying them.
 
 ## 7. Terms and IDs
 
@@ -234,19 +278,29 @@ Each task follows the same pattern: a course learning guide in docs/learning sup
 - DGF and DGC: findings and proposed changes raised in SOL-006.
 - T5 references: local to SOL-007, such as T5-DP decision points and T5-AI uses.
 - SP- and UI- references: local to SPEC-001, such as SP-RULE-04 (a rule specification), UI-SCR-03 (a screen) and UI-ACT-04 (an action). SPEC-001 is the file series for Task 06.
+- R07-F: a finding in REPO-001. E81-F and E81-DR: a finding and a decision request in the Task 08.1 assessment. Both are local to their documents.
+- GOV, HRD and AUTH: the governance file series, a human decision record and an authorisation record, all in GOV-001. These are the first repository-level record types for decisions.
+- H-01 and H-03: the learning guide's least-privilege and operating-mode policies, accepted here as HRD-002 and HRD-003.
+- RAA and RAA-D1 to RAA-D6: the Repository Assurance Assistant and its six design decisions.
+- HD-NN: the learning guides' labels for harness design questions, such as HD-05 (manifest), HD-06 (rules) and HD-07 (hook location). They are labels for questions, not records; the answers are HRD records.
+- Plan mode, Default mode, Auto mode: Claude Code operating modes. Under H-03, inspection uses Plan mode, governed writes use Default mode with permission prompts, and Auto mode is not used for governed work.
 - DRAFT: nothing here is approved yet.
 
 ## 8. Where we are now
 
-- Done as drafts: Task 01, Task 02, Task 03 Part 1, Task 04.1 to 04.6 (SOL-001 to SOL-006), Task 05 (SOL-007) and Task 06 (SPEC-001 version 0.2). SOL-003 to SOL-005 were reviewed after Task 04.5.
+- Done as drafts: Task 01, Task 02, Task 03 Part 1, Task 04.1 to 04.6 (SOL-001 to SOL-006), Task 05 (SOL-007), Task 06 (SPEC-001 version 0.2), Task 07 (REPO-001) and Task 08.1 (harness assessment). SOL-003 to SOL-005 were reviewed after Task 04.5.
+- Recorded in GOV-001: HD-01, the RAA design decisions, HD-05 and HD-06 (HRD-001 to HRD-013, AUTH-001 to AUTH-004).
 - Skipped: Task 04.7, Architecture Review. SOL-001, SOL-002 and SOL-006 have never been reviewed, and Tasks 05 and 06 were built on them.
-- Decided so far: DEC-022 (the stack is a proposal), plus the document fixes from the Task 04.5 review.
-- Still open: jurisdiction (DEC-001), KPI baselines (DEC-005), the blocking policy (DEC-006), approval authority (DEC-007), recording and retention (DEC-008), mapping approach (DEC-014), the statutory engine and dry run (DEC-015, DEC-016), the specification format (SP-D-01), the business sponsor, the security and data protection owners, AD-01 to AD-03, and the 17 information gaps.
-- Known gaps: Task 03 Part 2 (state model, rules, requirements) has not been written; the Task 5 and Task 6 learning guides are not in the repository; the SOL-006 diagrams have not been rendered; the three SPEC-001 schema review points are unresolved.
-- Small follow-ups: mark PCR-006 as applied in ARC-007, and update the outdated source note on DEC-022 in BIZ-005.
+- Decided so far: DEC-022 (the stack is a proposal), the document fixes from the Task 04.5 review, H-01 and H-03 as design decisions, RAA-D1 to RAA-D6, HD-05 (manifest deferred) and HD-06 (root CLAUDE.md only).
+- Not authorised: building the RAA (Task 08.3 implementation), any .claude/ file, rules, skills, hooks or settings change, and Task 09 onward.
+- Still open, business and solution: jurisdiction (DEC-001), KPI baselines (DEC-005), the blocking policy (DEC-006), approval authority (DEC-007), recording and retention (DEC-008), mapping approach (DEC-014), the statutory engine and dry run (DEC-015, DEC-016), the specification format (SP-D-01), the business sponsor, the security and data protection owners, AD-01 to AD-03, and the 17 information gaps.
+- Still open, harness: HD-07 (hook and script location); whether code may enter the repository (REPO-001 question 3, E81-DR-06); the permission values and their effect (E81-DR-08); the user-level Stop hook that asks for commit and push (E81-DR-05); a repository-wide prefix registry (Task 06 handover item 1); and the unknown effect of the managed zscaler-ai-protect hooks seen on the local machine.
+- Known gaps: Task 03 Part 2 (state model, rules, requirements) has not been written; the Task 5 and Task 6 learning guides are not in the repository; the SOL-006 diagrams have not been rendered; the three SPEC-001 schema review points are unresolved; the Task 08.1 assessment has not been reviewed; H-01 and H-03 are not yet enforced or verified; GOV-001 was checked with a structural check, not a YAML parser, on the local machine.
+- Small follow-ups: mark PCR-006 as applied in ARC-007; update the outdated source note on DEC-022 in BIZ-005; resolve the presentation-walkthrough.md difference between main and this branch.
 - Next, in order:
-  1. Review SPEC-001 and decide the three schema review points and the format decision SP-D-01.
-  2. Decide whether to run Task 04.7 now, to review SOL-006 and the earlier drafts that Tasks 05 and 06 depend on.
-  3. Add the Task 5 and Task 6 learning guides to docs/learning, so the prompts can be checked against their sources.
-  4. Render the SOL-006 diagrams.
-  5. Write the Task 07 prompt once its learning guide is available, and Task 03 Part 2 once its guide arrives.
+  1. Run Task 08.6 (HD-07) and record the reviewer's decision in GOV-001.
+  2. Review the Task 08.1 assessment and decide the open harness requests, starting with E81-DR-06 and E81-DR-08.
+  3. Review SPEC-001 and decide the three schema review points and the format decision SP-D-01.
+  4. Decide whether to run Task 04.7 now, to review SOL-006 and the earlier drafts that Tasks 05 and 06 depend on.
+  5. Add the Task 5 and Task 6 learning guides to docs/learning, and render the SOL-006 diagrams.
+  6. Write Task 03 Part 2 once its guide arrives.
