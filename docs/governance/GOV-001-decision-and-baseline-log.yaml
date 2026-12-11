@@ -440,3 +440,56 @@ records:
       - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
     status: RECORDED
     cross_references: [HRD-013]
+
+  - id: HRD-014
+    type: HRD
+    title: HD-07 disposition, no Hooks or supporting scripts for the current RAA scope; location decision split and deferred
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - docs/prompts/task-08-6-hd-07-harness-script-hook-location-assessment-prompt.md
+      - Conversational, the Task 08.6 HD-07 read-only assessment report returned in the Claude Code session on 2026-12-11 (session-only, per RAA-D5), and the reviewer's acceptance of the proposed disposition in that session
+      - docs/repository/REPO-001-repository-architecture-and-maps.md, section 8 (R07-F-04), section 11 item 3, section 13 open item 3 and section 14 question 3
+      - docs/harness/task-08-1-engineering-harness-baseline-assessment.md, finding E81-F-11 and decision requests E81-DR-05, E81-DR-06 and E81-DR-07
+    scope:
+      - HD-07 is the learning guide's label for the question of where harness Hooks and supporting scripts for the Repository Assurance Assistant (RAA) are located, and whether they are needed.
+      - No Hooks and no supporting scripts are used for the current RAA scope, consistent with RAA-D3 and HRD-013. No location is chosen.
+      - HD-07a, supporting scripts. Deferred until REPO-001 question 3 and E81-DR-06 are decided.
+      - HD-07b, Hook configuration. Deferred until a demonstrated control gap needs it, and considered with E81-DR-05 and E81-DR-07. An inline project-level Hook command with no script file is the first candidate for consideration, not an approved option.
+    exclusions:
+      - Does not create any Hook configuration, script, validator, Skill or file under .claude/.
+      - Does not change settings, permissions, operating mode, CLAUDE.md, README.md or REPO-001.
+      - Does not decide REPO-001 question 3, E81-DR-04, E81-DR-05, E81-DR-06 or E81-DR-07.
+      - Does not authorise Task 08.3 implementation or any RAA capability.
+    limitations:
+      - Hook capabilities were identified from the settings schema and binary strings bundled with Claude Code 2.1.335, not from documentation or execution. Handler types other than command, and whether Hook input carries the operating mode, were not verified.
+      - Managed hooks (source zscaler-ai-protect) are configured on 27 events as an inline command, cannot be disabled, and have an unknown effect. Any future project Hook would run alongside them.
+      - The user-level Stop hook (E81-F-11) is absent on the local machine and was not re-verified in the cloud environment.
+      - The assessment report was session-only. This record restates its conclusion and is not an independent verification.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-010, HRD-012, HRD-013, AUTH-005]
+
+  - id: AUTH-005
+    type: AUTH
+    title: Additions-only GOV-001 update recording the HD-07 disposition
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's instruction "record HD-07" in the Task 08.6 session on 2026-12-11, applied in Default (manual) mode
+    scope:
+      - Append HRD-014 and AUTH-005 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating any Hook configuration, script, validator, Skill, or any file under .claude/
+      - Plugins, or settings and permission changes at project, user or managed level
+      - Task 08.3 implementation, or any RAA capability
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - YAML validity was checked by a Node structural check, not by a YAML parser. No parser was available, and installing one was excluded.
+    status: RECORDED
+    cross_references: [HRD-014]
