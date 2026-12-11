@@ -10,7 +10,7 @@ I authorise a read-only assessment, for the guided-payroll-activation repository
 4. No file creation, modification, deletion, movement or renaming, and no scratch or temporary files.
 5. No .claude/ directory, Plugin, Plugin manifest, Skill, Rule, Hook, script or validator file is created.
 6. No change to CLAUDE.md, GOV-001, README.md, REPO-001, settings, permissions or operating mode.
-7. No Plugin is installed, enabled, disabled, updated, synced or executed. Do not run any `claude plugin` subcommand, including list, and do not run any Hook, script or MCP server. Running `claude --version` to read the version is permitted.
+7. No Plugin is installed, enabled, disabled, updated, synced or executed. Do not run any `claude plugin` subcommand, including list, and do not run any Hook, implementation script or MCP server. Running `claude --version` to read the version is permitted.
 8. No dependency or package installation, including through npx.
 9. No network fetch of documentation. If behaviour cannot be verified from local sources, record it as an information gap.
 10. No Git write or remote Git operations.
@@ -27,6 +27,12 @@ Assess whether the approved RAA design needs Plugin packaging now, compare four 
 HD-11 is the learning guide's label for this question. No HD-11 record exists in this repository. The disposition you propose is a recommendation for the reviewer, not a decision. A recommendation is not an approved decision.
 
 Use the repository, the installed Claude Code version and locally available documentation as the evidence. Do not assume any proposed Skill or Plugin already exists.
+
+## Business context
+
+Guided Payroll Activation remains the project. It is a documents-and-diagrams repository for improving bulk guided activation of employee profiles in a payroll management system, with three target metrics (65 percent faster activation, 75 percent fewer support touchpoints per 1,000 activations, and a 99.8 percent first-time-right rate). The RAA is engineering-time tooling that helps a person inspect this repository's governance, specifications, traceability and gaps (RAA-D1, HRD-010). It adds nothing to the payroll product and is not part of the activation solution. AI in the product only suggests, and people approve.
+
+Judge each packaging option by what it does for the people working on these documents. A Plugin is justified only if it solves a real current need of this project, not because it is possible. The payroll product, its Google Cloud stack proposal (DEC-022) and the business decisions in BIZ-005 are not part of this assessment.
 
 ## Governing context
 
@@ -76,7 +82,7 @@ Read CLAUDE.md, GOV-001, the Task 08.1 assessment, REPO-001 (sections 9 to 14 an
 
 ### B. Installed Claude Code environment
 
-From the installed version and local documentation only, determine: what Plugins are and how they are packaged (manifest file and location, directory conventions, and which component types a Plugin can carry); how Plugin Skills, Hooks, Rules and MCP servers are bundled; whether a Plugin can be project-local or only user-level, and how a marketplace or other source is used; how Plugins are enabled, disabled, updated and distributed; whether installing or enabling a Plugin adds permissions, execution paths, network access or dependencies; and how managed or organisational settings restrict Plugins. List the Plugins already present at user and managed level, by name and enabled state only, and any project-level Plugin configuration. Do not assume a capability because another version or environment has it. Mark each point C, W, A, G, D or P.
+From the installed version and local documentation only, determine: what Plugins are and how they are packaged (manifest file and location, directory conventions, and which component types a Plugin can carry); how Plugin Skills, Hooks, Rules and MCP servers are bundled; whether a Plugin can be project-local or only user-level, and how a marketplace or other source is used; how Plugins are enabled, disabled, updated and distributed; whether installing or enabling a Plugin adds permissions, execution paths, network access or dependencies; and how managed or organisational settings restrict Plugins. Inspect the existing repository structure and list any current Plugin configuration at project level. List the Plugins already present at user and managed level, by name and enabled state only. Do not assume a capability because another version or environment has it. Mark each point C, W, A, G, D or P.
 
 ### C. Compare the four options
 
@@ -135,19 +141,30 @@ State whether HD-11 should be decided now, deferred, or split into separate deci
 
 ## Report format
 
+Produce a concise HD-11 assessment report. Keep it to what the reviewer needs, with tables where they help.
+
 1. Executive recommendation.
 2. Assessment scope and environment.
-3. Verified repository and governance evidence.
+3. Verified repository and governance evidence (confirmed evidence).
 4. Verified Claude Code capabilities, version and environment.
 5. Options comparison.
 6. Security and governance implications.
-7. Dependencies and information gaps, in priority order.
-8. Recommended option, rationale and proposed HD-11 decision wording, for the reviewer to decide.
-9. Exact decisions requiring human approval.
-10. Recommended next step.
-11. Confirmation that no files, Plugins, settings, permissions or Git state were changed.
+7. Risks and limitations.
+8. Dependencies and information gaps, in priority order.
+9. Recommended option and rationale.
+10. Proposed HD-11 decision wording, for the reviewer to decide.
+11. Exact decisions requiring human approval.
+12. Recommended next step.
+13. Confirmation that no files, Plugins, settings, permissions or Git state were changed.
 
-Classify conclusions as Confirmed (C), Working baseline (W), Assumption (A), Information gap (G), Decision required (D) or Proposal (P), and keep the labels consistent with the Task 08.1 assessment.
+Classify conclusions with these labels, consistent with the Task 08.1 assessment and the Task 08.6 prompt:
+
+- C, Confirmed.
+- W, Working baseline.
+- A, Assumption.
+- G, Information gap.
+- D, Decision required.
+- P, Proposed interpretation.
 
 ## Governance rules
 
