@@ -1,0 +1,6 @@
+# Test dependencies for the RAA demonstration (ref-raa-demo GOV-001 AUTH-060).
+# Installing these, or running any test, needs a separate authority.
+# Installs stay inside raa-demo/ (ref-raa-demo CLAUDE.md §10 (a)).
+-r requirements.txt
+pytest>=7.0
+httpx>=0.27

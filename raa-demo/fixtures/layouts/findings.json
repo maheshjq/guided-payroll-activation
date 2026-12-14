@@ -1,0 +1,61 @@
+{
+  "version": "raa-v0",
+  "meta": {
+    "view": "findings",
+    "layout_source": "fixture"
+  },
+  "nodes": [
+    {
+      "component": "Heading",
+      "props": {
+        "text": "Findings",
+        "level": 1
+      }
+    },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the authorised Task 08.10 Stage 2 validation report at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    {
+      "component": "FindingsTable",
+      "props": {
+        "caption": "Test cases (T0-01 to T5-09)",
+        "table": {
+          "$bind": "findings.test_cases"
+        },
+        "badgeColumn": "Status"
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Tool-use and safety observations",
+        "items": {
+          "$bind": "findings.safety_observations"
+        }
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Observations common to all four Skills",
+        "items": {
+          "$bind": "findings.common_observations"
+        }
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Observations for each Skill",
+        "items": {
+          "$bind": "findings.skill_observations"
+        }
+      }
+    }
+  ]
+}

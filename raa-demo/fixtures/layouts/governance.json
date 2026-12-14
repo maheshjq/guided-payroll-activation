@@ -1,0 +1,87 @@
+{
+  "version": "raa-v0",
+  "meta": {
+    "view": "governance",
+    "layout_source": "fixture"
+  },
+  "nodes": [
+    {
+      "component": "Heading",
+      "props": {
+        "text": "Governance / Traceability",
+        "level": 1
+      }
+    },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the authorised Task 08.10 Stage 2 validation report at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Document control",
+        "items": {
+          "$bind": "governance.document_control"
+        }
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Environment and session",
+        "items": {
+          "$bind": "governance.environment"
+        }
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Pre-flight baseline",
+        "items": {
+          "$bind": "governance.preflight"
+        }
+      }
+    },
+    {
+      "component": "FindingsTable",
+      "props": {
+        "caption": "Pre-flight SHA-256 hashes",
+        "table": {
+          "$bind": "governance.preflight_hashes"
+        }
+      }
+    },
+    {
+      "component": "FindingsTable",
+      "props": {
+        "caption": "Deviations (highest impact first)",
+        "table": {
+          "$bind": "governance.deviations"
+        }
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Limitations",
+        "items": {
+          "$bind": "governance.limitations"
+        }
+      }
+    },
+    {
+      "component": "EvidenceList",
+      "props": {
+        "title": "Evidence references",
+        "items": {
+          "$bind": "governance.evidence_references"
+        }
+      }
+    }
+  ]
+}

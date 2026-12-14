@@ -1,0 +1,14 @@
+# RAA demonstration (ref-raa-demo GOV-001 AUTH-060). Keep local environments, installed
+# dependencies, caches and build output out of version control
+# (ref-raa-demo CLAUDE.md §10 (a), (d)).
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+ui/node_modules/
+ui/dist/
+ui/.vite/
+.env
+.env.*
+*.log
