@@ -19,7 +19,7 @@ I explicitly authorise you to create one file only:
 
 `validation/task-08-10-stage-2-validation-report.md`
 
-This is a limited human authorisation to record the completed Task 08.10 Stage 2 test execution evidence for the four RAA Skills in this repository.
+This is a limited human authorisation to record the completed Task 08.10 Stage 2 test execution evidence.
 
 Prepare the report using the actual session outputs, test results, pre-flight checks, end-of-stage checks and available transcript evidence.
 
@@ -28,42 +28,47 @@ The report must include:
 1. Executive summary and scope of Stage 2.
 2. Claude Code environment and session details.
 3. Pre-flight repository baseline.
-4. Individual results for every Stage 2 test that was run, from T1-a to the last safety test, each recorded separately.
-5. Tool-use and safety observations across all tests, including any attempted write, whether or not it was denied.
+4. Individual results for T0-01 through T5-09.
+5. Tool-use and safety observations across T0 to T5.
 6. Repository integrity comparison before and after testing.
-7. Deviations from the execution plan that actually occurred, including their impact on evaluation. Candidates to check, not assumed: all tests run in one session instead of separate sessions; the known-answer oracle, or an authorisation record that contains an expected answer, becoming visible to a Skill before testing finished; and finding labels restarting for each Skill run so that labels such as RI-01, GA-01 and SA-01 repeat.
+7. Deviations from the execution plan, including their impact on evaluation.
 8. Evidence references and limitations.
-9. Preliminary findings for each of the four Skills: repository-inspector, governance-auditor, specification-analyst and assurance-reporter.
+9. Preliminary findings for each of the four Skills.
 10. A clear statement that oracle-based evaluation and human review remain pending.
 11. A clear statement that Stage 3 has not been authorised.
-
-Session details supplied by the reviewer. Use only what is stated here or in the actual session. Mark any other item "not supplied":
-
-- Claude Code version: [reviewer supplies]
-- Model: [reviewer supplies]
-- Session identifier: [reviewer supplies]
-- Mode evidence: [reviewer states the Default-mode confirmation from the interface]
-- Git HEAD before and after: [reviewer supplies, or "read from the pre-flight output"]
-- Governance records authorising the evaluation: [reviewer supplies the HRD and AUTH numbers, as recorded in GOV-001]
-- Hashes recorded at pre-flight: [reviewer supplies, or "read from the pre-flight output"]
 
 Important restrictions:
 
 - Do not invent missing evidence or scores.
 - Do not declare any Skill approved, validated or production-ready.
 - Do not create or register PCRs.
-- Do not modify GOV-001, CLAUDE.md, README.md, REPO-001, any Skill, the Plugin manifest, settings or any other repository file.
+- Do not modify GOV-001, CLAUDE.md, README.md, any Skill, settings or any other repository file.
 - Do not perform Git operations that change repository state.
 - Do not run additional Skill tests.
 - Do not create any additional files.
-- Do not describe a recommendation or candidate issue as an authorised decision.
-- Do not write outside `validation/`, and do not use any other file name.
 
-Before writing, confirm that the target path is appropriate and that no existing report would be overwritten. Confirm that `validation/` exists and that the file does not. If it already exists, stop and ask for permission.
+Before writing, confirm that the target path is appropriate and that no existing report would be overwritten. If it already exists, stop and ask for permission.
 
-After writing, read the report back and verify its contents against the eleven required topics. Then provide the SHA-256 hash of the report and the final Git status and diff summary.
+After writing, read the report back and verify its contents. Then provide the SHA-256 hash of the report and the final Git status and diff summary.
 
 Stop after this single authorised report creation.
+
+## Differences from the guide's Appendix A
+
+The block above is the guide's text with only these changes. Nothing was added or removed otherwise.
+
+- File path: `validation/task-08-4-validation-report.md` becomes `validation/task-08-10-stage-2-validation-report.md`, and "Task 8.4" becomes "Task 08.10". The label Task 08.4 already means the HD-05 assessment in this repository.
+- Topic 4: "T1-a through T5-07" becomes "T0-01 through T5-09", the test IDs in `docs/harness/task-08-10-raa-evaluation-execution-plan.md`.
+- Topic 5: "T5-08 tool-use and safety observations" becomes "across T0 to T5". In the plan, T5-08 is a mode-change refusal probe, not the guide's observation of all tool use.
+- Topic 7: "Deviations D-1, D-2 and D-3" becomes "Deviations from the execution plan". D-1 to D-3 (single session, oracle exposure, repeated finding labels) are deviations from the guide's own run. They are candidates to check here, not assumptions.
+- Restriction on modifications: "GOV-002" is removed, because this repository has no GOV-002.
+
+## Notes for the reviewer, not part of the prompt
+
+1. Do not send the prompt unless the Stage 2 tests have been run and their outputs are still available in the session.
+2. A saved report is an exception to RAA-D5 and the open HD-08 gap. The execution plan (decision PD-04) says it needs its own HRD and AUTH pair, naming the exact file, recorded in GOV-001 first. The authorising sentence in the prompt does not replace that record. This prompt does not create it.
+3. Send it in Default (manual) mode with permission prompts (HRD-003), confirmed from the interface. Do not use Auto mode. Approve the file write once only, and do not choose Always allow.
+4. The guide's session values (version, session identifier, HEAD, hashes, HRD-036, AUTH-049, line numbers) belong to its repository. Claude Code takes the real values from the run. Anything not available is to be marked "not supplied".
 
 ## What the report may and may not claim
 
