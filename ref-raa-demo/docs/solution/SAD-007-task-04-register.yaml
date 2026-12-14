@@ -1,0 +1,97 @@
+# SAD-007 — Task 04 Register
+# Working register for Task 04 (Enterprise and Solution Architecture): decision references (AD), information-gap
+# references (EG), variation points (VP) and integration risks (IRK) raised in SAD-001 to SAD-006.
+# Each AD and EG entry points to the existing baseline item that owns it; this register does not create, resolve or
+# change any baseline decision, question, assumption or risk. Statuses are working statuses, not approvals (README §3).
+document:
+  id: SAD-007
+  title: Task 04 Register
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-25"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-014]
+  authorisation: AUTH-030
+  decision_record: HRD-017
+  notes:
+    - "Prefixes AD, EG, VP and IRK are registered Task 04 prefixes (README §5, PCR-034). Values are unchanged from the working analyses (session labels Task 4.1 to 4.4 = SAD-001, SAD-002, SAD-003, SAD-005)."
+    - "AD-n and EG-n are references, not new decisions or questions. The owning baseline items (DEC, OQ, DEP, TDEC, TOQ and others) keep their own status in BIZ-005, ARC-008 and OPS-009."
+    - "VP-05b and VP-11b are sub-variants recorded with a letter suffix, as in SAD-003 §16."
+    - "Carried-forward Task 03 limitations (HRD-016) remain open and are not repeated here; see GOV-001 HRD-016 carried_forward_limitations and OPS-009."
+
+enumerations:
+  register_item_status: [OPEN, CLOSED]
+  blocks: [LOGICAL_DESIGN, FINAL_DESIGN_OR_IMPLEMENTATION, PLACEMENT, NONE_ESTABLISHED]
+
+deliverables:
+  - {id: SAD-001, name: Architecture Requirements Assessment, file: docs/solution/SAD-001-architecture-requirements-assessment.md, source: Task 4.1, delivery_state: CREATED_DRAFT, document_status: DRAFT}
+  - {id: SAD-002, name: Enterprise Architecture View, file: docs/solution/SAD-002-enterprise-architecture-view.md, source: Task 4.2, delivery_state: CREATED_DRAFT, document_status: DRAFT}
+  - {id: SAD-003, name: Solution Architecture Blueprint, file: docs/solution/SAD-003-solution-architecture-blueprint.md, source: Task 4.3, delivery_state: CREATED_DRAFT, document_status: DRAFT}
+  - {id: SAD-004, name: Logical Building Block Catalogue, file: docs/solution/SAD-004-logical-building-block-catalogue.yaml, source: "Task 4.3 §5-§6", delivery_state: CREATED_DRAFT, document_status: DRAFT}
+  - {id: SAD-005, name: Integration Architecture View, file: docs/solution/SAD-005-integration-architecture-view.md, source: "Task 4.4 reconciliation and final correction", delivery_state: CREATED_DRAFT, document_status: DRAFT}
+  - {id: SAD-006, name: Integration Inventory, file: docs/solution/SAD-006-integration-inventory.yaml, source: "Task 4.4 §5", delivery_state: CREATED_DRAFT, document_status: DRAFT}
+  - {id: SAD-007, name: Task 04 Register, file: docs/solution/SAD-007-task-04-register.yaml, source: "SAD-001 to SAD-006", delivery_state: CREATED_DRAFT, document_status: DRAFT}
+
+architecture_decisions:
+  - {id: AD-1, decision: "AI risk appetite and classification of each AI opportunity", owning_items: [DEC-007, DEC-006], affects: "Which AI-assisted solution capabilities are designed: SOL-04, SOL-05, SOL-06, SOL-08, SOL-10, SOL-11, SOL-14, SOL-17 (SOL-18 is AI oversight). AI-004 also depends on DEC-006.", proposed_owner: STK-010, blocks: FINAL_DESIGN_OR_IMPLEMENTATION, variation_points: [VP-05, VP-12], status: OPEN}
+  - {id: AD-2, decision: "Data residency and hosting, including AI services", owning_items: [DEC-011], affects: "Deployment and model-access options; every relationship carrying personal data (SAD-005 §9)", proposed_owner: "STK-012, STK-011", blocks: FINAL_DESIGN_OR_IMPLEMENTATION, variation_points: [VP-10], status: OPEN}
+  - {id: AD-3, decision: "Build, buy or reuse", owning_items: [DEC-008], affects: "Realisation of every building block; integration placement", proposed_owner: STK-014, blocks: PLACEMENT, variation_points: [VP-03, VP-13], status: OPEN}
+  - {id: AD-4, decision: "Approval matrix and any rules-only path for low-risk cases", owning_items: [DEC-005], affects: "LBB-08, LBB-04, LBB-11; KPI-006. Task 03 pre-empted this decision (HRD-015 N-01).", proposed_owner: STK-002, blocks: LOGICAL_DESIGN, variation_points: [VP-01], status: OPEN}
+  - {id: AD-5, decision: "Referral destinations and accountable roles", owning_items: [OQ-104], affects: "LBB-07, LBB-08, LBB-11; REL-011 referral handling. HRD-008 required resolution during Task 03 (HRD-015 N-02).", proposed_owner: "STK-002, STK-007, STK-008", blocks: LOGICAL_DESIGN, variation_points: [VP-02], status: OPEN}
+  - {id: AD-6, decision: "Conditional or restricted activation", owning_items: [DEC-012], affects: "LBB-09, LBB-11; REL-037, REL-038", proposed_owner: "STK-002, STK-007", blocks: LOGICAL_DESIGN, variation_points: [VP-06], status: OPEN}
+  - {id: AD-7, decision: "Channels in scope", owning_items: [DEC-004], affects: "LBB-01, LBB-10; notification integration (DEP-008)", proposed_owner: "STK-002, STK-015", blocks: FINAL_DESIGN_OR_IMPLEMENTATION, variation_points: [VP-07], status: OPEN}
+  - {id: AD-8, decision: "Products and customer segment", owning_items: [DEC-003, DEC-002], affects: "Rule sets, eligibility, data scope (LBB-01, LBB-04)", proposed_owner: "STK-015, STK-002", blocks: FINAL_DESIGN_OR_IMPLEMENTATION, variation_points: [VP-08], status: OPEN}
+  - {id: AD-9, decision: "Ownership of rule management and AI oversight; risk-methodology change governance", owning_items: [DEC-103, DEC-104, DEC-010], affects: "LBB-04, LBB-14 placement", proposed_owner: "per ARC-008 and BIZ-005", blocks: PLACEMENT, variation_points: [VP-04, VP-05b], status: OPEN}
+  - {id: AD-10, decision: "Scope of the five pending capabilities", owning_items: [DEC-102], affects: "Consent (LBB-01), rule management (LBB-04), AI oversight (LBB-14), QA (LBB-15), provider management (LBB-05)", proposed_owner: STK-002, blocks: LOGICAL_DESIGN, variation_points: [VP-11b], status: OPEN}
+  - {id: AD-11, decision: "Audit paths for DR-06, DR-07, DR-10 and DR-11", owning_items: [TDEC-008], affects: "LBB-12 audit completeness (KPI-021)", proposed_owner: "STK-002, STK-013", blocks: FINAL_DESIGN_OR_IMPLEMENTATION, variation_points: [VP-11], status: OPEN}
+  - {id: AD-12, decision: "Alignment with the enterprise capability model and current estate", owning_items: [OQ-101, OQ-102, OQ-016], affects: "Placement of shared services; integration design", proposed_owner: STK-014, blocks: PLACEMENT, variation_points: [VP-03, VP-09, VP-13], status: OPEN}
+  - {id: AD-13, decision: "Treatment of disputes and complaints handling (candidate capability)", owning_items: [TOQ-002], related: "Part 4 finding D-04 (OPS-009)", affects: "Business scope; integration", proposed_owner: STK-002, blocks: LOGICAL_DESIGN, variation_points: [], status: OPEN}
+
+information_gaps:
+  - {id: EG-1, gap: "Applicable regulatory obligations; licence category", owning_items: [OQ-002, OQ-017, DEP-006], blocks: "All domains", status: OPEN}
+  - {id: EG-2, gap: "Actual systems, products and interfaces for XC-01 to XC-09", owning_items: [OQ-007, OQ-016, DEP-003, DEP-004], blocks: "Application, integration, technology", status: OPEN}
+  - {id: EG-3, gap: "Volumes, peaks, channel mix", owning_items: [OQ-008], blocks: Technology, status: OPEN}
+  - {id: EG-4, gap: "Service levels and exception categories", owning_items: [OQ-009, TDEC-002], blocks: "Technology, application", status: OPEN}
+  - {id: EG-5, gap: "Availability, recovery and performance targets", owning_items: [], note: "No baseline item records these.", blocks: Technology, status: OPEN}
+  - {id: EG-6, gap: "Retention periods", owning_items: [OQ-011], blocks: "Data, security", status: OPEN}
+  - {id: EG-7, gap: "Bank data classification scheme", owning_items: [CON-009], blocks: "Data, security", status: OPEN}
+  - {id: EG-8, gap: "Whether an AI governance framework exists", owning_items: [OQ-006, DEP-005], blocks: Security, status: OPEN}
+  - {id: EG-9, gap: "Communication channels and templates", owning_items: [DEP-008, OQ-014], blocks: Integration, status: OPEN}
+  - {id: EG-10, gap: "Screening trigger; non-screening fraud-signal route; exception routes into PRC-09", owning_items: [TOQ-005], related: "Part 4 findings Q-02, Q-03 (OPS-009)", blocks: "Integration, business", status: OPEN}
+  - {id: EG-11, gap: "Data owners and stewards", owning_items: [DEC-101], blocks: Data, status: OPEN}
+  - {id: EG-12, gap: "Recording of risk-methodology versions", owning_items: [], related: "HRD-015 N-16", blocks: Data, status: OPEN}
+  - {id: EG-13, gap: "Application state model (to be derived from ARC-003 entry and exit criteria)", owning_items: [], blocks: "LBB-11 refinement", status: OPEN}
+  - {id: EG-14, gap: "Failure behaviour for rule evaluation, workflow interruption, audit recording and partial establishment (SAD-003 FS-03, FS-07, FS-09, FS-11; SAD-005 IF-06, IF-11)", owning_items: [], blocks: "Operational design", status: OPEN}
+  - {id: EG-15, gap: "Evidence to keep for input isolation (AIB-008)", owning_items: [], blocks: Security, status: OPEN}
+  - {id: EG-16, gap: "Approval delegation when authority is unavailable (SAD-003 FS-08; SAD-005 IF-09)", owning_items: [DEC-005], blocks: "LBB-08", status: OPEN}
+
+variation_points:
+  - {id: VP-01, aspect: "Authority-resolution point: outcome source is human-only or rules plus human, per the approval matrix", decision: AD-4, building_blocks: [LBB-08, LBB-04, LBB-11], status: OPEN}
+  - {id: VP-02, aspect: "Refer outcome routes to a configurable destination; none assumed", decision: AD-5, building_blocks: [LBB-07, LBB-08, LBB-11], status: OPEN}
+  - {id: VP-03, aspect: "Building blocks realisable by new or existing components", decision: AD-3, building_blocks: [all], status: OPEN}
+  - {id: VP-04, aspect: "Rule evaluation onboarding-owned or an enterprise rules function", decision: AD-9, building_blocks: [LBB-04], status: OPEN}
+  - {id: VP-05, aspect: "Each AI function optional, with a manual equivalent", decision: AD-1, building_blocks: [LBB-01, LBB-02, LBB-03, LBB-06, LBB-07, LBB-10, LBB-13, LBB-16], status: OPEN}
+  - {id: VP-05b, aspect: "AI oversight onboarding-owned or shared with XC-06", decision: AD-9, building_blocks: [LBB-14], status: OPEN}
+  - {id: VP-06, aspect: "Release gate supports full checks only, or a policy-defined conditional state", decision: AD-6, building_blocks: [LBB-09, LBB-11], status: OPEN}
+  - {id: VP-07, aspect: "Experience boundary supports one or more channels", decision: AD-7, building_blocks: [LBB-01, LBB-10], status: OPEN}
+  - {id: VP-08, aspect: "Rule sets parameterised by product and segment", decision: AD-8, building_blocks: [LBB-01, LBB-04], status: OPEN}
+  - {id: VP-09, aspect: "Analytics placement in the enterprise MI estate or the solution", decision: AD-12, building_blocks: [LBB-13], status: OPEN}
+  - {id: VP-10, aspect: "Processing-location constraint applied per information concept", decision: AD-2, building_blocks: [LBB-16], status: OPEN}
+  - {id: VP-11, aspect: "Record capture available at DR-06, DR-07, DR-10 and DR-11 decision points if adopted", decision: AD-11, building_blocks: [LBB-12, LBB-02, LBB-03, LBB-04, LBB-10], status: OPEN}
+  - {id: VP-11b, aspect: "Responsibilities of the five pending capabilities removable or externalised", decision: AD-10, building_blocks: [LBB-01, LBB-04, LBB-05, LBB-14, LBB-15], status: OPEN}
+  - {id: VP-12, aspect: "AI-004 on or off", decision: AD-1, building_blocks: [LBB-06], status: OPEN}
+  - {id: VP-13, aspect: "Integration coordination by an existing enterprise capability or the solution", decision: AD-3, building_blocks: [LBB-05, LBB-09], status: OPEN}
+  - {id: VP-14, aspect: "AI execution boundary as a separate responsibility or a property of each AI-assisted block", decision: null, note: "Architecture review decision (SAD-003 QR-09)", building_blocks: [LBB-16], status: OPEN}
+
+integration_risks:
+  - {id: IRK-01, risk: "Partial establishment leaves XC-01 and XC-02 inconsistent, with no defined recovery", relationships: [REL-037, REL-038], related: [RSK-008], status: OPEN}
+  - {id: IRK-02, risk: "Consent changes or withdrawal do not reach the privacy function", relationships: [REL-077], related: [TOQ-011], status: OPEN}
+  - {id: IRK-03, risk: "XC-06 does not exist, leaving REL-076 without a counterpart", relationships: [REL-076], related: [OQ-006], status: OPEN}
+  - {id: IRK-04, risk: "Evidence and audit records follow different, undefined retention regimes", relationships: [REL-078], related: [OQ-011, RSK-006], status: OPEN}
+  - {id: IRK-05, risk: "Treating REL-074/075 as system interfaces leads to building integrations nobody needs", relationships: [REL-074, REL-075], related: [DEP-004], status: OPEN}
+  - {id: IRK-06, risk: "Designing an implicit identity-verification-before-screening gate that the baseline does not establish", relationships: [REL-011, REL-014], related: [TOQ-012], status: OPEN}
+
+awaiting_human_confirmation:
+  - {item: "SAD-005 IQ-11 / CL-13", subject: "XC-05 to XC-09 existence labels made more conservative (A to G for XC-06 to XC-09; XC-05 A/G)"}
+  - {item: "SAD-005 CL-09 / SAD-003 FS-03", subject: "'Held at VS-07' cited to OPS-003 E14 (W) instead of P"}
+  - {item: "SAD-003 LBB-16", subject: "Proposed cross-cutting AI execution boundary with no SOL anchor (VP-14)"}

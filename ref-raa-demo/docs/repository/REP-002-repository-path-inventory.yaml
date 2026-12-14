@@ -1,0 +1,116 @@
+# REP-002 — Repository Path Inventory
+# Machine-readable companion to REP-001. Describes the repository as observed on 2026-12-03 (HEAD 4e9a21f plus the working tree).
+# Lists every tracked file and every new or modified working-tree file. Records only what was observed; it decides nothing.
+# Creating this file does not approve it. Only a human reviewer can set VALIDATED or APPROVED (README §3).
+# The REP-nnn prefix is unregistered until GOV-002 PCR-035 is applied (HRD-024).
+document:
+  id: REP-002
+  title: Repository Path Inventory
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-12-03"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  authority: AUTH-037 (decision HRD-024)
+  companion: REP-001
+  baseline_head: 4e9a21f
+  evidence_note: "path, git_state, lifecycle_status and version are observed (C). zone, task and records are an interpretation of README §2, CLAUDE.md §11 and GOV-001 (P). records lists the GOV-001 or GOV-002 entries that created or last governed the file; it does not indicate approval."
+
+enumerations:
+  git_state: [TRACKED, MODIFIED_UNCOMMITTED, UNTRACKED_NEW]
+  lifecycle_status: [DRAFT, UNDER_REVIEW, VALIDATED, APPROVED, PENDING_EXTERNAL_CONFIRMATION, NOT_STATED]
+
+zones:
+  - {id: Z01, name: "Root instructions and map", location: "CLAUDE.md, README.md, .gitattributes", change_control: "CLAUDE.md \u00a78 via GOV-002 PCR"}
+  - {id: Z02, name: "Business (Task 01)", location: "docs/business/", change_control: "GOV-002 PCR (HRD-001)"}
+  - {id: Z03, name: "Business architecture (Task 02)", location: "docs/architecture/", change_control: "Working baseline (HRD-011); ARC-001 and ARC-006 are generated"}
+  - {id: Z04, name: "Operations (Task 03)", location: "docs/operations/", change_control: "Working baseline (HRD-016)"}
+  - {id: Z05, name: "Solution and specifications (Tasks 04 to 06)", location: "docs/solution/", change_control: "Per-file AUTH entries; specification location is D-T6-03 (open)"}
+  - {id: Z06, name: "Repository maps (Task 07)", location: "docs/repository/", change_control: "AUTH-037; prefix registration PCR-035 (PROPOSED)"}
+  - {id: Z07, name: "Governance records", location: "docs/governance/", change_control: "Additions only (CLAUDE.md \u00a78)"}
+  - {id: Z08, name: "Diagrams", location: "docs/diagrams/", change_control: "Generator writes three .mmd sources; SVGs rendered separately (README \u00a78.1)"}
+  - {id: Z09, name: "Engineering-time tools", location: "tools/", change_control: "HRD-010 R-2, AUTH-020; not runtime code"}
+  - {id: Z10, name: "Validation evidence", location: "validation/", change_control: "Per-task AUTH; reports never confer VALIDATED"}
+
+paths:
+  - {path: ".gitattributes", zone: Z01, task: null, doc_id: null, kind: "Line-ending policy", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: []}
+  - {path: "CLAUDE.md", zone: Z01, task: null, doc_id: null, kind: "Agent instructions (binding rules)", version: null, lifecycle_status: DRAFT, git_state: TRACKED, records: [PCR-034]}
+  - {path: "README.md", zone: Z01, task: null, doc_id: null, kind: "Overview, structure, status model, ID conventions", version: null, lifecycle_status: DRAFT, git_state: TRACKED, records: [PCR-034]}
+  - {path: "docs/architecture/ARC-001-business-architecture-blueprint.md", zone: Z03, task: TASK-02, doc_id: ARC-001, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011], generated_by: "tools/task-02/build_task02.py"}
+  - {path: "docs/architecture/ARC-002-business-capability-map.yaml", zone: Z03, task: TASK-02, doc_id: ARC-002, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/architecture/ARC-003-customer-onboarding-value-stream.yaml", zone: Z03, task: TASK-02, doc_id: ARC-003, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/architecture/ARC-004-capability-ownership-and-accountability.yaml", zone: Z03, task: TASK-02, doc_id: ARC-004, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/architecture/ARC-005-capability-relationships-and-dependencies.yaml", zone: Z03, task: TASK-02, doc_id: ARC-005, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/architecture/ARC-006-capability-traceability-matrix.md", zone: Z03, task: TASK-02, doc_id: ARC-006, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011], generated_by: "tools/task-02/build_task02.py"}
+  - {path: "docs/architecture/ARC-007-architecture-layer-separation.yaml", zone: Z03, task: TASK-02, doc_id: ARC-007, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/architecture/ARC-008-task-02-assumptions-decisions-and-risks.yaml", zone: Z03, task: TASK-02, doc_id: ARC-008, kind: "Task 02 business architecture artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/business/BIZ-001-business-context-and-problem-statement.md", zone: Z02, task: TASK-01, doc_id: BIZ-001, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-002-business-case-and-value-model.md", zone: Z02, task: TASK-01, doc_id: BIZ-002, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-003-stakeholder-register.yaml", zone: Z02, task: TASK-01, doc_id: BIZ-003, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-004-business-objectives-and-kpi-catalogue.yaml", zone: Z02, task: TASK-01, doc_id: BIZ-004, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-005-assumptions-constraints-and-risks.yaml", zone: Z02, task: TASK-01, doc_id: BIZ-005, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-006-customer-onboarding-journey.md", zone: Z02, task: TASK-01, doc_id: BIZ-006, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-007-ai-opportunity-assessment.yaml", zone: Z02, task: TASK-01, doc_id: BIZ-007, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/business/BIZ-008-scope-and-boundaries.yaml", zone: Z02, task: TASK-01, doc_id: BIZ-008, kind: "Task 01 business artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/diagrams/business-architecture-blueprint.mmd", zone: Z08, task: TASK-02, doc_id: null, kind: "Diagram source", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/diagrams/business-architecture-blueprint.svg", zone: Z08, task: TASK-02, doc_id: null, kind: "Rendered diagram", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/diagrams/business-capability-map.mmd", zone: Z08, task: TASK-02, doc_id: null, kind: "Diagram source", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011], generated_by: "tools/task-02/build_task02.py"}
+  - {path: "docs/diagrams/business-capability-map.svg", zone: Z08, task: TASK-02, doc_id: null, kind: "Rendered diagram", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/diagrams/capability-dependency-map.mmd", zone: Z08, task: TASK-02, doc_id: null, kind: "Diagram source", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011], generated_by: "tools/task-02/build_task02.py"}
+  - {path: "docs/diagrams/capability-dependency-map.svg", zone: Z08, task: TASK-02, doc_id: null, kind: "Rendered diagram", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/diagrams/current-state-journey.mmd", zone: Z08, task: TASK-01, doc_id: null, kind: "Diagram source", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/diagrams/current-state-journey.svg", zone: Z08, task: TASK-01, doc_id: null, kind: "Rendered diagram", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/diagrams/onboarding-value-stream.mmd", zone: Z08, task: TASK-02, doc_id: null, kind: "Diagram source", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011], generated_by: "tools/task-02/build_task02.py"}
+  - {path: "docs/diagrams/onboarding-value-stream.svg", zone: Z08, task: TASK-02, doc_id: null, kind: "Rendered diagram", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, HRD-011]}
+  - {path: "docs/diagrams/proposed-future-state-journey.mmd", zone: Z08, task: TASK-01, doc_id: null, kind: "Diagram source", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/diagrams/proposed-future-state-journey.svg", zone: Z08, task: TASK-01, doc_id: null, kind: "Rendered diagram", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-001]}
+  - {path: "docs/governance/GOV-001-decision-and-baseline-log.yaml", zone: Z07, task: null, doc_id: GOV-001, kind: "Decisions, authorisations, baseline register", version: "0.1.0", lifecycle_status: DRAFT, git_state: MODIFIED_UNCOMMITTED, records: []}
+  - {path: "docs/governance/GOV-002-proposed-change-register.yaml", zone: Z07, task: null, doc_id: GOV-002, kind: "Proposed change register", version: "0.1.0", lifecycle_status: DRAFT, git_state: MODIFIED_UNCOMMITTED, records: []}
+  - {path: "docs/operations/OPS-001-operational-blueprint.md", zone: Z04, task: TASK-03, doc_id: OPS-001, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026, HRD-016]}
+  - {path: "docs/operations/OPS-002-operational-process-model.yaml", zone: Z04, task: TASK-03, doc_id: OPS-002, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-024, HRD-016]}
+  - {path: "docs/operations/OPS-003-exception-and-review-pathways.yaml", zone: Z04, task: TASK-03, doc_id: OPS-003, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-024, HRD-016]}
+  - {path: "docs/operations/OPS-004-business-requirements.yaml", zone: Z04, task: TASK-03, doc_id: OPS-004, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026, HRD-016]}
+  - {path: "docs/operations/OPS-005-business-rules.yaml", zone: Z04, task: TASK-03, doc_id: OPS-005, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026, HRD-016]}
+  - {path: "docs/operations/OPS-006-business-decision-model.yaml", zone: Z04, task: TASK-03, doc_id: OPS-006, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026, HRD-016]}
+  - {path: "docs/operations/OPS-007-operational-controls.yaml", zone: Z04, task: TASK-03, doc_id: OPS-007, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026, HRD-016]}
+  - {path: "docs/operations/OPS-008-task-03-traceability-matrix.md", zone: Z04, task: TASK-03, doc_id: OPS-008, kind: "Task 03 operational artefact", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026, HRD-016]}
+  - {path: "docs/operations/OPS-009-task-03-register.yaml", zone: Z04, task: TASK-03, doc_id: OPS-009, kind: "Task 03 operational artefact", version: "0.2.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-024, HRD-016]}
+  - {path: "docs/solution/SAD-001-architecture-requirements-assessment.md", zone: Z05, task: TASK-04, doc_id: SAD-001, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-002-enterprise-architecture-view.md", zone: Z05, task: TASK-04, doc_id: SAD-002, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-003-solution-architecture-blueprint.md", zone: Z05, task: TASK-04, doc_id: SAD-003, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-004-logical-building-block-catalogue.yaml", zone: Z05, task: TASK-04, doc_id: SAD-004, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-005-integration-architecture-view.md", zone: Z05, task: TASK-04, doc_id: SAD-005, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-006-integration-inventory.yaml", zone: Z05, task: TASK-04, doc_id: SAD-006, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-007-task-04-register.yaml", zone: Z05, task: TASK-04, doc_id: SAD-007, kind: "Task 04 solution architecture document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030, HRD-017]}
+  - {path: "docs/solution/SAD-008-logical-data-flow-models.md", zone: Z05, task: TASK-04, doc_id: SAD-008, kind: "Task 04 supplementary document (Task 4.5/4.6)", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-031, HRD-018, HRD-019]}
+  - {path: "docs/solution/SAD-009-architecture-diagram-pack.md", zone: Z05, task: TASK-04, doc_id: SAD-009, kind: "Task 04 supplementary document (Task 4.5/4.6)", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-031, HRD-018, HRD-019]}
+  - {path: "docs/solution/SAD-010-rules-analytics-ai-decision-framework.md", zone: Z05, task: TASK-05, doc_id: SAD-010, kind: "Task 05 framework document", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-033, HRD-020]}
+  - {path: "tools/task-02/build_task02.py", zone: Z09, task: TASK-02, doc_id: null, kind: "Generator script", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-010, AUTH-020]}
+  - {path: "tools/task-02/templates/ARC-001.template.md", zone: Z09, task: TASK-02, doc_id: null, kind: "Generator template", version: "0.1.0", lifecycle_status: DRAFT, git_state: TRACKED, records: [HRD-010, AUTH-020]}
+  - {path: "validation/task-01-completion-record.md", zone: Z10, task: TASK-01, doc_id: null, kind: "Completion record", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-001]}
+  - {path: "validation/task-01-validation-report.md", zone: Z10, task: TASK-01, doc_id: null, kind: "Validation report", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [HRD-001]}
+  - {path: "validation/task-02-completion-record.md", zone: Z10, task: TASK-02, doc_id: null, kind: "Completion record", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, AUTH-021]}
+  - {path: "validation/task-02-validation-report.md", zone: Z10, task: TASK-02, doc_id: null, kind: "Validation report", version: null, lifecycle_status: NOT_STATED, git_state: TRACKED, records: [AUTH-001, AUTH-021]}
+  - {path: "validation/task-03-validation-report.md", zone: Z10, task: TASK-03, doc_id: null, kind: "Validation report", version: null, lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-026]}
+  - {path: "validation/task-04-validation-report.md", zone: Z10, task: TASK-04, doc_id: null, kind: "Validation report", version: null, lifecycle_status: DRAFT, git_state: TRACKED, records: [AUTH-030]}
+  - {path: "docs/solution/SAD-011-structured-specifications-and-uispec-contract.md", zone: Z05, task: TASK-06, doc_id: SAD-011, kind: "Task 06 specification document", version: "0.1.0", lifecycle_status: DRAFT, git_state: UNTRACKED_NEW, records: [AUTH-035, HRD-022]}
+  - {path: "docs/solution/SAD-012-specification-and-uispec-catalogue.yaml", zone: Z05, task: TASK-06, doc_id: SAD-012, kind: "Task 06 specification document", version: "0.1.0", lifecycle_status: DRAFT, git_state: UNTRACKED_NEW, records: [AUTH-035, HRD-022]}
+  - {path: "validation/task-06-validation-report.md", zone: Z10, task: TASK-06, doc_id: null, kind: "Validation report", version: null, lifecycle_status: DRAFT, git_state: UNTRACKED_NEW, records: [AUTH-035]}
+  - {path: "validation/task-07-reconnaissance-report.md", zone: Z10, task: TASK-07, doc_id: null, kind: "Reconnaissance report (preserved session response)", version: null, lifecycle_status: DRAFT, git_state: UNTRACKED_NEW, records: [AUTH-037, HRD-024]}
+  - {path: "docs/repository/REP-001-repository-map.md", zone: Z06, task: TASK-07, doc_id: REP-001, kind: "Task 07 repository map document", version: "0.1.0", lifecycle_status: DRAFT, git_state: UNTRACKED_NEW, records: [AUTH-037, HRD-024]}
+  - {path: "docs/repository/REP-002-repository-path-inventory.yaml", zone: Z06, task: TASK-07, doc_id: REP-002, kind: "Task 07 repository map document", version: "0.1.0", lifecycle_status: DRAFT, git_state: UNTRACKED_NEW, records: [AUTH-037, HRD-024]}
+
+outside_repository:
+  - {item: "Task 01 and Task 02 validators (validate_task01.py, validate_task02.py)", location: "Session scratchpad outside the repository (CLAUDE.md §10); last seen 2026-12-02", status: "Hashes recorded in validation/ and GOV-001; integrity not re-checked (G)"}
+  - {item: "Session transcripts, including the Task 07 and Task 8.1 responses", location: "User Claude Code project folder", status: "Ungoverned. The Task 07 response is preserved in validation/task-07-reconnaissance-report.md."}
+
+not_present:
+  - "src/, tests/, schemas/, specs/, .claude/, .github/ or other CI folders, .mcp.json, .gitignore, package manifests, active .git/hooks (observed 2026-12-02 and 2026-12-03)"
+  - "validation/task-05-*; completion records for Tasks 03 to 07"
+
+open_items:
+  - {id: REP-OI-01, item: "REP-nnn prefix and docs/repository/ not yet registered in README §2 and §5", ref: PCR-035, class: D}
+  - {id: REP-OI-02, item: "Specification catalogue location", ref: D-T6-03, class: D}
+  - {id: REP-OI-03, item: "Schema and validator placement", ref: D-T6-05, class: D}
+  - {id: REP-OI-04, item: "Specification prefix registration (T6- labels)", ref: "D-T6-02, T6-OI-08", class: D}
+  - {id: REP-OI-05, item: "README §2 and §5 and CLAUDE.md §3 and §11 do not yet list SAD-008 to SAD-012 or Tasks 05 to 07", ref: "Task 07 finding F7-10", class: G}
+  - {id: REP-OI-06, item: "The creation of .gitattributes, CLAUDE.md and README.md is not traced to a single GOV-001 entry", ref: null, class: G}

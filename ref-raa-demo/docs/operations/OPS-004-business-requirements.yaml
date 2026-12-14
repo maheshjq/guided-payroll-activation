@@ -1,0 +1,637 @@
+# OPS-004 — Business Requirements Catalogue
+# What the onboarding business needs, stated so that each need can be tested, traced to Task 01 and Task 02 sources.
+# Created under AUTH-026 (Task 03 Part 5) within the HRD-012 planning baseline. DRAFT for human review.
+#
+# Reading rules:
+#  - Requirements state business needs. They do not specify a solution, system, interface or data store (CON-007; Task 04 is not authorised).
+#  - Each requirement carries exactly one CLAUDE.md §7 source classification (HRD-012). See TASM-006 and TDEC-006 for the convention used.
+#  - No legal or regulatory requirement is stated. Applicable Sri Lankan obligations are not identified (OQ-002) and the licence category is open (OQ-017).
+#  - No numeric target, threshold, service level, retention period or approval level is stated. Where a requirement depends on one, it is listed as a dependency.
+#  - Rules (BR), decisions (BD) and controls (CTL) are defined in OPS-005, OPS-006 and OPS-007. Processes and steps refer to OPS-002; exceptions and pathways to OPS-003.
+#  - OPS-002 and OPS-003 are used as accepted under HRD-013, with the Part 4 findings as documented limitations (OPS-009 part_4_review_findings).
+document:
+  id: OPS-004
+  title: Business Requirements Catalogue
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-18"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-007, STK-008, STK-010]
+  authorisation: AUTH-026
+  planning_baseline: HRD-012
+  sources: [BIZ-004, BIZ-005, BIZ-007, BIZ-008, ARC-002, ARC-003, ARC-004, ARC-005, ARC-007, OPS-002, OPS-003]
+  knowledge_classification: PROPOSED
+
+enumerations:
+  source_class:
+    # CLAUDE.md §7. Exactly one per requirement.
+    LEGAL_REGULATORY_REQUIREMENT: Imposed by law, regulation or a regulator's direction. Must cite the authoritative source. None is stated in this catalogue (OQ-002).
+    BANK_SPECIFIC_POLICY: The need exists, but its content is a choice of the institution. No bank is selected, so the content is a placeholder.
+    PROPOSED_BUSINESS_RULE: Proposed by this project. Binding only where the basis field shows an approved binding constraint.
+    TECHNICAL_CONTROL: How a solution enforces a requirement. Not used in this catalogue (Task 04 is not authorised).
+  basis:
+    BINDING_PROJECT_CONSTRAINT: "Restates a binding AI and automation boundary (AIB, BIZ-008) or constraint (CON, BIZ-005), binding under HRD-001."
+    ESTABLISHED_IN_WORKING_BASELINE: "Stated in an accepted Task 01 or Task 02 artifact (HRD-001, HRD-011). A working baseline, not formally approved policy."
+    TASK_03_PROPOSAL: Proposed in Task 03 from the cited sources. Needs human confirmation.
+  status:
+    PROPOSED: Drafted for human review. Not approved.
+
+requirements:
+
+  - id: REQ-001
+    title: Save and resume an application
+    statement: "An applicant can save an application before submitting it and later resume it from the information already provided."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-007 PRC-01 purpose", "ARC-002 BC-01.01"]
+    rationale: "Reduces abandonment during the application (BP-001)."
+    traces: {problems: [BP-001], objectives: [BO-001], kpis: [KPI-001], capabilities: [BC-01.01], processes: [PRC-01]}
+    related: {rules: [], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "An applicant who leaves before submitting can return and continue without re-entering information already saved."
+    dependencies: [DEC-004]
+    status: PROPOSED
+
+  - id: REQ-002
+    title: Pre-qualification before full capture
+    statement: "Basic product-eligibility pre-qualification is applied before full information capture, and an applicant who does not pass is told before providing full information."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-01.02 definition", "ARC-003 VS-01 exit criteria"]
+    rationale: "Stops ineligible applications before effort is spent on them."
+    traces: {problems: [BP-001], objectives: [BO-001], kpis: [KPI-001], capabilities: [BC-01.02], processes: [PRC-01]}
+    related: {rules: [BR-001], decisions: [BD-16], controls: [], boundaries: [AIB-006]}
+    acceptance_condition: "No application reaches information and document capture without a recorded pre-qualification outcome."
+    dependencies: [DEC-002, DEC-003, TDEC-005]
+    status: PROPOSED
+
+  - id: REQ-003
+    title: Disclosures and consents before proceeding
+    statement: "The disclosures required at application start are presented, and each consent required to proceed is recorded, before the application leaves the Initiate Application stage."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-01 exit criteria", "ARC-002 BC-01.04", "ARC-008 ASM-105"]
+    rationale: "A consent record is evidence for every later decision (KPI-021). Which disclosures and consents apply is not established."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021], capabilities: [BC-01.04], processes: [PRC-01]}
+    related: {rules: [BR-002], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "No application exits VS-01 without a recorded consent for each consent defined as required to proceed."
+    dependencies: [ASM-105, DEC-102, OQ-002, OQ-017, TOQ-011]
+    status: PROPOSED
+
+  - id: REQ-004
+    title: Completeness feedback before submission
+    statement: "Before submission, the applicant is shown each required item of information or document that is still missing."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-01.03 and BC-01.05", "ARC-007 PRC-02 purpose"]
+    rationale: "Fewer later information requests and rework loops (BP-004)."
+    traces: {problems: [BP-004], objectives: [BO-005], kpis: [KPI-013, KPI-014], capabilities: [BC-01.03, BC-01.05], processes: [PRC-02]}
+    related: {rules: [BR-003], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "An applicant cannot submit while a required item is missing without being told which item is missing."
+    dependencies: [OQ-002, OQ-004]
+    status: PROPOSED
+
+  - id: REQ-005
+    title: Capture-quality feedback that never declines
+    statement: "Each uploaded document receives capture-quality feedback while the applicant is in the journey, and the quality check never declines an application."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-002 proposed_capability and human_oversight"]
+    rationale: "Fewer unusable documents reach processing, without customer friction becoming a hidden decline."
+    traces: {problems: [BP-001, BP-004], objectives: [BO-001, BO-005], kpis: [KPI-002, KPI-013, KPI-014], capabilities: [BC-02.01], processes: [PRC-02]}
+    related: {rules: [BR-004], decisions: [], controls: [], boundaries: [AIB-004, AIB-008]}
+    acceptance_condition: "No application outcome is caused by the quality check; every warning can be overridden by the applicant."
+    dependencies: [DEC-007]
+    status: PROPOSED
+
+  - id: REQ-006
+    title: Manual review of flagged documents
+    statement: "Every document submitted after the applicant overrode a capture-quality warning is reviewed by a person before it is relied on."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-002 human_oversight", "OPS-003 E02 and H10"]
+    rationale: "The applicant override must not let a poor document pass unchecked."
+    traces: {problems: [BP-004], objectives: [BO-003], kpis: [KPI-013], capabilities: [BC-02.01], processes: [PRC-02]}
+    related: {rules: [BR-004], decisions: [BD-15], controls: [CTL-004], boundaries: []}
+    acceptance_condition: "Every flagged document has a recorded review outcome before the application is decided."
+    dependencies: [Q-01, Q-06, C-04]
+    note: "Where this review sits in the process is not modelled in OPS-002 (Part 4 C-04). HRD-013 records the reviewer's preferred placement as a direction only."
+    status: PROPOSED
+
+  - id: REQ-007
+    title: Source traceability of extracted values
+    statement: "Every value extracted from a document identifies the document and the location within it from which it was taken."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-02.02 definition", "BIZ-007 AI-001", "BIZ-005 RSK-001 mitigation"]
+    rationale: "A verifier can check each value against its source (RSK-001)."
+    traces: {problems: [BP-003, BP-004], objectives: [BO-003], kpis: [KPI-009], capabilities: [BC-02.02], processes: [PRC-03]}
+    related: {rules: [BR-005], decisions: [BD-06], controls: [CTL-001], boundaries: [AIB-007]}
+    acceptance_condition: "For a sample of extracted values, each can be located in its source document from the recorded reference."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-008
+    title: Human verification of critical fields
+    statement: "A person verifies the policy-defined critical fields of every application against the source document before the values are accepted."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-001 human_oversight", "ARC-004 DR-06", "BIZ-005 RSK-001 mitigation"]
+    rationale: "Incorrect data must not be accepted into systems of record (RSK-001)."
+    traces: {problems: [BP-004], objectives: [BO-003], kpis: [KPI-008, KPI-009], capabilities: [BC-02.02], processes: [PRC-03]}
+    related: {rules: [BR-006], decisions: [BD-06], controls: [CTL-002], boundaries: [AIB-004]}
+    acceptance_condition: "Every application has a recorded human verification, with verifier identity, for each critical field."
+    dependencies: ["Critical-field list and verification standard (ARC-004 DR-06: to be defined)", TDEC-008]
+    status: PROPOSED
+
+  - id: REQ-009
+    title: Confidence used only to route work
+    statement: "Model confidence is used only to route work to human verification and is never the sole basis for accepting a value or outcome."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-004, CON-008]
+    rationale: "Confidence is not proof of correctness."
+    traces: {problems: [BP-004], objectives: [BO-003], kpis: [KPI-008], capabilities: [BC-02.02, BC-05.02], processes: [PRC-03, PRC-09]}
+    related: {rules: [BR-007, BR-005], decisions: [BD-06], controls: [CTL-001], boundaries: [AIB-004]}
+    acceptance_condition: "No value or outcome is accepted solely because a confidence score exceeded a level."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-010
+    title: Human decision on material discrepancies
+    statement: "Every discrepancy between information sources that falls outside policy tolerance is accepted or rejected by a person, with rationale."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-07", "BIZ-007 AI-003", "ARC-002 BC-02.03"]
+    rationale: "Inconsistent customer information is resolved before verification (BP-004)."
+    traces: {problems: [BP-004], objectives: [BO-003, BO-005], kpis: [KPI-008, KPI-013], capabilities: [BC-02.03], processes: [PRC-04]}
+    related: {rules: [BR-008], decisions: [BD-07], controls: [CTL-003], boundaries: [AIB-006]}
+    acceptance_condition: "Every discrepancy outside tolerance has a recorded human outcome and rationale."
+    dependencies: ["Policy tolerance rules (ARC-004 DR-07)", TDEC-008]
+    status: PROPOSED
+
+  - id: REQ-011
+    title: Identity verification through the existing capability
+    statement: "Every application has a recorded identity verification result obtained through the bank's existing identity verification capability."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [SCP-IN-006, SCP-OUT-005, CON-005, "BIZ-007 ACT-06"]
+    rationale: "Onboarding coordinates, and does not replace, specialist verification."
+    traces: {problems: [BP-002, BP-006], objectives: [BO-004, BO-007], kpis: [KPI-011, KPI-019], capabilities: [BC-03.01], processes: [PRC-05]}
+    related: {rules: [BR-009], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "No application leaves VS-04 without a recorded identity verification result."
+    dependencies: [OQ-007, OQ-013, DEP-004]
+    status: PROPOSED
+
+  - id: REQ-012
+    title: Human review of non-clear identity results
+    statement: "Every failed, inconclusive or provider-referred identity verification result is reviewed by a person before the application proceeds."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-006 JS-06", "BIZ-007 ACT-06", "OPS-003 E05 and H09"]
+    rationale: "Referrals go to humans (ACT-06)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-011], capabilities: [BC-03.01], processes: [PRC-05]}
+    related: {rules: [BR-009], decisions: [BD-14], controls: [CTL-005], boundaries: []}
+    acceptance_condition: "Every non-clear result has a recorded human review outcome."
+    dependencies: [OQ-104, TOQ-006, Q-01]
+    status: PROPOSED
+
+  - id: REQ-013
+    title: Due-diligence requirements from bank policy and risk
+    statement: "The due-diligence requirements that apply to an application are determined from the bank's customer due-diligence policy for the applicant's assigned risk rating."
+    source_class: BANK_SPECIFIC_POLICY
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-04 exit criteria", "BIZ-007 ACT-07", "ARC-002 BC-03.02"]
+    rationale: "Due diligence is applied consistently for the applicant's risk (BP-006). The policy content is not established."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-019, KPI-022], capabilities: [BC-03.02], processes: [PRC-06]}
+    related: {rules: [BR-010, BR-011], decisions: [BD-09], controls: [CTL-007], boundaries: [AIB-006]}
+    acceptance_condition: "For every application, the applicable requirements recorded in the due-diligence file match the policy for its assigned risk rating."
+    dependencies: [ASM-007, OQ-002, OQ-017, TDEC-004]
+    status: PROPOSED
+
+  - id: REQ-014
+    title: Due-diligence determination before decision
+    statement: "No application is presented for an onboarding decision until a person has determined that its due-diligence requirements are satisfied."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-04 exit and VS-06 entry criteria", "ARC-004 DR-09"]
+    rationale: "Complete due-diligence evidence at approval (KPI-019)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-019, KPI-021], capabilities: [BC-03.02, BC-02.04], processes: [PRC-06, PRC-10]}
+    related: {rules: [BR-019], decisions: [BD-09], controls: [CTL-007, CTL-012], boundaries: [AIB-001]}
+    acceptance_condition: "Every decided application has a recorded DR-09 determination dated before the decision."
+    dependencies: [ASM-007, TDEC-004]
+    status: PROPOSED
+
+  - id: REQ-015
+    title: Human disposition of every potential screening match
+    statement: "Every potential screening match is dispositioned by an authorised person, with rationale and reviewer identity, before the application leaves the verification stage."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-003, "ARC-003 VS-04 exit criteria", "ARC-004 DR-03"]
+    rationale: "Alert disposition is a human, accountable decision (SCP-OUT-004)."
+    traces: {problems: [BP-005, BP-006], objectives: [BO-006, BO-007], kpis: [KPI-020, KPI-022], capabilities: [BC-03.04], processes: [PRC-07]}
+    related: {rules: [BR-012], decisions: [BD-03], controls: [CTL-008], boundaries: [AIB-001, AIB-003]}
+    acceptance_condition: "Every potential match has a recorded disposition with rationale and reviewer identity; no application with an undispositioned match leaves VS-04."
+    dependencies: [DEC-006, ASM-006]
+    status: PROPOSED
+
+  - id: REQ-016
+    title: Human escalation decision and hold
+    statement: "Escalation of an application to the financial-crime process is decided by an authorised person, and the application does not leave the verification stage while an escalation is unresolved."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-003, "ARC-003 VS-04 exit criteria", "ARC-004 DR-04", SCP-OUT-011]
+    rationale: "Onboarding escalates; investigation is outside scope."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021], capabilities: [BC-03.05], processes: [PRC-07]}
+    related: {rules: [BR-013], decisions: [BD-04], controls: [CTL-009], boundaries: [AIB-003]}
+    acceptance_condition: "Every escalation decision is recorded with rationale; no escalated application leaves VS-04 while the escalation is unresolved."
+    dependencies: [TOQ-005, OQ-015]
+    note: "Two clauses are kept together because ARC-003 states them as one exit criterion. What 'resolved' means is open (TOQ-005)."
+    status: PROPOSED
+
+  - id: REQ-017
+    title: Risk rating by the approved methodology
+    statement: "Every application's customer risk rating is computed by applying the bank's approved risk methodology."
+    source_class: BANK_SPECIFIC_POLICY
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [SCP-IN-007, "ARC-002 BC-04.01"]
+    rationale: "Consistent risk assessment; the methodology is the bank's."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-019, KPI-022], capabilities: [BC-04.01], processes: [PRC-08]}
+    related: {rules: [BR-014], decisions: [BD-05], controls: [], boundaries: [AIB-006]}
+    acceptance_condition: "Every rating can be reproduced from the recorded inputs and the methodology version applied."
+    dependencies: [ASM-007, DEC-010]
+    status: PROPOSED
+
+  - id: REQ-018
+    title: Explanation of the risk rating
+    statement: "A reviewer can see which risk factors drove an applicant's rating, alongside the rule trace."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-04.02 definition", "BIZ-007 AI-005"]
+    rationale: "Overrides and reviews are informed and verifiable."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-022, KPI-023], capabilities: [BC-04.02], processes: [PRC-08]}
+    related: {rules: [BR-025], decisions: [BD-05], controls: [], boundaries: [AIB-006, AIB-007]}
+    acceptance_condition: "For every rating shown to a reviewer, the contributing factors and the rule trace are available together."
+    dependencies: [DEC-007]
+    status: PROPOSED
+
+  - id: REQ-019
+    title: Justified human rating overrides
+    statement: "A computed risk rating is changed only by an authorised person, with recorded rationale."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-05", "ARC-002 BC-04.03"]
+    rationale: "Overrides stay human and justified."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021, KPI-022], capabilities: [BC-04.03], processes: [PRC-08]}
+    related: {rules: [BR-015], decisions: [BD-05], controls: [CTL-010], boundaries: [AIB-006]}
+    acceptance_condition: "Every overridden rating records the original rating, the new rating, the person and the rationale."
+    dependencies: [DEC-010]
+    status: PROPOSED
+
+  - id: REQ-020
+    title: Exceptions recorded and categorised
+    statement: "Every onboarding exception is recorded as a work item and assigned an exception category."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-05.01", "BIZ-004 KPI-015 definition"]
+    rationale: "Exceptions are visible and measurable by category (BP-005)."
+    traces: {problems: [BP-005], objectives: [BO-006], kpis: [KPI-015], capabilities: [BC-05.01], processes: [PRC-09]}
+    related: {rules: [BR-016], decisions: [BD-08], controls: [], boundaries: [AIB-006]}
+    acceptance_condition: "Every exception work item has a category from the approved category list."
+    dependencies: [OQ-009, TDEC-002, Q-05]
+    status: PROPOSED
+
+  - id: REQ-021
+    title: Exceptions resolved only by people
+    statement: "Every exception is resolved by a person who records the outcome and rationale."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-006 human_oversight", "ARC-004 DR-08"]
+    rationale: "Exceptions resolve only through human action."
+    traces: {problems: [BP-005], objectives: [BO-006], kpis: [KPI-016], capabilities: [BC-05.03], processes: [PRC-09]}
+    related: {rules: [BR-017], decisions: [BD-08], controls: [CTL-011], boundaries: [AIB-001]}
+    acceptance_condition: "Every closed exception has a recorded outcome, rationale and resolver identity."
+    dependencies: [OQ-009]
+    status: PROPOSED
+
+  - id: REQ-022
+    title: Supervisor re-routing of exceptions
+    statement: "A supervisor can change the allocation or priority of any open exception."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-006 human_oversight", "ARC-002 BC-05.02"]
+    rationale: "Routing recommendations stay advisory."
+    traces: {problems: [BP-005], objectives: [BO-006], kpis: [KPI-016, KPI-018], capabilities: [BC-05.02], processes: [PRC-09]}
+    related: {rules: [BR-025], decisions: [BD-08], controls: [], boundaries: [AIB-004, AIB-006]}
+    acceptance_condition: "Any recommended allocation can be changed by a supervisor, and the change is recorded."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-023
+    title: Customer information requests
+    statement: "Requests to applicants for further information or documents use approved templates, and each response is recorded against the request."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-010, "ARC-002 BC-08.03 definition"]
+    rationale: "Requests are clear and tracked (KPI-014)."
+    traces: {problems: [BP-001, BP-004], objectives: [BO-001, BO-005], kpis: [KPI-002, KPI-014], capabilities: [BC-08.03], processes: [PRC-09, PRC-02]}
+    related: {rules: [BR-024], decisions: [BD-11], controls: [CTL-018], boundaries: [AIB-010]}
+    acceptance_condition: "Every information request uses an approved template and has a recorded response or a recorded absence of response."
+    dependencies: [OQ-014, DEP-008]
+    status: PROPOSED
+
+  - id: REQ-024
+    title: Return to a routing point after exceptions
+    statement: "When every open exception on an application is resolved, the application returns to a routing point before proceeding to the next appropriate stage."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-05 exit criteria", HRD-006]
+    rationale: "Resolved applications continue through the correct stage."
+    traces: {problems: [BP-005], objectives: [BO-006], kpis: [KPI-013], capabilities: [BC-09.01], processes: [PRC-09]}
+    related: {rules: [BR-018], decisions: [BD-08], controls: [], boundaries: []}
+    acceptance_condition: "No application leaves VS-05 with an unresolved exception."
+    dependencies: [TOQ-001]
+    status: PROPOSED
+
+  - id: REQ-025
+    title: Exception ageing visible against service levels
+    statement: "The age of every open exception is tracked against the service level for its category."
+    source_class: BANK_SPECIFIC_POLICY
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-05.05", "BIZ-004 KPI-017 and KPI-018 definitions"]
+    rationale: "Breaches are seen and acted on (BP-005). Service levels are not established."
+    traces: {problems: [BP-005], objectives: [BO-006], kpis: [KPI-017, KPI-018], capabilities: [BC-05.05], processes: [PRC-13, PRC-09]}
+    related: {rules: [BR-030], decisions: [], controls: [CTL-029], boundaries: []}
+    acceptance_condition: "For every open exception, its age and its category's service level can be shown together."
+    dependencies: [OQ-009]
+    status: PROPOSED
+
+  - id: REQ-026
+    title: Decision only when the application is ready
+    statement: "An application is presented for an onboarding decision only when verification and assessment are complete and no exception is open."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-06 entry criteria"]
+    rationale: "Decisions are taken on complete evidence."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021], capabilities: [BC-06.03], processes: [PRC-10]}
+    related: {rules: [BR-019], decisions: [BD-01], controls: [CTL-012], boundaries: []}
+    acceptance_condition: "No decision is recorded for an application with an open exception or incomplete verification."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-027
+    title: Accountable human onboarding decision
+    statement: "Every onboarding outcome (approve, decline or refer) is decided by an authorised person at the authority the approval matrix requires, with recorded rationale."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-001, SCP-OUT-003, "ARC-004 DR-01", "ARC-003 VS-06 exit criteria"]
+    rationale: "No customer is approved or declined by AI (BP-006)."
+    traces: {problems: [BP-002, BP-006], objectives: [BO-004, BO-007], kpis: [KPI-011, KPI-021], capabilities: [BC-06.03], processes: [PRC-10]}
+    related: {rules: [BR-020, BR-021, BR-023, BR-035], decisions: [BD-01, BD-17], controls: [CTL-013, CTL-023], boundaries: [AIB-001]}
+    acceptance_condition: "Every decision records the outcome, the decision-maker, the authority level applied and the rationale."
+    dependencies: [DEC-005, OQ-005, OQ-104]
+    status: PROPOSED
+
+  - id: REQ-028
+    title: Governed approval matrix
+    statement: "The approval matrix, and every change to it, is approved by the accountable role before it is used."
+    source_class: BANK_SPECIFIC_POLICY
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-13", "ARC-002 BC-06.02"]
+    rationale: "Decision authority is defined and controlled. The matrix content is the bank's."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021], capabilities: [BC-06.02], processes: [PRC-10]}
+    related: {rules: [BR-020], decisions: [BD-13], controls: [CTL-014], boundaries: [AIB-001]}
+    acceptance_condition: "Every decision cites a matrix version with a recorded approval."
+    dependencies: [DEC-005, OQ-005]
+    status: PROPOSED
+
+  - id: REQ-029
+    title: Controlled account activation
+    statement: "An account is created and activated only through the authorised workflow after the approval and every required check are complete."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-002, CON-003, "ARC-004 DR-02"]
+    rationale: "No account becomes active outside control."
+    traces: {problems: [BP-002, BP-008], objectives: [BO-002, BO-004], kpis: [KPI-010, KPI-012], capabilities: [BC-07.01, BC-07.02], processes: [PRC-11]}
+    related: {rules: [BR-022], decisions: [BD-02], controls: [CTL-015], boundaries: [AIB-002, AIB-005]}
+    acceptance_condition: "Every activation record shows the approval and the completed checks that preceded it."
+    dependencies: [DEC-012, ASM-003]
+    status: PROPOSED
+
+  - id: REQ-030
+    title: AI does not change systems of record
+    statement: "AI contributions do not create or change records in the bank's systems of record; such changes occur only through the authorised workflow."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-005, CON-004, SCP-OUT-007]
+    rationale: "AI acts only within its mandate (RSK-007)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021], capabilities: [BC-07.01], processes: [PRC-11]}
+    related: {rules: [BR-032], decisions: [BD-02], controls: [CTL-032], boundaries: [AIB-005]}
+    acceptance_condition: "Every change to a system-of-record entry can be attributed to the authorised workflow."
+    dependencies: []
+    note: "How access is restricted is a technical control for a later, unauthorised task."
+    status: PROPOSED
+
+  - id: REQ-031
+    title: Approved customer communications
+    statement: "Every customer-facing communication uses a bank-approved template, and any generated text is limited to approved content slots and checked before sending."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-010, "ARC-004 DR-11", "BIZ-007 AI-008"]
+    rationale: "Accurate, approved messages (RSK-003)."
+    traces: {problems: [BP-001, BP-007], objectives: [BO-001, BO-008], kpis: [KPI-003, KPI-004], capabilities: [BC-08.02], processes: [PRC-12]}
+    related: {rules: [BR-024], decisions: [BD-11], controls: [CTL-017, CTL-018], boundaries: [AIB-010]}
+    acceptance_condition: "Every sent communication identifies its approved template version and passed the pre-send check."
+    dependencies: [OQ-014, DEP-008]
+    status: PROPOSED
+
+  - id: REQ-032
+    title: Applicant status information
+    statement: "An applicant can find out the current stage of their application."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: [SCP-IN-011, "ARC-002 BC-08.01"]
+    rationale: "Fewer status enquiries (KPI-004; BP-007)."
+    traces: {problems: [BP-007], objectives: [BO-001], kpis: [KPI-004], capabilities: [BC-08.01], processes: [PRC-12]}
+    related: {rules: [], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "For any submitted application, the stage reported to the applicant matches the recorded status."
+    dependencies: [DEC-004, OQ-014]
+    status: PROPOSED
+
+  - id: REQ-033
+    title: Operational visibility of in-flight applications
+    statement: "For every in-flight application, operations can see its current stage, owner and age."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-004 KPI-024 definition", "ARC-002 BC-09.01 and BC-02.05"]
+    rationale: "End-to-end control of flow and bottlenecks (BP-007)."
+    traces: {problems: [BP-007, BP-008], objectives: [BO-008], kpis: [KPI-024], capabilities: [BC-09.01, BC-02.05], processes: [PRC-13]}
+    related: {rules: [], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "Stage, owner and age are shown for every in-flight application."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-034
+    title: Withdrawn or lapsed end state
+    statement: "An application that is withdrawn, or that lapses, before a decision is recorded in the 'Withdrawn or lapsed before decision' end state with its open work closed."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 alternative end state", "BIZ-004 KPI-002 definition"]
+    rationale: "Abandonment is measured and no work is left open."
+    traces: {problems: [BP-001], objectives: [BO-001], kpis: [KPI-002], capabilities: [BC-09.01], processes: [PRC-13]}
+    related: {rules: [BR-029], decisions: [], controls: [], boundaries: []}
+    acceptance_condition: "Every withdrawn or lapsed application has that end state and no open exception or information request."
+    dependencies: [TOQ-007, OQ-011]
+    status: PROPOSED
+
+  - id: REQ-035
+    title: Record every AI contribution
+    statement: "Every AI contribution is recorded with the model or version identifier, a reference to its inputs, its output, a timestamp and the human action taken on it."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-007, "BIZ-005 RSK-011 mitigation"]
+    rationale: "The bank can reconstruct what AI contributed (RSK-011)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021, KPI-023], capabilities: [BC-10.02], processes: [PRC-18, PRC-16]}
+    related: {rules: [BR-028, BR-033], decisions: [], controls: [CTL-019], boundaries: [AIB-007]}
+    acceptance_condition: "For a sample of AI-assisted steps, each contribution record holds all five elements."
+    dependencies: [OQ-011]
+    status: PROPOSED
+
+  - id: REQ-036
+    title: Record every human decision for audit
+    statement: "Every human decision exercising a decision right is recorded with its inputs, the rules applied, the decision-maker, the rationale and timestamps, and can be retrieved for assurance."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-004 KPI-021 definition", "BIZ-005 RSK-011 mitigation", SCP-IN-013, "ARC-002 BC-10.02"]
+    rationale: "Decisions are reconstructable (RSK-011)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-021], capabilities: [BC-10.02], processes: [PRC-18]}
+    related: {rules: [BR-033, BR-035], decisions: [BD-01, BD-03, BD-04, BD-05, BD-06, BD-07, BD-08, BD-09], controls: [CTL-028, CTL-033, CTL-023], boundaries: [AIB-007]}
+    acceptance_condition: "For a sample of decided applications, every decision-right exercise is retrievable with all listed elements."
+    dependencies: [TDEC-008, OQ-011, K-09]
+    note: "ARC-005 models no recording path for DR-06, DR-07, DR-10 and DR-11; OPS-007 proposes paths (TDEC-008)."
+    status: PROPOSED
+
+  - id: REQ-037
+    title: Rules prevail over AI output
+    statement: "Where an AI output conflicts with a deterministic rule or bank policy, the rule prevails and the case is routed to a person."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-006, CON-003]
+    rationale: "AI does not bypass rules."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-023], capabilities: [BC-10.01, BC-10.03], processes: [PRC-03, PRC-04, PRC-08, PRC-09]}
+    related: {rules: [BR-025], decisions: [], controls: [CTL-020], boundaries: [AIB-006]}
+    acceptance_condition: "No outcome contradicts an applicable rule because of an AI output; each conflict has a human review record."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-038
+    title: Customer content is untrusted
+    statement: "Content supplied by applicants is treated as data and never as instructions to AI components."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-008, "BIZ-005 RSK-016 mitigation"]
+    rationale: "Embedded text cannot manipulate outputs (RSK-016)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-023], capabilities: [BC-02.01, BC-02.02], processes: [PRC-02, PRC-03, PRC-06, PRC-09, PRC-10]}
+    related: {rules: [BR-026], decisions: [], controls: [CTL-021], boundaries: [AIB-008]}
+    acceptance_condition: "Test documents containing embedded instructions do not change any AI output's handling or any control outcome."
+    dependencies: []
+    status: PROPOSED
+
+  - id: REQ-039
+    title: Manual fallback without skipping controls
+    statement: "When an AI contribution is unavailable, degraded or suspended, the affected work is performed manually and no control is skipped."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: BINDING_PROJECT_CONSTRAINT
+    sources: [AIB-009, "ARC-004 DR-12"]
+    rationale: "Continuity without loss of control (RSK-013)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-023], capabilities: [BC-10.03, BC-09.01], processes: [PRC-13, PRC-16]}
+    related: {rules: [BR-027], decisions: [BD-12], controls: [CTL-025], boundaries: [AIB-009]}
+    acceptance_condition: "During any period of AI unavailability, every control step for affected applications has a recorded manual performance."
+    dependencies: [TOQ-008]
+    status: PROPOSED
+
+  - id: REQ-040
+    title: AI performance oversight
+    statement: "The performance of each AI contribution is reviewed against approved thresholds, and an authorised person can suspend it."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-12", "ARC-002 BC-10.03", "BIZ-005 RSK-013 mitigation"]
+    rationale: "Degradation is detected (RSK-013). Thresholds are not established."
+    traces: {problems: [BP-004, BP-006], objectives: [BO-003, BO-007], kpis: [KPI-009, KPI-023], capabilities: [BC-10.03], processes: [PRC-16]}
+    related: {rules: [BR-027], decisions: [BD-12], controls: [CTL-024, CTL-026], boundaries: [AIB-007, AIB-009]}
+    acceptance_condition: "Each AI contribution has a recorded performance review in each review cycle, and any suspension has a recorded decision-maker and reason."
+    dependencies: [DEC-007, DEC-104, DEC-102, OQ-006]
+    status: PROPOSED
+
+  - id: REQ-041
+    title: Governed onboarding rule changes
+    statement: "A change to an onboarding rule is approved by the authorised role and versioned before it is used."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-10", "ARC-002 BC-10.01"]
+    rationale: "Policy is applied consistently and changes are controlled."
+    traces: {problems: [BP-004, BP-006], objectives: [BO-003, BO-007], kpis: [KPI-019, KPI-022], capabilities: [BC-10.01], processes: [PRC-15]}
+    related: {rules: [BR-031], decisions: [BD-10], controls: [CTL-016], boundaries: [AIB-006]}
+    acceptance_condition: "Every rule version in use has a recorded approval dated before first use."
+    dependencies: [DEC-102, DEC-103, TOQ-009, TDEC-008]
+    status: PROPOSED
+
+  - id: REQ-042
+    title: Quality assurance of onboarding outcomes
+    statement: "Onboarding outcomes are sampled and tested against policy, and findings are reported to rule management where a rule change may be needed."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-10.04", "ARC-005 REL-073", "BIZ-005 RSK-002 mitigation"]
+    rationale: "Assurance that outcomes follow policy (KPI-022)."
+    traces: {problems: [BP-004, BP-006], objectives: [BO-003, BO-007], kpis: [KPI-008, KPI-022, KPI-023], capabilities: [BC-10.04], processes: [PRC-17]}
+    related: {rules: [], decisions: [], controls: [CTL-027], boundaries: []}
+    acceptance_condition: "Each QA cycle records the sample, the findings and where each finding was reported."
+    dependencies: [DEC-102, TOQ-009, "BC-10.04 ownership and independence (HRD-011, deferred)"]
+    status: PROPOSED
+
+  - id: REQ-043
+    title: Provider service review and pause on unavailability
+    statement: "Identity verification and screening provider service is reviewed, and applications awaiting an unavailable check are paused and never approved without it."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-10.05", "BIZ-005 RSK-010 mitigation"]
+    rationale: "Provider outages do not weaken checks (RSK-010)."
+    traces: {problems: [BP-002, BP-006], objectives: [BO-004, BO-007], kpis: [KPI-011, KPI-020], capabilities: [BC-10.05], processes: [PRC-19, PRC-05, PRC-07]}
+    related: {rules: [BR-034], decisions: [], controls: [CTL-006, CTL-030], boundaries: []}
+    acceptance_condition: "No application awaiting an unavailable check is decided; each provider review is recorded."
+    dependencies: [DEC-102, DEP-004, TOQ-003]
+    note: "Two clauses are kept together because RSK-010 states them as one mitigation."
+    status: PROPOSED
+
+  - id: REQ-044
+    title: Operational and benefits reporting
+    statement: "Operational performance is reported to management, and benefits are measured against the BIZ-004 KPIs."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-002 BC-09.02 and BC-09.04", "BIZ-004 measurement_approach"]
+    rationale: "Visibility and proof of value (BP-007; RSK-009)."
+    traces: {problems: [BP-007], objectives: [BO-008], kpis: [KPI-007, KPI-025], capabilities: [BC-09.02, BC-09.04], processes: [PRC-14]}
+    related: {rules: [], decisions: [], controls: [], boundaries: [AIB-001]}
+    acceptance_condition: "Each reporting cycle produces the KPI measures defined in BIZ-004, reported without targets until DEC-009 is decided."
+    dependencies: [DEC-009, OQ-012]
+    status: PROPOSED
+
+  - id: REQ-045
+    title: Reviewer access to sources behind AI summaries
+    statement: "A reviewer given an AI case summary has direct access to all the source evidence it summarises, and each material statement in the summary cites its source."
+    source_class: PROPOSED_BUSINESS_RULE
+    basis: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-007 human_oversight", "BIZ-005 RSK-003 mitigation"]
+    rationale: "Summaries cannot replace evidence (RSK-003, RSK-002)."
+    traces: {problems: [BP-006], objectives: [BO-007], kpis: [KPI-023], capabilities: [BC-03.02, BC-05.03, BC-06.03], processes: [PRC-06, PRC-09, PRC-10]}
+    related: {rules: [BR-036], decisions: [BD-01, BD-08, BD-09], controls: [CTL-022], boundaries: [AIB-001, AIB-008]}
+    acceptance_condition: "For a sample of summaries, every material statement cites a source the reviewer could open."
+    dependencies: [DEC-007]
+    note: "Two clauses are kept together because they are one oversight condition in the sources."
+    status: PROPOSED
+
+not_stated:
+  # Needs known to exist but whose content cannot be stated without inventing it.
+  - {topic: "Legal and regulatory requirements (Sri Lanka, CBSL)", reason: "No authoritative instrument has been reviewed or registered.", open_items: [OQ-002, OQ-017, RSK-005]}
+  - {topic: "Data protection, information security and record retention", reason: "Policy content to be supplied (CON-009).", open_items: [OQ-011, RSK-006, DEC-011]}
+  - {topic: "Fairness of AI outputs across applicant groups", reason: "Protected-characteristic definition is PENDING_EXTERNAL_CONFIRMATION (RSK-004 mitigation). Testing approach belongs to a later task.", open_items: [RSK-004, DEC-007]}
+  - {topic: "Applicant disputes and complaints", reason: "No Task 01 or Task 02 capability or process covers them.", open_items: [TOQ-002, D-04]}

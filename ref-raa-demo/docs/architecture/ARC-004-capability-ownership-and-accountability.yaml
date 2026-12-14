@@ -1,0 +1,266 @@
+# ARC-004 — Capability Ownership, Accountability and Decision Rights
+# Owners are role archetypes from BIZ-003. No named individuals are assigned (DEC-101).
+# All ownership is PROPOSED. Business ownership of a capability is distinct from ownership
+# of any system that supports it.
+document:
+  id: ARC-004
+  title: Capability Ownership, Accountability and Decision Rights
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-001, STK-002, STK-007, STK-008, STK-010]
+  notes:
+    - "RACI: A = Accountable (exactly one), R = Responsible, C = Consulted, I = Informed."
+    - Ownership of BC-04 (risk rating), BC-10.01 (rules) and BC-10.03 (AI oversight) is contested between onboarding and central functions. See DEC-010, DEC-103 and DEC-104.
+    - Decision rights never grant AI a deciding role. ai_role is limited to NONE or ADVISORY (AIB-001 – AIB-003).
+    - "Accountability levels (clarified by PCR-025, HRD-005). The L1 accountable role holds proposed domain-level oversight: the coherence of the domain, and accountability for every L2 capability in it that has no different L2 assignment. The L2 accountable role holds proposed accountability for that capability. Where the two differ, the L2 assignment is the single accountable role for that capability, and the L1 role keeps domain-level oversight only. This applies to BC-01.02, BC-02.04, BC-03.03, BC-03.04, BC-03.05, BC-06.01, BC-09.04, BC-10.01, BC-10.03 and BC-10.04. Responsibility (R) means performing or coordinating the work. It does not transfer accountability. All roles are BIZ-003 role archetypes, not confirmed bank departments or named people, and every assignment remains PROPOSED (DEC-101). Summary views that show only the L1 owner (ARC-001 §5.1) understate the L2 assignments above."
+    - "Decision types (added by PCR-020, HRD-005). OPERATIONAL decision rights are exercised for an individual application (DR-01 to DR-09). GOVERNANCE decision rights are exercised at design time or across applications. They set or change the rules, templates, AI controls or approval matrix under which operational decisions are made (DR-10 to DR-13). Governance decision rights are not steps performed for each customer application."
+
+enumerations:
+  ownership_status: [PROPOSED, CONFIRMED]
+  ai_role: [NONE, ADVISORY]
+  decision_type: [OPERATIONAL, GOVERNANCE]
+
+level_1_raci:
+  - capability: BC-01
+    accountable: STK-002
+    responsible: [STK-006, STK-004]
+    consulted: [STK-015, STK-007, STK-012]
+    informed: [STK-016]
+    ownership_status: PROPOSED
+  - capability: BC-02
+    accountable: STK-002
+    responsible: [STK-005, STK-006]
+    consulted: [STK-007, STK-010]
+    informed: [STK-013]
+    ownership_status: PROPOSED
+  - capability: BC-03
+    accountable: STK-007
+    responsible: [STK-008, STK-005]
+    consulted: [STK-009, STK-010]
+    informed: [STK-002, STK-013]
+    ownership_status: PROPOSED
+  - capability: BC-04
+    accountable: STK-007
+    responsible: [STK-008]
+    consulted: [STK-009, STK-010]
+    informed: [STK-002]
+    ownership_status: PROPOSED
+    open_items: [DEC-010]
+  - capability: BC-05
+    accountable: STK-002
+    responsible: [STK-006, STK-005]
+    consulted: [STK-007, STK-008]
+    informed: [STK-016]
+    ownership_status: PROPOSED
+  - capability: BC-06
+    accountable: STK-002
+    responsible: [STK-006]
+    consulted: [STK-007, STK-008, STK-009, STK-015]
+    informed: [STK-001]
+    ownership_status: PROPOSED
+    open_items: [DEC-005]
+  - capability: BC-07
+    accountable: STK-002
+    responsible: [STK-014]
+    consulted: [STK-011]
+    informed: [STK-016]
+    ownership_status: PROPOSED
+  - capability: BC-08
+    accountable: STK-002
+    responsible: [STK-006, STK-016]
+    consulted: [STK-007, STK-017]
+    informed: [STK-003]
+    ownership_status: PROPOSED
+  - capability: BC-09
+    accountable: STK-002
+    responsible: [STK-006, STK-018]
+    consulted: [STK-014]
+    informed: [STK-001]
+    ownership_status: PROPOSED
+  - capability: BC-10
+    accountable: STK-002
+    responsible: [STK-007, STK-010]
+    consulted: [STK-009, STK-011, STK-012, STK-013]
+    informed: [STK-001]
+    ownership_status: PROPOSED
+    open_items: [DEC-103, DEC-104]
+    notes: "At L2, BC-10.01 and BC-10.04 are assigned to STK-007 and BC-10.03 to STK-010 as their single accountable roles (see level_2_ownership and the accountability-levels note). STK-002 keeps domain-level oversight of BC-10. All PROPOSED (DEC-101, DEC-103, DEC-104). Previous wording, changed by PCR-025: 'Accountability for individual L2 capabilities is delegated to STK-007 and STK-010 (see level_2_ownership).'"
+
+level_2_ownership:
+  - {capability: BC-01.01, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-01.02, accountable: STK-015, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-01.03, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-01.04, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-01.05, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-02.01, accountable: STK-002, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-02.02, accountable: STK-002, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-02.03, accountable: STK-002, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-02.04, accountable: STK-007, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-02.05, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-03.01, accountable: STK-007, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-03.02, accountable: STK-007, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-03.03, accountable: STK-008, responsible: STK-008, ownership_status: PROPOSED}
+  - {capability: BC-03.04, accountable: STK-008, responsible: STK-008, ownership_status: PROPOSED}
+  - {capability: BC-03.05, accountable: STK-008, responsible: STK-008, ownership_status: PROPOSED}
+  - {capability: BC-04.01, accountable: STK-007, responsible: STK-008, ownership_status: PROPOSED}
+  - {capability: BC-04.02, accountable: STK-007, responsible: STK-008, ownership_status: PROPOSED}
+  - {capability: BC-04.03, accountable: STK-007, responsible: STK-008, ownership_status: PROPOSED}
+  - {capability: BC-05.01, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-05.02, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-05.03, accountable: STK-002, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-05.04, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-05.05, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-06.01, accountable: STK-015, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-06.02, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-06.03, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-07.01, accountable: STK-002, responsible: STK-014, ownership_status: PROPOSED}
+  - {capability: BC-07.02, accountable: STK-002, responsible: STK-014, ownership_status: PROPOSED}
+  - {capability: BC-08.01, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-08.02, accountable: STK-002, responsible: STK-016, ownership_status: PROPOSED}
+  - {capability: BC-08.03, accountable: STK-002, responsible: STK-005, ownership_status: PROPOSED}
+  - {capability: BC-09.01, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-09.02, accountable: STK-002, responsible: STK-018, ownership_status: PROPOSED}
+  - {capability: BC-09.03, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-09.04, accountable: STK-001, responsible: STK-018, ownership_status: PROPOSED}
+  - {capability: BC-10.01, accountable: STK-007, responsible: STK-007, ownership_status: PROPOSED}
+  - {capability: BC-10.02, accountable: STK-002, responsible: STK-006, ownership_status: PROPOSED}
+  - {capability: BC-10.03, accountable: STK-010, responsible: STK-010, ownership_status: PROPOSED}
+  - {capability: BC-10.04, accountable: STK-007, responsible: STK-007, ownership_status: PROPOSED}
+  - {capability: BC-10.05, accountable: STK-002, responsible: STK-014, ownership_status: PROPOSED}
+
+decision_rights:
+  # Accountable human decisions in onboarding. Each is exercised within the named capability.
+  - id: DR-01
+    decision_type: OPERATIONAL
+    decision: Approve, decline or refer an onboarding application
+    capability: BC-06.03
+    decision_authority: STK-006
+    authority_basis: Approval matrix (pending DEC-005); higher authority for elevated risk is to be defined.
+    ai_role: ADVISORY
+    ai_contribution: AI-007 case summary as context only.
+    boundaries: [AIB-001, AIB-007]
+    task01_refs: [DEC-005, SCP-OUT-003]
+  - id: DR-02
+    decision_type: OPERATIONAL
+    decision: Release an approved application for account activation
+    capability: BC-07.02
+    decision_authority: STK-002
+    authority_basis: Exercised through controlled workflow rules after DR-01 approval; no discretionary manual release outside the workflow.
+    ai_role: NONE
+    ai_contribution: None. AI is excluded from activation.
+    boundaries: [AIB-002, AIB-005]
+    task01_refs: [DEC-012]
+    exercise_note: "Clarified by PCR-020 (HRD-005). DR-02 has two parts. (1) A standing authorisation: STK-002 authorises the deterministic release conditions. Their governance as business rules sits in BC-10.01 (ARC-005 REL-082). (2) A per-application execution gate: an approved application is released for activation only when its DR-01 approval is recorded and every required check and approval is complete (AIB-002, BC-07.02). No individual human release step is modelled for each application. Whether any conditional or restricted activation is permitted remains open (DEC-012). The authority holder and ai_role are unchanged."
+  - id: DR-03
+    decision_type: OPERATIONAL
+    decision: Disposition a potential screening match
+    capability: BC-03.04
+    decision_authority: STK-008
+    authority_basis: Screening alert disposition policy.
+    ai_role: ADVISORY
+    ai_contribution: AI-004 evidence preparation, only if DEC-006 permits.
+    boundaries: [AIB-003, AIB-004]
+    task01_refs: [DEC-006]
+  - id: DR-04
+    decision_type: OPERATIONAL
+    decision: Escalate an application to the financial-crime process
+    capability: BC-03.05
+    decision_authority: STK-008
+    authority_basis: Financial-crime escalation policy.
+    ai_role: NONE
+    ai_contribution: None.
+    boundaries: [AIB-003]
+    task01_refs: [SCP-OUT-011]
+  - id: DR-05
+    decision_type: OPERATIONAL
+    decision: Override a computed customer risk rating
+    capability: BC-04.03
+    decision_authority: STK-008
+    authority_basis: Risk methodology override rules (pending DEC-010).
+    ai_role: ADVISORY
+    ai_contribution: AI-005 factor explanation as context only.
+    boundaries: [AIB-006]
+    task01_refs: [DEC-010]
+  - id: DR-06
+    decision_type: OPERATIONAL
+    decision: Accept verified values for policy-defined critical extracted fields
+    capability: BC-02.02
+    decision_authority: STK-005
+    authority_basis: Critical-field verification standard (to be defined).
+    ai_role: ADVISORY
+    ai_contribution: AI-001 extracted values with source references.
+    boundaries: [AIB-004, AIB-006]
+    task01_refs: [RSK-001]
+  - id: DR-07
+    decision_type: OPERATIONAL
+    decision: Accept or reject a material data discrepancy
+    capability: BC-02.03
+    decision_authority: STK-005
+    authority_basis: Policy tolerance rules.
+    ai_role: ADVISORY
+    ai_contribution: AI-003 variant explanation.
+    boundaries: [AIB-006]
+    task01_refs: [RSK-001]
+  - id: DR-08
+    decision_type: OPERATIONAL
+    decision: Resolve an onboarding exception
+    capability: BC-05.03
+    decision_authority: STK-005
+    authority_basis: Exception taxonomy and delegated authority (pending OQ-009).
+    ai_role: ADVISORY
+    ai_contribution: AI-006 routing recommendation; AI-007 case summary.
+    boundaries: [AIB-001, AIB-006]
+    task01_refs: [OQ-009]
+  - id: DR-09
+    decision_type: OPERATIONAL
+    decision: Determine that due-diligence requirements (including enhanced measures) are satisfied
+    capability: BC-03.02
+    decision_authority: STK-005
+    authority_basis: CDD policy (pending ASM-007, OQ-002). Enhanced-measure cases may need STK-007 or STK-008 authority.
+    ai_role: ADVISORY
+    ai_contribution: AI-007 case summary as context only.
+    boundaries: [AIB-001, AIB-006]
+    task01_refs: [ASM-007, OQ-002]
+  - id: DR-10
+    decision_type: GOVERNANCE
+    decision: Approve a change to onboarding policy rules
+    capability: BC-10.01
+    decision_authority: STK-007
+    authority_basis: Policy governance (pending DEC-103).
+    ai_role: NONE
+    ai_contribution: None.
+    boundaries: [AIB-006]
+    task01_refs: [DEC-010]
+    reference_note: "Clarified by PCR-027a (HRD-005). The Task 01 reference DEC-010 covers ownership and change governance of the risk-rating methodology as implemented in rules, which is one subset of the rules governed through BC-10.01. Ownership of BC-10.01 as a whole, and therefore the authority to approve changes to the other onboarding rules, depends on the open Task 02 decision DEC-103 (ARC-008). DEC-103 is not decided here, and the decision authority shown is PROPOSED."
+  - id: DR-11
+    decision_type: GOVERNANCE
+    decision: Approve customer communication templates
+    capability: BC-08.02
+    decision_authority: STK-002
+    authority_basis: Communications governance with STK-007 and STK-017 consulted.
+    ai_role: NONE
+    ai_contribution: None. AI may fill only approved template slots at send time.
+    boundaries: [AIB-010]
+    task01_refs: [DEP-008, OQ-014]
+  - id: DR-12
+    decision_type: GOVERNANCE
+    decision: Suspend an AI contribution and invoke manual fallback
+    capability: BC-10.03
+    decision_authority: STK-010
+    authority_basis: AI governance thresholds (pending DEC-007, DEC-104). STK-002 may also suspend for operational reasons.
+    ai_role: NONE
+    ai_contribution: None.
+    boundaries: [AIB-009]
+    task01_refs: [RSK-013, DEC-007]
+  - id: DR-13
+    decision_type: GOVERNANCE
+    decision: Approve the onboarding approval matrix and its changes
+    capability: BC-06.02
+    decision_authority: STK-002
+    authority_basis: Governance structure (pending OQ-005), with STK-007, STK-008 and STK-009 consulted.
+    ai_role: NONE
+    ai_contribution: None.
+    boundaries: [AIB-001]
+    task01_refs: [DEC-005, OQ-005]

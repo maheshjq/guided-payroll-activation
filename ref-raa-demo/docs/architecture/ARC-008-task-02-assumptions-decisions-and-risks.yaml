@@ -1,0 +1,171 @@
+# ARC-008 — Task 02 Assumptions, Open Decisions, Open Questions and Risks
+# Items raised during Task 02 use the 1xx ID range so they never collide with Task 01 items in BIZ-005.
+# BIZ-005 now contains a navigational reference to this register under PCR-003. The register remains separate; no items have been merged or duplicated.
+# Every Task 01 item remains in force with its existing status (GOV-001 HRD-001).
+document:
+  id: ARC-008
+  title: Task 02 Assumptions, Decisions, Questions and Risks
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-001, STK-002, STK-007, STK-010]
+  notes:
+    - The meaning and interpretation of blocks_approval are defined in BIZ-005. This field concerns formal business-case approval only and does not automatically prohibit working-baseline acceptance or runtime onboarding continuation.
+
+enumerations:
+  validation_status: [NOT_VALIDATED, VALIDATION_IN_PROGRESS, VALIDATED, INVALIDATED, PENDING_EXTERNAL_CONFIRMATION]
+
+assumptions:
+  - id: ASM-101
+    statement: The stakeholder roles in BIZ-003 are representative enough of the bank's organisation to assign proposed capability ownership.
+    impact_if_false: Ownership in ARC-004 must be remapped to the real organisation.
+    owner: STK-001
+    validation_status: NOT_VALIDATED
+    related: [DEC-101]
+  - id: ASM-102
+    statement: The capability map covers the onboarding domain only. Core banking, CRM, identity verification, screening, financial-crime investigation, model risk management, data protection, access management and records retention are consumed as external capabilities (XC-01 – XC-09).
+    impact_if_false: Some external capabilities would need to be modelled and owned in this domain.
+    owner: STK-014
+    validation_status: NOT_VALIDATED
+    related: [OQ-101]
+  - id: ASM-103
+    statement: A two-level (L1/L2) decomposition is enough at this stage. L3 decomposition needs real process knowledge.
+    impact_if_false: Further decomposition is required before solution modelling.
+    owner: STK-002
+    validation_status: NOT_VALIDATED
+    related: [OQ-003]
+  - id: ASM-104
+    statement: One business value stream applies to all in-scope channels. Channel differences sit at process level.
+    impact_if_false: Channel-specific value streams would be needed.
+    owner: STK-002
+    validation_status: NOT_VALIDATED
+    related: [DEC-004]
+  - id: ASM-105
+    statement: Some form of disclosure presentation and consent recording is needed in onboarding for the Sri Lankan project context (DEC-001, HRD-002). Its specific content depends on the applicable Sri Lankan obligations (OQ-002), which may vary by licence category (OQ-017). No requirement is asserted here.
+    impact_if_false: BC-01.04 scope would shrink. Its existence as a capability is unlikely to change.
+    owner: STK-007
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+    related: [OQ-002, OQ-017, ASM-013]
+    history:
+      - previous_statement: Some form of disclosure presentation and consent recording is required in onboarding in any target jurisdiction. Its specific content is jurisdiction-dependent.
+        previous_related: [OQ-002, ASM-013]
+        changed_by: PCR-018
+        changed_on: "2026-11-05"
+  - id: ASM-106
+    statement: Restricting products to deposit accounts (provisional) does not change the capability structure. Adding credit products would add a credit decisioning capability.
+    impact_if_false: The capability map would need extension if credit products enter scope.
+    owner: STK-015
+    validation_status: NOT_VALIDATED
+    related: [DEC-003, ASM-002]
+
+open_decisions:
+  - id: DEC-101
+    decision: Confirm accountable and responsible owners for each L1 and L2 capability (ARC-004).
+    decision_owner: STK-001
+    input_from: [STK-002, STK-007, STK-008, STK-010]
+    status: OPEN
+  - id: DEC-102
+    decision: Confirm inclusion in scope of the five capabilities identified in Task 02 (BC-01.04, BC-10.01, BC-10.03, BC-10.04, BC-10.05).
+    decision_owner: STK-001
+    input_from: [STK-002, STK-007, STK-010]
+    status: OPEN
+    related_change: PCR-002
+  - id: DEC-103
+    decision: Decide whether onboarding policy and business rule management (BC-10.01) is owned by Compliance for onboarding, or by an enterprise policy or rules function.
+    decision_owner: STK-007
+    input_from: [STK-002, STK-009]
+    status: OPEN
+  - id: DEC-104
+    decision: Decide how accountability for AI oversight (BC-10.03) is split between the onboarding business owner and central AI governance.
+    decision_owner: STK-010
+    input_from: [STK-002, STK-009]
+    status: OPEN
+  - id: DEC-105
+    decision: Confirm the strategic classification of capabilities (DIFFERENTIATING, CORE, SUPPORTING, GOVERNING) for investment prioritisation.
+    decision_owner: STK-001
+    input_from: [STK-002, STK-015]
+    status: OPEN
+
+open_questions:
+  - id: OQ-101
+    question: Does the bank have an enterprise business capability model that this onboarding map must align with?
+    directed_to: [STK-014]
+    blocks_approval: false
+  - id: OQ-102
+    question: Which of these capabilities exist today, and at what maturity? This is needed for a current-state capability assessment and gap analysis.
+    directed_to: [STK-002, STK-006]
+    blocks_approval: false
+  - id: OQ-103
+    question: Which organisational units perform each capability today, and does that differ from the proposed ownership?
+    directed_to: [STK-002]
+    blocks_approval: false
+  - id: OQ-104
+    question: "For each referral type, what should the receiving destination and the accountable role or function be? This covers VS-06 / DR-01 'refer' decision outcomes, identity-provider referrals, and any other referral type referenced in the business context, journey, process and capability artifacts."
+    directed_to: []
+    directed_to_note: Intentionally empty (HRD-006). No receiving destination or accountable role has been identified, and none is inferred from capability names, decision rights or proposed role assignments.
+    blocks_approval: false
+    blocks_approval_note: "Decided under HRD-008 (applied by PCR-032). blocks_approval: false means this open question does not block formal business-case approval (see the definition in BIZ-005). OQ-104 remains OPEN and must be resolved during Task 03. The decision applies to all referral types. No destination, owner, team, department or function is assigned. Referral eligibility, routing criteria, reverification and retry behaviour remain unresolved. The decision does not allow every customer case to continue and does not bypass human review."
+    status_note: OPEN. Raised by PCR-030 under HRD-006 (Decision B, all referral types).
+    human_review_note: Existing human-review requirements remain in force where already documented (for example, provider referrals reviewed by a human at JS-06 in BIZ-006, and ACT-06 in BIZ-007). They do not establish any referral destination, receiving role or accountable owner (HRD-006).
+    raised_by: PCR-030 (HRD-006)
+    history:
+      - previous_blocks_approval: null
+        previous_blocks_approval_note: "Unresolved. No human decision has been made on whether OQ-104 blocks approval. The null value records that it is undetermined, not that it is non-blocking."
+        changed_by: PCR-032
+        changed_on: "2026-11-07"
+
+risks:
+  - id: RSK-101
+    title: Capability map diverges from the bank's enterprise capability model
+    description: A domain map built without the enterprise model may use different names or boundaries, which complicates portfolio alignment.
+    likelihood: MEDIUM
+    impact: MEDIUM
+    mitigation:
+      - Request the enterprise model (OQ-101) and maintain a crosswalk.
+      - Keep capability definitions outcome-based and technology-neutral so they can be re-mapped.
+    owner: STK-014
+    status: OPEN
+  - id: RSK-102
+    title: Ownership ambiguity for governing capabilities
+    description: Unclear accountability for rule management (BC-10.01) and AI oversight (BC-10.03) could leave controls unowned.
+    likelihood: MEDIUM
+    impact: HIGH
+    mitigation:
+      - Resolve DEC-103 and DEC-104 before solution modelling.
+      - Interim accountability as proposed in ARC-004 (STK-007 and STK-010).
+    owner: STK-001
+    status: OPEN
+  - id: RSK-103
+    title: Solution candidates mistaken for design decisions
+    description: Readers may treat provisional solution capabilities (ARC-007) as a committed solution design or a build decision.
+    likelihood: MEDIUM
+    impact: LOW
+    mitigation:
+      - Label SOL items as provisional candidates; keep technical components empty; keep DEC-008 open.
+    owner: STK-014
+    status: OPEN
+
+inherited_open_items:
+  # Task 01 items that constrain Task 02 outputs. Statuses are those recorded in BIZ-005 and are not changed here.
+  # All remain unresolved except DEC-001, which is DECIDED (HRD-002, applied by PCR-007) and is kept for history.
+  # Updated by PCR-018 (HRD-005): DEC-001 status shown, OQ-002 restated, OQ-017 added.
+  - {ref: DEC-001, topic: Jurisdiction, status: "DECIDED — Sri Lanka; primary regulator Central Bank of Sri Lanka (CBSL) (HRD-002)", effect_on_task02: "Capability definitions remain jurisdiction-neutral. Content that depends on applicable obligations is tracked under OQ-002 and OQ-017, not DEC-001.", previous_entry: "topic: Jurisdiction and regulatory obligations; effect_on_task02: Capability definitions are jurisdiction-neutral; BC-01.04 and BC-03.x content is pending. (Changed by PCR-018.)"}
+  - {ref: OQ-002, topic: "Applicable Sri Lankan regulatory obligations (primary regulator CBSL); no instrument reviewed or validated", effect_on_task02: "Due-diligence, screening, consent and record-keeping capability content (BC-01.04, BC-02.04, BC-03.x) is pending. No compliance claim is made."}
+  - {ref: OQ-017, topic: "Licence category: Licensed Commercial Bank (LCB) or Licensed Specialised Bank (LSB); unresolved", effect_on_task02: "The capability structure does not assume a licence category. Whether the licence category affects any capability content is not known until OQ-017 and OQ-002 are resolved."}
+  - {ref: DEC-002, topic: Customer segment, effect_on_task02: Map assumes individual customers (ASM-001); legal entities would add capabilities.}
+  - {ref: DEC-003, topic: Products, effect_on_task02: See ASM-106.}
+  - {ref: DEC-004, topic: Channels, effect_on_task02: See ASM-104.}
+  - {ref: DEC-005, topic: Approval matrix, effect_on_task02: "DR-01 and DR-13 authority levels are pending. DEC-005 also decides whether any low-risk applications may be approved by deterministic rules alone (BIZ-005 DEC-005; the BIZ-006 future-state journey shows a rules-only path where policy permits). If it permits that, the HUMAN_ACCOUNTABLE posture of BC-06.03 and the scope of DR-01 would need revisiting. Task 02 does not decide this: DEC-005 stays OPEN, AI remains excluded from approval (AIB-001), and no approval policy is defined.", previous_effect: "DR-01 and DR-13 authority levels are pending. (Changed by PCR-023.)"}
+  - {ref: DEC-006, topic: AI in screening, effect_on_task02: AI-004 in BC-03.04 is conditional.}
+  - {ref: DEC-007, topic: AI risk classification, effect_on_task02: All AI-bearing capabilities are conditional on classification.}
+  - {ref: OQ-006, topic: AI governance framework, effect_on_task02: BC-10.03 and XC-06 content is pending.}
+  - {ref: DEC-009, topic: KPI baselines and targets, effect_on_task02: Capability KPIs have no baselines or targets.}
+  - {ref: DEC-010, topic: Risk methodology ownership, effect_on_task02: BC-04 accountability is provisional.}
+  - {ref: DEC-012, topic: Conditional activation, effect_on_task02: BC-07.02 assumes no activation before all checks.}
+  - {ref: DEC-013, topic: Approval authority, effect_on_task02: Business case approval remains outstanding.}
+  - {ref: OQ-001, topic: Sponsor, effect_on_task02: Ownership proposals are unconfirmed.}
+  - {ref: OQ-003, topic: Real current-state processes, effect_on_task02: Process inventory (ARC-007) is illustrative.}
+  - {ref: OQ-005, topic: Governance structure, effect_on_task02: RACI in ARC-004 is proposed.}
+  - {ref: OQ-008, topic: Operational data, effect_on_task02: No capability performance baselines.}
+  - {ref: OQ-012, topic: Financial parameters, effect_on_task02: No capability investment valuation.}

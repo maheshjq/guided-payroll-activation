@@ -1,0 +1,253 @@
+# BIZ-008 — Scope and Boundaries
+document:
+  id: BIZ-008
+  title: Scope and Boundaries
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-001, STK-002, STK-007, STK-010, STK-014]
+  notes:
+    - Capabilities (CAP-xxx) are PROVISIONAL references created only for traceability. Detailed capability modelling is Task 02.
+    - Scope changes are controlled by STK-001 (RSK-015).
+    - CAP-001 to CAP-013 are refined by the Task 02 business capabilities in ARC-002; the crosswalk is in ARC-006 §5. CAP identifiers are kept for traceability and are not deleted (PCR-001, HRD-008).
+
+project_context:
+  # Added by PCR-014 (HRD-004). No scope item is changed by this block.
+  confirmed:
+    jurisdiction: Sri Lanka (DEC-001, HRD-002)
+    primary_banking_regulator: Central Bank of Sri Lanka (CBSL) (HRD-002)
+    institution_model: Generic licensed banking institution (HRD-002, CON-001)
+    application: AI-native customer onboarding
+  provisional:
+    initial_customer_segment: Individual retail customers (ASM-001, DEC-002)
+  unresolved:
+    specific_bank: Not selected (CON-001)
+    licence_category: LCB or LSB, not selected (OQ-017)
+  outside_confirmed_baseline:
+    - Products (DEC-003, ASM-002)
+    - Channels (DEC-004, ASM-010)
+    - Bank-specific policies (no bank selected)
+    - Regulatory requirements (OQ-002; no instrument reviewed or validated)
+
+provisional_capabilities:
+  - id: CAP-001
+    name: Application Intake
+    description: Start, save, resume and submit an individual retail application through in-scope channels.
+    supports_objectives: [BO-001, BO-004]
+    journey_stages: [JS-01]
+  - id: CAP-002
+    name: Customer Information Capture
+    description: Guided capture of the customer information policy requires, with real-time completeness checks.
+    supports_objectives: [BO-001, BO-003, BO-005]
+    journey_stages: [JS-02]
+  - id: CAP-003
+    name: Document Upload and Interpretation
+    description: Document submission, quality checks, classification and data extraction with verification.
+    supports_objectives: [BO-001, BO-002, BO-003, BO-005]
+    journey_stages: [JS-03, JS-04]
+  - id: CAP-004
+    name: Information Validation
+    description: Deterministic validation and cross-checking of application and document data.
+    supports_objectives: [BO-003, BO-005]
+    journey_stages: [JS-05]
+  - id: CAP-005
+    name: Onboarding Workflow Coordination
+    description: Orchestration of stages, state, tasks and hand-offs with a single authoritative application state.
+    supports_objectives: [BO-002, BO-004, BO-008]
+    journey_stages: [JS-01, JS-02, JS-03, JS-04, JS-05, JS-06, JS-07, JS-08, JS-09, JS-10, JS-11, JS-12, JS-13]
+  - id: CAP-006
+    name: Due Diligence and Screening Coordination
+    description: Coordination of identity verification, CDD requirements and screening through existing providers and policy rules.
+    supports_objectives: [BO-007, BO-004]
+    journey_stages: [JS-06, JS-07, JS-08]
+  - id: CAP-007
+    name: Risk Assessment Support
+    description: Application of the approved risk-rating methodology, with explainable factor summaries.
+    supports_objectives: [BO-007]
+    journey_stages: [JS-09]
+  - id: CAP-008
+    name: Exception Management
+    description: Exception taxonomy, detection, triage, routing, SLA tracking and resolution.
+    supports_objectives: [BO-006, BO-004]
+    journey_stages: [JS-10]
+  - id: CAP-009
+    name: Human Approval Workflow
+    description: Policy-driven approval routing to authorised humans with recorded rationale.
+    supports_objectives: [BO-007, BO-004]
+    journey_stages: [JS-11]
+  - id: CAP-010
+    name: Account Activation Coordination
+    description: Controlled, deterministic requests to systems of record to create and activate approved accounts.
+    supports_objectives: [BO-004, BO-002]
+    journey_stages: [JS-12]
+  - id: CAP-011
+    name: Application Status Visibility and Customer Communication
+    description: Status tracking and template-governed notifications to applicants and staff.
+    supports_objectives: [BO-001, BO-008]
+    journey_stages: [JS-13]
+  - id: CAP-012
+    name: Operational Reporting and Management Information
+    description: Pipeline, KPI and bottleneck reporting.
+    supports_objectives: [BO-008, BO-002]
+    journey_stages: []
+  - id: CAP-013
+    name: Decision Audit and Evidence Management
+    description: Cross-cutting record of inputs, rules, AI contributions, human decisions and evidence.
+    supports_objectives: [BO-007]
+    journey_stages: [JS-01, JS-02, JS-03, JS-04, JS-05, JS-06, JS-07, JS-08, JS-09, JS-10, JS-11, JS-12, JS-13]
+    notes: Proposed addition. It was not in the brief's indicative scope list but is needed for BO-007 traceability. Requires sponsor confirmation (OQ-001).
+
+in_scope:
+  - id: SCP-IN-001
+    item: Individual retail customer application intake
+    capability: CAP-001
+    rationale: Core entry point of the journey; addresses BP-001.
+    status: DRAFT
+  - id: SCP-IN-002
+    item: Customer information capture
+    capability: CAP-002
+    rationale: Addresses BP-001 and BP-004.
+    status: DRAFT
+  - id: SCP-IN-003
+    item: Document upload and interpretation
+    capability: CAP-003
+    rationale: Addresses BP-003 and BP-004.
+    status: DRAFT
+  - id: SCP-IN-004
+    item: Information validation
+    capability: CAP-004
+    rationale: Addresses BP-004.
+    status: DRAFT
+  - id: SCP-IN-005
+    item: Onboarding workflow coordination
+    capability: CAP-005
+    rationale: Addresses BP-002, BP-007 and BP-008.
+    status: DRAFT
+  - id: SCP-IN-006
+    item: Due diligence and screening workflow coordination (coordination only, using existing providers)
+    capability: CAP-006
+    rationale: Addresses BP-006.
+    status: DRAFT
+  - id: SCP-IN-007
+    item: Risk assessment support (applying the bank's approved methodology)
+    capability: CAP-007
+    rationale: Addresses BP-006.
+    status: DRAFT
+  - id: SCP-IN-008
+    item: Exception management
+    capability: CAP-008
+    rationale: Addresses BP-005.
+    status: DRAFT
+  - id: SCP-IN-009
+    item: Human approval workflow
+    capability: CAP-009
+    rationale: Required for accountable decisions (CON-003); addresses BP-006.
+    status: DRAFT
+  - id: SCP-IN-010
+    item: Account activation coordination (requests to existing systems of record)
+    capability: CAP-010
+    rationale: Addresses BP-002 and BP-008.
+    status: DRAFT
+  - id: SCP-IN-011
+    item: Application status visibility and customer notification
+    capability: CAP-011
+    rationale: Addresses BP-001 and BP-007.
+    status: DRAFT
+  - id: SCP-IN-012
+    item: Operational reporting
+    capability: CAP-012
+    rationale: Addresses BP-007.
+    status: DRAFT
+  - id: SCP-IN-013
+    item: Decision audit and evidence management
+    capability: CAP-013
+    rationale: Addresses BP-006; needed to make AI use auditable (RSK-011).
+    status: DRAFT
+
+out_of_scope:
+  - id: SCP-OUT-001
+    item: Replacement of the core banking system
+    rationale: Confirmed in project brief (CON-002). The solution integrates with the existing system of record.
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-002
+    item: Replacement of the complete CRM ecosystem
+    rationale: Confirmed in project brief (CON-002).
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-003
+    item: Unrestricted autonomous customer approval
+    rationale: Confirmed in project brief (CON-003). Any rules-only approval path for low-risk cases needs an explicit policy decision (DEC-005).
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-004
+    item: Autonomous regulatory decisions (e.g. alert disposition, regulatory reporting decisions)
+    rationale: Confirmed in project brief; these remain human-accountable (AIB-003).
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-005
+    item: Replacement of existing identity verification providers
+    rationale: Confirmed in project brief (CON-005).
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-006
+    item: Full enterprise-wide compliance platform
+    rationale: Confirmed in project brief. The scope is onboarding coordination only.
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-007
+    item: Unrestricted AI-agent access to banking systems
+    rationale: Confirmed in project brief (CON-004).
+    status: CONFIRMED_DECISION
+  - id: SCP-OUT-008
+    item: Non-individual customers (businesses, trusts, other legal entities)
+    rationale: Proposed exclusion that follows from ASM-001.
+    status: PENDING_EXTERNAL_CONFIRMATION
+  - id: SCP-OUT-009
+    item: Credit products and credit / affordability decisioning
+    rationale: Proposed exclusion that follows from ASM-002.
+    status: PENDING_EXTERNAL_CONFIRMATION
+  - id: SCP-OUT-010
+    item: Ongoing customer due diligence, periodic review and transaction monitoring after onboarding
+    rationale: Proposed exclusion. A post-onboarding lifecycle concern.
+    status: PENDING_EXTERNAL_CONFIRMATION
+  - id: SCP-OUT-011
+    item: Fraud investigation and suspicious-activity case management
+    rationale: Proposed exclusion. The application escalates to existing financial-crime processes and does not replace them.
+    status: PENDING_EXTERNAL_CONFIRMATION
+  - id: SCP-OUT-012
+    item: Minors, joint accounts and third-party representation (e.g. power of attorney)
+    rationale: Proposed exclusion that follows from ASM-012.
+    status: PENDING_EXTERNAL_CONFIRMATION
+  - id: SCP-OUT-013
+    item: Product cross-sell and marketing personalisation
+    rationale: Proposed exclusion. It does not address any of BP-001 – BP-008.
+    status: PENDING_EXTERNAL_CONFIRMATION
+
+ai_and_automation_boundaries:
+  # Non-negotiable design principles derived from the project brief. Changing any of them needs STK-001, STK-007 and STK-010 approval.
+  - id: AIB-001
+    rule: AI may recommend, summarise, extract, classify and draft. AI may not approve, decline or make any final onboarding decision.
+    source: CON-003
+  - id: AIB-002
+    rule: Account creation and activation happen only through a deterministic, authorised workflow after every required check and approval is complete.
+    source: CON-003
+  - id: AIB-003
+    rule: Screening alert disposition and financial-crime escalation decisions are made by authorised humans. AI assistance is limited to evidence preparation, subject to DEC-006.
+    source: Project brief; DEC-006
+  - id: AIB-004
+    rule: Model confidence is used only to route work (e.g. to human verification), never as proof of correctness or as the sole basis for acceptance.
+    source: CON-008
+  - id: AIB-005
+    rule: AI components get least-privilege, scoped and audited access. They cannot write to systems of record directly. Writes go through the deterministic workflow.
+    source: CON-004
+  - id: AIB-006
+    rule: Deterministic business rules and bank policy take precedence over any AI output. Where AI output conflicts with a rule, the rule prevails and the case is routed to a human.
+    source: CON-003
+  - id: AIB-007
+    rule: Every AI contribution is recorded (model or version identifier, inputs reference, output, timestamp, and the human action taken on it).
+    source: RSK-011
+  - id: AIB-008
+    rule: Customer-supplied content is treated as untrusted data and never as instructions to AI components.
+    source: RSK-016
+  - id: AIB-009
+    rule: When an AI component is unavailable or degraded, processing falls back to manual handling. Controls are never skipped.
+    source: RSK-013
+  - id: AIB-010
+    rule: Customer-facing communications use bank-approved templates. Any generated text is limited to approved content slots and validated before sending.
+    source: RSK-003

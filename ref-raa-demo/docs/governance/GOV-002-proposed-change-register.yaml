@@ -1,0 +1,969 @@
+# GOV-002 — Proposed Change Register for Task 01 Artifacts
+# Per HRD-001, approved Task 01 artifacts change only through a recorded proposal with rationale.
+# PROPOSED = recorded, not applied; the artifact is unchanged and awaits a reviewer decision.
+# APPLIED  = applied under this record; before/after hashes are given.
+document:
+  id: GOV-002
+  title: Proposed Change Register
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+
+enumerations:
+  change_status: [PROPOSED, ACCEPTED, REJECTED, APPLIED]
+  change_type: [ADDITIVE, CORRECTIVE, NAVIGATIONAL]
+
+changes:
+  - id: PCR-001
+    target_artifact: BIZ-008
+    target_items: [CAP-001, CAP-002, CAP-003, CAP-004, CAP-005, CAP-006, CAP-007, CAP-008, CAP-009, CAP-010, CAP-011, CAP-012, CAP-013]
+    change_type: ADDITIVE
+    proposed_change: Add a note to BIZ-008 provisional_capabilities stating that CAP-001 – CAP-013 are refined by ARC-002 business capabilities, and pointing to the crosswalk in ARC-006 §5. Keep CAP IDs for traceability; do not delete them.
+    rationale: BIZ-008 says detailed capability modelling is Task 02. Readers of BIZ-008 need to find the refined model.
+    raised_by_task: TASK-02
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-06"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-008
+    applied_on: "2026-11-07"
+    applied_under: AUTH-018
+    implementation_authorised: "Not by HRD-008 alone. Implementation authorised by AUTH-018 (2026-11-07)."
+    reviewer_note: "ACCEPTED by human decision HRD-008 (2026-11-06); status changed from PROPOSED. The navigational clarification in BIZ-008 is recorded as the intended outcome. Not implemented: BIZ-008 is unchanged, and implementation needs separate authorisation."
+    file_hashes:
+      - {file: docs/business/BIZ-008-scope-and-boundaries.yaml, sha256_before: ab3ce443304a448432f62bf7d32e4ade720dd1d505bbe8f8c469ac81e034c6f9, sha256_after: 84bf1ea84bfe31cf7b3abcf6cad227653d57a4462892b0be1c2f837a043388aa}
+    edits_applied:
+      - "BIZ-008 document.notes: appended a third note: 'CAP-001 to CAP-013 are refined by the Task 02 business capabilities in ARC-002; the crosswalk is in ARC-006 §5. CAP identifiers are kept for traceability and are not deleted (PCR-001, HRD-008).' The two existing notes, all capability definitions and all identifiers are unchanged."
+    application_note: "APPLIED 2026-11-07 under AUTH-018 after validation (Task 01 87/87; Task 02 134 PASS / 3 historical FAIL once the AUTH-018 records were present). The reviewer_note above records the position at acceptance. BIZ-008 was also changed by PCR-006 afterwards; the hash chain is PCR-001 then PCR-006."
+
+  - id: PCR-002
+    target_artifact: BIZ-008
+    target_items: [BC-01.04, BC-10.01, BC-10.03, BC-10.04, BC-10.05]
+    change_type: ADDITIVE
+    proposed_change: Add five in-scope items (the next available SCP-IN identifiers, to be assigned on acceptance) for Consent and Disclosure Management, Onboarding Policy and Business Rule Management, AI Oversight and Performance Monitoring, Onboarding Quality Assurance and Control Testing, and Verification Provider Service Management.
+    rationale: Task 02 found these capabilities necessary to realise Task 01 intents and controls (INT-2, AIB-006, AIB-009, RSK-002, RSK-010, RSK-013, KPI-022, KPI-023). The rationale for each is in ARC-002 rationale_for_addition.
+    raised_by_task: TASK-02
+    status: PROPOSED
+    decision_owner: STK-001
+    related_decision: DEC-102
+    implementation_authorised: false
+    reviewer_note: "DEFERRED by human decision HRD-008 (2026-11-06). GOV-002 has no DEFERRED status, so the record stays PROPOSED. Reason: PCR-002 is coupled to DEC-102, which remains OPEN and is deferred as a human decision; the underlying capability-scope question remains unresolved. Nothing is implemented: BIZ-008 and the related capability scope are unchanged."
+
+  - id: PCR-003
+    target_artifact: BIZ-005
+    target_items: [ASM-101, ASM-102, ASM-103, ASM-104, ASM-105, ASM-106, DEC-101, DEC-102, DEC-103, DEC-104, DEC-105, OQ-101, OQ-102, OQ-103, RSK-101, RSK-102, RSK-103]
+    change_type: ADDITIVE
+    proposed_change: Either merge the Task 02 register (ARC-008) into BIZ-005 under the same IDs, or confirm that ARC-008 remains a separate authoritative register referenced from BIZ-005.
+    rationale: A single project-wide register is easier to govern. ARC-008 was kept separate so that BIZ-005 stayed unmodified.
+    raised_by_task: TASK-02
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-06"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-008
+    applied_on: "2026-11-07"
+    applied_under: AUTH-018
+    implementation_authorised: "Not by HRD-008 alone. Implementation authorised by AUTH-018 (2026-11-07)."
+    acceptance_limits:
+      - ARC-008 remains a separate assumptions, decisions and risks register.
+      - BIZ-005 may receive a navigational reference to ARC-008.
+      - The two registers must not be merged.
+      - Existing identifiers must not be duplicated or renumbered.
+      - No unrelated register content may be changed.
+      - Validator scripts must not be modified under this proposal.
+    reviewer_note: "ACCEPTED WITH LIMITS by human decision HRD-008 (2026-11-06); status changed from PROPOSED. GOV-002 has no separate status for acceptance with limits, so the limits are recorded in acceptance_limits. Of the two options in proposed_change, the limits keep ARC-008 separate and allow only a navigational reference from BIZ-005. Not implemented: BIZ-005 and ARC-008 are unchanged. target_items predates OQ-104, which is also in ARC-008."
+    file_hashes:
+      - {file: docs/business/BIZ-005-assumptions-constraints-and-risks.yaml, sha256_before: 19c247c2dc478ae22a03492aa7c5c300c0a31d97d06b96ac9bb9bab9c2cfa3fb, sha256_after: 7439266b7c56cb3c265084467cdb13533af7fce99ed28650f07bb2362dabe537}
+    edits_applied:
+      - "BIZ-005 document.notes: appended 'Task 02 assumptions, decisions, open questions and risks (the items numbered from 101 upwards) are held in the separate register ARC-008. They are not duplicated or renumbered here (PCR-003, HRD-008).' No register entry was added, changed, merged, duplicated or renumbered. ARC-008 remains a separate register. No validator was modified."
+    application_note: "APPLIED 2026-11-07 under AUTH-018 within the HRD-008 limits. The note first used the wording given in AUTH-018, which listed the Task 02 identifiers (ASM-101 to ASM-106, DEC-101 to DEC-105, OQ-101 to OQ-104, RSK-101 to RSK-103). The Task 01 validator, which knows only Task 01 identifiers, then reported them as undefined (86/87). That wording was withdrawn before any commit and, at the owner's choice, replaced with the identifier-free wording above; the Task 01 validator returned to 87/87. The hashes above are for the final wording, applied to the pre-change file."
+
+  - id: PCR-004
+    target_artifact: README
+    target_items: []
+    change_type: NAVIGATIONAL
+    proposed_change: Add the Task 02 directory structure, the Task 02 identifier prefixes, the current phase, and the Task 02 reading order to README.md.
+    rationale: The project README must let readers navigate the project. The change touches no business content, status or decision in any Task 01 artifact.
+    raised_by_task: TASK-02
+    status: APPLIED
+    applied_on: "2026-10-31"
+    sha256_before: f9b225a346bc8aa25ae8dfb66cee6fce0f577ae7dc089d52e3a977342c098b65
+    sha256_after: 2bf99626e6b8ad461a3bf8e165288aaf052378ed5c418a87c28c27792f8b2a27
+    edits_applied:
+      - Updated the "Current phase" row of the attribute table.
+      - Added architecture/, governance/, the four Task 02 diagrams and the task-02 validation files to the structure tree, plus one sentence pointing to GOV-002.
+      - Added nine Task 02 rows to the identifier conventions table.
+      - Added reading-order step 7.
+    reviewer_note: All edits are additions, except the "Current phase" value. Reverting means removing these edits and restoring the phase text "Task 01 — Business Problem, Intent and Value Model".
+
+  - id: PCR-005
+    target_artifact: BIZ-007
+    target_items: [AI-008]
+    change_type: CORRECTIVE
+    proposed_change: Change AI-008 capability from CAP-011 to [CAP-002, CAP-011].
+    rationale: AI-008 covers in-journey guidance during capture (JS-02, CAP-002) as well as communication drafting (CAP-011). ARC-002 realises it in BC-01.05 (CAP-002 and CAP-011 lineage) and BC-08.02 and BC-08.03 (CAP-011).
+    raised_by_task: TASK-02
+    status: ACCEPTED
+    decision_owner: STK-002
+    accepted_on: "2026-11-06"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-008
+    implementation_authorised: false
+    acceptance_limits:
+      - AI-008 retains its existing CAP-011 mapping.
+      - CAP-002 may be recorded separately only if the existing schema safely supports it.
+      - Do not change the existing field type or schema to accommodate this proposal.
+      - Do not modify validator scripts.
+      - If the existing structure does not safely support the additional mapping, defer that additional mapping.
+      - No unrelated capability mappings may be changed.
+    reviewer_note: "ACCEPTED WITH LIMITS by human decision HRD-008 (2026-11-06); status changed from PROPOSED. The limits replace the proposed change of the field to [CAP-002, CAP-011]. Observed when recording (not a decision): in BIZ-007, AI-008 capability is a single string value (CAP-011), and the entry has no separate field for an additional capability mapping. Whether CAP-002 can be recorded safely is to be assessed at implementation. Not implemented: BIZ-007 is unchanged."
+    deferred_part: "The additional CAP-002 mapping for AI-008 is DEFERRED under acceptance limit 5. In BIZ-007, AI-008 capability is a single string value, and the entry has no separate field for an additional mapping; recording CAP-002 would need a new field or a change of field type, which limits 2 and 3 do not allow. AI-008 keeps capability CAP-011 (limit 1)."
+    application_note: "Recorded 2026-11-07 under AUTH-018. No source change was made: BIZ-007 is byte-identical (SHA-256 35bdea363b5244f481b42e129e01f636bd25fbe67f5915f654842a01a05b43fb). Status stays ACCEPTED (accepted with limits); the proposal is not marked APPLIED, because its only proposed change, the CAP-002 mapping, is deferred and remains outstanding."
+
+  - id: PCR-006
+    target_artifact: BIZ-008
+    target_items: [CAP-003]
+    change_type: CORRECTIVE
+    proposed_change: Add BO-001 to CAP-003 supports_objectives.
+    rationale: AI-002 is realised within CAP-003 and targets BO-001 (abandonment) through BEN-001, but CAP-003 lists only BO-002, BO-003 and BO-005. ARC-002 BC-02.01 therefore cites BO-001 through AI-002.
+    raised_by_task: TASK-02
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-06"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-008
+    applied_on: "2026-11-07"
+    applied_under: AUTH-018
+    implementation_authorised: "Not by HRD-008 alone. Implementation authorised by AUTH-018 (2026-11-07)."
+    reviewer_note: "ACCEPTED by human decision HRD-008 (2026-11-06); status changed from PROPOSED. Not implemented: BIZ-008 CAP-003 is unchanged, and implementation needs separate authorisation."
+    file_hashes:
+      - {file: docs/business/BIZ-008-scope-and-boundaries.yaml, sha256_before: 84bf1ea84bfe31cf7b3abcf6cad227653d57a4462892b0be1c2f837a043388aa, sha256_after: d5b37994a0758c955a69f8972be634d5d1e340593e9de330e9d2befb30dcdec7}
+    edits_applied:
+      - "BIZ-008 CAP-003 supports_objectives: [BO-002, BO-003, BO-005] became [BO-001, BO-002, BO-003, BO-005]. BO-001 exists in BIZ-004 and was not already present; no duplicate; no other capability changed."
+    application_note: "APPLIED 2026-11-07 under AUTH-018 after validation. Applied after PCR-001 on the same file. ARC-002, ARC-006 and BIZ-002 are unchanged; BIZ-002 already traces BP-001 to CAP-003."
+
+  - id: PCR-007
+    target_artifact: BIZ-005
+    target_items: [DEC-001, OQ-002]
+    change_type: CORRECTIVE
+    proposed_change: Set DEC-001 status from OPEN to DECIDED, with outcome "Sri Lanka; primary regulator Central Bank of Sri Lanka (CBSL)" and decision reference HRD-002. Reword OQ-002 to ask which obligations apply in Sri Lanka, and keep it open with blocks_approval true.
+    rationale: The reviewer confirmed the jurisdiction and regulator on 2026-11-02 (GOV-001 HRD-002). BIZ-005 still shows DEC-001 as OPEN.
+    raised_by_task: CLAUDE.md creation (between Task 02 and Task 03; not a numbered task)
+    status: APPLIED
+    decision_owner: STK-001
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-003
+    applied_on: "2026-11-02"
+    sha256_before: eb6d3e6d52c02fadebc189038af652d59f61ba455371f1f67971dfbb4fdc346d
+    sha256_after: b306048a6e99161f0bc17ec49d31e6f8155185e1c10bc336217e68d01695b589
+    edits_applied:
+      - "DEC-001: status OPEN -> DECIDED; added outcome \"Sri Lanka; primary regulator Central Bank of Sri Lanka (CBSL)\" and decision_ref HRD-002."
+      - "OQ-002: \"in the target jurisdiction\" -> \"in Sri Lanka (primary regulator CBSL)\". directed_to and blocks_approval (true) unchanged; OQ-002 stays OPEN."
+
+  - id: PCR-008
+    target_artifact: README
+    target_items: []
+    change_type: NAVIGATIONAL
+    proposed_change: Change the Jurisdiction row from "Not determined" to "Sri Lanka (primary regulator CBSL; obligations pending identification, see OQ-002; HRD-002)". Add CLAUDE.md to the structure tree.
+    rationale: Keeps the README consistent with HRD-002 and lets readers find the agent instructions.
+    raised_by_task: CLAUDE.md creation (between Task 02 and Task 03; not a numbered task)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-003
+    applied_on: "2026-11-02"
+    sha256_before: 2bf99626e6b8ad461a3bf8e165288aaf052378ed5c418a87c28c27792f8b2a27
+    sha256_after: 1859eabdd0a5810a088988991de47761df062fbb941415a0f41ba2b046bc38de
+    edits_applied:
+      - "Jurisdiction row: \"Not determined ...\" -> \"Sri Lanka (primary regulator CBSL; obligations pending identification, see OQ-002; HRD-002)\"."
+      - "Added a CLAUDE.md line to the structure tree under the project root."
+      - "sha256_before equals the PCR-004 sha256_after."
+
+  - id: PCR-009
+    target_artifact: BIZ-001
+    target_items: []
+    change_type: CORRECTIVE
+    proposed_change: Update the reading note. Keep "no specific bank has been named", but state that the jurisdiction is Sri Lanka and the primary regulator is CBSL (HRD-002). Keep the rule that no statement in BIZ-001 asserts a regulatory requirement, and that jurisdiction-specific requirements remain PENDING_EXTERNAL_CONFIRMATION (OQ-002).
+    rationale: The BIZ-001 reading note says no country or regulator has been named, which contradicts HRD-002.
+    raised_by_task: CLAUDE.md creation (between Task 02 and Task 03; not a numbered task)
+    status: APPLIED
+    decision_owner: STK-001
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-003
+    applied_on: "2026-11-02"
+    sha256_before: 6b10e8105a105e06d6f499e6bbbb3465fd7c109d142abb92851bf8ba5204fdcf
+    sha256_after: 9f39f18e045ef5894a4d71bd0b05050b5ca4a214afd3e4ac7a6b30548ff29149
+    edits_applied:
+      - "Reading note: \"No specific bank, country or regulator has been named.\" -> \"No specific bank has been named. The jurisdiction is Sri Lanka and the primary regulator is the Central Bank of Sri Lanka (CBSL) (HRD-002).\""
+      - "Reading note: pending-confirmation reference \"(DEC-001, OQ-002)\" -> \"(OQ-002)\", because DEC-001 is now decided. The rule that BIZ-001 asserts no regulatory requirement is unchanged."
+
+  - id: PCR-010
+    target_artifact: BIZ-001
+    target_items: []
+    change_type: CORRECTIVE
+    proposed_change: "Insert a Project context table after the reading note (jurisdiction, primary regulator, institution model, specific bank not selected, licence category unresolved per OQ-017, provisional segment). Reword §2.2 control expectations, the §4 compliance-exposure consequence and the §8 confirmation row to refer to applicable Sri Lankan requirements, OQ-002 and OQ-017. Change the ID range OQ-001 – OQ-016 to OQ-001 – OQ-017."
+    rationale: "BIZ-001 still described obligations as depending on an undetermined jurisdiction, and did not state the institution model or licence category."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-001
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: docs/business/BIZ-001-business-context-and-problem-statement.md
+        sha256_before: 9f39f18e045ef5894a4d71bd0b05050b5ca4a214afd3e4ac7a6b30548ff29149
+        sha256_after: c9c7f0804928954dcefec7b1b45e32261210aacfaa1c32b0cae688970af81b26
+    edits_applied:
+      - "Added the Project context table and one explanatory sentence after the reading note."
+      - "Header table: \"OQ-001 – OQ-016\" became \"OQ-001 – OQ-017\"."
+      - "§2.2 Control expectations: \"depend on jurisdiction and are not asserted here.\" became \"depend on applicable Sri Lankan requirements, which may vary by licence category, and are not asserted here (OQ-002, OQ-017).\""
+      - "§4: \"(nature depends on jurisdiction)\" became \"(nature depends on applicable Sri Lankan requirements, OQ-002)\"."
+      - "§8: \"Target jurisdiction(s) and applicable regulatory obligations | Compliance, Legal | DEC-001, OQ-002\" became \"Applicable Sri Lankan regulatory obligations and licence category | Compliance, Legal | OQ-002, OQ-017\"."
+
+  - id: PCR-011
+    target_artifact: BIZ-002
+    target_items: []
+    change_type: CORRECTIVE
+    proposed_change: "Restate approval prerequisite 4 in §1, and split §8 row 2 into 'jurisdiction selected (DECIDED)' and 'obligations and licence category confirmed (PENDING)'. No new benefits, deadlines, monetary values or regulatory requirements."
+    rationale: "BIZ-002 treated the decided jurisdiction as pending."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-001
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: docs/business/BIZ-002-business-case-and-value-model.md
+        sha256_before: 739007d17ab6edd876b96c5bb9ef6f23a480ae2a1f9fa7c3b4f355187c972c5b
+        sha256_after: 6356af86dacf44968543f9190ae84c923e620fcab32c46f8fd727c77babc93bc
+    edits_applied:
+      - "§1 item 4: \"jurisdictional confirmation (DEC-001)\" became \"confirmation of the applicable Sri Lankan regulatory obligations (OQ-002) and licence category (OQ-017); the jurisdiction is selected (DEC-001)\"."
+      - "§8 row 2 \"Jurisdiction and regulatory obligations confirmed | DEC-001, OQ-002 | PENDING_EXTERNAL_CONFIRMATION\" became row 2 \"Jurisdiction selected | DEC-001 | DECIDED (HRD-002)\" and row 2a \"Applicable regulatory obligations and licence category confirmed | OQ-002, OQ-017 | PENDING_EXTERNAL_CONFIRMATION\"."
+      - "The business case remains NOT approved."
+
+  - id: PCR-012
+    target_artifact: BIZ-003
+    target_items: [STK-020]
+    change_type: CORRECTIVE
+    proposed_change: "Represent CBSL as the external primary banking regulator in STK-020 (identifier kept), with a note on what CBSL is not and no assumed direct engagement. Keep the original role in history. Update the header note on regulatory role titles."
+    rationale: "STK-020 said 'jurisdiction to be determined'. HRD-004 R-3 accepted modifying STK-020 rather than creating a new stakeholder entry for CBSL."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: docs/business/BIZ-003-stakeholder-register.yaml
+        sha256_before: 16ad458a5037414d1abb8ebb9f4384c1655525bf74ad4416d54406353b5355cd
+        sha256_after: 80363472e6accb055c0f17751d47f5cbf665c1f05cb656920776beac67d329c0
+    edits_applied:
+      - "STK-020 role: \"Regulators / Supervisory Authorities (jurisdiction to be determined)\" became \"Central Bank of Sri Lanka (CBSL), primary banking regulator. Other Sri Lankan authorities, if any, to be identified (OQ-002).\""
+      - "STK-020: added regulatory_role_note and history (previous_role). stakeholder_type EXTERNAL, decision_authority NONE, influence, interest, related_objectives [BO-007], validation_status and notes are unchanged."
+      - "Header note: \"Regulatory and supervisory role titles vary by jurisdiction (DEC-001).\" became \"Jurisdiction is Sri Lanka (DEC-001, HRD-002). Sri Lankan regulatory and supervisory role titles are to be confirmed (OQ-002).\""
+
+  - id: PCR-013
+    target_artifact: BIZ-005
+    target_items: [CON-001, ASM-013, RSK-005, DEP-006, OQ-002, OQ-017]
+    change_type: CORRECTIVE
+    proposed_change: "Restate CON-001, ASM-013, RSK-005 and DEP-006 for the Sri Lankan generic-institution context, keeping each exact previous statement in history. Add research areas to OQ-002 (kept OPEN). Add OQ-017 (LCB or LSB licence category, open, blocking)."
+    rationale: "These items still referred to an unspecified or eventual jurisdiction. The licence category was not tracked."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: docs/business/BIZ-005-assumptions-constraints-and-risks.yaml
+        sha256_before: b306048a6e99161f0bc17ec49d31e6f8155185e1c10bc336217e68d01695b589
+        sha256_after: 19c247c2dc478ae22a03492aa7c5c300c0a31d97d06b96ac9bb9bab9c2cfa3fb
+    edits_applied:
+      - "CON-001 statement restated; source became \"Project brief; HRD-002\"; history keeps previous_statement and previous_source."
+      - "ASM-013: \"in the target jurisdiction\" became \"in Sri Lanka\"; history keeps previous_statement. validation_status unchanged (PENDING_EXTERNAL_CONFIRMATION)."
+      - "RSK-005 description and the second mitigation item restated (build gate now OQ-002 and OQ-017); history keeps both previous texts. Ratings, owner and status unchanged."
+      - "DEP-006 needed_for: [DEC-001, all policy rules] became [DEC-001, OQ-002, OQ-017, all policy rules]; history keeps the previous list."
+      - "OQ-002: added research_areas_note and 8 research_areas. Question, directed_to and blocks_approval unchanged; still OPEN."
+      - "Added OQ-017 at the end of open_questions. directed_to [STK-001, STK-007, STK-017]; blocks_approval true."
+
+  - id: PCR-014
+    target_artifact: BIZ-008
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Add a project_context block (confirmed, provisional, unresolved, outside the confirmed baseline). No scope item, capability or AI boundary is changed."
+    rationale: "BIZ-008 did not state the project context."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-001
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: docs/business/BIZ-008-scope-and-boundaries.yaml
+        sha256_before: 9069a2e0419a9f9de6ea03c0235cce9a3efad22b3dd711e4b4bfc61ee00be124
+        sha256_after: ab3ce443304a448432f62bf7d32e4ade720dd1d505bbe8f8c469ac81e034c6f9
+    edits_applied:
+      - "Added a top-level project_context block between document and provisional_capabilities. Nothing else changed."
+
+  - id: PCR-015
+    target_artifact: Task 01 validation records
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Append 'Addendum A — 2026-11-02' to the Task 01 validation report and completion record. Original 2026-10-31 content is kept unchanged."
+    rationale: "Records the baseline update, its validation evidence and the changed status of outstanding items, without rewriting historical results."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: validation/task-01-completion-record.md
+        sha256_before: 0cbf957c9a1eb878d3000a8450fcf2d3538919529947e98bc1f959804c100b54
+        sha256_after: 5b346205e4ada4ab0b9ffde5cc5bcea5356e04012f5ac12dcec12aa8c3513a73
+      - file: validation/task-01-validation-report.md
+        sha256_before: 9a822a630c736c64080a526f28808c8873789e164c98a1f88cea5ba3b6c84260
+        sha256_after: 15f84d88b0965628225ee8bea3e88ecdd22d2ed5f936f128666475c9b512ad8d
+    edits_applied:
+      - "Each file: the original content is an unchanged prefix, and the addendum is appended after a horizontal rule."
+
+  - id: PCR-016
+    target_artifact: README, CLAUDE.md
+    target_items: []
+    change_type: NAVIGATIONAL
+    proposed_change: "Add Institution model and Licence category rows to the README attribute table, and a Licence category row to the CLAUDE.md §2 project context (plus references on the Institution model row)."
+    rationale: "Keeps the project-context descriptions consistent."
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-002
+    accepted_on: "2026-11-02"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-004
+    applied_on: "2026-11-02"
+    file_hashes:
+      - file: README.md
+        sha256_before: 1859eabdd0a5810a088988991de47761df062fbb941415a0f41ba2b046bc38de
+        sha256_after: 18b009580aed2a689e60da2034f961b3256452774a6fa33b3a15f72afa3ee69b
+      - file: CLAUDE.md
+        sha256_before: 6a4ee4025458fbcfb6c6bca3b1b57ba2dadf26f57fec2c1342b4ca52ec70e243
+        sha256_after: fb794385570d0d1c1ba6bbe0006ce45e56faab76a84e1470c169774dfe96e568
+    edits_applied:
+      - "README: added two rows after Jurisdiction."
+      - "CLAUDE.md §2: Institution model row references extended; Licence category row added."
+
+  - id: PCR-017
+    target_artifact: BIZ-006
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: Add one sentence to the BIZ-006 provisional-model note stating that the journey is not a statement of Sri Lankan regulatory requirements and that no step is claimed to satisfy CBSL requirements.
+    rationale: Prevent misreading of the journey as regulatory evidence.
+    raised_by_task: TASK-01 baseline update (2026-11-02)
+    status: REJECTED
+    decision_owner: STK-002
+    related_decision: HRD-002
+    rejected_on: "2026-11-02"
+    rejected_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    rejection_record: HRD-004
+    rejection_reason: The proposed disclaimer is not required, because the existing customer journey is already generic and illustrative. BIZ-006 is not modified.
+
+  # ---- Task 02 remediation (HRD-005, AUTH-002, 2026-11-05) ----
+  # Hash convention for PCR-018 to PCR-025 and PCR-027: several of these PCRs changed the same file in one
+  # remediation pass. Each file_hashes entry gives the file's hash before any HRD-005 edit and after all of
+  # them, and lists every PCR that contributed. No per-PCR intermediate hashes exist, and none are given.
+  # Generated artifacts (ARC-001, ARC-006, Mermaid diagrams, SVGs) were NOT changed (AUTH-002). Where a PCR's
+  # full outcome needs them, the PCR stays ACCEPTED (not APPLIED) and the needed correction is listed under
+  # pending_generator_recovery.
+  - id: PCR-018
+    target_artifact: ARC-008, ARC-002 (ARC-001 pending generator recovery)
+    target_items: [ASM-105, DEC-001, OQ-002, OQ-017, BC-01.04]
+    change_type: CORRECTIVE
+    proposed_change: "Align Task 02 with the updated Task 01 baseline (HRD-002, HRD-004). Show DEC-001 as DECIDED, restate OQ-002, add OQ-017 as an inherited open question, restate ASM-105 for the Sri Lankan context (keeping PENDING_EXTERNAL_CONFIRMATION), and replace wording that treats the jurisdiction as undecided."
+    rationale: "Task 02 artifacts predate HRD-002 and HRD-004 and still described the jurisdiction as undecided (Task 02 review finding F-01; HRD-004 R-6)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: ACCEPTED
+    decision_owner: STK-002
+    related_decision: HRD-004
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    file_hashes:
+      - {file: docs/architecture/ARC-008-task-02-assumptions-decisions-and-risks.yaml, sha256_before: ea999ed3dbb3d967c3e004836fd06b9ba8e1a6f500d0b94bd93c6c46a1e25d7b, sha256_after: 6dd297294a53293daaf57de8b9679b9613cc409b3222cdf925d417cd1f2b92da, contributing_pcrs: [PCR-018, PCR-023]}
+      - {file: docs/architecture/ARC-002-business-capability-map.yaml, sha256_before: a99750a348b1f3205eb9e10c690c32a0a4bcae98c6ffaa5638d715a53d777b2d, sha256_after: 850fb06bbd99edbcb775579f42de415b82326fef45be5d4f044467a68e0ece55, contributing_pcrs: [PCR-018, PCR-022, PCR-027]}
+    edits_applied:
+      - "ARC-008 ASM-105: statement restated for Sri Lanka (DEC-001, HRD-002), referring to OQ-002 and OQ-017. OQ-017 added to related. History keeps the previous statement and related list. validation_status unchanged (PENDING_EXTERNAL_CONFIRMATION)."
+      - "ARC-008 inherited_open_items: header comment updated. The DEC-001 entry shows DECIDED (HRD-002) and keeps its previous text. OQ-002 topic and effect restated. OQ-017 entry added. OQ-002 and OQ-017 remain OPEN in BIZ-005."
+      - "ARC-002 BC-01.04: rationale_for_addition 'The specific requirements are jurisdiction-dependent (OQ-002).' became 'The specific requirements depend on the applicable Sri Lankan obligations (OQ-002), which may vary by licence category (OQ-017). No requirement is asserted here.' OQ-017 added to open_items."
+    pending_generator_recovery:
+      - "ARC-001 §2 BAP-08: cites CON-001, which PCR-013 restated. Reference HRD-002 and HRD-004; the principle itself is unchanged."
+      - "ARC-001 §5.2 BC-01.04 row: 'content depends on DEC-001' should read 'content depends on OQ-002 and OQ-017'."
+      - "ARC-001 §11: show DEC-001 as DECIDED (HRD-002), add OQ-017, and replace 'All keep their Task 01 statuses'."
+      - "ARC-001 header 'Source of truth': add HRD-004."
+    reviewer_note: "PARTIALLY APPLIED. Status stays ACCEPTED because generated ARC-001 still carries the earlier wording. Its source is the external template used by build_task02.py, which AUTH-002 does not authorise editing. Completion record §5.2 ('statuses unchanged') is historical and is not rewritten; the PCR-028 addendum records the current position."
+
+  - id: PCR-019
+    target_artifact: ARC-007 (ARC-001 §3 pending generator recovery)
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Add reference-only BUSINESS_DECISION and BUSINESS_RULE constructs to ARC-007, state that ARC-007 covers the runtime business solution (engineering-time AI is a separate concern), and describe the process/capability cardinality accurately from the current inventory."
+    rationale: "CLAUDE.md §5 names ARC-007 as the authoritative definition of layer separation, but ARC-007 did not say where business decisions and rules sit. Task 03 includes decision modelling (Task 02 review finding F-02; also F-11, F-16)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: ACCEPTED
+    decision_owner: STK-002
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    file_hashes:
+      - {file: docs/architecture/ARC-007-architecture-layer-separation.yaml, sha256_before: e4dc453629af32a049cc8cb5633d90926fa77e791ae4568e2746d990109b1270, sha256_after: 56a903a9f3883cc8cd0679b15c4bc9852a9f33fc4eb6af38185cb647870b89db, contributing_pcrs: [PCR-019]}
+    edits_applied:
+      - "ARC-007 document.notes: added a scope note (runtime business solution; engineering-time AI out of scope, CLAUDE.md §6) and a cardinality note (each of the 40 capabilities is realised by exactly one PRC; 11 PRCs realise several capabilities and 8 realise one; capability-to-solution is many-to-many)."
+      - "ARC-007: added a reference_only_concepts section with BUSINESS_DECISION (prefix DR, defined in ARC-004, decision rights only) and BUSINESS_RULE (no prefix, not modelled in Task 02, source classification per CLAUDE.md §7, governed through BC-10.01, rule set INF-17). No new layer, identifier, PRC, SOL, rule catalogue, decision model or technical component."
+    pending_generator_recovery:
+      - "ARC-001 §3 (line 55): 'A capability can be realised by several processes and supported by several solution capabilities. These relationships are many-to-many, and ARC-007 records them.' is not supported by the current inventory. It should state that, in the provisional inventory, each capability is realised by exactly one process and supported by one or two solution capabilities, with ARC-007 recording the cardinality. ARC-001 §3 may also reference the ARC-007 reference-only concepts."
+    reviewer_note: "PARTIALLY APPLIED. ARC-007 is complete within the limits of AUTH-002. The unsupported many-to-many sentence remains in generated ARC-001."
+
+  - id: PCR-020
+    target_artifact: ARC-004, ARC-003
+    target_items: [DR-01, DR-02, DR-03, DR-04, DR-05, DR-06, DR-07, DR-08, DR-09, DR-10, DR-11, DR-12, DR-13]
+    change_type: ADDITIVE
+    proposed_change: "Classify decision rights as OPERATIONAL or GOVERNANCE, explain that governance decision rights are not steps performed for each application, and clarify DR-02 as a standing authorisation combined with a per-application execution gate."
+    rationale: "DR-11 and DR-13 (design-time approvals) appeared as per-application control points, and DR-02 mixed human authority with deterministic execution (Task 02 review findings F-03, F-04)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    applied_on: "2026-11-05"
+    file_hashes:
+      - {file: docs/architecture/ARC-004-capability-ownership-and-accountability.yaml, sha256_before: 53039be58a8507ed059531cbfb1587d9becdc5330d6de7227688e6828ccaa88d, sha256_after: 52e55f8c59fd02b2b027b06d448e9e64ac690c3e1e4a3a9b433eb764ddc26d44, contributing_pcrs: [PCR-020, PCR-025, PCR-027]}
+      - {file: docs/architecture/ARC-003-customer-onboarding-value-stream.yaml, sha256_before: fd8409f910dba3f68955b3d6f5a8d5294e2e23103ade572c0e39eedb3f402ee1, sha256_after: f4eb54f64524deb0946a4929550e9334e8793118c6e8ac90e1b6e58b9da5f8ef, contributing_pcrs: [PCR-020, PCR-024]}
+    edits_applied:
+      - "ARC-004: added enumeration decision_type [OPERATIONAL, GOVERNANCE] and a decision-types note. Each decision right now has decision_type: DR-01 to DR-09 OPERATIONAL (each is exercised for an individual application), DR-10 to DR-13 GOVERNANCE (rule changes, templates, AI suspension and fallback, approval matrix). This was checked against each definition."
+      - "ARC-004 DR-02: added exercise_note (standing authorisation by STK-002 of the deterministic release conditions, plus a per-application gate on the recorded DR-01 approval and completed checks, AIB-002; DEC-012 open). decision_authority and ai_role are unchanged."
+      - "ARC-003 document.notes: added a note that DR-13 (VS-06) and DR-11 (VS-08) are GOVERNANCE prerequisites, not actions performed for each application. The human_control_points lists are unchanged, as the Task 02 validator requires."
+    reviewer_note: "No decision authority holder, ai_role or control-point list was changed. No generated artifact needs a corresponding change."
+
+  - id: PCR-021
+    target_artifact: ARC-001 BAP-06 (generated; blocked), ARC-005 (clarifying note)
+    target_items: [BAP-06, DR-06, DR-07, DR-10, DR-11]
+    change_type: CORRECTIVE
+    proposed_change: "Narrow principle BAP-06 so that it describes only the decisions with a modelled recording path to BC-10.02, and distinguish operational decision audit records from governance records. Do not add information concepts or relationships."
+    rationale: "BAP-06 says every human-accountable decision is recorded through BC-10.02, but DR-06, DR-07, DR-10 and DR-11 have no modelled recording path (Task 02 review finding F-05). The reviewer chose to narrow the principle rather than add relationships."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: ACCEPTED
+    decision_owner: STK-002
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    file_hashes:
+      - {file: docs/architecture/ARC-005-capability-relationships-and-dependencies.yaml, sha256_before: b0da820509ca0897854d27a7d8f83aaff8d4b798586f2511a3b9ed5b87cb5405, sha256_after: 52e6974fc096c0f51b2f8dd2e050abdfd6b9044d3a4a3aaa3a6b39b9d9452f12, contributing_pcrs: [PCR-021, PCR-022]}
+    edits_applied:
+      - "ARC-005 document.notes: added an audit-recording scope note. OPERATIONAL decisions with a recording path: DR-09 (REL-064), DR-03 (REL-065), DR-04 (REL-066), DR-05 (REL-067), DR-08 (REL-068), DR-01 (REL-070), DR-02 (REL-071). GOVERNANCE records: DR-13 (INF-22, REL-069) and DR-12 (INF-21, REL-072). No path is modelled for DR-06, DR-07, DR-10 or DR-11. No relationship or information concept was added or removed."
+    pending_generator_recovery:
+      - "ARC-001 §2 BAP-06 ('Every human-accountable decision is recorded through Decision Audit and Traceability (BC-10.02).') should be narrowed. Proposed text: 'Operational human decisions DR-01, DR-02, DR-03, DR-04, DR-05, DR-08 and DR-09 are recorded through Decision Audit and Traceability (BC-10.02). Governance decisions DR-12 and DR-13 are kept as governance records (INF-21, INF-22), not as audit events for individual applications. No recording path is yet modelled for DR-06, DR-07, DR-10 or DR-11 (ARC-005).' Derived from: AIB-007, BO-007."
+    reviewer_note: "BLOCKED for the authoritative correction. BAP-06 exists only in generated ARC-001, whose source is the external template, and editing it is not authorised (AUTH-002). Only the supporting ARC-005 clarification is applied. Not fully applied."
+
+  - id: PCR-022
+    target_artifact: ARC-002, ARC-005 (ARC-001 and the dependency diagram pending generator recovery)
+    target_items: [BC-10.01, BC-07.02, REL-082]
+    change_type: CORRECTIVE
+    proposed_change: "Extend the BC-10.01 definition to cover account activation conditions and override limits, and add BC-07.02 GOVERNED_BY BC-10.01."
+    rationale: "BC-07.02 Account Activation Control is rule-driven under AIB-002, but its rules were not governed by rule management (Task 02 review finding F-06)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: DEC-103
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    applied_on: "2026-11-05"
+    file_hashes:
+      - {file: docs/architecture/ARC-002-business-capability-map.yaml, sha256_before: a99750a348b1f3205eb9e10c690c32a0a4bcae98c6ffaa5638d715a53d777b2d, sha256_after: 850fb06bbd99edbcb775579f42de415b82326fef45be5d4f044467a68e0ece55, contributing_pcrs: [PCR-018, PCR-022, PCR-027]}
+      - {file: docs/architecture/ARC-005-capability-relationships-and-dependencies.yaml, sha256_before: b0da820509ca0897854d27a7d8f83aaff8d4b798586f2511a3b9ed5b87cb5405, sha256_after: 52e6974fc096c0f51b2f8dd2e050abdfd6b9044d3a4a3aaa3a6b39b9d9452f12, contributing_pcrs: [PCR-021, PCR-022]}
+      - {file: docs/architecture/ARC-001-business-architecture-blueprint.md, sha256_before: 59421097528f6a5908a38f1127eaffb8e61f47434f224c3df899fdc2dab4afef, sha256_after: 6bdb82b486f9c34d39dd830fbfc609ed83f6cb592fc64bbe5716cb4666792a8b, contributing_pcrs: [PCR-022], method: Tier 1 unmodified regeneration}
+      - {file: docs/diagrams/capability-dependency-map.mmd, sha256_before: fb5badcd1099bc480dac7823887ebff9cf47814e8f3bf6817586f8cea778f86c, sha256_after: 8eab481a8802cc928a3fe1fa17b3e20e49fa71a3553077381eb5f6849f489752, contributing_pcrs: [PCR-022], method: Tier 1 unmodified regeneration}
+      - {file: docs/diagrams/capability-dependency-map.svg, sha256_before: ffca2e831a7e279eee57e5ef40e64e16c9b522c72181dbc44025bd81d0abfd80, sha256_after: 2ca7d1562d4fd3ce7a7b216a6cca2344ee338a281b4c6dbc5a2b89b1facb5efd, contributing_pcrs: [PCR-022], method: Mermaid CLI 12.0.0 render of the regenerated .mmd}
+    edits_applied:
+      - "ARC-002 BC-10.01 definition: '(eligibility, due-diligence requirements, risk rating, validation and routing).' became '(eligibility, due-diligence requirements, risk rating, validation, routing and account activation conditions), and the limits within which authorised people may override rule outcomes.' Name, owner, scope status and open items are unchanged."
+      - "ARC-005: added REL-082 (BC-07.02 GOVERNED_BY BC-10.01, information INF-17, criticality HIGH). The model now has 82 relationships."
+      - "ARC-005 dependency_risks: 'BC-10.01 governs 8 ...' became 'BC-10.01 governs 9 ...'."
+      - "Tier 1 (2026-11-05, approved by the project reviewer): ran unmodified build_task02.py (SHA-256 ee4584cfafb08d0363f83a96493c7849b36f7fec089290bff1943f3ec8897056) with ARC-001.template.md (SHA-256 5cb6c0592ad6876d4f01f20b66e897fbaf7afbc426f796c232a28e121a26c1f1) against a disposable copy of the working tree. The run was deterministic, and only ARC-001 and capability-dependency-map.mmd changed. ARC-001: '81 directional relationships' became 82, 'govern 8 and 11' became 'govern 9 and 11', and the embedded dependency diagram gained BC_07 -.->|governed by x1| BC_10. capability-dependency-map.mmd gained the same edge. ARC-006, business-capability-map.mmd and onboarding-value-stream.mmd were byte-identical and were not copied."
+      - "SVG: capability-dependency-map.svg was rendered with Mermaid CLI 12.0.0 (local cache, no install) in the working copy first. Verification: no error output; 41 edges, matching the 41 edges in the .mmd source (previously 40); exactly one edge added (L_BC_07_BC_10) and none removed. The repository SVG was then replaced. The previous SVG is preserved outside the repository."
+    pending_generator_recovery:
+      # Both items below were resolved by Tier 1 on 2026-11-05 (see edits_applied). They are kept as history.
+      - "ARC-001 §8: '81 directional relationships' should read 82, and observation 4 'govern 8 and 11' should read 'govern 9 and 11'."
+      - "docs/diagrams/capability-dependency-map.mmd (and its SVG and the copy embedded in ARC-001 §8) should show BC_07 governed by BC_10 (x1)."
+    reviewer_note: "APPLIED on 2026-11-05. All PCR-022 deliverables are verified: the authoritative sources (ARC-002, ARC-005) and the generated views (ARC-001 §8 counts and embedded diagram, capability-dependency-map.mmd, capability-dependency-map.svg) now agree on REL-082. After application, the Task 02 validator check 'ARC-001 and ARC-005 governance counts match the relationships' passes. Approval for the Tier 1 apply and render steps was given by the project reviewer in the session instruction. No separate HRD or AUTH entry was created, because none was authorised for this stage. No activation policy, threshold, override procedure, runtime rule or owner was defined, and DEC-103 stays OPEN. Previous note: 'PARTIALLY APPLIED. Authoritative sources (ARC-002, ARC-005) are updated. Generated ARC-001 and the dependency diagram are stale. As a result, the Task 02 validator check 'ARC-001 and ARC-005 governance counts match the relationships' fails until ARC-001 is regenerated. No activation policy, threshold, override procedure, runtime rule or owner was defined, and DEC-103 stays OPEN.'"
+    validation_file_hashes:
+      - {file: validation/task-02-completion-record.md, sha256_before: 725c70c174db6b8db353fad8c05dbf29b0ace869783aefda23e659f51b223d15, sha256_after: d66e3a539304ebbccbbae19a6833fcf71ce81f7334663efde1e764e1fad4dede, contributing_pcrs: [PCR-022], method: Addendum D appended}
+      - {file: validation/task-02-validation-report.md, sha256_before: c11b1e42aff4210a2c8d4ca784697208f94f52aadf1f6326c30b1ef3e25b6260, sha256_after: 22216cee3b61c59b1fe6732d0b4804bfd5c2131e149c296c1a9d13f07de697eb, contributing_pcrs: [PCR-022], method: Addendum D appended}
+
+  - id: PCR-023
+    target_artifact: ARC-008
+    target_items: [DEC-005]
+    change_type: ADDITIVE
+    proposed_change: "Clarify in ARC-008 that DEC-005 also decides whether low-risk applications may be approved by deterministic rules alone, and that resolving it could affect the posture of BC-06.03 and the scope of DR-01."
+    rationale: "Task 02 modelled every approval as a human decision, while DEC-005 (BIZ-005) and the BIZ-006 future-state journey leave a rules-only path open (Task 02 review finding F-07)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: DEC-005
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    applied_on: "2026-11-05"
+    file_hashes:
+      - {file: docs/architecture/ARC-008-task-02-assumptions-decisions-and-risks.yaml, sha256_before: ea999ed3dbb3d967c3e004836fd06b9ba8e1a6f500d0b94bd93c6c46a1e25d7b, sha256_after: 6dd297294a53293daaf57de8b9679b9613cc409b3222cdf925d417cd1f2b92da, contributing_pcrs: [PCR-018, PCR-023]}
+    edits_applied:
+      - "ARC-008 inherited DEC-005 effect_on_task02 extended (rules-only possibility, possible effect on BC-06.03 and DR-01, DEC-005 stays OPEN, AI still excluded from approval under AIB-001, no approval policy defined). The previous text is kept as previous_effect."
+    reviewer_note: "DEC-005 is not decided. Human accountability and AI decision authority are unchanged."
+
+  - id: PCR-024
+    target_artifact: ARC-003 (generated value-stream and blueprint diagrams deferred)
+    target_items: [VS-05, VS-06]
+    change_type: ADDITIVE
+    proposed_change: "Represent the VS-05 return path, the VS-06 referral outcome and a withdrawal or abandonment end state, using only evidence-supported changes to non-generated sources. Generated files are deferred."
+    rationale: "The value stream showed exceptions returning only to VS-06, gave no path for 'refer' and had no end state other than an active account (Task 02 review finding F-08)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: ACCEPTED
+    decision_owner: STK-002
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    file_hashes:
+      - {file: docs/architecture/ARC-003-customer-onboarding-value-stream.yaml, sha256_before: fd8409f910dba3f68955b3d6f5a8d5294e2e23103ade572c0e39eedb3f402ee1, sha256_after: f4eb54f64524deb0946a4929550e9334e8793118c6e8ac90e1b6e58b9da5f8ef, contributing_pcrs: [PCR-020, PCR-024]}
+    business_logic_review:
+      - item: Return after exception resolution
+        evidence: "ARC-003 VS-05 exit_criteria ('returns to the stage that raised it'). The BIZ-006 future-state journey returns resolved exceptions to a routing point before approval ('H10 -->|resolved| D01')."
+        conclusion: "The sources conflict, so no source was changed. The conflict is recorded in the ARC-003 notes for human resolution."
+      - item: Referral from VS-06
+        evidence: "VS-06 exit_criteria and DR-01 include 'refer'. VS-05 entry_criteria mentions referrals. The BIZ-006 JS-11 approval decision shows only approved and declined outcomes."
+        conclusion: "No artifact defines where a referral goes, so no path was invented. The open point is recorded in the ARC-003 notes."
+      - item: Withdrawal or abandonment end state
+        evidence: "KPI-002 definition (withdrawn or lapsed before a decision). The BIZ-006 current-state journey has the end state 'Application declined or abandoned' (reached on no response). BP-001."
+        conclusion: "Supported, with no conflict. Added to ARC-003 value_stream.alternative_end_states alongside Declined. Treatment details (notification, retention, lapse period) are not defined, because they are bank-specific policy."
+    edits_applied:
+      - "ARC-003 value_stream: added alternative_end_states (Declined; Withdrawn or lapsed before decision), each with its evidence."
+      - "ARC-003 document.notes: recorded the two open business-logic points (return path, referral) and that the generated diagrams are deferred. No stage was added, and no entry or exit criteria were changed."
+    pending_generator_recovery:
+      - {generated_file: docs/diagrams/onboarding-value-stream.mmd (also its SVG and the copy embedded in ARC-001 §6), required_correction: "Add the withdrawn-or-lapsed end state. Once the return-path and referral points are decided by a human, show those paths.", evidence: "As in business_logic_review", why_unchanged: "Generated by the external build_task02.py, with edges hard-coded in the script. Editing or regenerating it is not authorised (AUTH-002).", recovery_activity: "Separately authorised generator and template recovery: bring the build script and template under governed control (see HRD-004 R-2), generate value-stream edges from ARC-003, regenerate, and re-render the SVG with approval."}
+      - {generated_file: docs/diagrams/business-architecture-blueprint.mmd (also its SVG and the copy embedded in ARC-001 §4), required_correction: "Show VS-05 entered from VS-02, VS-03 and VS-04, as ARC-003 and the value-stream diagram do, not only from VS-04.", evidence: "ARC-003 VS-05 description ('raised at any earlier stage') and the generated value-stream diagram", why_unchanged: "The source is hand-maintained, but it is embedded verbatim in generated ARC-001. Editing it alone would desynchronise ARC-001, and regeneration is not authorised.", recovery_activity: "Edit together with ARC-001 regeneration under the same recovery activity."}
+    reviewer_note: "PARTIALLY APPLIED; status unchanged (ACCEPTED). Updated 2026-11-05 under HRD-006 and PCR-030. The exception return direction is now ROUTING (HRD-006 Decision A): the application returns to a routing point before proceeding to the appropriate next stage. ARC-003 VS-05 was updated by PCR-030, and detailed routing logic remains undefined. Referral destinations remain OPEN for all referral types (HRD-006 Decision B; OQ-104). The deferred diagram corrections listed above should therefore show the routing direction and show no referral path. Reconciling the generated diagrams (onboarding-value-stream.mmd, business-architecture-blueprint.mmd, their SVGs and the copies embedded in ARC-001) is deferred to a separately authorised stage and is not complete. Previous note: 'PARTIALLY APPLIED. The source-level, evidence-supported part is done. The return path and referral are open human decisions, and all generated outputs are deferred.'"
+
+  - id: PCR-025
+    target_artifact: ARC-004 (ARC-001 §5.1 pending generator recovery)
+    target_items: []
+    change_type: CORRECTIVE
+    proposed_change: "Clarify L1 domain accountability versus L2 capability accountability, oversight versus responsibility, and the meaning of the earlier 'delegated' wording, without reassigning any owner."
+    rationale: "ARC-004 states one accountable role per capability, yet 10 L2 capabilities have a different accountable role from their L1 parent, and the BC-10 note called this 'delegated' (Task 02 review finding F-09)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: ACCEPTED
+    decision_owner: STK-001
+    related_decision: DEC-101
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    file_hashes:
+      - {file: docs/architecture/ARC-004-capability-ownership-and-accountability.yaml, sha256_before: 53039be58a8507ed059531cbfb1587d9becdc5330d6de7227688e6828ccaa88d, sha256_after: 52e55f8c59fd02b2b027b06d448e9e64ac690c3e1e4a3a9b433eb764ddc26d44, contributing_pcrs: [PCR-020, PCR-025, PCR-027]}
+    edits_applied:
+      - "ARC-004 document.notes: added an accountability-levels note (L1 = proposed domain-level oversight; L2 = the single accountable role for that capability where it differs; the 10 differing capabilities are listed; responsibility does not transfer accountability; roles are archetypes; all PROPOSED, DEC-101)."
+      - "ARC-004 BC-10 L1 notes: 'Accountability for individual L2 capabilities is delegated to STK-007 and STK-010 (see level_2_ownership).' replaced by a clarified statement. The previous wording is kept in the note."
+    pending_generator_recovery:
+      - "ARC-001 §5.1 L1 domain summary shows only the L1 accountable role and so understates the L2 assignments (for example, BC-10 shows STK-002 although BC-10.01, BC-10.03 and BC-10.04 are proposed for STK-007 and STK-010). The table needs a mixed-ownership indicator or a footnote. It is generated by build_task02.py (L1_SUMMARY)."
+    reviewer_note: "PARTIALLY APPLIED. No owner, RACI entry or STK-002 allocation (25 of 40) was changed, and DEC-101 stays OPEN."
+
+  - id: PCR-026
+    target_artifact: ARC-007
+    target_items: [SOL-07, SOL-09, SOL-12]
+    change_type: ADDITIVE
+    proposed_change: "Add a solution capability candidate for rule authoring, approval and versioning, and review the weak links SOL-07 to BC-10.01, SOL-09 to BC-10.05 and SOL-12 to BC-03.05."
+    rationale: "Rule management (governance) was linked to rule evaluation (execution) at solution level (Task 02 review finding F-10)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: PROPOSED
+    decision_owner: STK-002
+    reviewer_note: "DEFERRED by human decision HRD-005 (2026-11-05). GOV-002 has no DEFERRED status, so the record stays PROPOSED. Nothing is implemented: no new SOL identifier, rule-authoring process, technical component or solution relationship."
+
+  - id: PCR-027
+    target_artifact: ARC-004, ARC-002
+    target_items: [DR-10, DEC-103]
+    change_type: ADDITIVE
+    proposed_change: "(a) Clarify DR-10's reference to DEC-103. (b) Clarify the meaning of automation_posture in ARC-002. (c) Re-examine which capability masters INF-19 Application Status. (d) Assign an internal relationship owner for XC-03."
+    rationale: "Documentation clarity (Task 02 review findings F-12, F-13, F-14)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    applied_on: "2026-11-05"
+    split_decision:
+      # Human split decision (HRD-005). The APPLIED status covers only the accepted parts (a) and (b).
+      PCR-027a: "ACCEPT. Applied."
+      PCR-027b: "ACCEPT. Applied."
+      PCR-027c: "DEFER. Not applied. INF-19 mastering is unchanged; left for future human review."
+      PCR-027d: "DEFER. Not applied. No internal owner is assigned to XC-03; the internal relationship-owner question stays open."
+    file_hashes:
+      - {file: docs/architecture/ARC-004-capability-ownership-and-accountability.yaml, sha256_before: 53039be58a8507ed059531cbfb1587d9becdc5330d6de7227688e6828ccaa88d, sha256_after: 52e55f8c59fd02b2b027b06d448e9e64ac690c3e1e4a3a9b433eb764ddc26d44, contributing_pcrs: [PCR-020, PCR-025, PCR-027]}
+      - {file: docs/architecture/ARC-002-business-capability-map.yaml, sha256_before: a99750a348b1f3205eb9e10c690c32a0a4bcae98c6ffaa5638d715a53d777b2d, sha256_after: 850fb06bbd99edbcb775579f42de415b82326fef45be5d4f044467a68e0ece55, contributing_pcrs: [PCR-018, PCR-022, PCR-027]}
+    edits_applied:
+      - "(a) ARC-004 DR-10: added reference_note. DEC-010 covers risk-rating rule changes only. Authority over other rule changes depends on the open Task 02 decision DEC-103. task01_refs and authority are unchanged."
+      - "(b) ARC-002 document.notes: added an automation_posture note (the posture is the basis of the outcome; AI presence is shown by ai_opportunities; examples given)."
+    reviewer_note: "The register has no child-record convention or DEFERRED status. The split is therefore recorded in this single record (split_decision) without new identifiers or status values. Parts (c) and (d) remain open proposals deferred by HRD-005."
+
+  - id: PCR-028
+    target_artifact: Task 02 validation records
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Append 'Addendum B — 2026-11-05' to validation/task-02-validation-report.md and validation/task-02-completion-record.md. All original content is unchanged."
+    rationale: "Records the reverified validation result, the classification of each failure, the Task 02 remediation and the current status of the PCRs and inherited items, without rewriting historical results (Task 02 review finding F-18)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-005
+    applied_on: "2026-11-05"
+    file_hashes:
+      - {file: validation/task-02-completion-record.md, sha256_before: 94a8ab4f19f8faa9307b9b7a40b9da6a5279f87611152bf2982e1d7eccb5172b, sha256_after: 09145b77674783a00743c86481072f17fb30f07977fdd75ec69fbdf3bcb7df66, contributing_pcrs: [PCR-028]}
+      - {file: validation/task-02-validation-report.md, sha256_before: a0355d06a0438448387da0dd4072583ee8a1975a2a2797e8e9b463acade5c158, sha256_after: fcb006912532198a429f9c0770b0d9f1db8102efa6815bede48d2fdc981d6643, contributing_pcrs: [PCR-028]}
+    edits_applied:
+      - "Each file: the original content is an unchanged prefix (verified by hash), and 'Addendum B — 2026-11-05' is appended."
+    reviewer_note: "Post-remediation Task 02 validator result recorded in the addendum: 133 PASS / 4 FAIL (3 historical failures under HRD-004 R-1, plus 1 new and expected failure because ARC-001 is not regenerated, PCR-022). Not a full validation pass. Task 01 validator: 87/87 PASS."
+
+  - id: PCR-029
+    target_artifact: BIZ-003
+    target_items: [STK-020]
+    change_type: CORRECTIVE
+    proposed_change: "Reword STK-020 business_needs 'Effective, evidenced controls (specific expectations depend on jurisdiction).' to refer to applicable Sri Lankan obligations (OQ-002) and licence category (OQ-017)."
+    rationale: "Known Task 01 follow-up outside the PCR-012 scope (Task 02 review finding F-21)."
+    raised_by_task: TASK-02 review (2026-11-05)
+    status: PROPOSED
+    decision_owner: STK-002
+    reviewer_note: "DEFERRED by human decision HRD-005 (2026-11-05). GOV-002 has no DEFERRED status, so the record stays PROPOSED. This is a Task 01 change outside the Task 02 remediation, and BIZ-003 is not modified."
+
+  # ---- Task 02 governance recording and constrained remediation (HRD-006, AUTH-003, 2026-11-05) ----
+  - id: PCR-030
+    target_artifact: ARC-003, ARC-008, GOV-002 (PCR-024 reviewer note), Task 02 validation records (addendum)
+    target_items: [VS-05, OQ-104, PCR-024]
+    change_type: CORRECTIVE
+    proposed_change: "Align Task 02 sources with HRD-006. (1) ARC-003 VS-05 exit wording: replace 'returns to the stage that raised it' with 'returns to a routing point before proceeding to the appropriate next stage. Routing criteria are not defined.' (2) Update the ARC-003 open-points note: ROUTING confirmed, detailed routing logic unresolved, referral destination open for all referral types, and the candidate destination list removed. (3) Remove VS-05 wording (header note, description, entry criteria) that implies referrals are received or resolved in VS-05, and add 'Whether and where any referral is handled remains open under OQ-104.' (4) Add OQ-104 to ARC-008 for the destination and accountability of all referral types, with directed_to empty and blocks_approval unresolved. (5) Update the PCR-024 reviewer note. (6) Add Addendum C to the Task 02 validation report and completion record."
+    rationale: "HRD-006 confirmed ROUTING as the exception return direction and kept referral destinations OPEN for all referral types. ARC-003 still said applications return to the raising stage, and its VS-05 wording implied that referrals are handled in VS-05."
+    raised_by_task: TASK-02 governance preparation (2026-11-05)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-006
+    accepted_on: "2026-11-05"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: HRD-006
+    applied_on: "2026-11-05"
+    file_hashes:
+      - {file: docs/architecture/ARC-003-customer-onboarding-value-stream.yaml, sha256_before: f4eb54f64524deb0946a4929550e9334e8793118c6e8ac90e1b6e58b9da5f8ef, sha256_after: c9b80c002067b44847b3a61cd24114aac83eb2b39b30674643872b51d9a8c2c4, contributing_pcrs: [PCR-030]}
+      - {file: docs/architecture/ARC-008-task-02-assumptions-decisions-and-risks.yaml, sha256_before: 6dd297294a53293daaf57de8b9679b9613cc409b3222cdf925d417cd1f2b92da, sha256_after: ea657f16310fa8a216cfff98ff75b0dbded414c3bd73d6504ed12cd8cdc58a18, contributing_pcrs: [PCR-030]}
+    edits_applied:
+      - "ARC-003 document.notes, VS-05 note: 'Only applications with exceptions, referrals or information requests pass through it.' became 'Only applications with exceptions or information requests pass through it. Whether and where any referral is handled remains open under OQ-104 (HRD-006).' The previous wording is kept in the note."
+      - "ARC-003 document.notes, open-points note rewritten: (1) ROUTING confirmed (HRD-006), with routing criteria, ownership, re-verification, rule versus human routing and loop limits unresolved; (2) referral destinations open for all referral types (OQ-104), human-review requirements unchanged, candidate destination list removed. The deferred-diagram statement is kept."
+      - "ARC-003 VS-05 description: 'Exceptions, referrals and information gaps ...' became 'Exceptions and information gaps ... Whether and where any referral is handled remains open under OQ-104.'"
+      - "ARC-003 VS-05 entry_criteria: 'At least one exception, referral or information request is open.' became 'At least one exception or information request is open.'"
+      - "ARC-003 VS-05 exit_criteria: '... returns to the stage that raised it.' became '... returns to a routing point before proceeding to the appropriate next stage. Routing criteria are not defined.' The previous description, entry and exit criteria are kept in a VS-05 history entry."
+      - "ARC-008: added OQ-104 (directed_to [] with an explanatory note; blocks_approval null with a note that it is undetermined, not non-blocking; status OPEN; note that human-review requirements do not establish a destination)."
+      - "GOV-002 PCR-024 reviewer_note updated to reference HRD-006 and PCR-030. The previous note is kept. PCR-024 status is unchanged (ACCEPTED)."
+    reviewer_note: "No stage added, no routing criteria or onward connections defined, and no referral destination or owner assigned. Generated artifacts (ARC-001, ARC-006, diagrams, SVGs) were not changed (AUTH-003). Their reconciliation stays under PCR-024 and needs separate authorisation. Validation addendum hashes are recorded in validation_file_hashes. Post-remediation validators: Task 01 87/87 PASS; Task 02 133 PASS / 4 FAIL (3 historical failures under HRD-004 R-1, plus the ARC-001 governance-count failure carried over from PCR-022; no new failure). Not a full validation pass."
+    validation_file_hashes:
+      - {file: validation/task-02-completion-record.md, sha256_before: 09145b77674783a00743c86481072f17fb30f07977fdd75ec69fbdf3bcb7df66, sha256_after: 725c70c174db6b8db353fad8c05dbf29b0ace869783aefda23e659f51b223d15, contributing_pcrs: [PCR-030]}
+      - {file: validation/task-02-validation-report.md, sha256_before: fcb006912532198a429f9c0770b0d9f1db8102efa6815bede48d2fdc981d6643, sha256_after: c11b1e42aff4210a2c8d4ca784697208f94f52aadf1f6326c30b1ef3e25b6260, contributing_pcrs: [PCR-030]}
+
+  # ---- Repository line-ending policy (AUTH-004, 2026-11-06) ----
+  - id: PCR-031
+    target_artifact: .gitattributes (new repository-level file)
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Add a scoped .gitattributes line-ending policy: '* -text' as the default (no conversion for unlisted paths), and 'text eol=lf' for *.md, *.yaml, *.yml, *.mmd, *.svg and .gitattributes. Approved content SHA-256: a6bd8dd5b7f785e0fc8e735365daba484c717f955023246da36e3b694d33193f."
+    rationale: "System-level core.autocrlf=true with no attributes means a fresh checkout on Windows writes CRLF. In simulation, every governance-recorded SHA-256 (25 of 25 files) stopped matching. With the policy, all 36 tracked files keep identical Git blob IDs and identical SHA-256 after a fresh clone, and the validator results are unchanged (read-only dry run and final inspection, 2026-11-06)."
+    raised_by_task: Repository line-ending assessment (2026-11-06; no numbered task)
+    status: APPLIED
+    decision_owner: STK-002
+    accepted_on: "2026-11-06"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: AUTH-004
+    applied_on: "2026-11-06"
+    file_hashes:
+      - {file: .gitattributes, sha256_before: null, sha256_after: a6bd8dd5b7f785e0fc8e735365daba484c717f955023246da36e3b694d33193f, contributing_pcrs: [PCR-031], note: new file (did not exist before)}
+    edits_applied:
+      - "Created .gitattributes with the exact approved content (SHA-256 verified before and after copying; LF only)."
+      - "Staged only .gitattributes with 'git add .gitattributes'. No renormalisation was run. The 22 previously modified files remain unstaged."
+    reviewer_note: "Verified: only A .gitattributes is staged; all 37 tracked paths show i/lf w/lf attr/text eol=lf; for every tracked file, the policy-applied content hash differs from the index only for the 22 already-modified files (no attribute-induced change); all 36 existing files are byte-identical to the inspected baseline except GOV-001 and GOV-002, which changed only by recording AUTH-004 and PCR-031; all 25 governance-recorded SHA-256 values still match. Not committed. Validator results are reported to the reviewer."
+    validation_file_hashes:
+      - {file: validation/task-02-completion-record.md, sha256_before: d66e3a539304ebbccbbae19a6833fcf71ce81f7334663efde1e764e1fad4dede, sha256_after: e40578895da80e78a68f1a504aabef886ba7e1d3a0b8fe510b927ea8a6344b09, contributing_pcrs: [PCR-031], method: "Addendum E (PCR-031 listing) appended under AUTH-005; recorded under AUTH-006"}
+
+  - id: PCR-032
+    target_artifact: ARC-008 (OQ-104 and document.notes), BIZ-005 (document.notes)
+    target_items: [OQ-104]
+    change_type: CORRECTIVE
+    proposed_change: "Apply the HRD-008 decisions on OQ-104 and on the meaning of blocks_approval. (1) ARC-008 OQ-104: set blocks_approval from null to false, replace blocks_approval_note with the HRD-008 decision, and keep the previous value and note in a history entry. directed_to, directed_to_note, status_note and human_review_note are unchanged. (2) BIZ-005 document.notes: add the authoritative definition of blocks_approval. (3) ARC-008: add document.notes with a short reference to the BIZ-005 definition."
+    rationale: "HRD-008 (2026-11-06) recorded the project-wide meaning of blocks_approval (formal business-case approval only) and decided blocks_approval false for OQ-104, which stays OPEN for resolution during Task 03 and assigns no destination or owner. HRD-008 is a decision record, not a change request; this PCR applies it to the source registers."
+    raised_by_task: TASK-02 source implementation (AUTH-018, 2026-11-07)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-008
+    accepted_on: "2026-11-07"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: "HRD-008 (the decision); AUTH-018 (creation and application of this PCR)"
+    applied_on: "2026-11-07"
+    applied_under: AUTH-018
+    file_hashes:
+      - {file: docs/architecture/ARC-008-task-02-assumptions-decisions-and-risks.yaml, sha256_before: ea657f16310fa8a216cfff98ff75b0dbded414c3bd73d6504ed12cd8cdc58a18, sha256_after: 124b835ebbc02ec99a1ff45ddb7afd4732eb8ba089dc87333f1ff2aa568ffdbe}
+      - {file: docs/business/BIZ-005-assumptions-constraints-and-risks.yaml, sha256_before: 7439266b7c56cb3c265084467cdb13533af7fce99ed28650f07bb2362dabe537, sha256_after: ba00c1efc7aedfdf69d49695c3be483d2fa567cf7071e4e8d5df01f98dbe9a1c}
+    edits_applied:
+      - "ARC-008 OQ-104: blocks_approval null became false. blocks_approval_note replaced with the HRD-008 decision (does not block formal business-case approval; remains OPEN; to be resolved during Task 03; all referral types; no destination, owner, team, department or function; referral eligibility, routing criteria, reverification and retry behaviour unresolved; no continuation of every case and no bypass of human review). Added history with previous_blocks_approval null and the previous note, changed_by PCR-032, changed_on 2026-11-07. directed_to, directed_to_note, status_note, human_review_note and raised_by unchanged. OQ-104 has no separate status field; its status_note still reads OPEN."
+      - "ARC-008 document: added notes with one entry referring to the BIZ-005 definition of blocks_approval. Every other ARC and BIZ YAML header already has a notes list; no documented schema or validator restricts the header keys."
+      - "BIZ-005 document.notes: appended the authoritative definition of blocks_approval (HRD-008), after the PCR-003 note."
+    application_note: "APPLIED 2026-11-07 under AUTH-018 after validation. BIZ-005 was changed by PCR-003 first; the hash chain is PCR-003 then PCR-032. No referral destination, owner or rule was introduced."
+
+  - id: PCR-033
+    target_artifact: "tools/task-02/ (new: generator and template), CLAUDE.md (§10, §11), README.md (§2, §8)"
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Implement HRD-010 R-2 (option B). Relocate the Task 02 generator (build_task02.py) and the ARC-001 template from the temporary session scratchpad to tools/task-02/build_task02.py and tools/task-02/templates/ARC-001.template.md, byte-for-byte. Update CLAUDE.md §10 (engineering tooling statement replacing the out-of-tree exception for the generator; validators stay external until R-1) and §11 (repository map row for tools/). Update README.md §2 (tree: tools/, .gitattributes and the existing SVG files) and add §8.1 (how to run the generator safely). Verify hash preservation and reproducibility."
+    rationale: "HRD-010 R-2 requires a repository-controlled location with version control, reviewable diffs, reproducibility, hash evidence and preserved provenance. The files previously existed only in a temporary scratchpad (HRD-004 R-2)."
+    raised_by_task: TASK-02 engineering tooling (R-2, AUTH-020, 2026-11-07)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-010
+    accepted_on: "2026-11-07"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: "HRD-010 (the R-2 decision); AUTH-020 (scope and implementation)"
+    applied_on: "2026-11-07"
+    applied_under: AUTH-020
+    scope_boundary: "Relocation and documentation only. No functional change: no dry-run or output-directory option, no change to hard-coded paths or value-stream edges, no input validation or error-handling change, no refactoring, and no change to the template's content. Any of those needs a separate PCR."
+    file_hashes:
+      - {file: tools/task-02/build_task02.py, sha256_before: null, sha256_after: ee4584cfafb08d0363f83a96493c7849b36f7fec089290bff1943f3ec8897056, source: "4552d70e-1972-4ab4-ac85-1229f959fef3/scratchpad/build_task02.py (SHA-256 ee4584cfafb0…, identical)"}
+      - {file: tools/task-02/templates/ARC-001.template.md, sha256_before: null, sha256_after: 5cb6c0592ad6876d4f01f20b66e897fbaf7afbc426f796c232a28e121a26c1f1, source: "4552d70e-1972-4ab4-ac85-1229f959fef3/scratchpad/ARC-001.template.md (SHA-256 5cb6c0592ad6…, identical)"}
+      - {file: CLAUDE.md, sha256_before: fb794385570d0d1c1ba6bbe0006ce45e56faab76a84e1470c169774dfe96e568, sha256_after: dfe6a9428b902170f47f14ed263a8fab5e50e7d295311c1ba16c0e6480b3e5f1}
+      - {file: README.md, sha256_before: 18b009580aed2a689e60da2034f961b3256452774a6fa33b3a15f72afa3ee69b, sha256_after: 09007ea0ce99838b75789d23d3796806758b5c438755e9e7a5f9df0f71a624d8}
+    edits_applied:
+      - "Created tools/task-02/build_task02.py (13,918 bytes) and tools/task-02/templates/ARC-001.template.md (9,532 bytes) as exact byte copies. Both are LF-only UTF-8 without a BOM; under .gitattributes the .py file is stored without conversion and the template with LF, so neither changes on commit or checkout."
+      - "CLAUDE.md §10: the bullet stating that ad-hoc validator and build scripts are kept outside the project tree was split. The first sentence is unchanged; a new 'Engineering tooling' bullet states that the Task 02 generator and template are maintained under tools/task-02/ (HRD-010 R-2, AUTH-020), are engineering-time tools and not runtime code, and that validator scripts remain outside the project tree until R-1 is implemented. No other instruction changed."
+      - "CLAUDE.md §11: added one repository-map row for tools/task-02/."
+      - "README.md §2: added .gitattributes, the six existing SVG files and the tools/task-02/ tree. No file was created, renamed or moved for this."
+      - "README.md §8: added subsection 8.1 on regenerating the Task 02 derived artifacts (locations, dependencies, observed versions, arguments, -B -E -P invocation, the five overwritten files, disposable copy only, compare before transfer, separate SVG rendering with Mermaid CLI 12.0.0, run the validators). The headings required by the validators are unchanged."
+    verification:
+      - "Hash preservation: the original and repository copies of both files have identical SHA-256 values."
+      - "Behavioural equivalence: two disposable clones of commit b807997546bb were generated, one with the original generator and template, one with the repository copies. All five outputs were byte-identical between the two runs (business-capability-map.mmd 5257ce7e…, onboarding-value-stream.mmd efbe8e9a…, capability-dependency-map.mmd 8eab481a…, ARC-006 a841e9c6…, ARC-001 6bdb82b4…), and also identical to the committed files. No generated output was copied into the working repository."
+      - "The original files remain in the scratchpad."
+
+  - id: PCR-034
+    target_artifact: "README.md (header, §2, §5), CLAUDE.md (§3, §11)"
+    target_items: []
+    change_type: NAVIGATIONAL
+    proposed_change: "Register the identifier prefixes used by Task 03 and Task 04 in README §5 (OPS, REQ, BR, BD, CTL, TASM, TDEC, TOQ, TRSK and the OPS-003 keys; SAD, LBB, LY, DP, FS, VP, IP, IF, IRK, AD, EG) and state which labels are document-local. Add docs/operations/, docs/solution/ and the Task 03 and Task 04 validation reports to the README §2 tree, and update the README header phase line. Update CLAUDE.md §3 task status (Task 03 closed for course progression; Task 04 authorised with DRAFT deliverables) and add CLAUDE.md §11 repository-map rows for docs/operations/ and docs/solution/."
+    rationale: "CLAUDE.md §5 forbids new prefixes that are not recorded in README §5 through §8. Task 04 deliverables (SAD-001 to SAD-007) use new prefixes, and the Task 03 prefixes approved in HRD-012 were never registered (OPS-009 G-06, TRSK-005). CLAUDE.md §3 and §11 were out of date after HRD-016."
+    raised_by_task: TASK-04 (AUTH-030, 2026-11-25)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-017
+    accepted_on: "2026-11-25"
+    accepted_by: Project reviewer / requester (lbalasuriya@virtusa.com)
+    acceptance_record: "HRD-017. The reviewer answered 'Yes, apply to both' to the question whether the Task 04 authorisation covers applying this change to README §5 and CLAUDE.md §3 and §11 (2026-11-25)."
+    applied_on: "2026-11-25"
+    applied_under: AUTH-030
+    file_hashes:
+      - {file: README.md, sha256_before: 09007ea0ce99838b75789d23d3796806758b5c438755e9e7a5f9df0f71a624d8, sha256_after: 04333f2bfb50342dc209601d0a0a45c5dc4c5be7dbba52e95c046a6a0cb9cb7c}
+      - {file: CLAUDE.md, sha256_before: c9ef63d314f6d7b540ddb55c9a49d77b89c033c87e73480d927391fa8b33d32f, sha256_after: 86f955fed9296f0d245d0d5fd1cffd0dc93691f356c406203d09d83bbdcf9476}
+    edits_applied:
+      - "README header: 'Current phase' now names Task 04 and cites HRD-016 and HRD-017."
+      - "README §2: added the docs/operations/ (OPS-001 to OPS-009) and docs/solution/ (SAD-001 to SAD-007) trees and the Task 03 and Task 04 validation reports. No file was renamed or moved."
+      - "README §5: added twelve prefix rows (Task 03 and Task 04) and a paragraph on document-local labels. Existing rows unchanged."
+      - "CLAUDE.md §3: status date 2026-11-25; Task 03 and Task 04 rows replaced; Task 05 to Task 15 not authorised. Phase names, task names and order unchanged."
+      - "CLAUDE.md §11: added rows for docs/operations/ and docs/solution/. No other section changed."
+    scope_boundary: "Navigational and registration changes only. No identifier value, artifact status, decision or rule changes. CLAUDE.md §12 (unresolved items, including the now-stale U-03 entry) is not changed; that needs a separate PCR."
+
+  - id: PCR-035
+    target_artifact: "README.md (§2, §5), CLAUDE.md (§11)"
+    target_items: []
+    change_type: NAVIGATIONAL
+    proposed_change: "Register the REP-nnn document prefix ('Task 07 repository architecture and repository map document', authoritative location docs/repository/) in README §5. Add docs/repository/ (REP-001, REP-002) and validation/task-07-reconnaissance-report.md to the README §2 tree. Add a CLAUDE.md §11 repository-map row pointing to docs/repository/REP-001."
+    rationale: "The reviewer directed that the Task 07 repository map use a new docs/repository/ folder and REP prefix (HRD-024). CLAUDE.md §5 forbids a new prefix that is not recorded in README §5 through §8. The files were created under AUTH-037 ahead of registration, so the prefix is unregistered until this change is applied."
+    raised_by_task: TASK-07 (AUTH-037, 2026-12-03)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-024
+    accepted_on: "2026-12-09"
+    accepted_by: Project reviewer / requester, acting for STK-002
+    acceptance_record: HRD-044
+    applied_on: "2026-12-09"
+    applied_under: AUTH-057
+    file_hashes:
+      - {file: README.md, sha256_before: 04333f2bfb50342dc209601d0a0a45c5dc4c5be7dbba52e95c046a6a0cb9cb7c, sha256_after: 15552af20be43fa311463342ee1f1619d070bdcde3f1aa0981cda631f323eff0, note: "One README.md write shared with PCR-037 r1."}
+      - {file: CLAUDE.md, sha256_before: 5c5a687846c6760c0e3dcf2b8f68c48e5ae8976f213d8821827f7ebc9a29e0bd, sha256_after: e42e36f6711e47bc27141f66b0b613bbacb7e4563a8cc415e1b9d6aba7d07355}
+    edits_applied:
+      - "README §2: docs/repository/ (REP-001, REP-002) added after docs/solution/ (lines 71–73)."
+      - "README §2: validation/task-07-reconnaissance-report.md added (line 104); the task-04 line connector changed from └── to ├── (line 103)."
+      - "README §5: REP-nnn row added after the AD-n / EG-n row (line 171)."
+      - "CLAUDE.md §11: row for docs/repository/REP-001 added after the Task 04 row (line 200). No other CLAUDE.md change."
+    dependencies: "Can be combined with the outstanding README §2 and §5 and CLAUDE.md §3 and §11 updates for Tasks 05 and 06 (SAD-008 to SAD-012; Task 07 finding F7-10), which are not part of this PCR."
+    scope_boundary: "Navigational and registration change only. Does not decide D-T6-02 (specification prefix registration), D-T6-03 (specification catalogue location) or D-T6-05 (schema and validator placement), and changes no identifier value, artifact status or decision."
+
+  - id: PCR-036
+    target_artifact: "CLAUDE.md (§4, §10, §11)"
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "(1) §4: add a new bullet after the second bullet: 'Engineering-time tooling that an applied PCR individually classifies in §10 is not technical implementation of the onboarding application for the purposes of the two preceding bullets. It traces to its authorising GOV-001 entry rather than to a business element, implements no onboarding requirement, and is not Task 10–12 output. All other tooling and code remain subject to this section.' The existing §4 bullets are unchanged. (2) §10: add a bullet classifying raa-demo/ as a bounded engineering-time demonstration (§6) for the RAA Generative UI demonstration (HRD-039). It is not runtime application code, not part of the onboarding application, not the RAA defined in RAA-D1, not a replacement for the RAA assurance process, and not a production component. Conditions: (a) Python, scripts, package installs, tests, local servers and the local UI are allowed only inside raa-demo/ and only under a separate GOV-001 AUTH for each activity; virtual environments, package caches and locally installed dependencies stay inside raa-demo/, and no dependency is installed, and nothing is written, globally, in the user profile or anywhere else outside raa-demo/; (b) local machine only, with no deployment, hosting or exposure beyond it; (c) read-only access to the validation/ reports named in the authorising AUTH, and no write outside raa-demo/; (d) assurance values are held in memory for a session only (RAA-D5) and are never written to files, caches, logs, browser storage or source code; tests use synthetic, non-assurance data only; fixture layouts hold layout and binding keys only; (e) external model calls only under a separate AUTH with data-handling approval, through company-managed network controls, with no bypass of Zscaler or TLS inspection; no model, provider or region default is operative unless that AUTH sets it, and the Task 16 defaults are not RAA settings; (f) its UISpec validator is not a repository validator, must not be used to validate repository artefacts, and leaves the rule that validator scripts remain outside the project tree unchanged. (3) §10: add a bounded exception to the first §10 prohibition: for raa-demo/ only, files of the earlier independent project lbalasuriya_customer_onboarding may be accessed, read for reuse and copied from, only (i) as committed content at commit 26ebe1319a4a793ffdeefbba3a6a4d63fd194fa5, never the working tree; (ii) from the files listed in PCR-036 proposed_extraction_scope; (iii) into raa-demo/ only; (iv) under one or more separate GOV-001 AUTH entries that name each file; (v) with provenance per PCR-036 provenance. No other access, file, commit or destination is permitted. Credentials, environment values, project identifiers, and machine or company-managed configuration are never copied. The exception ends when a GOV-001 decision closes the demonstration. That decision must explicitly determine the disposition (retain, archive or remove) of every copied source file and every remaining demonstration artefact; until it does, those files remain subject to part (2). (4) §11: add a repository-map row for raa-demo/, applied per application_sequence. No other section changes."
+    proposed_extraction_scope: "PROPOSED ONLY. NOT A COPY AUTHORISATION. Copying needs a separate AUTH naming files from this list. Source: commit 26ebe131, committed content only. VERBATIM (destination content identical to source): ai/gateway.py; ai/models.py; ai/errors.py; ai/anthropic_gateway.py; ui/src/errors.ts; ui/src/components/Heading.tsx; ui/src/components/Text.tsx; ui/src/components/Alert.tsx. ADAPTED: ai/__init__.py (exports limited to included modules); ai/config.py (no operative model, provider or region default); ai/uispec.py (RAA prompt and payload-key context); domain/validator.py (engine and caps kept; onboarding rules replaced by binding and no-literal-value rules); api/routes/ai.py (error mapping and gateway dependency only); api/routes/uispec_generate.py (RAA route); api/main.py (title and routers); ui/src/render.tsx (payload-binding resolution); ui/src/registry.ts; ui/src/types.ts; ui/src/App.tsx; ui/src/api/client.ts; ui/package.json; ui/vite.config.ts; ui/tsconfig.json; requirements.txt. PORTED TESTS (adapted, synthetic data only): tests/ai/test_models.py; tests/ai/test_errors.py; tests/ai/test_config.py; tests/ai/test_anthropic_gateway.py (SDK-import scan limited to raa-demo/); tests/ai/test_route.py (error-mapping cases only; tests of POST /api/ai/generate excluded); tests/ai/test_uispec.py; tests/ai/test_uispec_route.py; tests/domain/test_validator.py; ui/tests/render.test.tsx; ui/tests/security.test.tsx; ui/tests/registry.test.ts; ui/tests/determinism.test.tsx. EXCLUDED: every file not listed above, including specs/ (schema and contracts), api/context.py, api/routes/onboarding.py, api/routes/health.py, api/services/, api/fixtures/, ui/src/fixtures/, ui/src/dev/, the Hero, FeatureCard, FeatureGrid, CTA, InfoPanel and ProgressIndicator components, agents/, evals/, plugin/, .claude/, docs/, README.md, CLAUDE.md, ui/package-lock.json and all other tests. Also excluded: all credentials, secrets, environment-specific values, machine-specific settings and company-managed configuration, together with all other files not explicitly listed above. Unlisted support files a working demo needs (for example ui/index.html, ui/src/main.tsx, ui/vitest.config.ts) are written new, not copied."
+    provenance: "For each copied file, the authorising AUTH or its validation evidence records: source path; SHA-256 of the file content at 26ebe131 as returned by git show 26ebe131:<path>; Git blob ID (SHA-1) for cross-reference; destination path under raa-demo/; destination SHA-256; VERBATIM or ADAPTED; and, for ADAPTED, a one-line summary of the change. VERBATIM files must have identical source and destination SHA-256. This clarifies HRD-039 provenance_requirements (GOV-001:1433) without changing its meaning."
+    application_sequence: "Parts (1) to (3) may be applied under one AUTH, with CLAUDE.md before and after hashes. Part (4) is applied only together with the AUTH that creates raa-demo/, never before. PCR-037 follows PCR-036 part (4)."
+    rationale: "§10 forbids access, reading for reuse and copying from the earlier project, and has no place for engineering-time code other than tools/task-02/. §4 explicitly lists 'model gateway' among blocked technical implementation and requires traceability to business elements, so a §6 classification alone does not settle it. RAA-D2 limited its 'no §4 exception' finding to the skills' narrow scope. This revision bounds the §4 and §10 changes to individually classified tooling, a single commit, a named file list and a single destination, for this demonstration only."
+    raised_by_task: TASK-08 (AUTH-052, 2026-12-08)
+    status: APPLIED
+    reviewer_note: "Returned for revision by the reviewer on 2026-12-08 after a read-only acceptance-readiness review (findings R36-01 to R36-16, session-only). Revision r1 replaces proposed_change and proposed_extraction_scope, adds provenance and application_sequence, and incorporates three reviewer refinements (the exclusion wording, dependencies and environments confined to raa-demo/, and the disposition required in the closing decision). GOV-002 has no RETURNED status, so the status stayed PROPOSED during revision. Accepted on 2026-12-08 (HRD-040); acceptance did not itself apply this PCR."
+    decision_owner: STK-002
+    related_decision: HRD-039
+    accepted_on: "2026-12-08"
+    accepted_by: Project reviewer / requester, acting for STK-002
+    acceptance_record: HRD-040
+    applied_on: "2026-12-09"
+    applied_under: AUTH-056
+    file_hashes:
+      - {file: CLAUDE.md, sha256_before: 86f955fed9296f0d245d0d5fd1cffd0dc93691f356c406203d09d83bbdcf9476, sha256_after: 5c5a687846c6760c0e3dcf2b8f68c48e5ae8976f213d8821827f7ebc9a29e0bd}
+    edits_applied:
+      - "CLAUDE.md §4: part (1) bullet inserted after the second bullet (line 87), verbatim."
+      - "CLAUDE.md §10: part (2) bullet 'RAA Generative UI demonstration' with conditions (a) to (f) as sub-bullets, inserted after the Engineering tooling bullet (lines 172–178). Approved refinements: condition (a) last sentence reads 'No dependency is installed globally or in the user profile, and nothing is written anywhere outside raa-demo/.'; condition (e) reads 'the source project's Task 16 defaults' (R-7)."
+      - "CLAUDE.md §10: part (3) bullet 'Bounded source-reuse exception (RAA demonstration only)' inserted after it (line 179), ending with the PCR-038 sentence."
+      - "CLAUDE.md §11: part (4) row for raa-demo/ after the tools/task-02/ row (line 205)."
+      - "Applied together with PCR-038 and the creation of raa-demo/ (HRD-041 D-41-1); rendering choices R-1 to R-7 per HRD-043 D-43-2. 10 lines added, none removed (207 to 217 lines). No other section changed."
+    dependencies: "Precedent: PCR-033 and AUTH-020 (tools/task-02/). Acceptance and application each need their own decision and AUTH. The live Vertex call additionally depends on D2B-06."
+    scope_boundary: "Changes no RAA-D decision, HRD-039 meaning, roadmap task, ARC-007 entry, SAD-012 content, skill, report or outcome. Authorises no access, copy, installation, execution, server, model call or deployment."
+    revision_history:
+      - {rev: r0, date: "2026-12-08", event: "Recorded as PROPOSED under AUTH-052", gov_002_sha256: "6a43fd99c9419119894eeb9251ac9718830a8e0fbb8c2cb77502dbf44d7cd494 -> 30d9f0670ff0423db9bed5c1c3d5356ebc8a26a7dbb95b9815edd8646a33dfce"}
+      - {rev: r0-c1, date: "2026-12-08", event: "change_type corrected from GOVERNANCE_SCOPE (not in the GOV-002 enumeration at :15) to ADDITIVE, on the PCR-033 precedent. Authorised by the reviewer in session; outside the scope of AUTH-052. No other content changed.", gov_002_sha256: "30d9f0670ff0423db9bed5c1c3d5356ebc8a26a7dbb95b9815edd8646a33dfce -> 136b5f2748d166ae673f4293f707590ed4f5d95a596082d229897c0efa4e5767"}
+      - {rev: r1, date: "2026-12-08", event: "Revised per the read-only acceptance-readiness review (R36-01 to R36-16) and three reviewer refinements (exclusion wording; dependencies and environments confined to raa-demo/; disposition required in the closing decision)", gov_002_sha256: "136b5f2748d166ae673f4293f707590ed4f5d95a596082d229897c0efa4e5767 -> after-hash reported in the session response (a file cannot contain its own hash)"}
+      - {note: "Disclose in the next decision record: r0-c1 and r1 with these hashes, and the final GOV-001 hash after AUTH-052, a91fa609cef58778bda257c5ed83e35893311666c8084f57beab51be4fc09345, which is recorded only in the session so far."}
+    superseded_r0:
+      proposed_change: "(1) §4: append one sentence to the first bullet: 'These restrictions govern the onboarding application. Engineering-time tooling classified in §10 is governed by §10 and its authorising GOV-001 entry, traces to that entry rather than to a business element, implements no onboarding requirement, and is not Task 10–12 output.' (2) §10: classify raa-demo/ as a bounded engineering-time demonstration (§6) that consumes existing RAA assurance outputs. It is not runtime application code, not part of the onboarding application, not the RAA defined in RAA-D1, and not a production component. Assurance values are session-only and in memory (RAA-D5). Python, scripts, package installs, tests and local servers are allowed only inside raa-demo/, and only when each is separately authorised. Its UISpec validator is not a repository validator and leaves the 'validator scripts remain outside the project tree' rule unchanged. (3) §10: add a one-off, bounded exception to the prohibition on copying from the earlier independent project. It covers only files named in a separate authorising AUTH, read from commit 26ebe1319a4a793ffdeefbba3a6a4d63fd194fa5, with provenance per HRD-039. (4) §11: add a repository-map row for raa-demo/. No other section changes."
+      proposed_extraction_scope: "PROPOSED ONLY. NOT A COPY AUTHORISATION. Verbatim: ai/{__init__,gateway,models,errors,config,anthropic_gateway}.py; ui/src/{render.tsx,errors.ts}; ui/src/components/{Heading,Text,Alert}.tsx. Adapted: ai/uispec.py, domain/validator.py, api/routes/ai.py (error mapping and dependency only), api/routes/uispec_generate.py, api/main.py, ui/src/{registry.ts,types.ts,App.tsx,api/client.ts}, ui/{package.json,vite.config.ts,tsconfig.json}, requirements.txt. Ported tests: tests/ai/*, tests/domain/test_validator.py, ui/tests/{render,security,registry,determinism}. Excluded: the onboarding schema, context and enums, onboarding routes, services and fixtures, POST /api/ai/generate, landing-page components, agents/, evals/, plugin/, .claude/, all configuration and credentials, and documentation values."
+      rationale: "§10 forbids reading for reuse or copying from the earlier project and has no place for engineering-time code other than tools/task-02/. §4 explicitly lists 'model gateway' among blocked technical implementation and requires traceability to business elements, so a §6 classification alone does not settle it. RAA-D2 limited its 'no §4 exception' finding to the skills' narrow scope."
+      raised_by_task: TASK-08 (AUTH-052)
+      dependencies: "Precedent: PCR-033 and AUTH-020 (tools/task-02/). Applying this PCR needs its own acceptance and AUTH."
+      scope_boundary: "Changes no RAA-D decision, roadmap task, ARC-007 entry, SAD-012 content, skill, report or outcome. Authorises no copy, installation, execution or model call."
+
+  - id: PCR-037
+    target_artifact: "README.md (§2)"
+    target_items: []
+    change_type: NAVIGATIONAL
+    proposed_change: "Add raa-demo/ and its README.md to the README §2 tree as a top-level entry between docs/ and tools/, annotated 'bounded engineering-time RAA Generative UI demonstration; not runtime application code; see CLAUDE.md §10'. Applied after PCR-035's README §2 additions. No other README §2 entry changes."
+    rationale: "Once PCR-036 is applied and the folder exists, raa-demo/ would otherwise be undocumented. README §2 omissions are already a reported finding (T1-a/RI-01)."
+    raised_by_task: TASK-08 (AUTH-052)
+    status: APPLIED
+    reviewer_note: "Revised to r1 by the reviewer under AUTH-057 (HRD-044 D-44-1): the REP-002 part is removed from scope and deferred to a separate DRAFT refresh of REP-002 (HRD-044 DA-44-1). Purpose unchanged."
+    decision_owner: STK-002
+    related_decision: HRD-039
+    accepted_on: "2026-12-09"
+    accepted_by: Project reviewer / requester, acting for STK-002
+    acceptance_record: HRD-044
+    applied_on: "2026-12-09"
+    applied_under: AUTH-057
+    file_hashes:
+      - {file: README.md, sha256_before: 04333f2bfb50342dc209601d0a0a45c5dc4c5be7dbba52e95c046a6a0cb9cb7c, sha256_after: 15552af20be43fa311463342ee1f1619d070bdcde3f1aa0981cda631f323eff0, note: "One README.md write shared with PCR-035; PCR-035 edits applied first."}
+    edits_applied:
+      - "README §2: raa-demo/ and raa-demo/README.md added as a top-level entry between docs/ and tools/ (lines 90–91). No other README §2 entry changed by this PCR."
+    dependencies: "Apply only after PCR-036 is applied and raa-demo/ exists. Overlaps PCR-035 (README §2), so apply after or together with it. REP-002 is DRAFT and untracked, so its part could instead be a direct authorised DRAFT update. r1: the first condition is met (HRD-043, AUTH-056); the REP-002 part is removed and deferred."
+    scope_boundary: "Navigational only. No new identifier prefix, no other README §2 entries, no status change. r1: REP-002 is not changed by this PCR."
+    revision_history:
+      - {rev: r0, date: "2026-12-08", event: "Recorded as PROPOSED under AUTH-052", gov_002_sha256: "6a43fd99c9419119894eeb9251ac9718830a8e0fbb8c2cb77502dbf44d7cd494 -> 30d9f0670ff0423db9bed5c1c3d5356ebc8a26a7dbb95b9815edd8646a33dfce"}
+      - {rev: r1, date: "2026-12-09", event: "REP-002 part removed (deferred to DA-44-1); README §2 placement stated and raa-demo/README.md included", gov_002_sha256: "a23b2d83f65421787d2808f517729661cb423405bb01f0efce03d9ac57ab0908 -> after-hash reported in the session response (same write as acceptance and application)"}
+    superseded_r0:
+      target_artifact: "README.md (§2), docs/repository/REP-002-repository-path-inventory.yaml"
+      target_items: []
+      change_type: NAVIGATIONAL
+      proposed_change: "Add raa-demo/ to the README §2 tree ('bounded engineering-time RAA Generative UI demonstration; not runtime application code; see CLAUDE.md §10'). Add a raa-demo/ path entry with the same classification to REP-002."
+      rationale: "Once PCR-036 is applied and the folder exists, raa-demo/ would otherwise be undocumented. README §2 omissions are already a reported finding (T1-a/RI-01)."
+      raised_by_task: TASK-08 (AUTH-052)
+      status: PROPOSED
+      decision_owner: STK-002
+      related_decision: HRD-039
+      dependencies: "Apply only after PCR-036 is applied and raa-demo/ exists. Overlaps PCR-035 (README §2), so apply after or together with it. REP-002 is DRAFT and untracked, so its part could instead be a direct authorised DRAFT update."
+      scope_boundary: "Navigational only. No new identifier prefix, no other README §2 entries, no status change."
+
+  - id: PCR-038
+    target_artifact: "CLAUDE.md (§10)"
+    target_items: []
+    change_type: ADDITIVE
+    proposed_change: "Append to the end of the §10 bounded source-reuse exception bullet introduced by PCR-036 part (3): 'This exception also qualifies the first bullet of this section, for that read access only.' No other change."
+    rationale: "Reading committed content from the earlier project departs from the first §10 bullet ('Work only inside this repository', CLAUDE.md:167) as well as from the access prohibition (CLAUDE.md:168). PCR-036 r1 part (3) names only the latter. Identified in the PCR-036 application pre-flight (2026-12-08)."
+    raised_by_task: TASK-08 (AUTH-054, 2026-12-08)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-041
+    accepted_on: "2026-12-08"
+    accepted_by: Project reviewer / requester, acting for STK-002
+    acceptance_record: HRD-042
+    applied_on: "2026-12-09"
+    applied_under: AUTH-056
+    file_hashes:
+      - {file: CLAUDE.md, sha256_before: 86f955fed9296f0d245d0d5fd1cffd0dc93691f356c406203d09d83bbdcf9476, sha256_after: 5c5a687846c6760c0e3dcf2b8f68c48e5ae8976f213d8821827f7ebc9a29e0bd, note: "Combined application with PCR-036; one CLAUDE.md write."}
+    edits_applied:
+      - "CLAUDE.md §10: 'This exception also qualifies the first bullet of this section, for that read access only.' appended to the bounded source-reuse exception bullet (line 179). No other change."
+    dependencies: "May be applied only together with PCR-036 parts (1) to (4), when raa-demo/ is created, under a separate application authorisation (HRD-041 D-41-1). PCR-037 follows."
+    scope_boundary: "This clarification does not expand PCR-036's permitted source commit (26ebe1319a4a793ffdeefbba3a6a4d63fd194fa5), explicitly listed extraction files, destination (raa-demo/), file-level authorisation requirements or provenance requirements. Access stays read-only. It permits no other work outside the RAA repository."
+  - id: PCR-039
+    target_artifact: "CLAUDE.md (§10)"
+    target_items: []
+    change_type: MODIFICATION
+    proposed_change: "(1) §10 (e): replace 'and the source project's Task 16 defaults are not RAA settings.' with 'and the source project's Task 16 defaults are not RAA settings, except that a GOV-001 AUTH for live model calls may adopt, as its own settings, the Vertex model ID, the GCP project ID and the region recorded in the source document docs/task-16-ai-generated-ui-and-vertex-setup.md at commit 26ebe1319a4a793ffdeefbba3a6a4d63fd194fa5, after the reviewer has seen and confirmed those values in session; the adopted values are recorded in that AUTH and nowhere else in source code.' (2) Bounded source-reuse exception bullet: after 'Credentials, environment values, project identifiers, and machine or company-managed configuration are never copied.' insert 'The only exception is the three values in §10 (e), which may be read from that one document, committed content only, and recorded in the adopting AUTH; they are never written into raa-demo/ files.' No other change."
+    rationale: "The reviewer chose (2026-12-13, option B) to take the Ph7 model, project and region from the Task 16 document. CLAUDE.md §10 (e) and the reuse exception currently forbid this. Allowing it needs a CLAUDE.md change under §8, not a chat approval."
+    raised_by_task: TASK-08 (AUTH-069 follow-on, 2026-12-13)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-056
+    accepted_on: "2026-12-13"
+    accepted_by: Project reviewer / requester, acting for STK-002
+    acceptance_record: HRD-056
+    scope_boundary: "Three values, one document, one commit, committed content only. No credential, ADC file, service-account material, project number, environment file or other configuration is read or copied. Values are supplied to the backend only through environment variables at run time (RAA_MODEL_ID, RAA_GCP_PROJECT, RAA_GCP_REGION), never written into raa-demo/ source, tests, fixtures or logs. Does not authorise any model call; Ph7 still needs its own AUTH with data-handling approval (given by the project reviewer acting as Architect, 2026-12-13)."
+    side_effect_note: "The reviewer's earlier session instruction not to reproduce the Task 16 project and region values is lifted for these three values only, and only for recording in the adopting AUTH."
+    dependencies: "Application to CLAUDE.md needs a separate GOV-001 AUTH with CLAUDE.md before and after hashes. Until applied, CLAUDE.md §10 (e) is unchanged and binding."
+    applied_on: "2026-12-13"
+    applied_under: AUTH-070
+    file_hashes:
+      - {file: CLAUDE.md, sha256_before: e42e36f6711e47bc27141f66b0b613bbacb7e4563a8cc415e1b9d6aba7d07355, sha256_after: beb15c1e85affc649bd1aaa1fe98e240fef0f59a0eaa7bc62599d14fa662061c}
+    edits_applied:
+      - "CLAUDE.md §10 (e): Task 16 sentence extended with the adoption exception (part 1)."
+      - "CLAUDE.md §10 bounded source-reuse exception: exception sentence inserted after the never-copied sentence (part 2). No other change."
+  - id: PCR-040
+    target_artifact: "CLAUDE.md (§10)"
+    target_items: []
+    change_type: MODIFICATION
+    proposed_change: "§10 (e): replace 'the Vertex model ID, the GCP project ID and the region' with 'the Vertex model ID, the GCP project ID or project number, and the region'. No other change."
+    rationale: "The Task 16 document records the GCP project as a project number only (reviewer excerpts, 2026-12-13). The reviewer chose to adopt it. PCR-039 adopts a project ID only and excludes project numbers."
+    raised_by_task: TASK-08 (AUTH-071 S-hold, 2026-12-13)
+    status: APPLIED
+    decision_owner: STK-002
+    related_decision: HRD-057
+    accepted_on: "2026-12-13"
+    accepted_by: Project reviewer / requester, acting for STK-002
+    acceptance_record: HRD-057
+    scope_boundary: "Amends PCR-039 scope_boundary for this one value only: the GCP project number in that one document may be adopted and recorded in the adopting AUTH. PCR-039's text is not rewritten. Every other exclusion (credentials, ADC, service-account material, environment files, other configuration) stands. The value is never written into raa-demo/ files."
+    applied_on: "2026-12-13"
+    applied_under: AUTH-072
+    file_hashes:
+      - {file: CLAUDE.md, sha256_before: beb15c1e85affc649bd1aaa1fe98e240fef0f59a0eaa7bc62599d14fa662061c, sha256_after: 87393c76f7e6e6ed2978fb9657c8c648cad17613ff72183bbce58bc4970eb666}
+    edits_applied:
+      - "CLAUDE.md §10 (e): 'the GCP project ID and the region' changed to 'the GCP project ID or project number, and the region'. No other change."

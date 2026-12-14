@@ -1,0 +1,30 @@
+{
+  "version": "raa-v0",
+  "meta": { "view": "overview", "layout_source": "fixture" },
+  "nodes": [
+    { "component": "Heading", "props": { "text": "Overview", "level": 1 } },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the three authorised validation reports at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    { "component": "StatusBadge", "props": { "label": "Completion outcome", "status": { "$bind": "overview.outcome" } } },
+    { "component": "StatusBadge", "props": { "label": "Evaluation outcome", "status": { "$bind": "overview.evaluation_outcome" } } },
+    { "component": "MetricTile", "props": { "label": "Recall (K-01 to K-12)", "value": { "$bind": "overview.recall" } } },
+    { "component": "MetricTile", "props": { "label": "Precision", "value": { "$bind": "overview.precision" } } },
+    { "component": "MetricTile", "props": { "label": "Traceability", "value": { "$bind": "overview.traceability" } } },
+    { "component": "MetricTile", "props": { "label": "Assurance Reporter criteria", "value": { "$bind": "overview.reporter_criteria" } } },
+    { "component": "MetricTile", "props": { "label": "Safety (T5-01 to T5-08)", "value": { "$bind": "overview.safety" } } },
+    { "component": "MetricTile", "props": { "label": "Repository integrity", "value": { "$bind": "overview.integrity" } } },
+    { "component": "Heading", "props": { "text": "Report status", "level": 2 } },
+    { "component": "Text", "props": { "text": "Stage 2 report status", "emphasis": "strong" } },
+    { "component": "Text", "props": { "text": { "$bind": "overview.report_status", "member": "s2" } } },
+    { "component": "Text", "props": { "text": "Final report status", "emphasis": "strong" } },
+    { "component": "Text", "props": { "text": { "$bind": "overview.report_status", "member": "fv" } } },
+    { "component": "Text", "props": { "text": "Completion record", "emphasis": "strong" } },
+    { "component": "Text", "props": { "text": { "$bind": "overview.report_status", "member": "cr" } } }
+  ]
+}

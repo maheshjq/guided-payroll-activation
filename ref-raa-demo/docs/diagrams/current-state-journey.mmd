@@ -1,0 +1,75 @@
+%% current-state-journey.mmd
+%% Status: DRAFT - PROVISIONAL / ILLUSTRATIVE
+%% This is a generic current-state model. It is NOT based on any specific bank's process.
+%% Pain points are hypotheses (HYP-xxx) to be validated (BIZ-005). Referenced from BIZ-006.
+flowchart TD
+    START(["Applicant decides to open an account"])
+
+    subgraph INTAKE["Intake - Customer and front office"]
+        S01["JS-01 Application initiation<br/>channel-specific forms"]
+        S02["JS-02 Customer information capture<br/>long forms, manual entry"]
+        S03["JS-03 Document submission<br/>upload, email or in-branch copies"]
+    end
+
+    subgraph OPS["Back office - Operations"]
+        S04["JS-04 Manual document review<br/>and re-keying"]
+        S05["JS-05 Manual validation<br/>and cross-checking"]
+        D01{"Information complete<br/>and correct?"}
+        R01["Request missing or corrected<br/>information from customer"]
+        S06["JS-06 Identity verification<br/>provider result reviewed manually"]
+    end
+
+    subgraph COMPLIANCE["Compliance and financial crime"]
+        S07["JS-07 Customer due diligence<br/>evidence gathered from several systems"]
+        S08["JS-08 Applicable screening<br/>alerts reviewed manually"]
+        S09["JS-09 Risk assessment<br/>manual factor gathering"]
+    end
+
+    subgraph REVIEW["Exceptions and approval"]
+        S10["JS-10 Exception handling<br/>ad hoc queues and routing"]
+        S11["JS-11 Eligibility and approval"]
+    end
+
+    subgraph DOWNSTREAM["Downstream"]
+        S12["JS-12 Account set-up in core banking<br/>manual re-keying"]
+        S13["JS-13 Customer notification<br/>limited interim status"]
+    end
+
+    END1(["Account active"])
+    END2(["Application declined or abandoned"])
+
+    START --> S01 --> S02 --> S03 --> S04 --> S05 --> D01
+    D01 -->|No| R01
+    R01 -->|customer responds| S02
+    R01 -->|no response| END2
+    D01 -->|Yes| S06 --> S07 --> S08 --> S09 --> S11
+    S06 -->|mismatch| S10
+    S08 -->|potential match| S10
+    S09 -->|elevated risk| S10
+    S10 --> S11
+    S11 -->|approved| S12 --> S13 --> END1
+    S11 -->|declined| S13
+    S13 -.->|declined| END2
+
+    P1[/"HYP-001 Long, repetitive forms drive abandonment"/]
+    P2[/"HYP-002 Re-keying drives effort and errors"/]
+    P3[/"HYP-003 Defects found late cause rework"/]
+    P4[/"HYP-004 No exception taxonomy, routing or SLAs"/]
+    P5[/"HYP-005 Evidence collation across systems"/]
+    P6[/"HYP-007 No single view of application status"/]
+
+    P1 -.- S02
+    P2 -.- S04
+    P3 -.- R01
+    P4 -.- S10
+    P5 -.- S07
+    P6 -.- S13
+
+    classDef stage fill:#eef3fb,stroke:#3d5a80,color:#1b263b
+    classDef decision fill:#fff4e0,stroke:#c77d00,color:#3a2a00
+    classDef pain fill:#fdecea,stroke:#b42318,color:#5a1410
+    classDef terminal fill:#e8f5e9,stroke:#2e7d32,color:#1b3d1d
+    class S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,R01 stage
+    class D01 decision
+    class P1,P2,P3,P4,P5,P6 pain
+    class START,END1,END2 terminal

@@ -1,0 +1,406 @@
+# SAD-006 — Integration Inventory
+# Structured companion to SAD-005 (Integration Architecture View). Task 04, created under AUTH-030 (decision HRD-017), within AUTH-029.
+# Each entry is an ARC-005 DEPENDS_ON_EXTERNAL relationship. A modelled dependency is NOT a verified system interface.
+# No payload, endpoint, protocol, timing, frequency, retry, timeout, ordering or idempotency detail is recorded; all are G.
+# Creating a file does not approve it. Only a human reviewer can set VALIDATED or APPROVED (README §3).
+document:
+  id: SAD-006
+  title: Integration Inventory
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-25"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-014, STK-008, STK-011, STK-012, STK-007]
+  authorisation: AUTH-030
+  decision_record: HRD-017
+  companion: SAD-005
+  notes:
+    - "Content matches SAD-005 sections 5 to 13. Where they differ, SAD-005 prevails and the difference is an error to be corrected."
+    - "arc005 blocks are copied from ARC-005 relationships (from, to, type, information, criticality). They describe dependency direction, not information direction."
+    - "Information direction is recorded only where an OPS-002 step evidences it; otherwise it is G."
+    - "Technical communication style is a decision for a later authorised design step (AUTH-029); it is D/G for every entry."
+    - "IF-nn (integration failure scenarios) and IRK-nn (integration risks) are registered Task 04 prefixes (README §5, PCR-034), defined in SAD-005."
+
+enumerations:
+  evidence_class:
+    C: Confirmed - recorded human decision or binding constraint
+    W: Working baseline - accepted for progression, proposed content, not formally approved
+    A: Assumption
+    G: Information gap
+    D: Decision requiring human approval
+    P: Proposed interpretation - local label, not a baseline evidence class
+  dec_011_applicability:
+    D_APPLICABLE: Relationship involves personal information; processing location must be determined (DEC-011 open)
+    CONDITIONAL_G: Applicability cannot be established because the information concept or exchange semantics are unknown
+    NOT_ESTABLISHED: Current evidence does not establish a personal-data dependency
+
+relationship_groups:
+  - {group: G01, name: Identity verification, rels: [REL-011]}
+  - {group: G02, name: Screening, rels: [REL-014]}
+  - {group: G03, name: Financial-crime escalation, rels: [REL-017]}
+  - {group: G04, name: Account creation and activation (core banking), rels: [REL-037]}
+  - {group: G05, name: Customer master creation (CRM), rels: [REL-038]}
+  - {group: G06, name: AI governance reporting, rels: [REL-076]}
+  - {group: G07, name: Consent and privacy dependency, rels: [REL-077]}
+  - {group: G08, name: Evidence retention dependency, rels: [REL-078]}
+  - {group: G09, name: Approval authority and access dependency, rels: [REL-079]}
+  - {group: G10, name: Provider service management, rels: [REL-074, REL-075]}
+
+integrations:
+  - id: REL-011
+    group: G01
+    arc005: {from: BC-03.01, to: XC-03, type: DEPENDS_ON_EXTERNAL, information: INF-07, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-05
+    destination_xc: XC-03
+    xc_status: {constraint: "Provider not replaced - C (CON-005, SCP-OUT-005)", system_interface: "A/G (ASM-005; DEP-004, OQ-007)"}
+    business_purpose: Verify the applicant's identity through existing providers (BC-03.01; SCP-IN-006 coordination only)
+    nature: Request out, result back
+    trigger:
+      description: "Validated customer information available (PRC-05 trigger; REL-010). Precondition: PRC-04 completed without an open validation exception. Order relative to screening is G."
+      evidence: [PRC-05, REL-010, PRC-07, TOQ-012]
+      status: W
+    information:
+      - {inf: INF-02, role: request_input, direction: "input to PRC-05.S01", evidence: PRC-05.S01, status: W}
+      - {inf: INF-06, role: candidate_request_input, direction: "INF-06 is identified as a candidate request input in PRC-05.S01; external transmission is not confirmed by the available baseline.", evidence: PRC-05.S01, status: G}
+      - {inf: INF-07, role: result, direction: "in from XC-03", evidence: PRC-05.S02, status: W}
+    interaction_category: {category: request_result, evidence: "PRC-05.S01-S03", status: W}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-09], bc: [BC-03.01], prc: [PRC-05], vs: [VS-04], dr: [DR-09], ctl: [CTL-005, CTL-006], aib: [AIB-005, AIB-004]}
+    supported_failure_behaviour:
+      - {behaviour: "Failed, inconclusive or provider-referred result routed to human review (H09, STK-005)", evidence: [BR-009, CTL-005, E05], status: W}
+      - {behaviour: "Provider unavailable: affected applications held; no check skipped; never approved without the check", evidence: [E06, BR-034], status: W, caveat: "CTL-006 is a BASELINE_MITIGATION derived from open RSK-010"}
+      - {behaviour: "The process provides for maintaining and invoking provider fallback arrangements (PRC-19.S02, W). The specific fallback mechanism, provider coverage and operating conditions remain G.", evidence: [PRC-19], status: W}
+    failure_scenarios: [IF-01, IF-02]
+    gaps:
+      - "Permitted reviewer conclusions (TOQ-006)"
+      - "Referral destination (OQ-104)"
+      - "In-flight handling during unavailability (TOQ-003, DEP-004)"
+      - "Re-verification after change (TOQ-004)"
+      - "Audit path for review outcome: CTL-005 recording GAP (INF-07 has no modelled flow to BC-10.02)"
+      - "NFRs (OQ-008, OQ-009)"
+    dec_011_applicability: {value: D_APPLICABLE, basis: "INF-02 Personal (request input); INF-07 Sensitive personal (result) - ARC-005 hypotheses, unvalidated"}
+    open_items: [ASM-005, DEP-004, OQ-007, OQ-013, DEC-011, TOQ-012, OQ-104]
+    validation_action: "STK-019 and STK-014 to confirm providers, methods and result categories"
+
+  - id: REL-014
+    group: G02
+    arc005: {from: BC-03.03, to: XC-04, type: DEPENDS_ON_EXTERNAL, information: INF-09, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-05
+    destination_xc: XC-04
+    xc_status: {constraint: "No equivalent confirmed non-replacement constraint", system_interface: "A/G (ASM-006; DEP-004)"}
+    business_purpose: Screen the applicant through the existing screening capability (BC-03.03)
+    nature: Request out, results back
+    trigger:
+      description: "Validated customer information available for screening (PRC-07 trigger). PRC-07 precondition: order relative to PRC-05 is not established. Screening trigger and information G (Q-03)."
+      evidence: [PRC-07, TOQ-012, Q-03]
+      status: W
+    information:
+      - {inf: INF-02, role: request_input, direction: "input to PRC-07.S01", evidence: PRC-07.S01, status: W}
+      - {inf: INF-09, role: result, direction: "in from XC-04", evidence: PRC-07.S02, status: W}
+    interaction_category: {category: request_result_with_potential_matches, evidence: "PRC-07.S01-S02", status: W}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-09], bc: [BC-03.03, BC-03.04], prc: [PRC-07], vs: [VS-04], dr: [DR-03], ctl: [CTL-006, CTL-008], aib: [AIB-003, AIB-005]}
+    supported_failure_behaviour:
+      - {behaviour: "Potential match: human disposition DR-03 by STK-008; held at VS-04 until all matches are dispositioned", evidence: [AIB-003, BR-012, CTL-008, E07], status: C/W}
+      - {behaviour: "Provider unavailable: affected applications held; no check skipped; never approved without the check", evidence: [E06, BR-034], status: W, caveat: "CTL-006 is a BASELINE_MITIGATION derived from open RSK-010"}
+      - {behaviour: "The process provides for maintaining and invoking provider fallback arrangements (PRC-19.S02, W). The specific fallback mechanism, provider coverage and operating conditions remain G.", evidence: [PRC-19], status: W}
+    failure_scenarios: [IF-01, IF-03]
+    gaps:
+      - "Screening lists and services"
+      - "Disposition categories (CTL-008 gap)"
+      - "Re-screening after change (TOQ-004)"
+      - "In-flight handling during unavailability (DEP-004, TOQ-003)"
+    dec_011_applicability: {value: D_APPLICABLE, basis: "INF-02 Personal (request input); INF-09 Confidential control - ARC-005 hypotheses, unvalidated"}
+    open_items: [ASM-006, DEP-004, OQ-007, DEC-006, Q-03, TOQ-012]
+    validation_action: "STK-008 and STK-014 to confirm the capability exists and how it is invoked"
+
+  - id: REL-017
+    group: G03
+    arc005: {from: BC-03.05, to: XC-05, type: DEPENDS_ON_EXTERNAL, information: INF-10, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-08
+    destination_xc: XC-05
+    xc_status: {constraint: "Outside onboarding scope - C (SCP-OUT-011)", system_interface: A/G}
+    business_purpose: Hand an application to the financial-crime process when an authorised reviewer decides escalation is warranted; investigation is outside onboarding
+    nature: One-way escalation handoff
+    trigger:
+      description: "Human decision DR-04 at PRC-07.S05 (STK-008), or a signal raised by a human (E08)"
+      evidence: [PRC-07, DR-04, E08]
+      status: W
+    information:
+      - {inf: INF-10, role: escalation_content, direction: "out to XC-05", evidence: "OPS-002 handoff from PRC-07.S05", status: W}
+    interaction_category: {category: escalation_handoff_one_way, evidence: "PRC-07.S05; BR-013", status: W, return: "G (TOQ-005)"}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-12], bc: [BC-03.05], prc: [PRC-07], vs: [VS-04], dr: [DR-04], ctl: [CTL-009], aib: [AIB-003]}
+    supported_failure_behaviour:
+      - {behaviour: "Application does not leave the verification stage while an escalation is unresolved; no release condition established", evidence: [BR-013, CTL-009], status: W}
+    failure_scenarios: [IF-04]
+    gaps:
+      - "Meaning of resolved and outcome return (TOQ-005)"
+      - "Route for non-screening fraud indicators (TOQ-005, Part 4 C-08)"
+      - "XC-05 role at VS-06 (TOQ-010)"
+      - "Disclosure of escalation to the applicant"
+    identifier_discrepancy: "OPS-002 handoff PRC-07.S05 to XC-05 cites REL-016 (Part 4 C-01); ARC-005 shows REL-017. OPS-003 E07/E08 and CTL-009 cite the REL-016 to REL-017 chain consistently. Reported, not corrected."
+    dec_011_applicability: {value: CONDITIONAL_G, basis: "INF-10 Confidential control (hypothesis); personal-data content not established"}
+    open_items: [DEC-005, TOQ-005, TOQ-010]
+    validation_action: "STK-008 to confirm escalation intake and any outcome-return arrangement"
+
+  - id: REL-037
+    group: G04
+    arc005: {from: BC-07.01, to: XC-01, type: DEPENDS_ON_EXTERNAL, information: INF-14, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-09
+    destination_xc: XC-01
+    xc_status: {constraint: "Not replaced - C (CON-002, SCP-OUT-001)", system_interface: "A/G (ASM-003; DEP-003)"}
+    business_purpose: Establish and activate the account in the system of record
+    nature: Establishment request after the deterministic release gate
+    trigger:
+      description: "Per-application execution gate: DR-01 approval recorded and every required check and approval complete; no individual human release step modelled"
+      evidence: [PRC-11, DR-02, CTL-015]
+      status: W
+    information:
+      - {inf: INF-14, role: activation_record, direction: "produced on establishment and activation; associated with REL-037 by ARC-005", evidence: "PRC-11.S03-S04; OPS-002 handoff", status: W}
+      - {inf: INF-13, role: gate_input, direction: "used at the gate and as a PRC-11.S02 input; external transmission G", evidence: "PRC-11.S01-S02", status: G}
+    interaction_category: {category: establishment_request_result, evidence: "PRC-11.S02-S04", status: W}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-13], bc: [BC-07.01, BC-07.02], prc: [PRC-11], vs: [VS-07], dr: [DR-02], ctl: [CTL-015, CTL-032], aib: [AIB-002, AIB-005]}
+    supported_failure_behaviour:
+      - {behaviour: "No account active outside the workflow or before every check and approval", evidence: [AIB-002, CTL-015], status: C/W}
+      - {behaviour: "E14: held at VS-07, exception work item raised, a human resolves the failure (DR-08); authority mismatch STK-014 vs DR-08 authority STK-005 (N-07)", evidence: [E14], status: W}
+    failure_scenarios: [IF-05, IF-06]
+    gaps:
+      - "Relative order of REL-037 and REL-038"
+      - "Partial completion, reconciliation and recovery; no transaction, rollback, compensation or idempotency established"
+      - "Which external results must be present before PRC-11.S04"
+      - "Interface (DEP-003)"
+    dec_011_applicability: {value: CONDITIONAL_G, basis: "INF-14 Internal (hypothesis); PRC-11.S02 inputs include INF-02 but its routing to XC-01 is G"}
+    open_items: [ASM-003, DEP-003, RSK-008, DEC-012, OQ-016]
+    validation_action: "STK-014 to confirm core banking interface capability"
+
+  - id: REL-038
+    group: G05
+    arc005: {from: BC-07.01, to: XC-02, type: DEPENDS_ON_EXTERNAL, information: INF-02, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-09
+    destination_xc: XC-02
+    xc_status: {constraint: "Not replaced - C (CON-002, SCP-OUT-002)", system_interface: "A/G (ASM-004; DEP-003)"}
+    business_purpose: Establish the customer in the CRM / customer master
+    nature: Establishment request after the deterministic release gate
+    trigger:
+      description: Same execution gate as REL-037 (PRC-11.S01)
+      evidence: [PRC-11, CTL-015]
+      status: W
+    information:
+      - {inf: INF-02, role: establishment_content, direction: "out to XC-02", evidence: "OPS-002 handoff from PRC-11.S02", status: W}
+    interaction_category: {category: establishment_request_result, evidence: "PRC-11.S02-S03", status: W}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-13], bc: [BC-07.01], prc: [PRC-11], vs: [VS-07], dr: [DR-02], ctl: [CTL-015, CTL-032], aib: [AIB-002, AIB-005]}
+    supported_failure_behaviour:
+      - {behaviour: "As REL-037: no account active outside the workflow; E14 held at VS-07, human resolves (DR-08), N-07", evidence: [AIB-002, CTL-015, E14], status: C/W}
+    failure_scenarios: [IF-05, IF-06]
+    gaps:
+      - "Relative order to REL-037"
+      - "Partial completion and recovery"
+      - "Existing-customer matching or duplicate handling"
+    dec_011_applicability: {value: D_APPLICABLE, basis: "INF-02 Personal (hypothesis)"}
+    open_items: [ASM-004, DEP-003, RSK-008, OQ-016]
+    validation_action: "STK-014 to confirm CRM interface capability"
+
+  - id: REL-076
+    group: G06
+    arc005: {from: BC-10.03, to: XC-06, type: DEPENDS_ON_EXTERNAL, information: INF-21, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-14
+    destination_xc: XC-06
+    xc_status: {constraint: null, system_interface: "No confirmed existence - G (OQ-006, DEP-005)"}
+    business_purpose: Report AI performance assessments to enterprise model risk management / AI governance
+    nature: Governance reporting dependency
+    trigger:
+      description: "PRC-16 periodic review or degradation signal; frequency G (CTL-024 gap)"
+      evidence: [PRC-16, CTL-024]
+      status: W
+    information:
+      - {inf: INF-21, role: associated_concept, direction: G, evidence: ARC-005, status: G}
+    interaction_category: {category: governance_reporting_dependency, evidence: "PRC-16; ARC-005", status: W, content: G}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-18], bc: [BC-10.03], prc: [PRC-16], vs: [], dr: [DR-12], ctl: [CTL-024, CTL-026], aib: [AIB-007, AIB-009]}
+    supported_failure_behaviour:
+      - {behaviour: "None for the reporting relationship; AI fallback is independent of reporting (OPS-003 P4)", evidence: [AIB-009], status: G}
+    failure_scenarios: [IF-10]
+    gaps:
+      - "XC-06 existence and framework (OQ-006, DEP-005)"
+      - "What XC-06 does with the report"
+      - "Thresholds (DEC-007); reinstatement authority (TOQ-008)"
+    dec_011_applicability: {value: NOT_ESTABLISHED, basis: "INF-21 Internal (hypothesis)"}
+    open_items: [OQ-006, DEP-005, DEC-104, DEC-007, DEC-102]
+    validation_action: "STK-010 to confirm whether an enterprise AI governance capability exists and what it requires"
+
+  - id: REL-077
+    group: G07
+    arc005: {from: BC-01.04, to: XC-07, type: DEPENDS_ON_EXTERNAL, information: INF-03, criticality: HIGH}
+    relationship_status: W
+    source_lbb: LBB-01
+    destination_xc: XC-07
+    xc_status: {constraint: null, system_interface: "Modelled capability; existence and interface G"}
+    business_purpose: "Modelled capability dependency associated with consent and privacy; no business purpose for an exchange is stated in the baseline"
+    nature: Modelled capability dependency; exchange semantics G
+    trigger:
+      description: "G. Consent is recorded internally at PRC-01.S02 (W), but no OPS-002 step references XC-07 or REL-077."
+      evidence: [PRC-01]
+      status: G
+    information:
+      - {inf: INF-03, role: associated_concept, direction: G, evidence: ARC-005, status: G}
+    interaction_category: {category: none_evidenced, evidence: ARC-005, status: G}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-03], bc: [BC-01.04], prc: [PRC-01], vs: [VS-01, VS-02], dr: [], ctl: [], aib: []}
+    control_note: "No control and no audit path for consent (QR-11, N-16; BR-002 has no CTL). AIB-008 input isolation is not a consent control."
+    supported_failure_behaviour: []
+    failure_scenarios: [IF-07]
+    gaps:
+      - "Exchange semantics, trigger, direction, outcome, control, audit and failure behaviour"
+      - "Consent withdrawal after start (TOQ-011)"
+      - "Ordering of consent and pre-qualification (TOQ-012)"
+    dec_011_applicability: {value: D_APPLICABLE, basis: "INF-03 Personal (associated concept, hypothesis); whether an exchange occurs is G"}
+    open_items: [DEC-102, ASM-105, ASM-013, OQ-002, DEC-011, TOQ-011, TOQ-012]
+    validation_action: "STK-012 to state what the privacy function requires from onboarding consent records"
+
+  - id: REL-078
+    group: G08
+    arc005: {from: BC-02.04, to: XC-09, type: DEPENDS_ON_EXTERNAL, information: null, criticality: MEDIUM}
+    relationship_status: W
+    source_lbb: LBB-06
+    destination_xc: XC-09
+    xc_status: {constraint: null, system_interface: "Modelled capability; existence and interface G"}
+    business_purpose: Evidence management depends on enterprise records retention
+    nature: Modelled capability dependency; exchange semantics G
+    trigger:
+      description: "G. PRC-06.S02 notes that retention requirements apply to evidence assembly."
+      evidence: [PRC-06]
+      status: G
+    information:
+      - {inf: null, role: unnamed, direction: G, evidence: "ARC-005 names no concept", status: G}
+      - {inf: INF-04, role: candidate_only, direction: G, evidence: "SAD-005 interpretation; not assigned to REL-078", status: P}
+      - {inf: INF-08, role: candidate_only, direction: G, evidence: "SAD-005 interpretation; not assigned to REL-078", status: P}
+    interaction_category: {category: none_evidenced, evidence: ARC-005, status: G}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-10], bc: [BC-02.04], prc: [PRC-06], vs: [], dr: [], ctl: [], aib: []}
+    retention_note: "Distinct from LBB-12 audit-record retention, which has no modelled relationship (G)."
+    supported_failure_behaviour: []
+    failure_scenarios: [IF-08]
+    gaps:
+      - "Information concept, semantics, outcome and audit behaviour"
+      - "Retention periods (OQ-011, CON-009)"
+    dec_011_applicability: {value: CONDITIONAL_G, basis: "Information concept unnamed; P candidates INF-04 (Sensitive personal) and INF-08 (Confidential control)"}
+    open_items: [OQ-011, CON-009]
+    validation_action: "STK-007 to confirm retention requirements and the records-retention capability"
+
+  - id: REL-079
+    group: G09
+    arc005: {from: BC-06.02, to: XC-08, type: DEPENDS_ON_EXTERNAL, information: INF-22, criticality: MEDIUM}
+    relationship_status: W
+    source_lbb: LBB-08
+    destination_xc: XC-08
+    xc_status: {constraint: null, system_interface: "Modelled capability; existence and interface G"}
+    business_purpose: Approval authority management depends on enterprise identity and access management
+    nature: "One-way dependency (ARC-005); two-way validation exchange is P"
+    trigger:
+      description: "Decision routing at VS-06; PRC-10.S02 resolves authority internally from INF-22; no step describes an exchange with XC-08 (G)"
+      evidence: [PRC-10]
+      status: G
+    information:
+      - {inf: INF-22, role: associated_concept, direction: G, evidence: ARC-005, status: G}
+    interaction_category: {category: authority_dependency, evidence: "ARC-005; PRC-10.S02", status: W, validation_exchange: P}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-12], bc: [BC-06.02], prc: [PRC-10], vs: [VS-06], dr: [DR-13, DR-01], ctl: [CTL-014], aib: [AIB-001]}
+    supported_failure_behaviour:
+      - {behaviour: "No AI substitute for any decision", evidence: [AIB-001], status: C}
+      - {behaviour: "Authority from an approved matrix", evidence: [CTL-014], status: W}
+    failure_scenarios: [IF-09]
+    gaps:
+      - "Identity source, role mapping and delegation"
+      - "Behaviour when authority cannot be validated"
+    dec_011_applicability: {value: NOT_ESTABLISHED, basis: "INF-22 Internal (hypothesis)"}
+    open_items: [DEC-005, OQ-005, DEC-101]
+    validation_action: "STK-011 to confirm the identity and access capability; DEC-005 owner to define the approval matrix"
+
+  - id: REL-074
+    group: G10
+    arc005: {from: BC-10.05, to: XC-03, type: DEPENDS_ON_EXTERNAL, information: null, criticality: MEDIUM}
+    relationship_status: W
+    source_lbb: LBB-05
+    destination_xc: XC-03
+    xc_status: {constraint: "Provider not replaced - C (CON-005)", system_interface: "A/G (ASM-005)"}
+    business_purpose: Provider service management for identity verification providers
+    nature: "W - modelled capability dependency; system exchange not evidenced"
+    trigger:
+      description: "PRC-19 periodic review or service issue; human activities by STK-014"
+      evidence: [PRC-19]
+      status: W
+    information:
+      - {inf: null, role: none_named, direction: G, evidence: "ARC-005 names no concept; PRC-19 describes human activity", status: G}
+    interaction_category: {category: human_provider_service_management, evidence: "PRC-19.S01-S03", status: W, system_exchange: G}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-09], bc: [BC-10.05], prc: [PRC-19], vs: [], dr: [], ctl: [CTL-030, CTL-006], aib: []}
+    supported_failure_behaviour:
+      - {behaviour: "The process provides for maintaining and invoking provider fallback arrangements (PRC-19.S02, W). The specific fallback mechanism, provider coverage and operating conditions remain G.", evidence: [PRC-19, E06], status: W}
+      - {behaviour: "Provider service problems detected through monitoring", evidence: [CTL-030], status: W, caveat: "CTL-030 is a BASELINE_MITIGATION; recording GAP"}
+    failure_scenarios: [IF-12]
+    gaps:
+      - "Any system information exchange, trigger, payload or interface"
+      - "Provider service levels (DEP-004)"
+    dec_011_applicability: {value: NOT_ESTABLISHED, basis: "No information concept named; no system exchange evidenced"}
+    open_items: [DEP-004, DEC-102, OQ-007]
+    validation_action: "STK-014 to confirm whether provider management involves any system exchange"
+
+  - id: REL-075
+    group: G10
+    arc005: {from: BC-10.05, to: XC-04, type: DEPENDS_ON_EXTERNAL, information: null, criticality: MEDIUM}
+    relationship_status: W
+    source_lbb: LBB-05
+    destination_xc: XC-04
+    xc_status: {constraint: "No equivalent confirmed non-replacement constraint", system_interface: "A/G (ASM-006)"}
+    business_purpose: Provider service management for screening services
+    nature: "W - modelled capability dependency; system exchange not evidenced"
+    trigger:
+      description: "PRC-19 periodic review or service issue; human activities by STK-014"
+      evidence: [PRC-19]
+      status: W
+    information:
+      - {inf: null, role: none_named, direction: G, evidence: "ARC-005 names no concept; PRC-19 describes human activity", status: G}
+    interaction_category: {category: human_provider_service_management, evidence: "PRC-19.S01-S03", status: W, system_exchange: G}
+    technical_style: {status: D/G}
+    references: {sol: [SOL-09], bc: [BC-10.05], prc: [PRC-19], vs: [], dr: [], ctl: [CTL-030, CTL-006], aib: []}
+    supported_failure_behaviour:
+      - {behaviour: "The process provides for maintaining and invoking provider fallback arrangements (PRC-19.S02, W). The specific fallback mechanism, provider coverage and operating conditions remain G.", evidence: [PRC-19, E06], status: W}
+      - {behaviour: "Provider service problems detected through monitoring", evidence: [CTL-030], status: W, caveat: "CTL-030 is a BASELINE_MITIGATION; recording GAP"}
+    failure_scenarios: [IF-12]
+    gaps:
+      - "Any system information exchange, trigger, payload or interface"
+      - "Provider service levels (DEP-004)"
+    dec_011_applicability: {value: NOT_ESTABLISHED, basis: "No information concept named; no system exchange evidenced"}
+    open_items: [DEP-004, DEC-102, OQ-007]
+    validation_action: "STK-014 to confirm whether provider management involves any system exchange"
+
+failure_scenarios:
+  - {id: IF-01, scenario: IDV or screening provider unavailable, rels: [REL-011, REL-014]}
+  - {id: IF-02, scenario: Failed, inconclusive or referred verification, rels: [REL-011]}
+  - {id: IF-03, scenario: Screening potential match, rels: [REL-014]}
+  - {id: IF-04, scenario: Unresolved financial-crime escalation, rels: [REL-017]}
+  - {id: IF-05, scenario: Core banking or CRM unavailable, rels: [REL-037, REL-038]}
+  - {id: IF-06, scenario: Partial establishment, rels: [REL-037, REL-038]}
+  - {id: IF-07, scenario: Privacy or consent integration failure, rels: [REL-077]}
+  - {id: IF-08, scenario: Retention service unavailable, rels: [REL-078]}
+  - {id: IF-09, scenario: IAM or authority validation unavailable, rels: [REL-079]}
+  - {id: IF-10, scenario: AI governance reporting unavailable, rels: [REL-076]}
+  - {id: IF-11, scenario: Audit recording failure for an exchange outcome, rels: [REL-011, REL-014, REL-017, REL-037, REL-038, REL-074, REL-075, REL-076, REL-077, REL-078, REL-079]}
+  - {id: IF-12, scenario: Provider service degradation, rels: [REL-074, REL-075]}
+
+risks:
+  - {id: IRK-01, risk: "Partial establishment leaves XC-01 and XC-02 inconsistent with no defined recovery", rels: [REL-037, REL-038], status: OPEN}
+  - {id: IRK-02, risk: "Consent changes do not reach the privacy function", rels: [REL-077], status: OPEN}
+  - {id: IRK-03, risk: "XC-06 does not exist, leaving REL-076 without a counterpart", rels: [REL-076], status: OPEN}
+  - {id: IRK-04, risk: "Evidence and audit records follow different, undefined retention regimes", rels: [REL-078], status: OPEN}
+  - {id: IRK-05, risk: "Treating REL-074 / REL-075 as system interfaces leads to building unneeded integrations", rels: [REL-074, REL-075], status: OPEN}
+  - {id: IRK-06, risk: "Designing an implicit IDV-before-screening gate that the baseline does not establish", rels: [REL-011, REL-014], status: OPEN}

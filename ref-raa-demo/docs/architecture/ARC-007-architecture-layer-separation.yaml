@@ -1,0 +1,110 @@
+# ARC-007 — Architecture Layer Separation: Capabilities, Processes, Solution Capabilities, Technical Components
+# Keeps four concepts distinct so that later tasks do not conflate them.
+#   Business capability (BC)  — WHAT the business must be able to do (ARC-002). Stable; owned by the business.
+#   Operational process (PRC) — HOW work is performed to realise capabilities. Changes with the operating model.
+#   Solution capability (SOL) — WHAT a solution (any mix of software, service or manual procedure) must provide
+#                               to support capabilities and processes. Technology-neutral.
+#   Technical component       — The deployable software or infrastructure that implements solution capabilities.
+#                               DELIBERATELY NOT DEFINED in Task 02 (CON-007; deferred to a later authorised task).
+document:
+  id: ARC-007
+  title: Architecture Layer Separation
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-014]
+  notes:
+    - Processes are an inventory (names, purpose and capabilities realised) only. Detailed process modelling needs real bank processes (OQ-003) and is deferred.
+    - Solution capabilities are PROVISIONAL CANDIDATES that show traceability. They are not a solution design, and they do not pre-empt build-vs-buy (DEC-008).
+    - No product, vendor, platform, language, protocol or infrastructure is named anywhere in this file.
+    - "Scope (PCR-019, HRD-005): this file describes the runtime business solution, meaning the onboarding capabilities, processes and solution capabilities that serve applicants and the bank. AI used at engineering time to build and maintain the software is a separate concern with its own controls (CLAUDE.md §6) and is out of scope here."
+    - "Cardinality in the current provisional inventory (PCR-019): each of the 40 business capabilities is realised by exactly one PRC. 11 PRCs realise several capabilities and 8 realise one (PRC-03, PRC-04, PRC-05, PRC-15 to PRC-19). Capability-to-process is therefore many-to-one in this inventory, because the inventory was derived from the capability map and not from discovery of real bank processes (OQ-003). Capability-to-solution is many-to-many: several SOLs support more than one capability, and BC-01.03, BC-02.03, BC-05.01 and BC-06.01 are each supported by two SOLs. These are observations about the current inventory, not modelling rules."
+
+layer_definitions:
+  - layer: BUSINESS_CAPABILITY
+    prefix: BC
+    question_answered: What must the business be able to do?
+    owned_by: Business owner (ARC-004)
+    defined_in: ARC-002
+    task02_depth: L1 and L2
+  - layer: OPERATIONAL_PROCESS
+    prefix: PRC
+    question_answered: How is the work performed, in what sequence, by whom?
+    owned_by: Process owner (to be assigned in a later task)
+    defined_in: ARC-007
+    task02_depth: Inventory only
+  - layer: SOLUTION_CAPABILITY
+    prefix: SOL
+    question_answered: What functions must a solution provide to support the process and capability?
+    owned_by: Product / solution owner (to be assigned in a later task)
+    defined_in: ARC-007
+    task02_depth: Provisional candidates only
+  - layer: TECHNICAL_COMPONENT
+    prefix: none
+    question_answered: What deployable components implement the solution capabilities?
+    owned_by: Technology owner
+    defined_in: Not defined in Task 02
+    task02_depth: None (deferred)
+
+reference_only_concepts:
+  # Added by PCR-019 (HRD-005). Reference-only constructs. They are NOT additional modelled layers in Task 02,
+  # and they add no identifiers, rule catalogue or decision model.
+  - concept: BUSINESS_DECISION
+    meaning: A business determination, or the right to make one, held by an accountable human role.
+    prefix: DR
+    defined_in: ARC-004 decision_rights (DR-01 to DR-13), classified there as OPERATIONAL or GOVERNANCE
+    task02_depth: Decision rights only. No detailed decision model (inputs, logic, outcomes) has been produced.
+    separation_note: A decision right is not a process step, a solution capability or a technical execution. Where a deterministic rule applies a decision in each case, the human authority remains with the decision right (see ARC-004 DR-02).
+  - concept: BUSINESS_RULE
+    meaning: A condition, policy or constraint that governs business behaviour in onboarding.
+    prefix: none
+    defined_in: Not modelled in Task 02. Rule governance is the business capability BC-10.01, and the approved rule set is the business information concept INF-17 (ARC-005).
+    task02_depth: None. Detailed business-rule modelling has not been done in Task 02, and no rule catalogue exists.
+    source_classification: "Every future rule must be classified as exactly one of: legal / regulatory requirement (must cite a human-confirmed authoritative source), bank-specific policy (placeholder until a bank is selected), proposed business rule (not binding until approved), or technical control (CLAUDE.md §7)."
+    separation_note: A business rule is not AI model behaviour. Deterministic rules and bank policy take precedence over any AI output (AIB-006).
+
+operational_processes:
+  - {id: PRC-01, name: Application Intake, purpose: "Start, save, resume and submit an application; run pre-qualification.", realises: [BC-01.01, BC-01.02, BC-01.04]}
+  - {id: PRC-02, name: Information and Document Capture, purpose: "Capture required information and documents with completeness and quality feedback.", realises: [BC-01.03, BC-01.05, BC-02.01]}
+  - {id: PRC-03, name: Document Processing and Verification, purpose: "Interpret documents and verify critical extracted fields.", realises: [BC-02.02]}
+  - {id: PRC-04, name: Data Validation and Reconciliation, purpose: "Validate and reconcile information across sources; raise discrepancies.", realises: [BC-02.03]}
+  - {id: PRC-05, name: Identity Verification Handling, purpose: "Request identity verification and act on results and referrals.", realises: [BC-03.01]}
+  - {id: PRC-06, name: Due Diligence Processing, purpose: "Determine applicable due-diligence measures and complete standard or enhanced due diligence.", realises: [BC-03.02, BC-02.04]}
+  - {id: PRC-07, name: Screening and Alert Review, purpose: "Request screening; review and disposition potential matches; escalate where required.", realises: [BC-03.03, BC-03.04, BC-03.05]}
+  - {id: PRC-08, name: Customer Risk Assessment, purpose: "Compute, explain and where justified override the customer risk rating.", realises: [BC-04.01, BC-04.02, BC-04.03]}
+  - {id: PRC-09, name: Exception Handling, purpose: "Detect, triage, route and resolve exceptions; request information from customers.", realises: [BC-05.01, BC-05.02, BC-05.03, BC-05.04, BC-08.03]}
+  - {id: PRC-10, name: Onboarding Approval, purpose: "Determine eligibility and obtain an accountable decision within the approval matrix.", realises: [BC-06.01, BC-06.02, BC-06.03]}
+  - {id: PRC-11, name: Account Opening and Activation, purpose: "Establish the customer and account in the systems of record and activate under control.", realises: [BC-07.01, BC-07.02]}
+  - {id: PRC-12, name: Customer Communication, purpose: "Track status and send approved progress and outcome communications.", realises: [BC-08.01, BC-08.02]}
+  - {id: PRC-13, name: Onboarding Flow Management, purpose: "Coordinate stage transitions, hand-offs and service levels end to end.", realises: [BC-09.01, BC-02.05, BC-05.05]}
+  - {id: PRC-14, name: Performance Reporting and Planning, purpose: "Produce operational reporting, demand forecasts and benefits measurement.", realises: [BC-09.02, BC-09.03, BC-09.04]}
+  - {id: PRC-15, name: Policy Rule Change Management, purpose: "Propose, assess, approve and release changes to onboarding rules.", realises: [BC-10.01]}
+  - {id: PRC-16, name: AI Performance Review and Fallback, purpose: "Review AI performance against thresholds and invoke fallback or revalidation.", realises: [BC-10.03]}
+  - {id: PRC-17, name: Onboarding Quality Assurance, purpose: "Sample and test outcomes; report findings; drive remediation.", realises: [BC-10.04]}
+  - {id: PRC-18, name: Decision Audit Review, purpose: "Retrieve and review decision records for assurance and audit requests.", realises: [BC-10.02]}
+  - {id: PRC-19, name: Provider Service Review, purpose: "Review provider service levels and quality; manage fallback arrangements.", realises: [BC-10.05]}
+
+solution_capabilities:
+  - {id: SOL-01, name: Application capture with save and resume, supports: [BC-01.01, BC-01.03], ai_opportunities: [], boundaries: []}
+  - {id: SOL-02, name: Rule-based eligibility and completeness checking, supports: [BC-01.02, BC-01.03, BC-06.01], ai_opportunities: [], boundaries: [AIB-006]}
+  - {id: SOL-03, name: Consent and disclosure presentation and recording, supports: [BC-01.04], ai_opportunities: [], boundaries: []}
+  - {id: SOL-04, name: Contextual applicant guidance, supports: [BC-01.05], ai_opportunities: [AI-008], boundaries: [AIB-001, AIB-010]}
+  - {id: SOL-05, name: Document intake with quality feedback, supports: [BC-02.01], ai_opportunities: [AI-002], boundaries: [AIB-004, AIB-008]}
+  - {id: SOL-06, name: Document classification and data extraction with source linkage and verification, supports: [BC-02.02], ai_opportunities: [AI-001], boundaries: [AIB-004, AIB-006, AIB-007, AIB-008]}
+  - {id: SOL-07, name: Deterministic business rule evaluation, supports: [BC-02.03, BC-03.02, BC-04.01, BC-05.01, BC-06.01, BC-10.01], ai_opportunities: [], boundaries: [AIB-006]}
+  - {id: SOL-08, name: Data matching and discrepancy explanation, supports: [BC-02.03], ai_opportunities: [AI-003], boundaries: [AIB-004, AIB-006]}
+  - {id: SOL-09, name: External verification and screening request coordination, supports: [BC-03.01, BC-03.03, BC-10.05], ai_opportunities: [], boundaries: [AIB-009]}
+  - {id: SOL-10, name: Evidence assembly and reviewer case view, supports: [BC-02.04, BC-03.04, BC-04.02, BC-05.04], ai_opportunities: [AI-004, AI-005, AI-007], boundaries: [AIB-001, AIB-003, AIB-007, AIB-008]}
+  - {id: SOL-11, name: Work queue management with routing and service-level tracking, supports: [BC-05.01, BC-05.02, BC-05.03, BC-05.05], ai_opportunities: [AI-006], boundaries: [AIB-004, AIB-006]}
+  - {id: SOL-12, name: Approval workflow with authority enforcement, supports: [BC-03.05, BC-04.03, BC-06.02, BC-06.03], ai_opportunities: [], boundaries: [AIB-001, AIB-003]}
+  - {id: SOL-13, name: Controlled system-of-record establishment and activation requests, supports: [BC-07.01, BC-07.02], ai_opportunities: [], boundaries: [AIB-002, AIB-005]}
+  - {id: SOL-14, name: Template-governed customer notification and information requests, supports: [BC-08.02, BC-08.03], ai_opportunities: [AI-008], boundaries: [AIB-010]}
+  - {id: SOL-15, name: Application state and status tracking, supports: [BC-02.05, BC-08.01, BC-09.01], ai_opportunities: [], boundaries: [AIB-009]}
+  - {id: SOL-16, name: Decision and AI contribution audit recording, supports: [BC-10.02], ai_opportunities: [], boundaries: [AIB-007]}
+  - {id: SOL-17, name: Operational analytics and demand forecasting, supports: [BC-09.02, BC-09.03, BC-09.04], ai_opportunities: [AI-009], boundaries: [AIB-001]}
+  - {id: SOL-18, name: AI performance monitoring and fallback control, supports: [BC-10.03], ai_opportunities: [], boundaries: [AIB-004, AIB-009]}
+  - {id: SOL-19, name: Quality assurance sampling and findings management, supports: [BC-10.04], ai_opportunities: [], boundaries: []}
+
+technical_components: []
+technical_components_note: Deferred. Not to be defined until a later task is explicitly authorised (CON-007).

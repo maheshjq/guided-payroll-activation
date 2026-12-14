@@ -1,0 +1,75 @@
+%% business-architecture-blueprint.mmd
+%% Status: DRAFT - Task 02. Layered business architecture view. Business level only; no technology.
+%% Source of truth: ARC-002 (capabilities), ARC-003 (value stream), ARC-004 (decision rights), ARC-005 (information).
+flowchart TB
+    subgraph STAKE["Stakeholders"]
+        direction LR
+        K1["Applicant<br/>STK-003"]
+        K2["Front line and operations<br/>STK-004, STK-005, STK-006"]
+        K3["Compliance and financial crime<br/>STK-007, STK-008"]
+        K4["Management and governance<br/>STK-001, STK-002, STK-010"]
+    end
+
+    subgraph VSL["Value stream VS-ONB - Onboard an Individual Retail Customer"]
+        direction LR
+        V1["VS-01 Initiate"] --> V2["VS-02 Capture"] --> V3["VS-03 Interpret and validate"] --> V4["VS-04 Verify and assess"] --> V6["VS-06 Decide"] --> V7["VS-07 Establish and activate"] --> V8["VS-08 Confirm and inform"]
+        V4 -.->|conditional| V5["VS-05 Resolve exceptions"]
+        V5 -.-> V6
+    end
+
+    subgraph CAPS["Business capabilities - ARC-002"]
+        direction LR
+        C1["BC-01 Customer Engagement<br/>and Application"]
+        C2["BC-02 Customer Information<br/>and Evidence Management"]
+        C3["BC-03 Identity Verification<br/>and Due Diligence"]
+        C4["BC-04 Customer<br/>Risk Assessment"]
+        C5["BC-05 Case and<br/>Exception Management"]
+        C6["BC-06 Onboarding Decisioning<br/>and Approval"]
+        C7["BC-07 Account<br/>Establishment"]
+        C8["BC-08 Customer Communication<br/>and Status Transparency"]
+        C9["BC-09 Orchestration and<br/>Performance Management"]
+        C10["BC-10 Governance,<br/>Risk and Control"]
+    end
+
+    subgraph INFO["Key business information - ARC-005"]
+        direction LR
+        I1["Application and status"]
+        I2["Customer profile and evidence"]
+        I3["Due diligence, screening<br/>and risk rating"]
+        I4["Decision and activation records"]
+        I5["AI contribution records"]
+    end
+
+    subgraph EXT["External capabilities consumed - not replaced"]
+        direction LR
+        X1["Core banking and CRM<br/>XC-01, XC-02"]
+        X2["Identity verification and screening<br/>XC-03, XC-04"]
+        X3["Financial crime investigation<br/>XC-05"]
+        X4["Enterprise AI governance, privacy,<br/>access and retention XC-06 to XC-09"]
+    end
+
+    subgraph GOVR["Binding constraints and accountability"]
+        direction LR
+        G1["AIB-001 to AIB-010<br/>AI and automation boundaries"]
+        G2["DR-01 to DR-13<br/>human decision rights"]
+    end
+
+    STAKE --> VSL
+    VSL -->|enabled by| CAPS
+    CAPS -->|create and use| INFO
+    CAPS -->|consume| EXT
+    GOVR -.->|constrain| CAPS
+    C10 -.->|governs| GOVR
+
+    classDef stake fill:#e8f1fb,stroke:#2b5c8a,color:#10263d
+    classDef vs fill:#eef6ee,stroke:#2e7d32,color:#163b18
+    classDef cap fill:#fff4e0,stroke:#c77d00,color:#3a2a00
+    classDef info fill:#f3eefb,stroke:#6a4c9c,color:#2a1a45
+    classDef ext fill:#f1f1f1,stroke:#616161,color:#212121
+    classDef gov fill:#fdecea,stroke:#b42318,color:#5a1410
+    class K1,K2,K3,K4 stake
+    class V1,V2,V3,V4,V5,V6,V7,V8 vs
+    class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10 cap
+    class I1,I2,I3,I4,I5 info
+    class X1,X2,X3,X4 ext
+    class G1,G2 gov

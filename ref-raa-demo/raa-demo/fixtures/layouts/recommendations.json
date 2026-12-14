@@ -1,0 +1,17 @@
+{
+  "version": "raa-v0",
+  "meta": { "view": "recommendations", "layout_source": "fixture" },
+  "nodes": [
+    { "component": "Heading", "props": { "text": "Recommendations", "level": 1 } },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the three authorised validation reports at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    { "component": "StatusBadge", "props": { "label": "Recommended outcome", "status": { "$bind": "recommendations.outcome_context" } } },
+    { "component": "RecommendationList", "props": { "title": "Recommendations for human decision (not authorised)", "items": { "$bind": "recommendations.items" } } }
+  ]
+}

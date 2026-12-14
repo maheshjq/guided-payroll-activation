@@ -1,0 +1,390 @@
+# OPS-009 — Task 03 Register
+# Working register for Task 03 (Operational Blueprint, Requirements and Decision Modelling).
+# Created first under AUTH-024 (Task 03 Part 1). Statuses here are working statuses, not approvals.
+# Creating a file does not complete a deliverable. Only a human reviewer can set VALIDATED or APPROVED (README §3).
+document:
+  id: OPS-009
+  title: Task 03 Register
+  version: 0.2.0
+  status: DRAFT
+  date: "2026-11-17"
+  updated: "2026-11-18"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-007]
+  authorisation: AUTH-024
+  update_authorisation: AUTH-025
+  part_5_authorisation: AUTH-026
+  planning_baseline: HRD-012
+  acceptance: HRD-013
+  notes:
+    - "Register entries use the Task 03 prefixes approved in HRD-012 (TASM, TDEC, TOQ, TRSK). Task 01 and Task 02 identifiers are referenced, never redefined."
+    - "Inherited items keep the status recorded in their source artifact. This register does not change any status."
+    - "Version 0.1.1 (2026-11-18, AUTH-025) records the HRD-013 acceptance of OPS-002, OPS-003 and OPS-009 as the Task 03 Part 3 working baseline with documented limitations, and records the Part 4 review findings (part_4_review_findings). No other entry was changed. document_status stays DRAFT, following the Task 01 and Task 02 precedent (GOV-001 baseline_register; HRD-011)."
+    - "Naming: the reviewer's instructions call the deliverables 'Task 3 Part 3' and the read-only review 'Part 4'. AUTH-024 recorded the same work as 'Task 03 Part 1'. Both names refer to the same three files."
+    - "Version 0.2.0 (2026-11-18, AUTH-026, Task 03 Part 5) records the Part 5 deliverables (OPS-001, OPS-004 to OPS-008) and the Task 03 validation report as CREATED_DRAFT, adds TASM-006 to TASM-008, TDEC-006 to TDEC-009, TOQ-013 to TOQ-016 and TRSK-006 to TRSK-008, and adds the Part 5 handling of each Part 4 finding. No Part 4 disposition is changed and no finding is closed. HRD-013 accepted OPS-009 version 0.1.0; versions 0.1.1 and 0.2.0 are not separately accepted. The deliverables' part value changes from 2 (as planned at Part 1) to 5, following the reviewer's naming of this work as 'Task 3 Part 5'."
+    - "TDEC decision owners are proposals drawn from ARC-004 (DEC-101 open; Part 4 D-01 and G-07)."
+
+enumerations:
+  delivery_state:
+    NOT_STARTED: No file exists.
+    CREATED_DRAFT: The file exists and is a DRAFT for human review. Content is not approved.
+  validation_status:
+    NOT_RUN: No validation has been run.
+    INTERIM_CHECKS_PASSED: Interim read-only checks passed (not the governed Task 03 validator, HRD-012 condition 5).
+    INTERIM_CHECKS_FAILED: Interim read-only checks found failures.
+    HUMAN_VALIDATED: Content confirmed by a human reviewer (README §3).
+  register_item_status: [OPEN, CLOSED]
+  baseline_state:
+    NOT_BASELINED: No human acceptance is recorded.
+    WORKING_BASELINE_WITH_LIMITATIONS: "Accepted by a human reviewer as the current working baseline with documented limitations (GOV-001 HRD-013). Not VALIDATED or APPROVED (README §3), not confirmation of every finding, and not regulatory compliance or business-case approval."
+  finding_disposition:
+    ACCEPTABLE_AS_DRAFTED: "Assessed acceptable by the Part 4 review (an AI review). The deliverable is accepted under HRD-013; the assessment itself is not a human validation."
+    OPEN_ACCEPTED_WITH_LIMITATION: "Not corrected. Accepted as a documented limitation of the working baseline under HRD-013. Remains open until an authorised correction pass."
+    OPEN_QUESTION: Remains open. Not resolved by the acceptance.
+    HUMAN_DECISION_REQUIRED: Remains open until a human decision is recorded.
+    OPEN_GOVERNANCE_ISSUE: Remains open. Needs governance action that the acceptance does not provide.
+
+deliverables:
+  - {id: OPS-001, name: Operational Blueprint, file: docs/operations/OPS-001-operational-blueprint.md, part: 5, delivery_state: CREATED_DRAFT, document_status: DRAFT, version: 0.1.0, depends_on: [OPS-002, OPS-003, OPS-004, OPS-005, OPS-006, OPS-007, OPS-008, OPS-009], validation_status: INTERIM_CHECKS_PASSED, authorisation: AUTH-026, note: "Hand-written (HRD-012 condition 6)."}
+  - id: OPS-002
+    name: Operational Process Model
+    file: docs/operations/OPS-002-operational-process-model.yaml
+    part: 1
+    delivery_state: CREATED_DRAFT
+    document_status: DRAFT
+    version: 0.1.0
+    depends_on: [ARC-002, ARC-003, ARC-004, ARC-005, ARC-007, BIZ-006]
+    source_artifacts: [ARC-002, ARC-003, ARC-004, ARC-005, ARC-007, ARC-008, BIZ-003, BIZ-004, BIZ-005, BIZ-006, BIZ-007, BIZ-008]
+    validation_status: INTERIM_CHECKS_PASSED
+    baseline_state: WORKING_BASELINE_WITH_LIMITATIONS
+    acceptance: HRD-013
+    accepted_sha256: 2ef3c309da4d2e7190c9acc614290299b2853261bd49b9767ad48ed0638d9bf2
+  - id: OPS-003
+    name: Exception and Human-Review Pathways
+    file: docs/operations/OPS-003-exception-and-review-pathways.yaml
+    part: 1
+    delivery_state: CREATED_DRAFT
+    document_status: DRAFT
+    version: 0.1.0
+    depends_on: [ARC-003, HRD-006, HRD-008]
+    source_artifacts: [ARC-003, ARC-004, ARC-005, ARC-008, BIZ-005, BIZ-006, BIZ-007, BIZ-008, OPS-002]
+    validation_status: INTERIM_CHECKS_PASSED
+    baseline_state: WORKING_BASELINE_WITH_LIMITATIONS
+    acceptance: HRD-013
+    accepted_sha256: b45524c45c8abc73974be45c62dab04080bc7e645af577d12cc3a89fc7105a37
+  - {id: OPS-004, name: Business Requirements Catalogue, file: docs/operations/OPS-004-business-requirements.yaml, part: 5, delivery_state: CREATED_DRAFT, document_status: DRAFT, version: 0.1.0, depends_on: [BIZ-004, BIZ-008, OPS-002], validation_status: INTERIM_CHECKS_PASSED, authorisation: AUTH-026, content: "45 requirements (REQ-001 to REQ-045), all PROPOSED; no legal or regulatory requirement stated."}
+  - {id: OPS-005, name: Business Rules Catalogue, file: docs/operations/OPS-005-business-rules.yaml, part: 5, delivery_state: CREATED_DRAFT, document_status: DRAFT, version: 0.1.0, depends_on: [OPS-004, BC-10.01], validation_status: INTERIM_CHECKS_PASSED, authorisation: AUTH-026, content: "36 rules (BR-001 to BR-036): 10 CONFIRMED_BINDING, 18 ESTABLISHED_IN_WORKING_BASELINE, 8 OPEN_RULE_QUESTION."}
+  - {id: OPS-006, name: Business Decision Model, file: docs/operations/OPS-006-business-decision-model.yaml, part: 5, delivery_state: CREATED_DRAFT, document_status: DRAFT, version: 0.1.0, depends_on: [ARC-004, OPS-005], validation_status: INTERIM_CHECKS_PASSED, authorisation: AUTH-026, content: "17 decisions: BD-01 to BD-13 model DR-01 to DR-13; BD-14 to BD-17 have no decision right (TDEC-007)."}
+  - {id: OPS-007, name: Operational Controls and Audit-Path Map, file: docs/operations/OPS-007-operational-controls.yaml, part: 5, delivery_state: CREATED_DRAFT, document_status: DRAFT, version: 0.1.0, depends_on: [ARC-005, AIB-007, OPS-006], validation_status: INTERIM_CHECKS_PASSED, authorisation: AUTH-026, content: "33 controls (CTL-001 to CTL-033); proposed recording paths for DR-06, DR-07, DR-10 and DR-11 (TDEC-008)."}
+  - {id: OPS-008, name: Task 3 Traceability Matrix, file: docs/operations/OPS-008-task-03-traceability-matrix.md, part: 5, delivery_state: CREATED_DRAFT, document_status: DRAFT, version: 0.1.0, depends_on: [OPS-002, OPS-003, OPS-004, OPS-005, OPS-006, OPS-007], validation_status: INTERIM_CHECKS_PASSED, authorisation: AUTH-026, note: "Hand-written (HRD-012 condition 6)."}
+  - id: OPS-009
+    name: Task 03 Register
+    file: docs/operations/OPS-009-task-03-register.yaml
+    part: 1
+    delivery_state: CREATED_DRAFT
+    document_status: DRAFT
+    version: 0.2.0
+    depends_on: []
+    validation_status: INTERIM_CHECKS_PASSED
+    baseline_state: WORKING_BASELINE_WITH_LIMITATIONS
+    acceptance: HRD-013
+    accepted_sha256: 4a43920224e9b719d59a3ad90911cdde2ae0d03d7ed43ecfb88c6610a456169a
+    accepted_version_note: "HRD-013 accepts version 0.1.0 (the hash above). Version 0.1.1 adds only the acceptance status and the Part 4 findings, as AUTH-025 authorises."
+  - {id: null, name: Task 03 validation report, file: validation/task-03-validation-report.md, part: 5, delivery_state: CREATED_DRAFT, note: "Supporting record (HRD-012). Created under AUTH-026."}
+  - {id: null, name: Task 03 completion record, file: validation/task-03-completion-record.md, part: 5, delivery_state: NOT_STARTED, note: "Supporting record (HRD-012). Deferred until human assessment of Part 5; not authorised by AUTH-026."}
+
+assumptions:
+  - id: TASM-001
+    statement: "The OPS-002 step sequences are a reference model elaborated from the ARC-007 inventory, which was derived from the capability map and not from discovery of a real bank's processes."
+    basis: [OQ-003, ASM-103]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-002, STK-005, STK-006]
+    status: OPEN
+  - id: TASM-002
+    statement: "Roles named in OPS-002 and OPS-003 are BIZ-003 role archetypes as proposed in ARC-004 or listed as participants in ARC-003. They are not confirmed process owners or decision authorities."
+    basis: [ASM-101, DEC-101, OQ-005]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-002]
+    status: OPEN
+  - id: TASM-003
+    statement: "One process model applies to every in-scope channel. Channel-specific differences are not modelled."
+    basis: [ASM-104, ASM-010, DEC-004]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-002]
+    status: OPEN
+  - id: TASM-004
+    statement: "Products are limited to retail deposit accounts. No credit decisioning step is modelled."
+    basis: [ASM-002, ASM-106, SCP-OUT-009]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-015]
+    status: OPEN
+  - id: TASM-005
+    statement: "The OPS-003 exception list is a working taxonomy. The bank's actual exception categories, ownership and service levels may differ."
+    basis: [OQ-009]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-002, STK-006]
+    status: OPEN
+  - id: TASM-006
+    statement: "Requirement and rule source classification uses the four CLAUDE.md §7 classes (HRD-012). Items that restate a binding AI boundary or constraint are classified PROPOSED_BUSINESS_RULE with basis BINDING_PROJECT_CONSTRAINT (binding under HRD-001); items whose content is the institution's choice are BANK_SPECIFIC_POLICY placeholders. The §7 taxonomy has no separate class for approved project constraints."
+    basis: [HRD-012, HRD-001]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-002, STK-007]
+    status: OPEN
+  - id: TASM-007
+    statement: "BIZ-007 human-oversight statements and BIZ-005 risk mitigations are treated as accepted working-baseline content (OPS-005 ESTABLISHED_IN_WORKING_BASELINE; OPS-007 BASELINE_MITIGATION). They are not confirmed bank policy or adopted controls."
+    basis: [HRD-001, HRD-011]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-002, STK-007, STK-010]
+    status: OPEN
+  - id: TASM-008
+    statement: "The preventive, detective or corrective nature of each OPS-007 control is a Task 03 assessment of the activity described. The sources do not classify controls."
+    basis: [OPS-007]
+    validation_status: NOT_VALIDATED
+    validate_with: [STK-009, STK-013]
+    status: OPEN
+
+decisions_for_human_review:
+  - id: TDEC-001
+    decision: "Confirm the OPS-002 step sequences as the working operational reference model for Task 03, or direct that they be replaced by discovered bank processes (OQ-003)."
+    related: [OPS-002, TASM-001, OQ-003]
+    decision_owner: STK-002
+    status: OPEN
+  - id: TDEC-002
+    decision: "Confirm the OPS-003 exceptions E01 to E20 as the working exception taxonomy pending OQ-009."
+    related: [OPS-003, TASM-005, OQ-009]
+    decision_owner: STK-002
+    status: OPEN
+  - id: TDEC-003
+    decision: "Confirm the local key convention (process steps S01..., exceptions E01..., review pathways H01..., special pathways P1..P4, referral types RT-1...) as local keys, not enterprise-wide identifier families."
+    related: [OPS-002, OPS-003, HRD-012]
+    decision_owner: STK-002
+    status: OPEN
+  - id: TDEC-004
+    decision: "Decide when enhanced due-diligence cases need STK-007 or STK-008 authority instead of STK-005 (ARC-004 DR-09 says they may)."
+    related: [DR-09, OPS-003, ASM-007, OQ-002]
+    decision_owner: STK-007
+    status: OPEN
+  - id: TDEC-005
+    decision: "Decide whether a pre-qualification failure (OPS-003 E13) is an onboarding decision requiring DR-01, or a rule outcome before an application exists for decision."
+    related: [DR-01, BC-01.02, DEC-002, DEC-003]
+    decision_owner: STK-002
+    status: OPEN
+  - id: TDEC-006
+    decision: "Confirm the requirement and rule classification convention (TASM-006), or direct another taxonomy, and confirm that no legal or regulatory requirement is stated until OQ-002 and OQ-017 are resolved."
+    related: [OPS-004, OPS-005, TASM-006, OQ-002, OQ-017]
+    decision_owner: STK-007
+    status: OPEN
+  - id: TDEC-007
+    decision: "Decide whether the decision points without an ARC-004 decision right (OPS-006 BD-14 identity-referral review, BD-15 flagged-document acceptance, BD-16 pre-qualification, BD-17 eligibility) need decision rights, which would require a separately governed PCR to ARC-004."
+    related: [OPS-006, ARC-004, TDEC-005, Q-01]
+    decision_owner: STK-002
+    status: OPEN
+  - id: TDEC-008
+    decision: "Decide whether to adopt the proposed recording paths for DR-06, DR-07, DR-10 and DR-11 (OPS-007 CTL-002, CTL-003, CTL-016, CTL-017), including an information concept for template approval, through a separately governed PCR to ARC-005."
+    related: [OPS-007, ARC-005, PCR-021, K-09]
+    decision_owner: STK-002
+    status: OPEN
+  - id: TDEC-009
+    decision: "Accept the OPS-008 §4 KPI contribution assessment as the Task 03 view of KPI-to-process relationships, and decide whether the ARC-002 capability KPI links should be changed through a PCR (Part 4 D-02)."
+    related: [OPS-008, ARC-002, BIZ-004, D-02, G-04]
+    decision_owner: STK-002
+    status: OPEN
+
+open_questions:
+  - {id: TOQ-001, question: "What are the routing criteria at the VS-05 return routing point, and who sets them?", related: [ARC-003, HRD-006, OPS-003], directed_to: [STK-002, STK-006], status: OPEN}
+  - {id: TOQ-002, question: "How are applicant disputes and complaints about onboarding handled, and by whom? No Task 01 or Task 02 capability or process covers them.", related: [OPS-003, STK-016], directed_to: [STK-002, STK-016], status: OPEN}
+  - {id: TOQ-003, question: "What happens to in-flight applications while an identity verification or screening service is unavailable, and what fallback arrangements exist?", related: [DEP-004, BC-10.05, OPS-003], directed_to: [STK-002, STK-014], status: OPEN}
+  - {id: TOQ-004, question: "Must identity verification or screening be repeated when applicant information changes after it was performed?", related: [PRC-05, PRC-07, OQ-002], directed_to: [STK-007, STK-008], status: OPEN}
+  - {id: TOQ-005, question: "How do fraud indicators that do not come from screening (for example document anomalies) reach an authorised financial-crime reviewer, and how does the onboarding application proceed while an escalation is open?", related: [RSK-012, OQ-015, DR-04, SCP-OUT-011], directed_to: [STK-008], status: OPEN}
+  - {id: TOQ-006, question: "What may a reviewer conclude after a failed, inconclusive or referred identity verification result (for example another attempt or another method)?", related: [PRC-05, OQ-104, OQ-007], directed_to: [STK-007], status: OPEN}
+  - {id: TOQ-007, question: "For withdrawn or lapsed applications, what is the lapse period, is the applicant notified, and how long are the application and evidence retained?", related: [ARC-003, KPI-002, OQ-011], directed_to: [STK-002, STK-007], status: OPEN}
+  - {id: TOQ-008, question: "Who decides that a suspended AI contribution may be reinstated, and on what revalidation evidence?", related: [DR-12, PRC-16, DEC-104], directed_to: [STK-010], status: OPEN}
+  - {id: TOQ-009, question: "Who may propose an onboarding rule change (PRC-15.S01), and who owns remediation of quality assurance findings (PRC-17.S04)?", related: [BC-10.01, BC-10.04, DEC-103], directed_to: [STK-007], status: OPEN}
+  - {id: TOQ-010, question: "What is the Financial Crime / AML Function's role at VS-06, where ARC-003 lists it as a participant but ARC-004 gives it no decision right?", related: [ARC-003, DR-01, STK-008], directed_to: [STK-002, STK-008], status: OPEN}
+  - {id: TOQ-011, question: "How is a consent withdrawn after the application has started handled?", related: [BC-01.04, ASM-105, OQ-002], directed_to: [STK-007, STK-012], status: OPEN}
+  - {id: TOQ-012, question: "In what order are consents and pre-qualification (PRC-01), and identity verification and screening (PRC-05, PRC-07), performed?", related: [ARC-003, OPS-002], directed_to: [STK-002], status: OPEN}
+  - {id: TOQ-013, question: "How is post-onboarding customer satisfaction (KPI-003) surveyed? No modelled process generates survey data.", related: [KPI-003, OPS-008], directed_to: [STK-002, STK-018], status: OPEN}
+  - {id: TOQ-014, question: "How are active staff effort (KPI-005) and operations FTE (KPI-007) captured? No modelled process records them.", related: [KPI-005, KPI-007, OPS-008], directed_to: [STK-002, STK-018], status: OPEN}
+  - {id: TOQ-015, question: "Which decisions count as high-impact for the reviewer-rationale mitigation (BIZ-005 RSK-002; OPS-005 BR-035)?", related: [RSK-002, BR-035, CTL-023], directed_to: [STK-002, STK-010], status: OPEN}
+  - {id: TOQ-016, question: "What checks are applied to a filled communication before it is sent (AIB-010; OPS-005 BR-024; OPS-007 CTL-018)?", related: [AIB-010, BR-024, CTL-018], directed_to: [STK-002, STK-007], status: OPEN}
+
+risks:
+  - {id: TRSK-001, risk: "The OPS-002 reference model is read as a description of a real bank's confirmed process.", mitigation: "DRAFT status, PROPOSED classification and TASM-001 on every deliverable; TDEC-001.", owner: STK-002, status: OPEN}
+  - {id: TRSK-002, risk: "Proposed roles are read as confirmed process owners or decision authorities.", mitigation: "role_basis on every role entry; TASM-002; DEC-101 kept open.", owner: STK-002, status: OPEN}
+  - {id: TRSK-003, risk: "Exceptions with no established destination (OQ-104, TOQ-002, TOQ-005) leave work unowned if later design assumes a destination.", mitigation: "destination_status NOT_ESTABLISHED recorded on each such exception; no destination inferred.", owner: STK-002, status: OPEN}
+  - {id: TRSK-004, risk: "Interim checks are taken as equivalent to the governed Task 03 validator.", mitigation: "validation_status distinguishes interim checks; HRD-012 condition 5 remains outstanding.", owner: STK-002, status: OPEN}
+  - {id: TRSK-005, risk: "docs/operations/ is not yet listed in README §2 or the CLAUDE.md repository map, so agents and readers may not find Task 03 artifacts.", mitigation: "AUTH-024 records this; the README.md and CLAUDE.md documentation PCR is outstanding.", owner: STK-002, status: OPEN}
+  - {id: TRSK-006, risk: "Requirements and rules drawn from accepted Task 01 and Task 02 content are read as confirmed bank policy.", mitigation: "source_class, basis and status on every OPS-004 and OPS-005 item; TASM-006, TASM-007; TDEC-006.", owner: STK-002, status: OPEN}
+  - {id: TRSK-007, risk: "Part 5 validation relies on interim checks run from a temporary scratchpad; the scripts can be lost, as the version 1 validators were (Part 4 G-05).", mitigation: "Script hashes recorded in this register and the validation report; HRD-012 condition 5 validator outstanding.", owner: STK-002, status: OPEN}
+  - {id: TRSK-008, risk: "Proposed recording paths and BASELINE_MITIGATION controls are read as established or implemented controls.", mitigation: "OPS-007 status and recording_status values; TDEC-008; no sufficiency or compliance claim.", owner: STK-002, status: OPEN}
+
+inherited_open_items:
+  # Status as recorded in the source artifact on 2026-11-17. Not changed by Task 03.
+  - {ref: OQ-104, source: ARC-008, status: OPEN, relevance: "Referral destinations (OPS-003 P2, E05, E12)."}
+  - {ref: OQ-017, source: BIZ-005, status: OPEN, relevance: "Licence category; affects consents, due diligence and obligations."}
+  - {ref: OQ-002, source: BIZ-005, status: OPEN, relevance: "Applicable Sri Lankan obligations. No obligation is stated in Task 03."}
+  - {ref: OQ-003, source: BIZ-005, status: OPEN, relevance: "Processes not discovered from a real bank (TASM-001)."}
+  - {ref: OQ-009, source: BIZ-005, status: OPEN, relevance: "Exception categories, ownership and service levels (OPS-003)."}
+  - {ref: DEC-002, source: BIZ-005, status: OPEN, relevance: "Customer segment and eligible types."}
+  - {ref: DEC-003, source: BIZ-005, status: OPEN, relevance: "Product scope; eligibility criteria."}
+  - {ref: DEC-004, source: BIZ-005, status: OPEN, relevance: "Channels; assisted-channel steps conditional."}
+  - {ref: DEC-005, source: BIZ-005, status: OPEN, relevance: "Approval matrix (PRC-10)."}
+  - {ref: DEC-006, source: BIZ-005, status: OPEN, relevance: "AI assistance in alert review (PRC-07.S03 conditional)."}
+  - {ref: DEC-007, source: BIZ-005, status: OPEN, relevance: "AI risk classification for all AI_ASSISTED steps."}
+  - {ref: DEC-009, source: BIZ-005, status: OPEN, relevance: "KPI baselines and targets (PRC-14)."}
+  - {ref: DEC-010, source: BIZ-005, status: OPEN, relevance: "Risk methodology ownership and override rules (PRC-08)."}
+  - {ref: DEC-012, source: BIZ-005, status: OPEN, relevance: "Conditional activation (PRC-11.S04)."}
+  - {ref: DEC-013, source: BIZ-005, status: OPEN, relevance: "Business case approval authority. Task 03 is not business-case approval."}
+  - {ref: DEC-101, source: ARC-008, status: OPEN, relevance: "Capability owners; all roles proposed."}
+  - {ref: DEC-102, source: ARC-008, status: OPEN, relevance: "Provisional capabilities BC-01.04, BC-10.01, BC-10.03, BC-10.04, BC-10.05 (PRC-01, PRC-15 to PRC-17, PRC-19)."}
+  - {ref: DEC-103, source: ARC-008, status: OPEN, relevance: "Rule management ownership (PRC-15)."}
+  - {ref: DEC-104, source: ARC-008, status: OPEN, relevance: "AI oversight accountability split (PRC-16)."}
+  - {ref: DEC-105, source: ARC-008, status: OPEN, relevance: "Strategic classification of capabilities."}
+  - {ref: PCR-005, source: GOV-002, status: ACCEPTED, relevance: "AI-008 keeps CAP-011 only; the CAP-002 mapping is deferred."}
+  - {ref: PCR-002, source: GOV-002, status: PROPOSED, relevance: "Deferred with DEC-102."}
+  - {ref: ASM-001, source: BIZ-005, status: PENDING_EXTERNAL_CONFIRMATION, relevance: "Individual retail customer segment is provisional."}
+  - {ref: ASM-007, source: BIZ-005, status: PENDING_EXTERNAL_CONFIRMATION, relevance: "CDD policy and risk methodology expressible as rules."}
+  - {ref: null, source: HRD-011, status: DEFERRED, relevance: "BC-10.04 ownership and independence (PRC-17)."}
+  - {ref: null, source: HRD-011, status: DEFERRED, relevance: "BC-10.05 classification (PRC-19)."}
+  - {ref: null, source: ARC-005 (PCR-021), status: OPEN, relevance: "No modelled recording path for DR-06, DR-07, DR-10 and DR-11 (OPS-002 recording_gap; proposed paths are for OPS-007, Part 2)."}
+  - {ref: null, source: ARC-003 (HRD-006), status: OPEN, relevance: "VS-05 routing criteria (OPS-003 P1; TOQ-001)."}
+  - {ref: null, source: ARC-003, status: OPEN, relevance: "Withdrawn or lapsed end-state policy details (OPS-003 P3; TOQ-007)."}
+
+part_4_review_findings:
+  # Repository record of the read-only Part 4 review of OPS-002, OPS-003 and OPS-009 (reviewed hashes in deliverables.accepted_sha256).
+  # The review was an AI review, presented in the working session on 2026-11-18. It is not stored elsewhere in the repository.
+  # Keys (A-, C-, K-, Q-, D-, G-nn) are local to this section. They are not enterprise-wide identifiers.
+  # Recording a finding here does not implement it. Only HRD-013 (acceptance with documented limitations) is a human decision about these findings.
+  source: "Task 3 Part 4 read-only review (AI review), 2026-11-18. Not an independent review: the reviewer also drafted the three deliverables."
+  acceptance_effect: "HRD-013 accepts the three deliverables as the working baseline with these findings as documented limitations. No finding is closed or implemented by the acceptance, and no Part 4 recommendation has been implemented."
+  acceptable_as_drafted:
+    - {key: A-01, artefact: "OPS-002, OPS-003, OPS-009 headers", summary: "DRAFT status, PROPOSED classification, AUTH-024 and HRD-012 references, HRD-012 file names.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-02, artefact: OPS-002, summary: "Exactly PRC-01 to PRC-19, names and purposes identical to ARC-007; capabilities equal ARC-007 'realises'; all 40 L2 capabilities covered.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-03, artefact: OPS-002, summary: "Objective and problem traces equal their ARC-002 derivation; all BO and BP covered.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-04, artefact: "OPS-002, OPS-003", summary: "Decision rights placed at decision steps with the ARC-004 proposed authority and AI role; DR-02 modelled as standing authorisation plus execution gate (PCR-020).", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-05, artefact: "OPS-002, OPS-003", summary: "AI never decides; AI-004 conditional on DEC-006; AI-002 not a fraud control.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-06, artefact: "OPS-003, OPS-009", summary: "OQ-104, OQ-017 and OQ-002 kept open; referral destinations null; no threshold, service level, lapse period or authority stated.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-07, artefact: "OPS-003 P1, P3", summary: "Text matches ARC-003 VS-05 exit criteria and the alternative end-state not_defined list.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-08, artefact: OPS-002, summary: "Recording gaps for DR-06, DR-07, DR-10 and DR-11 consistent with ARC-005 (PCR-021), left to OPS-007.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-09, artefact: OPS-002, summary: "Provisional capabilities (DEC-102) and HRD-011 deferrals flagged.", disposition: ACCEPTABLE_AS_DRAFTED}
+    - {key: A-10, artefact: OPS-009, summary: "HRD-012 register prefixes; 29 inherited items keep their source statuses.", disposition: ACCEPTABLE_AS_DRAFTED}
+  corrections_recommended:
+    - {key: C-01, artefact: "OPS-002 PRC-07 handoffs", summary: "Handoff PRC-07.S05 to XC-05 cites REL-016 (BC-03.04 to BC-03.05). The XC-05 dependency is REL-017.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-007 CTL-009 cites the correct relationships (REL-016 to BC-03.05; REL-017 to XC-05)."}
+    - {key: C-02, artefact: "OPS-002 PRC-01 handoffs", summary: "REL-004 targets BC-02.04, which ARC-007 assigns to PRC-06, not PRC-02.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-008 traces REL-004 to PRC-06 evidence management (BC-02.04)."}
+    - {key: C-03, artefact: "OPS-002 exceptions; OPS-003 related_processes", summary: "Exception-to-process links disagree: PRC-09 lists E03 and E10; E06 to PRC-13, E08 to PRC-03, PRC-05 and PRC-09, and E11 to PRC-02, PRC-12 and PRC-14 are missing from OPS-002.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-004 to OPS-007 cite OPS-003 exception keys only where the source supports the link."}
+    - key: C-04
+      artefact: "OPS-003 H10 and E02; OPS-002 PRC-02"
+      summary: "The mandatory manual review of flagged documents (BIZ-007 AI-002) has no OPS-002 step; H10 points to the AI-assisted step PRC-02.S05."
+      disposition: OPEN_ACCEPTED_WITH_LIMITATION
+      part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-004 REQ-006, OPS-006 BD-15 and OPS-007 CTL-004 record the review without asserting a placement."
+      human_direction: "HRD-013 records that the reviewer has a preferred placement for this human-review step as a direction for future correction. It is not an implemented change. The placement itself was not stated in the acceptance instruction and must be specified when the correction pass is authorised."
+    - {key: C-05, artefact: "OPS-003 human_review", summary: "E15 and E18 are NOT_REQUIRED and E19 CONDITIONAL with condition 'Not established'; the enumeration lacks a NOT_ESTABLISHED value.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-006 does not rely on the OPS-003 human_review values for E15, E18 or E19."}
+    - {key: C-06, artefact: "OPS-003 escalation.destination_status", summary: "ESTABLISHED is used for destinations resting on PROPOSED ARC-004 roles (E01, E06, E11, E14, E17, E20), on provisional BC-10.05 (E06), and on OPS-002 rather than a Task 01 or Task 02 artifact (E02, E03).", disposition: OPEN_ACCEPTED_WITH_LIMITATION, related_decision: D-05, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-006 and OPS-007 mark every authority and responsible role PROPOSED or NOT_ESTABLISHED; no escalation destination is treated as established (D-05 open)."}
+    - {key: C-07, artefact: OPS-003 E06, summary: "'The affected applications are held' states handling that TOQ-003 leaves open.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). New source evidence: the BIZ-005 RSK-010 mitigation states that applications are paused, never auto-approved, when checks are unavailable, which supports the substance of E06. Recorded as OPS-005 BR-034 (ESTABLISHED_IN_WORKING_BASELINE). Fallback arrangements remain open (TOQ-003)."}
+    - {key: C-08, artefact: OPS-003 E08, summary: "Initial handling asserts referral of non-screening indicators to STK-008, contradicting its note and TOQ-005; ARC-003 VS-04 exit criteria ('no unresolved escalation') not used.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). OPS-005 BR-013 uses the ARC-003 VS-04 exit criterion (no unresolved escalation); OPS-006 BD-04 records that the route for non-screening indicators is not established (TOQ-005)."}
+    - {key: C-09, artefact: OPS-003 E14, summary: "'Held at VS-07' has no source.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06). Not relied on in Part 5."}
+    - {key: C-10, artefact: OPS-009 validation, summary: "Interim-check coverage is overstated: handoff endpoints and two-way exception links were not checked (C-01 to C-03 passed undetected).", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected in the OPS-009 Part 1 coverage text. The Part 5 interim checks verify recording-path endpoints and two-way REQ, BR, BD and CTL references for the new artefacts."}
+    - {key: C-11, artefact: "OPS-009; OPS-003 E16; OPS-002", summary: "Minor: 'DEC-002 to DEC-013' wording (DEC-008 and DEC-011 correctly omitted); E16 open_items omits TOQ-002; 14 trigger steps lack step-level exception tags; PRC-06 VS-02, VS-03 and JS-03 derived from BC-02.04 without a note.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "Not corrected: OPS-002 and OPS-003 are unchanged (correction pass not authorised, D-06)."}
+  kpi_assessment:
+    note: "OPS-002 KPI fields equal their mechanical derivation from ARC-002 (0 differences). The gaps below are inherited from ARC-002; seven BIZ-007 AI-opportunity KPI links are not carried through. HRD-013 does not confirm any KPI mapping."
+    findings:
+      - {key: K-01, kpi: KPI-023, summary: "Linked only to PRC-07, PRC-08, PRC-09 and PRC-16; processes using AI-001, AI-002, AI-003, AI-008 and AI-009 not linked.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02."}
+      - {key: K-02, kpi: KPI-014, summary: "Not linked to PRC-09, where information requests are raised (PRC-09.S05).", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02."}
+      - {key: K-03, kpi: KPI-008, summary: "Not linked to PRC-03 (DR-06 critical-field verification); BIZ-007 AI-001 lists KPI-008, ARC-002 BC-02.02 does not.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02."}
+      - {key: K-04, kpi: KPI-002, summary: "Linked to pre-submission PRC-01; not linked to PRC-13, where lapse is identified.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02."}
+      - {key: K-05, kpi: "KPI-010, KPI-011", summary: "Elapsed-time KPIs linked to only some of the processes in their measured interval.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02."}
+      - {key: K-06, kpi: KPI-005, summary: "Not linked to PRC-04, PRC-06, PRC-07, PRC-08 or PRC-10, which have per-application human steps.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02."}
+      - {key: K-07, kpi: KPI-006, summary: "Undefined until the human steps that count as mandatory by policy are decided (DR-06, DR-09 and DR-01 apply to every application).", disposition: OPEN_QUESTION, related: Q-04, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02. KPI-006 remains UNRESOLVED (Q-04)."}
+      - {key: K-08, kpi: "KPI-015, KPI-017", summary: "Depend on exception categories and service levels (OQ-009, TDEC-002); KPI-017 not measurable until service levels exist.", disposition: OPEN_QUESTION, related: Q-05, part_5_handling: "OPS-002 KPI fields unchanged (D-02). OPS-008 §4 gives a substantive, PROPOSED KPI contribution assessment that addresses this finding for Task 03 (TDEC-009); any ARC-002 change is D-02. KPI-015 and KPI-017 remain UNRESOLVED (OQ-009)."}
+      - {key: K-09, kpi: KPI-021, summary: "Full completeness unattainable while DR-06, DR-07, DR-10 and DR-11 have no recording path.", disposition: OPEN_ACCEPTED_WITH_LIMITATION, part_5_handling: "OPS-007 proposes recording paths for DR-06, DR-07, DR-10 and DR-11 (TDEC-008). Not adopted."}
+  open_questions:
+    - {key: Q-01, question: "Who is accountable for the outcome of H09 (identity-provider referral review) and H10 (flagged-document review)? Neither has an ARC-004 decision right.", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-006 BD-14 and BD-15 record authority NOT_ESTABLISHED (TDEC-007)."}
+    - {key: Q-02, question: "How do exceptions from identity verification, due diligence, risk rating, providers and activation (E05, E09, E10, E06, E14) reach PRC-09? ARC-005 models only REL-009 into exception detection.", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-008 records the unmodelled exception routes as UNRESOLVED (D-03)."}
+    - {key: Q-03, question: "What triggers screening, with what information? No ARC-005 relationship feeds BC-03.03.", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-008 records the screening trigger as UNRESOLVED (D-03)."}
+    - {key: Q-04, question: "Which human steps count as mandatory by policy for KPI-006?", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-008 records KPI-006 as UNRESOLVED."}
+    - {key: Q-05, question: "Are the OPS-003 exception keys intended to become the KPI-015 reporting categories?", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-005 BR-016 is an OPEN_RULE_QUESTION."}
+    - {key: Q-06, question: "Where is the outcome of an E02 or H10 review recorded? No information concept or recording path exists.", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-007 CTL-004 recording status GAP."}
+    - {key: Q-07, question: "Does a human review every computed risk rating (PRC-08.S03), or only on defined triggers?", disposition: OPEN_QUESTION, part_5_handling: "Open. OPS-005 BR-015 and OPS-006 BD-05."}
+  human_decisions_required:
+    - {key: D-01, decision: "TDEC-001 to TDEC-005 and TOQ-001 to TOQ-012; TDEC decision owners are proposals (DEC-101).", disposition: HUMAN_DECISION_REQUIRED, part_5_handling: "Open. TDEC-006 to TDEC-009 added in Part 5."}
+    - {key: D-02, decision: "Treatment of the KPI gaps (K-01 to K-09): an assessed operational KPI contribution in Task 03, a PCR to ARC-002, or both.", disposition: HUMAN_DECISION_REQUIRED, part_5_handling: "Open. OPS-008 §4 provides the Task 03 assessed view (TDEC-009); ARC-002 unchanged."}
+    - {key: D-03, decision: "Treatment of the ARC-005 gaps (Q-02, Q-03; OPS-002 relationships PRC-16 to PRC-13 and PRC-18 to XC-09 that have no ARC-005 relationship).", disposition: HUMAN_DECISION_REQUIRED, part_5_handling: "Open. OPS-007 CTL-025 and OPS-008 record the gaps."}
+    - {key: D-04, decision: "Disputes, complaints and enquiry handling (OPS-003 E16; OPS-002 PRC-12.S05): recorded gap, out of scope through a scope PCR, or a PCR for a new capability and process.", disposition: HUMAN_DECISION_REQUIRED, part_5_handling: "Open. OPS-004 not_stated lists disputes and complaints; no requirement, rule or control is created for them."}
+    - {key: D-05, decision: "Meaning of an 'established' escalation destination (C-06).", disposition: HUMAN_DECISION_REQUIRED, part_5_handling: "Open."}
+    - {key: D-06, decision: "Authorisation of a correction pass for C-01 to C-11.", disposition: HUMAN_DECISION_REQUIRED, note: "Not given by HRD-013.", part_5_handling: "Open. AUTH-026 does not authorise changes to OPS-002 or OPS-003."}
+    - {key: D-07, decision: "Confirmation that AUTH-024 accurately records the Part 1 authorisation (drafted by the AI assistant from the session instruction).", disposition: HUMAN_DECISION_REQUIRED, note: "HRD-013 accepts the deliverables. It does not confirm the AUTH-024 wording.", part_5_handling: "Open."}
+    - {key: D-08, decision: "When to commit the GOV-001 changes and the docs/operations files.", disposition: HUMAN_DECISION_REQUIRED, part_5_handling: "Open. AUTH-026 does not authorise a commit."}
+  scope_and_governance_issues:
+    - {key: G-01, issue: "AUTH-024 is an AI-drafted, uncommitted governance record written in the reviewer's name.", disposition: OPEN_GOVERNANCE_ISSUE, related: D-07, part_5_handling: "Open. Applies equally to AUTH-025 and AUTH-026, also AI-drafted and uncommitted."}
+    - {key: G-02, issue: "PRC-12.S05 and E16 extend BC-08.02 (sending communications) to enquiry handling and complaint receipt by STK-016.", disposition: OPEN_GOVERNANCE_ISSUE, related: D-04, part_5_handling: "Open. Part 5 adds no enquiry or complaint requirement."}
+    - {key: G-03, issue: "OPS-002 and OPS-003 go beyond ARC-005: two relationships with no ARC-005 basis, and exception routes into PRC-09 with no ARC-005 relationship.", disposition: OPEN_GOVERNANCE_ISSUE, related: D-03, part_5_handling: "Open. Adopting the OPS-007 proposed recording paths would also extend ARC-005 (TDEC-008)."}
+    - {key: G-04, issue: "Mechanical derivation carries ARC-002 inconsistencies with BIZ-007 (K-03; seven AI-opportunity KPI links). Correcting ARC-002 needs a PCR.", disposition: OPEN_GOVERNANCE_ISSUE, related: D-02, part_5_handling: "Open. OPS-008 §4 records the ARC-002 and BIZ-007 KPI inconsistencies."}
+    - key: G-05
+      issue: "Validator scripts are kept only in temporary session folders, and only their hashes are recorded. CLAUDE.md §10 (validators outside the repository) and HRD-012 condition 5 (Task 03 validator under tools/task-03/) need reconciling."
+      disposition: OPEN_GOVERNANCE_ISSUE
+      part_5_handling: "Open. Part 5 checks also run from the temporary scratchpad (TRSK-007)."
+      status_note: "The risk occurred: the folder holding the version 1 validators was removed by a temporary-file cleanup between 2026-11-17 and 2026-11-18. On 2026-11-18 both were reconstructed byte-identical from the session transcripts (validate_task01.py 9c4992e3…, validate_task02.py 2586d005…, hashes verified) into the current session scratchpad, which is also temporary."
+    - {key: G-06, issue: "docs/operations/ is not listed in README §2 or the CLAUDE.md repository map (TRSK-005).", disposition: OPEN_GOVERNANCE_ISSUE, part_5_handling: "Open. Six more files under docs/operations/ are unlisted."}
+    - {key: G-07, issue: "TDEC decision owners and ESTABLISHED destinations could be read as invented approval authorities (HRD-012 condition 7).", disposition: OPEN_GOVERNANCE_ISSUE, related: [C-06, D-01], part_5_handling: "Open. OPS-005 proposed owners and OPS-007 responsible roles are marked PROPOSED (ARC-004 basis) or NOT_ESTABLISHED."}
+validation:
+  part: 1
+  run_date: "2026-11-17"
+  status_meaning: "INTERIM_CHECKS_PASSED means the structural and traceability checks below passed. It does not mean the content is correct, complete or approved. Human review is required (README §3)."
+  method: "Interim read-only check script (check_task03_part1.py, 60 checks) kept in the session scratchpad outside the repository, as CLAUDE.md §10 requires for validator scripts. It is not the separately governed Task 03 validator (HRD-012 condition 5), which has not been developed."
+  interim_checks:
+    script_sha256: b753e5f51b817579ce1f959e12fd77cb4552976fb629f0e1bc5391677c39221f
+    result: "60 checks — PASS=60 FAIL=0"
+    coverage:
+      - YAML syntax and document headers of OPS-002, OPS-003 and OPS-009
+      - "TASM, TDEC, TOQ and TRSK identifiers unique and contiguous; no Task 01 or Task 02 identifier redefined; no REQ, BR, BD or CTL identifier used"
+      - Every referenced Task 01, Task 02 and Task 03 identifier is defined
+      - "OPS-002 elaborates exactly PRC-01 to PRC-19, with names and purposes identical to ARC-007 and trace fields equal to their derivation from ARC-002, ARC-003 and ARC-007"
+      - Every L2 capability, business objective, business problem and KPI (KPI-001 to KPI-025) is linked to at least one process
+      - "Decision steps carry the ARC-004 decision right and its proposed authority; every DR-01 to DR-13 appears; AI roles equal ARC-004; AI-assisted steps cite an AI opportunity and AI boundaries and describe no AI decision"
+      - Roles trace to ARC-004 ownership or authority, or to ARC-003 participation, as stated
+      - Handoff relationships exist in ARC-005 with matching information; all step and exception references resolve
+      - "Exceptions complete, cross-referenced with OPS-002, and covering every exception category in the Part 1 instruction; referral destinations empty (OQ-104)"
+      - "Open items preserved (OQ-104, OQ-002, OQ-017, DEC-002 to DEC-013, DEC-101 to DEC-105, ASM-001, ASM-007); inherited statuses equal their sources"
+      - "No technology or vendor terms, named regulations, legal-requirement claims, numeric thresholds or approval labels"
+      - "Repository integrity: only GOV-001 modified (additive, AUTH-024 only) and only the three docs/operations files added"
+    check_revisions: "The first run gave 58 PASS / 2 FAIL. Both failures were caused by imprecise check patterns, not by the deliverables: (1) the AI-authority pattern matched the words 'approved content' in PRC-02.S03 and PRC-12.S03, which restrict AI to approved content; (2) the technology pattern matched the AI assistant's name in the prepared_by authorship line used in every project artifact. The two patterns were narrowed and the checks rerun. No deliverable was changed between those two runs. A third run, after the validation results were written into this register, found one more pattern match in this note's own wording; the note was reworded and all checks were rerun."
+  task01_validator: {script_sha256: 9c4992e3a3284fd78f73f7d4d3ff855283eb3f825a17a8baa5adbf3aa2b85188, result: "87 checks — PASS=87 WARN=0 FAIL=0"}
+  task02_validator: {script_sha256: 2586d005edc6f34648d51a06f7213b20b6e160beee5b88288833cc77a505fd64, result: "137 checks — PASS=134 FAIL=3", note: "The three failures are the historical failures, verbatim identical to validation/task-02-validation-report.md Addendum J.2. No new failure."}
+  not_established_by_checks:
+    - Whether the process steps describe how the bank should operate (TDEC-001)
+    - Whether the exception taxonomy is right and complete (TDEC-002)
+    - Whether each proposed role is appropriate (TASM-002)
+    - Whether any statement implies an unconfirmed obligation or policy beyond what the patterns detect
+  acceptance_update:
+    date: "2026-11-18"
+    authorisation: AUTH-025
+    decision: HRD-013
+    pre_acceptance_verification: "Before the update, OPS-002, OPS-003 and OPS-009 matched the hashes reviewed in Part 4 (deliverables.accepted_sha256), so no correction pass had been performed. Task 01 and Task 02 files, README.md, CLAUDE.md, GOV-002, validation/ and tools/ were unchanged against commit e24b7ba."
+    pre_acceptance_results:
+      interim_checks: "60 checks — PASS=60 FAIL=0 (check_task03_part1.py, b753e5f5…)"
+      task01_validator: "87 checks — PASS=87 WARN=0 FAIL=0 (9c4992e3…)"
+      task02_validator: "137 checks — PASS=134 FAIL=3; the three historical failures, unchanged"
+    validator_recovery: "The original location of the version 1 validators was removed by a temporary-file cleanup between 2026-11-17 and 2026-11-18. Both were reconstructed byte-identical from the session transcripts, with SHA-256 matching the recorded values, before the runs above (Part 4 G-05)."
+    post_update_verification: "Reported in the completion report for this update. The Part 1 interim script checks only GOV-001 changes up to AUTH-024, so its repository-integrity check is expected to report the HRD-013 and AUTH-025 additions; a separate read-only acceptance check verifies them."
+  part_5:
+    date: "2026-11-18"
+    authorisation: AUTH-026
+    report: validation/task-03-validation-report.md
+    status_meaning: "INTERIM_CHECKS_PASSED on OPS-001 and OPS-004 to OPS-008 means the structural, referential and consistency checks passed. It does not mean the content is correct, complete or approved, or that any obligation is met (README §3)."
+    interim_checks:
+      script: "check_task03_part5.py (session scratchpad, outside the repository; not the governed Task 03 validator, HRD-012 condition 5)"
+      script_sha256: 31b5f8a1a6c6c004a55807e42f9cd8d81e7abd2331295d23b624dfa0e83ff262
+      result: "An earlier version of the script (b79e83a4…) gave 121 checks — PASS=121 FAIL=0 before this entry was written. The final version (hash above) adds checks on this register's wording and on the validation report; its results are recorded in validation/task-03-validation-report.md."
+    task01_validator: {script_sha256: 9c4992e3a3284fd78f73f7d4d3ff855283eb3f825a17a8baa5adbf3aa2b85188, result: "87 checks — PASS=87 WARN=0 FAIL=0"}
+    task02_validator: {script_sha256: 2586d005edc6f34648d51a06f7213b20b6e160beee5b88288833cc77a505fd64, result: "137 checks — PASS=134 FAIL=3; the three historical failures, unchanged"}
+    earlier_stage_scripts: "The Part 1 interim script and the acceptance check verify their own stage only. Their failures after Part 5 are the authorised Part 5 changes (new files, REQ/BR/BD/CTL prefixes, AUTH-026, OPS-009 0.2.0); their OPS-002 and OPS-003 content checks still pass. Details are in the validation report."
+    issues_found_and_fixed_during_drafting:
+      - "OPS-007 audit_path_summary was not valid YAML (a list mixed with a mapping key); restructured into decision_rights and not_decision_rights."
+      - "38 one-way cross-references between OPS-004 to OPS-007 were made two-way: 35 back-references added; 3 links removed where the control did not govern the decision (CTL-027 to BD-10; CTL-031 to BD-03 and BD-06)."
+      - "Four negating sentences matched the technology, compliance and AI-authority patterns; they were reworded, and the patterns were not weakened."
+      - "OPS-007 recording-status definition widened to cover REL-053 to REL-063, which reach AI oversight (BC-10.03), not decision audit."
+      - "OPS-008 §4 summary counts and the §6 no-control list, and the OPS-001 §7 bank-policy count, were corrected after count checks were added."
+    not_established_by_checks:
+      - Whether each requirement, rule, decision and control is right for the bank (human review; TDEC-006 to TDEC-009)
+      - Whether the KPI contribution assessment in OPS-008 §4 is correct (TDEC-009)
+      - Regulatory adequacy of any requirement or control (OQ-002; no compliance claim is made)

@@ -1,0 +1,162 @@
+# ARC-005 — Capability Relationships, Dependencies and Business Information Concepts
+# Business-level relationships between capabilities and the business information they exchange.
+# Information concepts are business concepts only. They are NOT data models, schemas or
+# system-of-record designs; those belong to later tasks.
+document:
+  id: ARC-005
+  title: Capability Relationships and Dependencies
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-007, STK-014, STK-018]
+  notes:
+    - Relationships are directional (from → to). Some mutual dependencies (e.g. risk rating ↔ due diligence) are legitimate and recorded as two relationships.
+    - Every AI-bearing capability is GOVERNED_BY BC-10.03. Every human-accountable capability sends its decision record to BC-10.02.
+    - System-of-record ownership for each information concept is TO_BE_DETERMINED in later tasks (ASM-003, ASM-004).
+    - "Audit-recording scope (clarified by PCR-021, HRD-005; no relationship added or removed). OPERATIONAL decisions with a modelled recording path to BC-10.02 are DR-09 (REL-064), DR-03 (REL-065), DR-04 (REL-066), DR-05 (REL-067), DR-08 (REL-068), DR-01 (REL-070) and the DR-02 activation record (REL-071). GOVERNANCE decisions with a modelled record are DR-13, the approval matrix (INF-22, REL-069), and DR-12, AI performance assessment and action (INF-21, REL-072). These are governance records, not audit events for individual applications. No recording path is modelled for the OPERATIONAL decisions DR-06 (critical-field acceptance) and DR-07 (discrepancy acceptance), or for the GOVERNANCE decisions DR-10 (rule-change approval) and DR-11 (template approval). No relationship is asserted for them. The corresponding narrowing of principle BAP-06 sits in generated ARC-001 and is pending generator recovery (GOV-002 PCR-021)."
+
+enumerations:
+  relationship_type:
+    TRIGGERS: The outcome of the source capability initiates the target.
+    INFORMATION_FLOW: The source provides business information to the target.
+    SUPPORTS: The source improves the target's effectiveness without being a precondition (typically advisory or AI-assisted).
+    GOVERNED_BY: The source operates under rules, authority or oversight provided by the target.
+    ESCALATES_TO: The source passes a case to the target for handling under higher authority.
+    DEPENDS_ON_EXTERNAL: The source relies on an external enterprise or third-party capability (XC-xx).
+  criticality: [HIGH, MEDIUM, LOW]
+  sensitivity_hypothesis: [PERSONAL, SENSITIVE_PERSONAL, CONFIDENTIAL_CONTROL, INTERNAL]
+
+information_concepts:
+  - {id: INF-01, name: Application, master_capability: BC-02.05, sensitivity_hypothesis: PERSONAL, definition: "A prospective customer's request to open a product, with its current information and state."}
+  - {id: INF-02, name: Customer Profile Information, master_capability: BC-01.03, sensitivity_hypothesis: PERSONAL, definition: "The personal, contact and due-diligence information about the applicant that policy requires."}
+  - {id: INF-03, name: Consent and Disclosure Record, master_capability: BC-01.04, sensitivity_hypothesis: PERSONAL, definition: "Evidence of which disclosures were presented and which consents and acceptances were given, and when."}
+  - {id: INF-04, name: Submitted Document, master_capability: BC-02.01, sensitivity_hypothesis: SENSITIVE_PERSONAL, definition: "An identity or supporting document image or file provided by the applicant."}
+  - {id: INF-05, name: Extracted Document Data, master_capability: BC-02.02, sensitivity_hypothesis: PERSONAL, definition: "Values obtained from a submitted document, each linked to its source location and verification state."}
+  - {id: INF-06, name: Validation Result, master_capability: BC-02.03, sensitivity_hypothesis: INTERNAL, definition: "The outcome of completeness, format and consistency checks, including discrepancies found."}
+  - {id: INF-07, name: Identity Verification Result, master_capability: BC-03.01, sensitivity_hypothesis: SENSITIVE_PERSONAL, definition: "The outcome returned by approved identity verification methods or providers."}
+  - {id: INF-08, name: Due Diligence File, master_capability: BC-03.02, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "The applicable due-diligence requirements and the evidence that satisfies each."}
+  - {id: INF-09, name: Screening Result and Alert, master_capability: BC-03.03, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "Screening outcomes, including potential matches needing review."}
+  - {id: INF-10, name: Alert Disposition Record, master_capability: BC-03.04, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "The human disposition of a potential match, with rationale and reviewer."}
+  - {id: INF-11, name: Customer Risk Rating, master_capability: BC-04.01, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "The assigned risk rating, the factors that produced it, and any override."}
+  - {id: INF-12, name: Exception Work Item, master_capability: BC-05.01, sensitivity_hypothesis: INTERNAL, definition: "A classified exception with priority, owner, service level and resolution."}
+  - {id: INF-13, name: Onboarding Decision Record, master_capability: BC-06.03, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "The approve, decline or refer decision with decision-maker, authority, rationale and time."}
+  - {id: INF-14, name: Account Activation Record, master_capability: BC-07.02, sensitivity_hypothesis: INTERNAL, definition: "Confirmation that the customer and account were established and activated, and when."}
+  - {id: INF-15, name: Customer Information Request, master_capability: BC-08.03, sensitivity_hypothesis: PERSONAL, definition: "A request to the applicant for more information or documents, and the response."}
+  - {id: INF-16, name: AI Contribution Record, master_capability: BC-10.02, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "What an AI component produced, from which inputs, which version, and what a human did with it (AIB-007)."}
+  - {id: INF-17, name: Onboarding Policy Rule Set, master_capability: BC-10.01, sensitivity_hypothesis: INTERNAL, definition: "The approved, versioned policy rules used in onboarding."}
+  - {id: INF-18, name: Operational Performance Measure, master_capability: BC-09.02, sensitivity_hypothesis: INTERNAL, definition: "KPI values, volumes and flow measures for onboarding."}
+  - {id: INF-19, name: Application Status, master_capability: BC-09.01, sensitivity_hypothesis: INTERNAL, definition: "The current stage, holder, waiting reason and age of each application."}
+  - {id: INF-20, name: Quality Assurance Finding, master_capability: BC-10.04, sensitivity_hypothesis: CONFIDENTIAL_CONTROL, definition: "A finding from sampling or testing onboarding outcomes against policy."}
+  - {id: INF-21, name: AI Performance Assessment, master_capability: BC-10.03, sensitivity_hypothesis: INTERNAL, definition: "Measured accuracy, override, fairness and drift results for an AI contribution, with actions taken."}
+  - {id: INF-22, name: Approval Matrix, master_capability: BC-06.02, sensitivity_hypothesis: INTERNAL, definition: "Who may approve which onboarding decisions, at what level of risk or exception, and its version."}
+
+relationships:
+  # ---- Engagement and capture ----
+  - {id: REL-001, from: BC-01.01, to: BC-01.02, type: TRIGGERS, information: INF-01, criticality: MEDIUM}
+  - {id: REL-002, from: BC-01.02, to: BC-01.03, type: TRIGGERS, information: INF-01, criticality: MEDIUM}
+  - {id: REL-003, from: BC-01.03, to: BC-02.05, type: INFORMATION_FLOW, information: INF-02, criticality: HIGH}
+  - {id: REL-004, from: BC-01.04, to: BC-02.04, type: INFORMATION_FLOW, information: INF-03, criticality: HIGH}
+  - {id: REL-005, from: BC-01.05, to: BC-01.03, type: SUPPORTS, information: null, criticality: LOW}
+  # ---- Evidence, interpretation and validation ----
+  - {id: REL-006, from: BC-02.01, to: BC-02.02, type: INFORMATION_FLOW, information: INF-04, criticality: HIGH}
+  - {id: REL-007, from: BC-02.02, to: BC-02.03, type: INFORMATION_FLOW, information: INF-05, criticality: HIGH}
+  - {id: REL-008, from: BC-01.03, to: BC-02.03, type: INFORMATION_FLOW, information: INF-02, criticality: HIGH}
+  - {id: REL-009, from: BC-02.03, to: BC-05.01, type: TRIGGERS, information: INF-06, criticality: HIGH}
+  - {id: REL-010, from: BC-02.03, to: BC-03.01, type: TRIGGERS, information: INF-06, criticality: HIGH}
+  # ---- Verification, due diligence, screening and risk ----
+  - {id: REL-011, from: BC-03.01, to: XC-03, type: DEPENDS_ON_EXTERNAL, information: INF-07, criticality: HIGH}
+  - {id: REL-012, from: BC-03.01, to: BC-03.02, type: INFORMATION_FLOW, information: INF-07, criticality: HIGH}
+  - {id: REL-013, from: BC-03.02, to: BC-02.04, type: INFORMATION_FLOW, information: INF-08, criticality: HIGH}
+  - {id: REL-014, from: BC-03.03, to: XC-04, type: DEPENDS_ON_EXTERNAL, information: INF-09, criticality: HIGH}
+  - {id: REL-015, from: BC-03.03, to: BC-03.04, type: TRIGGERS, information: INF-09, criticality: HIGH}
+  - {id: REL-016, from: BC-03.04, to: BC-03.05, type: ESCALATES_TO, information: INF-10, criticality: HIGH}
+  - {id: REL-017, from: BC-03.05, to: XC-05, type: DEPENDS_ON_EXTERNAL, information: INF-10, criticality: HIGH}
+  - {id: REL-018, from: BC-03.04, to: BC-04.01, type: INFORMATION_FLOW, information: INF-10, criticality: HIGH}
+  - {id: REL-019, from: BC-03.02, to: BC-04.01, type: INFORMATION_FLOW, information: INF-08, criticality: HIGH}
+  - {id: REL-020, from: BC-04.01, to: BC-03.02, type: INFORMATION_FLOW, information: INF-11, criticality: HIGH}
+  - {id: REL-021, from: BC-04.01, to: BC-04.02, type: INFORMATION_FLOW, information: INF-11, criticality: MEDIUM}
+  - {id: REL-022, from: BC-04.02, to: BC-04.03, type: SUPPORTS, information: null, criticality: LOW}
+  - {id: REL-023, from: BC-04.01, to: BC-04.03, type: INFORMATION_FLOW, information: INF-11, criticality: MEDIUM}
+  - {id: REL-024, from: BC-04.03, to: BC-04.01, type: INFORMATION_FLOW, information: INF-11, criticality: HIGH}
+  - {id: REL-025, from: BC-04.01, to: BC-06.01, type: INFORMATION_FLOW, information: INF-11, criticality: HIGH}
+  # ---- Exceptions and case preparation ----
+  - {id: REL-026, from: BC-05.01, to: BC-05.02, type: TRIGGERS, information: INF-12, criticality: HIGH}
+  - {id: REL-027, from: BC-05.02, to: BC-05.03, type: TRIGGERS, information: INF-12, criticality: HIGH}
+  - {id: REL-028, from: BC-05.04, to: BC-05.03, type: SUPPORTS, information: null, criticality: MEDIUM}
+  - {id: REL-029, from: BC-05.04, to: BC-06.03, type: SUPPORTS, information: null, criticality: MEDIUM}
+  - {id: REL-030, from: BC-05.04, to: BC-03.02, type: SUPPORTS, information: null, criticality: MEDIUM}
+  - {id: REL-031, from: BC-05.03, to: BC-08.03, type: TRIGGERS, information: INF-15, criticality: MEDIUM}
+  - {id: REL-032, from: BC-08.03, to: BC-01.03, type: INFORMATION_FLOW, information: INF-15, criticality: MEDIUM}
+  - {id: REL-033, from: BC-05.02, to: BC-05.05, type: GOVERNED_BY, information: null, criticality: MEDIUM}
+  # ---- Decision and account establishment ----
+  - {id: REL-034, from: BC-06.01, to: BC-06.03, type: TRIGGERS, information: null, criticality: HIGH}
+  - {id: REL-035, from: BC-06.03, to: BC-06.02, type: GOVERNED_BY, information: INF-22, criticality: HIGH}
+  - {id: REL-036, from: BC-06.03, to: BC-07.01, type: TRIGGERS, information: INF-13, criticality: HIGH}
+  - {id: REL-037, from: BC-07.01, to: XC-01, type: DEPENDS_ON_EXTERNAL, information: INF-14, criticality: HIGH}
+  - {id: REL-038, from: BC-07.01, to: XC-02, type: DEPENDS_ON_EXTERNAL, information: INF-02, criticality: HIGH}
+  - {id: REL-039, from: BC-07.01, to: BC-07.02, type: TRIGGERS, information: INF-13, criticality: HIGH}
+  - {id: REL-040, from: BC-07.02, to: BC-08.02, type: TRIGGERS, information: INF-14, criticality: MEDIUM}
+  - {id: REL-041, from: BC-06.03, to: BC-08.02, type: TRIGGERS, information: INF-13, criticality: MEDIUM}
+  # ---- Orchestration, status and performance ----
+  - {id: REL-042, from: BC-09.01, to: BC-02.05, type: INFORMATION_FLOW, information: INF-19, criticality: HIGH}
+  - {id: REL-043, from: BC-02.05, to: BC-08.01, type: INFORMATION_FLOW, information: INF-19, criticality: MEDIUM}
+  - {id: REL-044, from: BC-09.01, to: BC-09.02, type: INFORMATION_FLOW, information: INF-19, criticality: MEDIUM}
+  - {id: REL-045, from: BC-09.02, to: BC-09.03, type: INFORMATION_FLOW, information: INF-18, criticality: LOW}
+  - {id: REL-046, from: BC-09.02, to: BC-09.04, type: INFORMATION_FLOW, information: INF-18, criticality: MEDIUM}
+  # ---- Governance: policy rules (BC-10.01) ----
+  - {id: REL-047, from: BC-01.02, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  - {id: REL-048, from: BC-02.03, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  - {id: REL-049, from: BC-03.02, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  - {id: REL-050, from: BC-04.01, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  - {id: REL-051, from: BC-05.01, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: MEDIUM}
+  - {id: REL-052, from: BC-06.01, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  # ---- Governance: AI oversight (BC-10.03) — every AI-bearing capability ----
+  - {id: REL-053, from: BC-01.05, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-054, from: BC-02.01, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-055, from: BC-02.02, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: HIGH}
+  - {id: REL-056, from: BC-02.03, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-057, from: BC-03.04, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: HIGH}
+  - {id: REL-058, from: BC-04.02, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-059, from: BC-05.02, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-060, from: BC-05.04, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: HIGH}
+  - {id: REL-061, from: BC-08.02, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-062, from: BC-08.03, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: MEDIUM}
+  - {id: REL-063, from: BC-09.03, to: BC-10.03, type: GOVERNED_BY, information: INF-16, criticality: LOW}
+  # ---- Governance: decision audit (BC-10.02) — every human-accountable capability ----
+  - {id: REL-064, from: BC-03.02, to: BC-10.02, type: INFORMATION_FLOW, information: INF-08, criticality: HIGH}
+  - {id: REL-065, from: BC-03.04, to: BC-10.02, type: INFORMATION_FLOW, information: INF-10, criticality: HIGH}
+  - {id: REL-066, from: BC-03.05, to: BC-10.02, type: INFORMATION_FLOW, information: INF-10, criticality: HIGH}
+  - {id: REL-067, from: BC-04.03, to: BC-10.02, type: INFORMATION_FLOW, information: INF-11, criticality: HIGH}
+  - {id: REL-068, from: BC-05.03, to: BC-10.02, type: INFORMATION_FLOW, information: INF-12, criticality: MEDIUM}
+  - {id: REL-069, from: BC-06.02, to: BC-10.02, type: INFORMATION_FLOW, information: INF-22, criticality: MEDIUM}
+  - {id: REL-070, from: BC-06.03, to: BC-10.02, type: INFORMATION_FLOW, information: INF-13, criticality: HIGH}
+  - {id: REL-071, from: BC-07.02, to: BC-10.02, type: INFORMATION_FLOW, information: INF-14, criticality: HIGH}
+  - {id: REL-072, from: BC-10.03, to: BC-10.02, type: INFORMATION_FLOW, information: INF-21, criticality: MEDIUM}
+  # ---- Governance: assurance and provider management ----
+  - {id: REL-073, from: BC-10.04, to: BC-10.01, type: INFORMATION_FLOW, information: INF-20, criticality: MEDIUM}
+  - {id: REL-074, from: BC-10.05, to: XC-03, type: DEPENDS_ON_EXTERNAL, information: null, criticality: MEDIUM}
+  - {id: REL-075, from: BC-10.05, to: XC-04, type: DEPENDS_ON_EXTERNAL, information: null, criticality: MEDIUM}
+  # ---- Enterprise dependencies ----
+  - {id: REL-076, from: BC-10.03, to: XC-06, type: DEPENDS_ON_EXTERNAL, information: INF-21, criticality: HIGH}
+  - {id: REL-077, from: BC-01.04, to: XC-07, type: DEPENDS_ON_EXTERNAL, information: INF-03, criticality: HIGH}
+  - {id: REL-078, from: BC-02.04, to: XC-09, type: DEPENDS_ON_EXTERNAL, information: null, criticality: MEDIUM}
+  - {id: REL-079, from: BC-06.02, to: XC-08, type: DEPENDS_ON_EXTERNAL, information: INF-22, criticality: MEDIUM}
+  # ---- Governance: routing rules (BC-10.01 covers routing rules, so routing capabilities are governed too) ----
+  - {id: REL-080, from: BC-09.01, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  - {id: REL-081, from: BC-05.02, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+  # ---- Governance: account activation conditions (added by PCR-022, HRD-005). BC-10.01 covers activation conditions (ARC-002); BC-07.02 is rule-driven under AIB-002 ----
+  - {id: REL-082, from: BC-07.02, to: BC-10.01, type: GOVERNED_BY, information: INF-17, criticality: HIGH}
+
+dependency_risks:
+  # Business-level dependency observations, each tied to Task 01 or Task 02 risks.
+  - observation: BC-02.03 is a hub. It receives from capture and interpretation, and triggers both verification and exceptions. Defects here propagate widely.
+    related: [RSK-001]
+  - observation: BC-04.01 and BC-03.02 depend on each other (risk level sets due-diligence depth; due-diligence information informs the rating). Policy must define how this loop terminates.
+    related: [DEC-010, ASM-007]
+  - observation: BC-07.01 depends on two external capabilities (XC-01, XC-02). Integration constraints limit BO-004 benefits.
+    related: [RSK-008, DEP-003]
+  - observation: BC-10.03 governs 11 AI-bearing capabilities but its ownership is unresolved.
+    related: [DEC-104, RSK-102]
+  - observation: BC-10.01 governs 9 rule-based, routing or activation-control capabilities but its ownership is unresolved. (Count changed from 8 to 9 by PCR-022, which added REL-082.)
+    related: [DEC-103, RSK-102]

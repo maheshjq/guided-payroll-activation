@@ -1,0 +1,501 @@
+# OPS-005 — Business Rules Catalogue
+# Deterministic conditions, policies and constraints that govern onboarding behaviour, kept separate from AI behaviour.
+# Created under AUTH-026 (Task 03 Part 5) within the HRD-012 planning baseline. DRAFT for human review.
+#
+# Reading rules:
+#  - A business rule is not AI model behaviour, a process step, a decision right or a technical implementation (ARC-007 reference_only_concepts).
+#    No rule-execution technology, rule language, data structure or system is specified (Task 04 and Task 05 are not authorised).
+#  - Each rule carries exactly one CLAUDE.md §7 source classification and one status. No rule is a confirmed bank policy: no bank is selected.
+#  - Parameters, thresholds, criteria, lists and service levels are not stated. Each unknown is listed under unresolved_parameters.
+#  - Rule approval is the decision right DR-10 (ARC-004; proposed authority STK-007; ownership pending DEC-103). The approved rule set is INF-17 (ARC-005).
+#  - proposed_owner names the ARC-004 proposed accountable role of the capability the rule governs, where one exists. It is not a confirmed owner (DEC-101).
+document:
+  id: OPS-005
+  title: Business Rules Catalogue
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-18"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-007, STK-008, STK-010]
+  authorisation: AUTH-026
+  planning_baseline: HRD-012
+  sources: [BIZ-005, BIZ-007, BIZ-008, ARC-002, ARC-003, ARC-004, ARC-005, ARC-007, OPS-002, OPS-003, OPS-004]
+  knowledge_classification: PROPOSED
+
+enumerations:
+  source_class: [LEGAL_REGULATORY_REQUIREMENT, BANK_SPECIFIC_POLICY, PROPOSED_BUSINESS_RULE, TECHNICAL_CONTROL]
+  status:
+    CONFIRMED_BINDING: "Restates a binding AI and automation boundary (BIZ-008) or constraint (BIZ-005), binding under HRD-001. The rule is confirmed; how it is enforced is not designed."
+    ESTABLISHED_IN_WORKING_BASELINE: "Stated in an accepted Task 01 or Task 02 artifact (working baseline, not formally approved policy). Needs confirmation by the rule owner."
+    PROPOSED: Proposed in Task 03. Needs human confirmation.
+    OPEN_RULE_QUESTION: "A rule is needed, but its content (criteria, parameters or authority) is not established. Nothing may be assumed."
+
+rules:
+
+  - id: BR-001
+    name: Pre-qualification gate
+    statement: "An application proceeds beyond the Initiate Application stage only if the applicant has passed basic product-eligibility pre-qualification."
+    source_class: BANK_SPECIFIC_POLICY
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-01 exit criteria", "ARC-002 BC-01.02"]
+    scope: "Every application, at VS-01."
+    trigger_inputs: {trigger: "PRC-01.S03", inputs: [INF-01]}
+    outcome: "Pass: the application continues. Not passed: the application does not proceed (OPS-003 E13)."
+    related: {processes: [PRC-01], requirements: [REQ-002], decisions: [BD-16]}
+    proposed_owner: {stakeholder: STK-015, basis: "ARC-004 BC-01.02 accountable", status: PROPOSED}
+    unresolved_parameters: ["Pre-qualification criteria (DEC-002, DEC-003)", "Whether alternatives are offered (DEC-003)", "Whether a failure is a DR-01 decision (TDEC-005)"]
+
+  - id: BR-002
+    name: Consent gate
+    statement: "An application proceeds beyond the Initiate Application stage only if every consent required to proceed has been recorded."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-01 exit criteria", "ARC-008 ASM-105"]
+    scope: "Every application, at VS-01."
+    trigger_inputs: {trigger: "PRC-01.S02", inputs: [INF-03]}
+    outcome: "All required consents recorded: continue. Otherwise the application does not proceed (OPS-003 E18)."
+    related: {processes: [PRC-01], requirements: [REQ-003], decisions: []}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-01.04 accountable (BC-01.04 provisional, DEC-102)", status: PROPOSED}
+    unresolved_parameters: ["Which disclosures and consents are required (ASM-105, OQ-002, OQ-017)", "Handling of a later withdrawal of consent (TOQ-011)"]
+
+  - id: BR-003
+    name: Submission completeness
+    statement: "An application can be submitted only when every item of information and every document required at that point has been provided."
+    source_class: BANK_SPECIFIC_POLICY
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-03 entry criteria (submission complete)", "ARC-002 BC-01.03"]
+    scope: "Every application, at submission (VS-02)."
+    trigger_inputs: {trigger: "PRC-02.S06", inputs: [INF-02, INF-04]}
+    outcome: "Complete: submission accepted. Incomplete: the applicant is told what is missing (REQ-004)."
+    related: {processes: [PRC-02], requirements: [REQ-004], decisions: []}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-01.03 accountable", status: PROPOSED}
+    unresolved_parameters: ["Required information list and accepted document list (OQ-002, OQ-004)"]
+
+  - id: BR-004
+    name: Quality-override flag
+    statement: "If the applicant overrides a capture-quality warning, the document is accepted and flagged for manual review. The quality check never declines an application."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-002 human_oversight"]
+    scope: "Every uploaded document with a capture-quality warning."
+    trigger_inputs: {trigger: "PRC-02.S05 warning overridden", inputs: [INF-04]}
+    outcome: "Document flagged for manual review (OPS-003 E02, H10)."
+    related: {processes: [PRC-02], requirements: [REQ-005, REQ-006], decisions: [BD-15]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-02.01 accountable", status: PROPOSED}
+    unresolved_parameters: ["Capture-quality criteria", "Placement of the manual review (Part 4 C-04)"]
+
+  - id: BR-005
+    name: Extraction verification routing
+    statement: "Every extracted field is checked by deterministic validation rules, and any extraction that is low-confidence or fails a rule is routed to a human verifier."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-001 human_oversight", "BIZ-005 RSK-001 mitigation"]
+    scope: "Every extracted field."
+    trigger_inputs: {trigger: "PRC-03.S02", inputs: [INF-05]}
+    outcome: "Passes: proceeds to critical-field verification. Fails or low confidence: routed to a verifier (OPS-003 E03)."
+    related: {processes: [PRC-03], requirements: [REQ-007, REQ-009], decisions: [BD-06]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-02.02 accountable", status: PROPOSED}
+    unresolved_parameters: ["Validation rules per field", "Confidence level that triggers routing (set from pilot results, BIZ-007 AI-001)"]
+
+  - id: BR-006
+    name: Critical-field human verification
+    statement: "Policy-defined critical fields are verified by a person for every application, regardless of model confidence, before the values are accepted."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-001 human_oversight", "BIZ-005 RSK-001 mitigation", "ARC-004 DR-06"]
+    scope: "Every application."
+    trigger_inputs: {trigger: "PRC-03.S03", inputs: [INF-04, INF-05]}
+    outcome: "Verified or corrected values accepted (DR-06)."
+    related: {processes: [PRC-03], requirements: [REQ-008], decisions: [BD-06]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-02.02 accountable", status: PROPOSED}
+    unresolved_parameters: ["Critical-field list and verification standard (ARC-004 DR-06: to be defined)"]
+
+  - id: BR-007
+    name: Confidence is not proof
+    statement: "Model confidence may route work to verification but is never proof of correctness or the sole basis for acceptance."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-004, CON-008]
+    scope: "Every AI output that carries a confidence measure."
+    trigger_inputs: {trigger: "Any use of a confidence measure", inputs: [INF-16]}
+    outcome: "Confidence affects routing only."
+    related: {processes: [PRC-02, PRC-03, PRC-09], requirements: [REQ-009], decisions: [BD-06]}
+    proposed_owner: {stakeholder: null, basis: "Binding boundary; no rule owner allocated", status: NOT_ESTABLISHED}
+    unresolved_parameters: []
+
+  - id: BR-008
+    name: Discrepancy tolerance referral
+    statement: "A discrepancy between information sources within policy tolerance does not need a human decision; a discrepancy outside tolerance is referred to a person for acceptance or rejection."
+    source_class: BANK_SPECIFIC_POLICY
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-07 authority_basis (policy tolerance rules)", "BIZ-007 AI-003"]
+    scope: "Every cross-source check (VS-03)."
+    trigger_inputs: {trigger: "PRC-04.S01", inputs: [INF-02, INF-05, INF-06]}
+    outcome: "Within tolerance: continue. Outside tolerance: DR-07 (OPS-003 E04)."
+    related: {processes: [PRC-04], requirements: [REQ-010], decisions: [BD-07]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-02.03 accountable", status: PROPOSED}
+    unresolved_parameters: ["Tolerance rules per field and source"]
+
+  - id: BR-009
+    name: Identity verification result handling
+    statement: "A verified identity result allows the application to proceed to due diligence; a failed, inconclusive or provider-referred result is routed to a person for review."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 ACT-06 (result-handling rules; referrals go to humans)", "BIZ-006 JS-06"]
+    scope: "Every identity verification result."
+    trigger_inputs: {trigger: "PRC-05.S03", inputs: [INF-07]}
+    outcome: "Verified: continue (PRC-06). Not clear: human review (OPS-003 E05, H09)."
+    related: {processes: [PRC-05], requirements: [REQ-011, REQ-012], decisions: [BD-14]}
+    proposed_owner: {stakeholder: STK-007, basis: "ARC-004 BC-03.01 accountable", status: PROPOSED}
+    unresolved_parameters: ["Result categories returned by the bank's methods (OQ-007, OQ-013)", "Permitted review conclusions (TOQ-006)", "Referral destination (OQ-104)"]
+
+  - id: BR-010
+    name: Due-diligence measures by risk rating
+    statement: "The due-diligence requirements for an application are those the bank's customer due-diligence policy sets for its assigned risk rating."
+    source_class: BANK_SPECIFIC_POLICY
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-04 exit criteria", "BIZ-007 ACT-07"]
+    scope: "Every application (VS-04)."
+    trigger_inputs: {trigger: "PRC-06.S01", inputs: [INF-02, INF-07, INF-11]}
+    outcome: "The list of applicable requirements recorded in the due-diligence file."
+    related: {processes: [PRC-06], requirements: [REQ-013], decisions: [BD-09]}
+    proposed_owner: {stakeholder: STK-007, basis: "ARC-004 BC-03.02 accountable", status: PROPOSED}
+    unresolved_parameters: ["CDD policy content (ASM-007, OQ-002, OQ-017)", "Iteration between due diligence and risk rating (OPS-002 PRC-06 sequence_note)"]
+
+  - id: BR-011
+    name: Enhanced-measure authority
+    statement: "Whether an enhanced-measure case requires STK-007 or STK-008 authority instead of STK-005 is not established."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["ARC-004 DR-09 authority_basis"]
+    scope: "Enhanced due-diligence cases."
+    trigger_inputs: {trigger: "PRC-06.S04", inputs: [INF-08]}
+    outcome: "Not established."
+    related: {processes: [PRC-06], requirements: [REQ-013], decisions: [BD-09]}
+    proposed_owner: {stakeholder: null, basis: "TDEC-004 (decision owner proposed as STK-007)", status: NOT_ESTABLISHED}
+    unresolved_parameters: ["Criteria for enhanced measures", "Authority for enhanced cases (TDEC-004)"]
+
+  - id: BR-012
+    name: Screening match disposition before exit
+    statement: "Every potential screening match is dispositioned by an authorised person before the application leaves the verification stage."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-003, "ARC-003 VS-04 exit criteria"]
+    scope: "Every potential match."
+    trigger_inputs: {trigger: "PRC-07.S02 potential match", inputs: [INF-09]}
+    outcome: "Application held at VS-04 until every match has a recorded disposition (DR-03)."
+    related: {processes: [PRC-07], requirements: [REQ-015], decisions: [BD-03]}
+    proposed_owner: {stakeholder: STK-008, basis: "ARC-004 BC-03.04 accountable", status: PROPOSED}
+    unresolved_parameters: ["Disposition categories (screening alert disposition policy, ARC-004 DR-03)", "Whether AI may prepare evidence (DEC-006)"]
+
+  - id: BR-013
+    name: No exit with an unresolved escalation
+    statement: "An application does not leave the verification stage while a financial-crime escalation on it is unresolved."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-04 exit criteria (no unresolved escalation)"]
+    scope: "Every escalated application."
+    trigger_inputs: {trigger: "PRC-07.S05 escalation decided", inputs: [INF-10]}
+    outcome: "Application held at VS-04."
+    related: {processes: [PRC-07], requirements: [REQ-016], decisions: [BD-04]}
+    proposed_owner: {stakeholder: STK-008, basis: "ARC-004 BC-03.05 accountable", status: PROPOSED}
+    unresolved_parameters: ["What counts as resolved, and who confirms it (TOQ-005)"]
+
+  - id: BR-014
+    name: Risk rating by approved methodology
+    statement: "The customer risk rating is the result of applying the bank's approved risk methodology to the recorded inputs."
+    source_class: BANK_SPECIFIC_POLICY
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: [SCP-IN-007, "ARC-002 BC-04.01"]
+    scope: "Every application (VS-04)."
+    trigger_inputs: {trigger: "PRC-08.S01", inputs: [INF-08, INF-10]}
+    outcome: "Computed rating (INF-11)."
+    related: {processes: [PRC-08], requirements: [REQ-017], decisions: [BD-05]}
+    proposed_owner: {stakeholder: STK-007, basis: "ARC-004 BC-04.01 accountable", status: PROPOSED}
+    unresolved_parameters: ["Methodology content and ownership (ASM-007, DEC-010)"]
+
+  - id: BR-015
+    name: Risk rating override conditions
+    statement: "The conditions under which a computed rating may be overridden are not established."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["ARC-004 DR-05 authority_basis (override rules pending DEC-010)"]
+    scope: "Every override."
+    trigger_inputs: {trigger: "PRC-08.S04", inputs: [INF-11]}
+    outcome: "Not established."
+    related: {processes: [PRC-08], requirements: [REQ-019], decisions: [BD-05]}
+    proposed_owner: {stakeholder: STK-007, basis: "ARC-004 BC-04.03 accountable", status: PROPOSED}
+    unresolved_parameters: ["Override rules (DEC-010)", "When a human review of the rating is required (Part 4 Q-07)"]
+
+  - id: BR-016
+    name: Exception classification
+    statement: "Every exception is assigned a category from an approved exception category list."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["ARC-002 BC-05.01", "ARC-004 DR-08 authority_basis (exception taxonomy pending OQ-009)"]
+    scope: "Every exception."
+    trigger_inputs: {trigger: "PRC-09.S01", inputs: [INF-12]}
+    outcome: "Categorised exception work item."
+    related: {processes: [PRC-09], requirements: [REQ-020], decisions: [BD-08]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-05.01 accountable", status: PROPOSED}
+    unresolved_parameters: ["Category list (OQ-009). OPS-003 E01 to E20 is a working taxonomy only (TDEC-002)."]
+
+  - id: BR-017
+    name: Exceptions resolve only through human action
+    statement: "An exception is closed only by a person who records the outcome and rationale."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-007 AI-006 human_oversight", "ARC-004 DR-08"]
+    scope: "Every exception."
+    trigger_inputs: {trigger: "PRC-09.S06", inputs: [INF-12, INF-15]}
+    outcome: "Resolved exception with recorded outcome and rationale."
+    related: {processes: [PRC-09], requirements: [REQ-021], decisions: [BD-08]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-05.03 accountable", status: PROPOSED}
+    unresolved_parameters: ["Delegated authority by category (OQ-009)"]
+
+  - id: BR-018
+    name: Return to routing point
+    statement: "When every open exception is resolved, the application returns to a routing point before proceeding to the appropriate next stage."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-05 exit criteria", HRD-006]
+    scope: "Every application at VS-05."
+    trigger_inputs: {trigger: "PRC-09.S07", inputs: [INF-12, INF-19]}
+    outcome: "Application routed to the next appropriate stage."
+    related: {processes: [PRC-09], requirements: [REQ-024], decisions: [BD-08]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-09.01 accountable", status: PROPOSED}
+    unresolved_parameters: ["Routing criteria (TOQ-001)"]
+
+  - id: BR-019
+    name: Decision readiness
+    statement: "An application is presented for an onboarding decision only when verification and assessment are complete and no exception is open."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-003 VS-06 entry criteria"]
+    scope: "Every application before VS-06."
+    trigger_inputs: {trigger: "Transition to PRC-10", inputs: [INF-07, INF-08, INF-10, INF-11, INF-12]}
+    outcome: "Ready: presented for decision. Not ready: held."
+    related: {processes: [PRC-10, PRC-13], requirements: [REQ-014, REQ-026], decisions: [BD-01]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-06.03 accountable", status: PROPOSED}
+    unresolved_parameters: []
+
+  - id: BR-020
+    name: Approval authority by matrix
+    statement: "The authority required to decide an application is determined from the approved approval matrix."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["ARC-004 DR-01 authority_basis", "ARC-004 DR-13"]
+    scope: "Every application at VS-06."
+    trigger_inputs: {trigger: "PRC-10.S02", inputs: [INF-22, INF-11]}
+    outcome: "The required authority level."
+    related: {processes: [PRC-10], requirements: [REQ-027, REQ-028], decisions: [BD-01, BD-13]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 DR-13 decision authority", status: PROPOSED}
+    unresolved_parameters: ["Approval matrix content (DEC-005, OQ-005)", "Higher authority for elevated risk (ARC-004 DR-01: to be defined)"]
+
+  - id: BR-021
+    name: No AI final decision
+    statement: "AI may recommend, summarise, extract, classify and draft, but may not approve, decline or make any final onboarding decision."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-001, SCP-OUT-003]
+    scope: "All AI contributions."
+    trigger_inputs: {trigger: "Any decision point", inputs: [INF-16]}
+    outcome: "Every final outcome is a human decision."
+    related: {processes: [PRC-10], requirements: [REQ-027], decisions: [BD-01]}
+    proposed_owner: {stakeholder: null, basis: "Binding boundary; no rule owner allocated", status: NOT_ESTABLISHED}
+    unresolved_parameters: []
+
+  - id: BR-022
+    name: Activation release conditions
+    statement: "An account is created and activated only after a recorded DR-01 approval and completion of every required check and approval, through the authorised workflow."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-002, CON-003, "ARC-004 DR-02 exercise_note"]
+    scope: "Every approved application (VS-07)."
+    trigger_inputs: {trigger: "PRC-11.S01", inputs: [INF-13]}
+    outcome: "Release to account establishment, or no release."
+    related: {processes: [PRC-11], requirements: [REQ-029], decisions: [BD-02]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 DR-02 decision authority (standing authorisation)", status: PROPOSED}
+    unresolved_parameters: ["Full list of release conditions", "Whether conditional or restricted activation is permitted (DEC-012)"]
+
+  - id: BR-023
+    name: Product eligibility determination
+    statement: "Product eligibility is determined under the bank's product and policy rules, using the customer risk rating."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["ARC-002 BC-06.01", "ARC-005 REL-025"]
+    scope: "Every application at VS-06."
+    trigger_inputs: {trigger: "PRC-10.S01", inputs: [INF-02, INF-11]}
+    outcome: "Eligibility result, as input to DR-01."
+    related: {processes: [PRC-10], requirements: [REQ-027], decisions: [BD-17, BD-01]}
+    proposed_owner: {stakeholder: STK-015, basis: "ARC-004 BC-06.01 accountable", status: PROPOSED}
+    unresolved_parameters: ["Eligibility criteria (DEC-003)"]
+
+  - id: BR-024
+    name: Approved communication content
+    statement: "Customer-facing communications use bank-approved templates; generated text is limited to approved content slots and validated before sending."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-010]
+    scope: "Every customer communication and information request."
+    trigger_inputs: {trigger: "PRC-12.S02 to S04; PRC-09.S05", inputs: [INF-13, INF-14, INF-15, INF-19]}
+    outcome: "Only approved, validated content is sent."
+    related: {processes: [PRC-12, PRC-09], requirements: [REQ-023, REQ-031], decisions: [BD-11]}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 DR-11 decision authority", status: PROPOSED}
+    unresolved_parameters: ["Approved templates and channels (OQ-014, DEP-008)", "Validation checks before sending"]
+
+  - id: BR-025
+    name: Rule precedence over AI
+    statement: "Deterministic rules and bank policy take precedence over any AI output; where they conflict, the rule prevails and the case is routed to a person."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-006, CON-003]
+    scope: "Every AI-assisted step (OPS-002 activity_type AI_ASSISTED)."
+    trigger_inputs: {trigger: "Conflict between an AI output and a rule", inputs: [INF-16, INF-17]}
+    outcome: "Rule outcome applies; human review (OPS-003 E11)."
+    related: {processes: [PRC-03, PRC-04, PRC-08, PRC-09], requirements: [REQ-037, REQ-018, REQ-022], decisions: [BD-07]}
+    proposed_owner: {stakeholder: null, basis: "Binding boundary; no rule owner allocated", status: NOT_ESTABLISHED}
+    unresolved_parameters: []
+
+  - id: BR-026
+    name: Untrusted customer content
+    statement: "Customer-supplied content is treated as untrusted data and never as instructions to AI components."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-008]
+    scope: "All customer-supplied documents and text."
+    trigger_inputs: {trigger: "Any AI processing of customer content", inputs: [INF-02, INF-04]}
+    outcome: "Customer content cannot change control flow or outcomes."
+    related: {processes: [PRC-02, PRC-03, PRC-06, PRC-09, PRC-10], requirements: [REQ-038], decisions: []}
+    proposed_owner: {stakeholder: null, basis: "Binding boundary; no rule owner allocated", status: NOT_ESTABLISHED}
+    unresolved_parameters: []
+
+  - id: BR-027
+    name: Manual fallback when AI is unavailable
+    statement: "When an AI component is unavailable, degraded or suspended, processing falls back to manual handling and controls are never skipped."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-009]
+    scope: "Every AI-assisted step."
+    trigger_inputs: {trigger: "AI unavailability, degradation or DR-12 suspension", inputs: [INF-21]}
+    outcome: "Manual handling (OPS-003 P4)."
+    related: {processes: [PRC-13, PRC-16], requirements: [REQ-039, REQ-040], decisions: [BD-12]}
+    proposed_owner: {stakeholder: STK-010, basis: "ARC-004 DR-12 decision authority", status: PROPOSED}
+    unresolved_parameters: ["Thresholds that trigger fallback (DEC-007, DEC-104; RSK-013 mitigation)", "Reinstatement decision (TOQ-008)"]
+
+  - id: BR-028
+    name: AI contribution recording
+    statement: "Every AI contribution is recorded with model or version identifier, inputs reference, output, timestamp and the human action taken on it."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: CONFIRMED_BINDING
+    sources: [AIB-007]
+    scope: "Every AI contribution."
+    trigger_inputs: {trigger: "Any AI_ASSISTED step", inputs: [INF-16]}
+    outcome: "An AI contribution record (INF-16)."
+    related: {processes: [PRC-02, PRC-03, PRC-04, PRC-06, PRC-07, PRC-08, PRC-09, PRC-10, PRC-12, PRC-14], requirements: [REQ-035], decisions: [BD-12]}
+    proposed_owner: {stakeholder: null, basis: "Binding boundary; no rule owner allocated", status: NOT_ESTABLISHED}
+    unresolved_parameters: ["Retention (OQ-011)"]
+
+  - id: BR-029
+    name: Lapse condition
+    statement: "The condition under which an application lapses before a decision (for example no response to an information request) is not established."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["ARC-003 alternative end state (not_defined)"]
+    scope: "Applications before VS-06."
+    trigger_inputs: {trigger: "PRC-13.S04", inputs: [INF-15, INF-19]}
+    outcome: "Withdrawn or lapsed end state (OPS-003 P3)."
+    related: {processes: [PRC-13], requirements: [REQ-034], decisions: []}
+    proposed_owner: {stakeholder: null, basis: "Not established", status: NOT_ESTABLISHED}
+    unresolved_parameters: ["Lapse period, notification and retention (TOQ-007, OQ-011)"]
+
+  - id: BR-030
+    name: Exception service levels
+    statement: "Each exception category has a service level against which its resolution is measured; the service levels are not established."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: ["BIZ-004 KPI-017 definition", "BIZ-005 OQ-009"]
+    scope: "Every exception."
+    trigger_inputs: {trigger: "PRC-13.S02", inputs: [INF-12, INF-19]}
+    outcome: "Breach flagged for supervisor intervention (OPS-003 E17)."
+    related: {processes: [PRC-13, PRC-09], requirements: [REQ-025], decisions: []}
+    proposed_owner: {stakeholder: STK-002, basis: "ARC-004 BC-05.05 accountable", status: PROPOSED}
+    unresolved_parameters: ["Service level per category (OQ-009)"]
+
+  - id: BR-031
+    name: Rule change approval before release
+    statement: "A changed onboarding rule is used only after it has been approved by the authorised role and versioned."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["ARC-004 DR-10", "ARC-002 BC-10.01"]
+    scope: "Every onboarding rule change."
+    trigger_inputs: {trigger: "PRC-15.S03", inputs: [INF-17, INF-20]}
+    outcome: "Approved, versioned rule set released (INF-17)."
+    related: {processes: [PRC-15], requirements: [REQ-041], decisions: [BD-10]}
+    proposed_owner: {stakeholder: STK-007, basis: "ARC-004 BC-10.01 accountable (provisional, DEC-102; ownership DEC-103)", status: PROPOSED}
+    unresolved_parameters: ["Who may propose a change (TOQ-009)", "Ownership of BC-10.01 (DEC-103)"]
+
+  - id: BR-032
+    name: AI acts only through the authorised workflow
+    statement: "AI components have least-privilege, scoped and audited access and cannot write to systems of record directly; writes go through the deterministic workflow."
+    source_class: TECHNICAL_CONTROL
+    status: CONFIRMED_BINDING
+    sources: [AIB-005, CON-004]
+    scope: "All AI components."
+    trigger_inputs: {trigger: "Any AI access to bank systems", inputs: []}
+    outcome: "No direct AI write to a system of record."
+    related: {processes: [PRC-11], requirements: [REQ-030], decisions: [BD-02]}
+    proposed_owner: {stakeholder: null, basis: "Binding boundary; enforcement design belongs to a later task", status: NOT_ESTABLISHED}
+    unresolved_parameters: ["Enforcement mechanism (not designed; Task 04 not authorised)"]
+
+  - id: BR-033
+    name: Record retention
+    statement: "Onboarding evidence, decision records and AI contribution records are retained for the period bank policy and applicable obligations require; the periods are not established."
+    source_class: BANK_SPECIFIC_POLICY
+    status: OPEN_RULE_QUESTION
+    sources: [CON-009, "BIZ-005 OQ-011"]
+    scope: "All onboarding records."
+    trigger_inputs: {trigger: "Record creation", inputs: [INF-08, INF-13, INF-16]}
+    outcome: "Not established."
+    related: {processes: [PRC-06, PRC-18], requirements: [REQ-035, REQ-036], decisions: []}
+    proposed_owner: {stakeholder: null, basis: "Not established (OQ-011 directed to STK-007 and STK-012)", status: NOT_ESTABLISHED}
+    unresolved_parameters: ["Retention periods (OQ-011, OQ-002)"]
+
+  - id: BR-034
+    name: Pause when a check is unavailable
+    statement: "When an identity verification or screening check is unavailable, the affected applications are paused and are never approved without the check."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-005 RSK-010 mitigation"]
+    scope: "Applications awaiting an unavailable check (VS-04)."
+    trigger_inputs: {trigger: "PRC-05.S01 or PRC-07.S01 cannot complete", inputs: [INF-19]}
+    outcome: "Applications paused until the check completes or a defined fallback is used (OPS-003 E06)."
+    related: {processes: [PRC-05, PRC-07, PRC-19], requirements: [REQ-043], decisions: []}
+    proposed_owner: {stakeholder: STK-002, basis: "BIZ-005 RSK-010 owner; ARC-004 BC-10.05 accountable", status: PROPOSED}
+    unresolved_parameters: ["What a fallback arrangement consists of (DEP-004, TOQ-003)"]
+
+  - id: BR-035
+    name: Reviewer rationale for high-impact decisions
+    statement: "A person exercising a decision right that AI assists records their own rationale, separate from the AI output."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-005 RSK-002 mitigation", "ARC-004 DR-01, DR-03, DR-05, DR-06, DR-07, DR-08, DR-09 (ai_role ADVISORY)"]
+    scope: "Decision rights with ai_role ADVISORY."
+    trigger_inputs: {trigger: "Exercise of an advisory-AI decision right", inputs: [INF-16]}
+    outcome: "Decision record holds the reviewer's own rationale."
+    related: {processes: [PRC-03, PRC-04, PRC-06, PRC-07, PRC-08, PRC-09, PRC-10], requirements: [REQ-027, REQ-036], decisions: [BD-01, BD-03, BD-05, BD-06, BD-07, BD-08, BD-09]}
+    proposed_owner: {stakeholder: STK-002, basis: "BIZ-005 RSK-002 owner", status: PROPOSED}
+    unresolved_parameters: ["Which decisions count as high-impact (RSK-002 wording)"]
+
+  - id: BR-036
+    name: Case summaries cite their sources
+    statement: "Every material statement in an AI case summary cites its source evidence; uncited statements are flagged to the reviewer."
+    source_class: PROPOSED_BUSINESS_RULE
+    status: ESTABLISHED_IN_WORKING_BASELINE
+    sources: ["BIZ-005 RSK-003 mitigation", "BIZ-007 AI-007"]
+    scope: "Every AI-007 case summary."
+    trigger_inputs: {trigger: "PRC-06.S03, PRC-09.S04, PRC-10.S03", inputs: [INF-08, INF-12, INF-16]}
+    outcome: "Summary with citations; uncited statements flagged."
+    related: {processes: [PRC-06, PRC-09, PRC-10], requirements: [REQ-045], decisions: [BD-01, BD-08, BD-09]}
+    proposed_owner: {stakeholder: STK-010, basis: "BIZ-005 RSK-003 owner", status: PROPOSED}
+    unresolved_parameters: []

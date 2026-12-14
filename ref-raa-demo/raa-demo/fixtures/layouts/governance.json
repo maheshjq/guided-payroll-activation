@@ -1,0 +1,23 @@
+{
+  "version": "raa-v0",
+  "meta": { "view": "governance", "layout_source": "fixture" },
+  "nodes": [
+    { "component": "Heading", "props": { "text": "Governance / Traceability", "level": 1 } },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the three authorised validation reports at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    { "component": "EvidenceList", "props": { "title": "Decision chain", "items": { "$bind": "governance.decision_chain" } } },
+    { "component": "EvidenceList", "props": { "title": "References", "items": { "$bind": "governance.references" } } },
+    { "component": "EvidenceList", "props": { "title": "Stage 1 provenance", "items": { "$bind": "governance.stage1_provenance" } } },
+    { "component": "FindingsTable", "props": { "caption": "Deviations", "table": { "$bind": "governance.deviations" } } },
+    { "component": "EvidenceList", "props": { "title": "Qualifications carried forward", "items": { "$bind": "governance.qualifications" } } },
+    { "component": "EvidenceList", "props": { "title": "Further open items", "items": { "$bind": "governance.open_items" } } },
+    { "component": "EvidenceList", "props": { "title": "What the completion record does not establish", "items": { "$bind": "governance.not_established" } } },
+    { "component": "FindingsTable", "props": { "caption": "Stage 2 repository integrity", "table": { "$bind": "governance.stage2_integrity" } } }
+  ]
+}

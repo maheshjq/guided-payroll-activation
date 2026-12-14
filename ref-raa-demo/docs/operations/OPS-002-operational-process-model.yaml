@@ -1,0 +1,1363 @@
+# OPS-002 — Operational Process Model
+# Step-level elaboration of the ARC-007 operational process inventory (PRC-01 to PRC-19), by reference.
+# Created under AUTH-024 (Task 03 Part 1) within the HRD-012 planning baseline. DRAFT for human review.
+#
+# Reading rules:
+#  - PRC identifiers, names and purposes are defined in ARC-007 and are only referenced here. No process is added (HRD-012 condition 3).
+#  - Step keys (S01, S02, ...) are local to their process. Cite a step as <PRC id>.<step key>, for example PRC-03.S03.
+#  - Exception keys (E01 ...) and pathway keys are defined in OPS-003. Cite them as OPS-003 <key>.
+#  - Every step sequence is a PROPOSED reference model. It was derived from the Task 01 and Task 02 artifacts, not from
+#    discovery of a real bank's processes (OQ-003, TASM-001). No real bank's process is described.
+#  - Roles are BIZ-003 role archetypes as proposed in ARC-004 or listed as stage participants in ARC-003. None is a confirmed
+#    process owner (DEC-101, OQ-005). Process owners are not assigned in this file (ARC-007: "to be assigned in a later task").
+#  - Thresholds, tolerances, document lists, service levels, lapse periods, approval levels and regulatory obligations are
+#    not stated, because none has been established. Each is shown as an open item.
+#  - No technology, product, vendor, platform, interface or data store is named. External capabilities (XC-nn) are business
+#    capabilities defined in ARC-002.
+document:
+  id: OPS-002
+  title: Operational Process Model
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-17"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-005, STK-006, STK-007, STK-008]
+  authorisation: AUTH-024
+  planning_baseline: HRD-012
+  sources: [ARC-002, ARC-003, ARC-004, ARC-005, ARC-007, ARC-008, BIZ-003, BIZ-004, BIZ-005, BIZ-006, BIZ-007, BIZ-008]
+  knowledge_classification: PROPOSED
+  notes:
+    - "Trace fields (domains, capabilities, objectives, problems, KPIs, value-stream and journey stages, AI opportunities, AI boundaries, open items, proposed accountable and responsible roles) are derived mechanically from the capabilities each process realises in ARC-007, using ARC-002, ARC-003 and ARC-004. They are not new judgements."
+    - "Operational controls are elaborated in OPS-007 (Task 03 Part 2). The related_controls field here lists only the binding AI boundaries (BIZ-008) and the ARC-005 decision-recording relationships that already exist."
+    - "Five capabilities realised here are PENDING_SCOPE_CONFIRMATION in ARC-002 (DEC-102): BC-01.04 (PRC-01), BC-10.01 (PRC-15), BC-10.03 (PRC-16), BC-10.04 (PRC-17) and BC-10.05 (PRC-19). The processes that realise them are modelled conditionally."
+
+enumerations:
+  activity_type:
+    APPLICANT: Performed by the applicant (STK-003).
+    HUMAN: Performed by a bank role. Not the exercise of an ARC-004 decision right.
+    HUMAN_DECISION: The exercise of an ARC-004 decision right by its proposed authority. AI may advise only.
+    DETERMINISTIC: A rule-based activity in the governed workflow. Rules and bank policy prevail over any AI output (AIB-006).
+    AI_ASSISTED: AI produces an output that a rule or a human verifies. AI never decides (AIB-001). Each such step cites its AI opportunity and boundaries.
+    EXTERNAL: Performed by an external or enterprise capability (XC-nn), which onboarding coordinates and does not replace.
+  role_basis:
+    ARC-004_ACCOUNTABLE: Proposed accountable role for a realised capability (ARC-004 level_2_ownership, PROPOSED).
+    ARC-004_RESPONSIBLE: Proposed responsible role for a realised capability (ARC-004 level_2_ownership, PROPOSED).
+    ARC-004_DECISION_AUTHORITY: Proposed decision authority for a decision right (ARC-004 decision_rights).
+    ARC-003_PARTICIPANT: Listed as a participating stakeholder for a value-stream stage (ARC-003).
+    BIZ-003_ROLE: Role described in BIZ-003 with no ARC-004 allocation for this activity.
+
+processes:
+
+  - process_ref: PRC-01
+    name: Application Intake
+    arc007_purpose: "Start, save, resume and submit an application; run pre-qualification."
+    business_justification:
+      statement: "Gives the applicant a clear, resumable start and stops ineligible applications early, before effort is spent on them."
+      problems: [BP-001, BP-006]
+    domains: [BC-01]
+    capabilities: [BC-01.01, BC-01.02, BC-01.04]
+    provisional_capabilities: [BC-01.04]
+    objectives: [BO-001, BO-004, BO-007]
+    kpis: [KPI-001, KPI-002, KPI-021]
+    value_stream_stages: [VS-01, VS-02]
+    journey_stages: [JS-01, JS-02]
+    trigger: "A prospective individual retail customer decides to open an account and chooses to apply through an in-scope channel (ARC-003 VS-ONB trigger and VS-01 entry criteria)."
+    preconditions:
+      - "The product is in scope (DEC-003 open; ASM-002 provisional)."
+      - "The channel is in scope (DEC-004 open; ASM-010 provisional)."
+      - "Eligible customer types are defined (DEC-002 open)."
+    roles:
+      - {stakeholder: STK-003, role_in_process: Starts, saves, resumes and submits the application, basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-004, role_in_process: "Assists the applicant, only if an assisted channel is in scope (DEC-004)", basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-006, role_in_process: Responsible for the intake capabilities, basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: "Accountable for BC-01.01 and BC-01.04", basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-015, role_in_process: "Accountable for BC-01.02 pre-qualification", basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: The applicant starts an application.
+        performed_by: STK-003
+        activity_type: APPLICANT
+        outputs: [INF-01]
+      - step: S02
+        activity: "Required disclosures are presented and the applicant's consents and acknowledgements are recorded. Which disclosures and consents are required is not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-01]
+        outputs: [INF-03]
+        open_items: [ASM-105, ASM-013, OQ-002, OQ-017, DEC-102]
+      - step: S03
+        activity: "Basic product-eligibility pre-qualification is applied by rule. The criteria are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-01]
+        outputs: [INF-01]
+        boundaries: [AIB-006]
+        open_items: [DEC-002, DEC-003]
+      - step: S04
+        activity: "The applicant may save and later resume the application before submitting it."
+        performed_by: STK-003
+        activity_type: APPLICANT
+        inputs: [INF-01]
+      - step: S05
+        activity: "The application is recorded as initiated, its status is set, and it moves to information and document capture."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-01, INF-19]
+    sequence_note: "The order of S02 and S03 is not established by the sources. ARC-003 VS-01 requires both before the stage exits."
+    inputs: []
+    outputs: [INF-01, INF-03, INF-19]
+    decision_points:
+      - {at_step: S03, decision_right: null, note: "Pre-qualification is rule-driven (BC-01.02 RULES_DRIVEN). No ARC-004 decision right applies, and no human decision is modelled."}
+    handoffs:
+      - {from: PRC-01.S05, to: PRC-02, relationship: REL-002, information: INF-01}
+      - {from: PRC-01.S02, to: PRC-02, relationship: REL-004, information: INF-03, note: "Consent record passed to onboarding evidence management (BC-02.04)."}
+    exceptions: [E13, E18, E15]
+    dependencies: [{capability: XC-07, relationship: REL-077, information: INF-03}]
+    human_intervention_points:
+      - "Assisted-channel staff (STK-004) may help the applicant, only if an assisted channel is in scope (DEC-004)."
+    automation:
+      deterministic: [S02, S03, S05]
+      ai_assisted: []
+      limitations:
+        - "Pre-qualification criteria, disclosures and consents must come from approved bank policy and confirmed obligations, none of which is yet established."
+    related_controls:
+      boundaries: [AIB-006]
+      decision_recording: []
+    unresolved: [DEC-002, DEC-003, DEC-004, DEC-102, ASM-105, ASM-013, OQ-002, OQ-017]
+
+  - process_ref: PRC-02
+    name: Information and Document Capture
+    arc007_purpose: "Capture required information and documents with completeness and quality feedback."
+    business_justification:
+      statement: "Captures complete, good-quality information and documents first time, which reduces abandonment, rework and later information requests."
+      problems: [BP-001, BP-004]
+    domains: [BC-01, BC-02]
+    capabilities: [BC-01.03, BC-01.05, BC-02.01]
+    provisional_capabilities: []
+    objectives: [BO-001, BO-003, BO-005]
+    kpis: [KPI-001, KPI-002, KPI-004, KPI-008, KPI-013, KPI-014]
+    value_stream_stages: [VS-02]
+    journey_stages: [JS-02, JS-03]
+    trigger: "The application has been initiated (ARC-003 VS-02 entry criteria; REL-002), or the applicant is responding to a customer information request (REL-032)."
+    preconditions:
+      - "PRC-01 has completed, or a customer information request is open (PRC-09.S05)."
+    roles:
+      - {stakeholder: STK-003, role_in_process: Provides information and documents, basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-004, role_in_process: "Assists the applicant, only if an assisted channel is in scope (DEC-004)", basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-005, role_in_process: "Reviews flagged documents (BC-02.01 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-006, role_in_process: "Responsible for BC-01.03 and BC-01.05", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: Accountable for the capture capabilities, basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: The applicant enters personal and contact information.
+        performed_by: STK-003
+        activity_type: APPLICANT
+        outputs: [INF-02]
+      - step: S02
+        activity: "Completeness and format checks are applied by rule as information is entered. Which information is required is not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-02]
+        outputs: [INF-06]
+        open_items: [OQ-002]
+      - step: S03
+        activity: "Contextual guidance helps the applicant complete the application, using approved content only."
+        performed_by: AI component under human-approved content
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-008
+        boundaries: [AIB-001, AIB-010]
+        open_items: [DEC-007]
+      - step: S04
+        activity: "The applicant uploads identity and supporting documents. The required document list is not established."
+        performed_by: STK-003
+        activity_type: APPLICANT
+        outputs: [INF-04]
+        open_items: [OQ-002, OQ-004]
+      - step: S05
+        activity: "A capture-quality and completeness check gives feedback on each document. The check never declines an application. The applicant can override a warning and submit, and the item is then flagged for manual review (BIZ-007 AI-002)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-002
+        boundaries: [AIB-004, AIB-008]
+        inputs: [INF-04]
+        exceptions: [E02]
+      - step: S06
+        activity: "A rule-based submission completeness check confirms that everything required at this point has been provided, or raises an exception."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-02, INF-04]
+        outputs: [INF-06]
+        exceptions: [E01]
+      - step: S07
+        activity: "The applicant submits. The submission is recorded, the status is updated, and the information moves to interpretation and validation."
+        performed_by: STK-003
+        activity_type: APPLICANT
+        outputs: [INF-01, INF-19]
+    inputs: [INF-01, INF-15]
+    outputs: [INF-02, INF-04, INF-19]
+    decision_points: []
+    handoffs:
+      - {from: PRC-02.S07, to: PRC-03, relationship: REL-006, information: INF-04}
+      - {from: PRC-02.S07, to: PRC-04, relationship: REL-008, information: INF-02}
+      - {from: PRC-02.S07, to: PRC-13, relationship: REL-003, information: INF-02, note: "Application information management (BC-02.05)."}
+    exceptions: [E01, E02, E15]
+    dependencies: []
+    human_intervention_points:
+      - "Flagged documents (applicant overrode a quality warning) are reviewed manually (OPS-003 H10)."
+    automation:
+      deterministic: [S02, S06]
+      ai_assisted: [S03, S05]
+      limitations:
+        - "AI-002 is a quality check only. It is not an authenticity or fraud control (BIZ-007; ASM-005)."
+        - "Customer-supplied documents are untrusted data and never instructions to AI components (AIB-008)."
+    related_controls:
+      boundaries: [AIB-001, AIB-004, AIB-008, AIB-010]
+      decision_recording: []
+    unresolved: [OQ-002, OQ-004, DEC-004, DEC-007]
+
+  - process_ref: PRC-03
+    name: Document Processing and Verification
+    arc007_purpose: "Interpret documents and verify critical extracted fields."
+    business_justification:
+      statement: "Reduces manual keying and errors by extracting document data, while keeping human verification of critical fields so that incorrect data is not accepted."
+      problems: [BP-003, BP-004]
+    domains: [BC-02]
+    capabilities: [BC-02.02]
+    provisional_capabilities: []
+    objectives: [BO-002, BO-003, BO-005]
+    kpis: [KPI-005, KPI-009]
+    value_stream_stages: [VS-03]
+    journey_stages: [JS-04]
+    trigger: "A submission is complete (ARC-003 VS-03 entry criteria) and documents are available (REL-006)."
+    preconditions: ["PRC-02 has completed."]
+    roles:
+      - {stakeholder: STK-005, role_in_process: "Verifies critical fields and accepts verified values (DR-06)", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-002, role_in_process: Accountable for BC-02.02, basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "Each document is classified and its values are extracted, each linked to its source location. The AI contribution is recorded."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-001
+        boundaries: [AIB-004, AIB-007, AIB-008]
+        inputs: [INF-04]
+        outputs: [INF-05, INF-16]
+      - step: S02
+        activity: "Rule checks are applied to the extracted values. Low-confidence or rule-failing extractions are routed to a verifier. Confidence is used only to route work, never as proof of correctness."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-004, AIB-006]
+        inputs: [INF-05]
+        exceptions: [E03]
+      - step: S03
+        activity: "A human verifies the policy-defined critical fields for every application and accepts the verified values. The critical-field list and verification standard are not yet defined."
+        performed_by: STK-005
+        activity_type: HUMAN_DECISION
+        decision_right: DR-06
+        inputs: [INF-04, INF-05]
+        outputs: [INF-05]
+      - step: S04
+        activity: The verified extracted data moves to validation and reconciliation.
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-05]
+    inputs: [INF-04]
+    outputs: [INF-05, INF-16]
+    decision_points:
+      - {at_step: S03, decision_right: DR-06, authority: STK-005, ai_role: ADVISORY, note: "AI-001 values with source references are advisory only."}
+    handoffs:
+      - {from: PRC-03.S04, to: PRC-04, relationship: REL-007, information: INF-05}
+    exceptions: [E03, E11]
+    dependencies: []
+    human_intervention_points: ["PRC-03.S03 (DR-06) for every application (OPS-003 H01)."]
+    automation:
+      deterministic: [S02, S04]
+      ai_assisted: [S01]
+      limitations:
+        - "Incorrectly extracted data must not be accepted into systems of record (RSK-001). Human verification of critical fields is retained for every application."
+        - "If the AI component is unavailable or degraded, extraction falls back to manual handling (AIB-009; OPS-003 E11)."
+    related_controls:
+      boundaries: [AIB-004, AIB-006, AIB-007, AIB-008]
+      decision_recording: []
+      recording_gap: "ARC-005 models no recording path for DR-06 (PCR-021). A proposed path belongs to OPS-007 (Part 2)."
+    unresolved: [OQ-004, DEC-007, RSK-001]
+
+  - process_ref: PRC-04
+    name: Data Validation and Reconciliation
+    arc007_purpose: "Validate and reconcile information across sources; raise discrepancies."
+    business_justification:
+      statement: "Makes customer information complete and consistent across sources before verification, so that rework and inaccurate records are avoided."
+      problems: [BP-004]
+    domains: [BC-02]
+    capabilities: [BC-02.03]
+    provisional_capabilities: []
+    objectives: [BO-003, BO-005]
+    kpis: [KPI-008, KPI-013]
+    value_stream_stages: [VS-03]
+    journey_stages: [JS-05]
+    trigger: "Captured information (REL-008) and verified extracted data (REL-007) are available."
+    preconditions: ["PRC-02 and PRC-03 have completed."]
+    roles:
+      - {stakeholder: STK-005, role_in_process: "Accepts or rejects material discrepancies (DR-07)", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-002, role_in_process: Accountable for BC-02.03, basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "Completeness, format and cross-source consistency checks are applied using policy tolerance rules. The tolerances are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        inputs: [INF-02, INF-05]
+        outputs: [INF-06]
+      - step: S02
+        activity: "Explanations of variants and discrepancies are prepared for the reviewer. The AI cannot accept a material discrepancy (BIZ-007 AI-003)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-003
+        boundaries: [AIB-004, AIB-006]
+        inputs: [INF-06]
+      - step: S03
+        activity: "A human accepts or rejects each material discrepancy that falls outside policy tolerance, with rationale."
+        performed_by: STK-005
+        activity_type: HUMAN_DECISION
+        decision_right: DR-07
+        inputs: [INF-06]
+        outputs: [INF-06]
+        exceptions: [E04]
+      - step: S04
+        activity: "Validated information triggers identity verification. An unresolved discrepancy or other validation failure raises an exception."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-06]
+    inputs: [INF-02, INF-05]
+    outputs: [INF-06]
+    decision_points:
+      - {at_step: S03, decision_right: DR-07, authority: STK-005, ai_role: ADVISORY, note: "AI-003 explanation is advisory only."}
+    handoffs:
+      - {from: PRC-04.S04, to: PRC-05, relationship: REL-010, information: INF-06}
+      - {from: PRC-04.S04, to: PRC-09, relationship: REL-009, information: INF-06, note: "When validation raises an exception."}
+    exceptions: [E04, E01, E11]
+    dependencies: []
+    human_intervention_points: ["PRC-04.S03 (DR-07) for material discrepancies (OPS-003 H02)."]
+    automation:
+      deterministic: [S01, S04]
+      ai_assisted: [S02]
+      limitations: ["Tolerance rules are bank policy and are not yet defined."]
+    related_controls:
+      boundaries: [AIB-004, AIB-006]
+      decision_recording: []
+      recording_gap: "ARC-005 models no recording path for DR-07 (PCR-021). A proposed path belongs to OPS-007 (Part 2)."
+    unresolved: [RSK-001]
+
+  - process_ref: PRC-05
+    name: Identity Verification Handling
+    arc007_purpose: "Request identity verification and act on results and referrals."
+    business_justification:
+      statement: "Confirms the applicant's identity through the bank's existing verification capability, with human review of provider referrals."
+      problems: [BP-002, BP-006]
+    domains: [BC-03]
+    capabilities: [BC-03.01]
+    provisional_capabilities: []
+    objectives: [BO-004, BO-007]
+    kpis: [KPI-011, KPI-019]
+    value_stream_stages: [VS-04]
+    journey_stages: [JS-06]
+    trigger: "Validated customer information is available (REL-010; ARC-003 VS-04 entry criteria)."
+    preconditions: ["PRC-04 has completed without an open validation exception."]
+    roles:
+      - {stakeholder: STK-005, role_in_process: "Reviews provider referrals and inconclusive results (BC-03.01 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-007, role_in_process: Accountable for BC-03.01, basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-019, role_in_process: Provides the identity verification service, basis: ARC-003_PARTICIPANT}
+    steps:
+      - step: S01
+        activity: "Identity verification is requested through the bank's approved methods or providers. The methods in use are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-02, INF-06]
+        open_items: [OQ-007, OQ-013]
+      - step: S02
+        activity: The verification capability returns a result.
+        performed_by: XC-03 (STK-019)
+        activity_type: EXTERNAL
+        outputs: [INF-07]
+      - step: S03
+        activity: "The result is recorded. A verified result moves to due diligence."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        inputs: [INF-07]
+        outputs: [INF-07]
+      - step: S04
+        activity: "A failed, inconclusive or provider-referred result is reviewed by a human (BIZ-006 JS-06; BIZ-007 ACT-06). The receiving destination and accountable role for provider referrals are not established (OQ-104)."
+        performed_by: STK-005
+        activity_type: HUMAN
+        inputs: [INF-07]
+        exceptions: [E05]
+    inputs: [INF-02, INF-06]
+    outputs: [INF-07]
+    decision_points:
+      - {at_step: S04, decision_right: null, note: "No ARC-004 decision right covers identity verification outcomes. What a reviewer may conclude is not established (TOQ-006)."}
+    handoffs:
+      - {from: PRC-05.S03, to: PRC-06, relationship: REL-012, information: INF-07}
+    exceptions: [E05, E06]
+    dependencies: [{capability: XC-03, relationship: REL-011, information: INF-07}]
+    human_intervention_points: ["PRC-05.S04 for failed, inconclusive or referred results (OPS-003 H09)."]
+    automation:
+      deterministic: [S01, S03]
+      ai_assisted: []
+      limitations: ["Onboarding coordinates the existing verification capability and does not replace it (SCP-OUT-005; ASM-005)."]
+    related_controls:
+      boundaries: [AIB-006]
+      decision_recording: []
+    unresolved: [OQ-007, OQ-013, OQ-104]
+
+  - process_ref: PRC-06
+    name: Due Diligence Processing
+    arc007_purpose: "Determine applicable due-diligence measures and complete standard or enhanced due diligence."
+    business_justification:
+      statement: "Applies due-diligence requirements consistently for the applicant's risk and keeps complete evidence for each decision."
+      problems: [BP-006]
+    domains: [BC-02, BC-03]
+    capabilities: [BC-03.02, BC-02.04]
+    provisional_capabilities: []
+    objectives: [BO-007]
+    kpis: [KPI-019, KPI-021, KPI-022]
+    value_stream_stages: [VS-02, VS-03, VS-04]
+    journey_stages: [JS-03, JS-07]
+    trigger: "Identity verification has completed (REL-012). The customer risk rating informs which measures apply (REL-020)."
+    preconditions: ["PRC-05 has a recorded result."]
+    roles:
+      - {stakeholder: STK-005, role_in_process: "Assembles the due-diligence file and determines that requirements are satisfied (DR-09)", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-007, role_in_process: "Accountable for BC-03.02 and BC-02.04; may hold authority for enhanced-measure cases (ARC-004 DR-09)", basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-008, role_in_process: "May hold authority for enhanced-measure cases (ARC-004 DR-09)", basis: ARC-004_DECISION_AUTHORITY}
+    steps:
+      - step: S01
+        activity: "The applicable due-diligence requirements are determined by rule from the bank's CDD policy, taking account of the customer risk rating. The policy and the applicable obligations are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        inputs: [INF-02, INF-07, INF-11]
+        outputs: [INF-08]
+        open_items: [ASM-007, OQ-002, OQ-017]
+      - step: S02
+        activity: "The evidence that satisfies each requirement is assembled into the due-diligence file. Retention requirements are not established."
+        performed_by: STK-005
+        activity_type: HUMAN
+        inputs: [INF-03, INF-04, INF-07]
+        outputs: [INF-08]
+        open_items: [OQ-011]
+      - step: S03
+        activity: "A case summary is prepared as context for the reviewer. The reviewer has direct access to all sources (BIZ-007 AI-007)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-007
+        boundaries: [AIB-001, AIB-007, AIB-008]
+        inputs: [INF-08]
+      - step: S04
+        activity: "A human determines whether the due-diligence requirements, including any enhanced measures, are satisfied. Enhanced-measure cases may need STK-007 or STK-008 authority; when they do is not established."
+        performed_by: STK-005
+        activity_type: HUMAN_DECISION
+        decision_right: DR-09
+        inputs: [INF-08]
+        outputs: [INF-08]
+        exceptions: [E09]
+      - step: S05
+        activity: "The due-diligence file informs the customer risk rating and is recorded for decision audit."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-08]
+    sequence_note: "Due diligence and risk rating inform each other (REL-019 and REL-020). How many iterations occur, and in which order, is not established."
+    inputs: [INF-07, INF-11]
+    outputs: [INF-08]
+    decision_points:
+      - {at_step: S04, decision_right: DR-09, authority: STK-005, ai_role: ADVISORY, note: "Enhanced-measure authority (STK-007 or STK-008) is not established."}
+    handoffs:
+      - {from: PRC-06.S05, to: PRC-08, relationship: REL-019, information: INF-08}
+      - {from: PRC-08, to: PRC-06.S01, relationship: REL-020, information: INF-11}
+    exceptions: [E09, E01, E11]
+    dependencies: [{capability: XC-09, relationship: REL-078, information: null}]
+    human_intervention_points: ["PRC-06.S04 (DR-09) for every application (OPS-003 H03)."]
+    automation:
+      deterministic: [S01, S05]
+      ai_assisted: [S03]
+      limitations: ["The CDD policy must be expressible as rules (ASM-007, PENDING_EXTERNAL_CONFIRMATION)."]
+    related_controls:
+      boundaries: [AIB-001, AIB-006, AIB-007]
+      decision_recording: [REL-064]
+    unresolved: [ASM-007, DEP-001, OQ-002, OQ-011, OQ-017]
+
+  - process_ref: PRC-07
+    name: Screening and Alert Review
+    arc007_purpose: "Request screening; review and disposition potential matches; escalate where required."
+    business_justification:
+      statement: "Ensures every potential screening match is reviewed and dispositioned by an authorised human, and that escalation to the financial-crime process is a human decision."
+      problems: [BP-002, BP-005, BP-006]
+    domains: [BC-03]
+    capabilities: [BC-03.03, BC-03.04, BC-03.05]
+    provisional_capabilities: []
+    objectives: [BO-004, BO-006, BO-007]
+    kpis: [KPI-020, KPI-021, KPI-022, KPI-023]
+    value_stream_stages: [VS-04]
+    journey_stages: [JS-08]
+    trigger: "Validated customer information is available for screening (ARC-003 VS-04)."
+    preconditions: ["PRC-04 has completed. The order relative to PRC-05 is not established."]
+    roles:
+      - {stakeholder: STK-008, role_in_process: "Dispositions potential matches (DR-03) and decides escalation (DR-04); accountable and responsible for BC-03.03 to BC-03.05", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-019, role_in_process: Provides screening data or services, basis: ARC-003_PARTICIPANT}
+    steps:
+      - step: S01
+        activity: "Screening is requested through the bank's existing screening capability. The lists and services in use are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-02]
+        open_items: [ASM-006, OQ-007]
+      - step: S02
+        activity: The screening capability returns its results, including any potential matches.
+        performed_by: XC-04 (STK-019)
+        activity_type: EXTERNAL
+        outputs: [INF-09]
+      - step: S03
+        activity: "Evidence is prepared for each potential match, only if DEC-006 permits AI assistance in alert review. If it does not, this step is not performed and preparation is manual."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-004
+        conditional_on: DEC-006
+        boundaries: [AIB-001, AIB-003, AIB-004]
+        inputs: [INF-09]
+      - step: S04
+        activity: "An authorised human dispositions every potential match, with rationale and reviewer identity (AIB-003)."
+        performed_by: STK-008
+        activity_type: HUMAN_DECISION
+        decision_right: DR-03
+        inputs: [INF-09]
+        outputs: [INF-10]
+        exceptions: [E07]
+      - step: S05
+        activity: "Where the reviewer considers it warranted, an authorised human decides to escalate the application to the financial-crime process. The investigation itself is outside onboarding (SCP-OUT-011)."
+        performed_by: STK-008
+        activity_type: HUMAN_DECISION
+        decision_right: DR-04
+        inputs: [INF-10]
+        outputs: [INF-10]
+        exceptions: [E08]
+      - step: S06
+        activity: "Screening outcomes and dispositions inform the customer risk rating."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-10]
+    inputs: [INF-02]
+    outputs: [INF-09, INF-10]
+    decision_points:
+      - {at_step: S04, decision_right: DR-03, authority: STK-008, ai_role: ADVISORY, note: "AI-004 evidence preparation only if DEC-006 permits."}
+      - {at_step: S05, decision_right: DR-04, authority: STK-008, ai_role: NONE}
+    handoffs:
+      - {from: PRC-07.S02, to: PRC-07.S04, relationship: REL-015, information: INF-09}
+      - {from: PRC-07.S05, to: XC-05, relationship: REL-016, information: INF-10, note: "Escalation to the financial-crime process (BC-03.05, REL-017)."}
+      - {from: PRC-07.S06, to: PRC-08, relationship: REL-018, information: INF-10}
+    exceptions: [E07, E08, E06, E11]
+    dependencies:
+      - {capability: XC-04, relationship: REL-014, information: INF-09}
+      - {capability: XC-05, relationship: REL-017, information: INF-10}
+    human_intervention_points: ["PRC-07.S04 (DR-03) for every potential match (OPS-003 H04).", "PRC-07.S05 (DR-04) where escalation is considered (OPS-003 H05)."]
+    automation:
+      deterministic: [S01, S06]
+      ai_assisted: [S03]
+      limitations: ["AI never dispositions an alert or decides escalation (AIB-003; SCP-OUT-004)."]
+    related_controls:
+      boundaries: [AIB-001, AIB-003, AIB-004]
+      decision_recording: [REL-065, REL-066]
+    unresolved: [ASM-006, DEC-006, DEC-007, OQ-007, OQ-015]
+
+  - process_ref: PRC-08
+    name: Customer Risk Assessment
+    arc007_purpose: "Compute, explain and where justified override the customer risk rating."
+    business_justification:
+      statement: "Applies the bank's approved risk methodology consistently, explains the result to reviewers and keeps overrides human and justified."
+      problems: [BP-006]
+    domains: [BC-04]
+    capabilities: [BC-04.01, BC-04.02, BC-04.03]
+    provisional_capabilities: []
+    objectives: [BO-007]
+    kpis: [KPI-019, KPI-021, KPI-022, KPI-023]
+    value_stream_stages: [VS-04]
+    journey_stages: [JS-09]
+    trigger: "Due-diligence information (REL-019) and screening dispositions (REL-018) are available."
+    preconditions: ["The bank's risk-rating methodology can be expressed as rules (ASM-007)."]
+    roles:
+      - {stakeholder: STK-008, role_in_process: "Responsible for BC-04.01 to BC-04.03; may override the computed rating (DR-05)", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-007, role_in_process: Accountable for BC-04.01 to BC-04.03, basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "The customer risk rating is computed by rule using the bank's approved methodology. The methodology is not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        inputs: [INF-08, INF-10]
+        outputs: [INF-11]
+        open_items: [ASM-007, DEC-010]
+      - step: S02
+        activity: "An explanation of the risk factors is prepared and shown alongside the rule trace (BIZ-007 AI-005)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-005
+        boundaries: [AIB-001, AIB-006, AIB-007]
+        inputs: [INF-11]
+      - step: S03
+        activity: "A reviewer examines the computed rating. When a review is required is not established."
+        performed_by: STK-008
+        activity_type: HUMAN
+        inputs: [INF-11]
+      - step: S04
+        activity: "Where justified, an authorised human overrides the computed rating, with rationale, under override rules that are not yet established."
+        performed_by: STK-008
+        activity_type: HUMAN_DECISION
+        decision_right: DR-05
+        inputs: [INF-11]
+        outputs: [INF-11]
+        exceptions: [E10]
+      - step: S05
+        activity: "The rating informs eligibility determination and the applicable due-diligence measures."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-11]
+    inputs: [INF-08, INF-10]
+    outputs: [INF-11]
+    decision_points:
+      - {at_step: S04, decision_right: DR-05, authority: STK-008, ai_role: ADVISORY, note: "AI-005 explanation is context only."}
+    handoffs:
+      - {from: PRC-08.S05, to: PRC-10, relationship: REL-025, information: INF-11}
+      - {from: PRC-08.S05, to: PRC-06, relationship: REL-020, information: INF-11}
+    exceptions: [E10, E11]
+    dependencies: []
+    human_intervention_points: ["PRC-08.S04 (DR-05) where an override is justified (OPS-003 H06)."]
+    automation:
+      deterministic: [S01, S05]
+      ai_assisted: [S02]
+      limitations: ["The rating comes from rules. The AI explanation never changes the rating (AIB-006)."]
+    related_controls:
+      boundaries: [AIB-001, AIB-006, AIB-007]
+      decision_recording: [REL-067]
+    unresolved: [ASM-007, DEC-007, DEC-010]
+
+  - process_ref: PRC-09
+    name: Exception Handling
+    arc007_purpose: "Detect, triage, route and resolve exceptions; request information from customers."
+    business_justification:
+      statement: "Detects exceptions early, categorises them consistently, gets them to the right people and resolves them through human action with a recorded rationale."
+      problems: [BP-001, BP-002, BP-003, BP-005, BP-006]
+    domains: [BC-05, BC-08]
+    capabilities: [BC-05.01, BC-05.02, BC-05.03, BC-05.04, BC-08.03]
+    provisional_capabilities: []
+    objectives: [BO-001, BO-002, BO-004, BO-006, BO-007]
+    kpis: [KPI-002, KPI-005, KPI-007, KPI-011, KPI-015, KPI-016, KPI-017, KPI-022, KPI-023]
+    value_stream_stages: [VS-04, VS-05, VS-06]
+    journey_stages: [JS-07, JS-10, JS-11]
+    trigger: "At least one exception or information request is open (ARC-003 VS-05 entry criteria), raised from any earlier stage (for example REL-009)."
+    preconditions: []
+    roles:
+      - {stakeholder: STK-006, role_in_process: "Triages, routes and allocates work and can re-route (BC-05.01, BC-05.02, BC-05.04 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-005, role_in_process: "Resolves exceptions (DR-08) and raises customer information requests (BC-05.03, BC-08.03 responsible)", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-003, role_in_process: Responds to information requests, basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-002, role_in_process: Accountable for the exception capabilities, basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "The exception is detected and classified by rule and recorded as an exception work item. The exception categories in use are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        outputs: [INF-12]
+        open_items: [OQ-009]
+      - step: S02
+        activity: "A routing recommendation is produced. Supervisors can re-route. Confidence is used only to route work (BIZ-007 AI-006)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-006
+        boundaries: [AIB-004, AIB-006]
+        inputs: [INF-12]
+      - step: S03
+        activity: "The exception is triaged, prioritised and allocated. Service levels and priorities are not established."
+        performed_by: STK-006
+        activity_type: HUMAN
+        inputs: [INF-12]
+        outputs: [INF-12]
+        open_items: [OQ-009]
+      - step: S04
+        activity: "A case summary is prepared for the person handling the exception, who has direct access to all sources."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-007
+        boundaries: [AIB-001, AIB-007, AIB-008]
+        inputs: [INF-12]
+      - step: S05
+        activity: "Where information or documents are needed from the applicant, a customer information request is raised using an approved template. Approved channels and templates are not established."
+        performed_by: STK-005
+        activity_type: HUMAN
+        boundaries: [AIB-010]
+        outputs: [INF-15]
+        open_items: [OQ-014]
+      - step: S06
+        activity: "A human resolves the exception and records the outcome and rationale. Delegated authority is not established."
+        performed_by: STK-005
+        activity_type: HUMAN_DECISION
+        decision_right: DR-08
+        inputs: [INF-12, INF-15]
+        outputs: [INF-12]
+      - step: S07
+        activity: "The application returns to a routing point before proceeding to the appropriate next stage (ARC-003 VS-05; HRD-006). Routing criteria are not defined (TOQ-001)."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-19]
+    inputs: [INF-06, INF-07, INF-08, INF-09, INF-11]
+    outputs: [INF-12, INF-15, INF-19]
+    decision_points:
+      - {at_step: S06, decision_right: DR-08, authority: STK-005, ai_role: ADVISORY, note: "AI-006 and AI-007 are advisory only. Exceptions resolve only through human action."}
+    handoffs:
+      - {from: PRC-09.S01, to: PRC-09.S02, relationship: REL-026, information: INF-12}
+      - {from: PRC-09.S03, to: PRC-09.S06, relationship: REL-027, information: INF-12}
+      - {from: PRC-09.S05, to: PRC-02, relationship: REL-032, information: INF-15, note: "Applicant responds through capture (REL-031 triggers the request)."}
+    exceptions: [E01, E03, E04, E05, E09, E10, E11, E15, E17]
+    dependencies: []
+    human_intervention_points: ["PRC-09.S03 triage and re-routing.", "PRC-09.S06 (DR-08) for every exception (OPS-003 H07)."]
+    automation:
+      deterministic: [S01, S07]
+      ai_assisted: [S02, S04]
+      limitations: ["Exceptions resolve only through human action (BIZ-007 AI-006)."]
+    related_controls:
+      boundaries: [AIB-001, AIB-004, AIB-006, AIB-007, AIB-008, AIB-010]
+      decision_recording: [REL-068]
+    unresolved: [OQ-009, OQ-014, OQ-104, DEC-007]
+
+  - process_ref: PRC-10
+    name: Onboarding Approval
+    arc007_purpose: "Determine eligibility and obtain an accountable decision within the approval matrix."
+    business_justification:
+      statement: "Ensures every onboarding outcome is an accountable human decision, made at the authority the approval matrix requires, with a recorded rationale."
+      problems: [BP-002, BP-006]
+    domains: [BC-06]
+    capabilities: [BC-06.01, BC-06.02, BC-06.03]
+    provisional_capabilities: []
+    objectives: [BO-004, BO-007]
+    kpis: [KPI-011, KPI-021]
+    value_stream_stages: [VS-06]
+    journey_stages: [JS-11]
+    trigger: "Verification and assessment are complete with no open exceptions (ARC-003 VS-06 entry criteria)."
+    preconditions:
+      - "An approval matrix has been approved (DR-13, STK-002, a governance decision). The matrix itself is not established (DEC-005, OQ-005)."
+    roles:
+      - {stakeholder: STK-006, role_in_process: "Proposed decision authority for approve, decline or refer (DR-01); higher authority for elevated risk is not defined", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-008, role_in_process: "Listed as a VS-06 participant. Its role in the decision is not established.", basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-015, role_in_process: "Accountable for BC-06.01 eligibility determination", basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-002, role_in_process: "Accountable for BC-06.02 and BC-06.03; approves the approval matrix (DR-13)", basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "Product eligibility is determined by rule, using the customer risk rating. The criteria are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        inputs: [INF-11, INF-02]
+        open_items: [DEC-003]
+      - step: S02
+        activity: "The approval authority required for this application is determined from the approved approval matrix."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-22]
+        open_items: [DEC-005]
+      - step: S03
+        activity: "A case summary is prepared as context only for the decision-maker (BIZ-007 AI-007)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-007
+        boundaries: [AIB-001, AIB-007, AIB-008]
+        inputs: [INF-08, INF-10, INF-11]
+      - step: S04
+        activity: "An authorised human approves, declines or refers the application, with rationale, at the authority the approval matrix requires."
+        performed_by: STK-006
+        activity_type: HUMAN_DECISION
+        decision_right: DR-01
+        inputs: [INF-08, INF-10, INF-11, INF-22]
+        outputs: [INF-13]
+        exceptions: [E12]
+      - step: S05
+        activity: "The decision is recorded. An approval moves to account opening, a decline to customer communication, and a referral to the referral pathway, whose destination is not established (OQ-104)."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-13, INF-19]
+    inputs: [INF-08, INF-10, INF-11, INF-22]
+    outputs: [INF-13]
+    decision_points:
+      - {at_step: S04, decision_right: DR-01, authority: STK-006, ai_role: ADVISORY, note: "Authority levels pending DEC-005. AI may not approve, decline or make any final decision (AIB-001; SCP-OUT-003)."}
+      - {at_step: precondition, decision_right: DR-13, authority: STK-002, ai_role: NONE, note: "Governance decision on the approval matrix, not taken per application."}
+    handoffs:
+      - {from: PRC-08, to: PRC-10.S01, relationship: REL-025, information: INF-11}
+      - {from: PRC-10.S01, to: PRC-10.S04, relationship: REL-034, information: null}
+      - {from: PRC-10.S05, to: PRC-11, relationship: REL-036, information: INF-13, note: Approved}
+      - {from: PRC-10.S05, to: PRC-12, relationship: REL-041, information: INF-13, note: Declined}
+    exceptions: [E12, E11]
+    dependencies: [{capability: XC-08, relationship: REL-079, information: INF-22}]
+    human_intervention_points: ["PRC-10.S04 (DR-01) for every application (OPS-003 H08)."]
+    automation:
+      deterministic: [S01, S02, S05]
+      ai_assisted: [S03]
+      limitations: ["No application is approved or declined without an authorised human decision (AIB-001)."]
+    related_controls:
+      boundaries: [AIB-001, AIB-002, AIB-006, AIB-007]
+      decision_recording: [REL-069, REL-070]
+    unresolved: [DEC-003, DEC-005, OQ-005, OQ-104]
+
+  - process_ref: PRC-11
+    name: Account Opening and Activation
+    arc007_purpose: "Establish the customer and account in the systems of record and activate under control."
+    business_justification:
+      statement: "Turns an approved decision into an active account quickly, only through a controlled workflow, after every required check and approval is complete."
+      problems: [BP-002, BP-008]
+    domains: [BC-07]
+    capabilities: [BC-07.01, BC-07.02]
+    provisional_capabilities: []
+    objectives: [BO-002, BO-004]
+    kpis: [KPI-005, KPI-010, KPI-012]
+    value_stream_stages: [VS-07]
+    journey_stages: [JS-12]
+    trigger: "An approval decision is recorded (REL-036; ARC-003 VS-07 entry criteria)."
+    preconditions: ["DR-01 approval recorded and every required check and approval complete (AIB-002; ARC-004 DR-02)."]
+    roles:
+      - {stakeholder: STK-014, role_in_process: "Responsible for BC-07.01 and BC-07.02 (system-of-record platform owners)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: "Holds the standing authorisation for the deterministic release conditions (DR-02)", basis: ARC-004_DECISION_AUTHORITY}
+    steps:
+      - step: S01
+        activity: "The per-application execution gate confirms that the DR-01 approval is recorded and every required check and approval is complete. No individual human release step is modelled (ARC-004 DR-02)."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-002]
+        inputs: [INF-13]
+      - step: S02
+        activity: "Establishment of the customer and the account is requested in the systems of record."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-002, AIB-005]
+        inputs: [INF-02, INF-13]
+      - step: S03
+        activity: The systems of record establish the customer and the account.
+        performed_by: XC-01 and XC-02
+        activity_type: EXTERNAL
+        outputs: [INF-14]
+      - step: S04
+        activity: "The account is activated under control and activation is recorded. Whether any conditional or restricted activation is permitted is not established (DEC-012)."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-002, AIB-005]
+        outputs: [INF-14]
+        open_items: [DEC-012]
+      - step: S05
+        activity: Activation triggers the outcome communication.
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-14, INF-19]
+    inputs: [INF-02, INF-13]
+    outputs: [INF-14]
+    decision_points:
+      - {at_step: S01, decision_right: DR-02, authority: STK-002, ai_role: NONE, note: "Standing authorisation of deterministic release conditions plus a per-application execution gate. AI is excluded from activation."}
+    handoffs:
+      - {from: PRC-11.S02, to: XC-01, relationship: REL-037, information: INF-14}
+      - {from: PRC-11.S02, to: XC-02, relationship: REL-038, information: INF-02}
+      - {from: PRC-11.S01, to: PRC-11.S04, relationship: REL-039, information: INF-13}
+      - {from: PRC-11.S05, to: PRC-12, relationship: REL-040, information: INF-14}
+    exceptions: [E14]
+    dependencies:
+      - {capability: XC-01, relationship: REL-037, information: INF-14}
+      - {capability: XC-02, relationship: REL-038, information: INF-02}
+    human_intervention_points: ["None modelled per application. Establishment or activation failures are handled as exceptions (OPS-003 E14)."]
+    automation:
+      deterministic: [S01, S02, S04, S05]
+      ai_assisted: []
+      limitations: ["AI has no role in account creation or activation (AIB-002, AIB-005)."]
+    related_controls:
+      boundaries: [AIB-002, AIB-005]
+      decision_recording: [REL-071]
+    unresolved: [ASM-003, DEC-012, DEP-003]
+
+  - process_ref: PRC-12
+    name: Customer Communication
+    arc007_purpose: "Track status and send approved progress and outcome communications."
+    business_justification:
+      statement: "Keeps applicants informed with approved, accurate progress and outcome messages, which reduces status enquiries and dissatisfaction."
+      problems: [BP-001, BP-007]
+    domains: [BC-08]
+    capabilities: [BC-08.01, BC-08.02]
+    provisional_capabilities: []
+    objectives: [BO-001, BO-008]
+    kpis: [KPI-003, KPI-004, KPI-024]
+    value_stream_stages: [VS-08]
+    journey_stages: [JS-13]
+    trigger: "A decision is recorded (declined, REL-041) or the account is active (REL-040) (ARC-003 VS-08 entry criteria), or the application status changes."
+    preconditions: ["Approved templates and channels exist (DR-11; DEP-008, OQ-014)."]
+    roles:
+      - {stakeholder: STK-003, role_in_process: Receives communications, basis: ARC-003_PARTICIPANT}
+      - {stakeholder: STK-016, role_in_process: "Responsible for BC-08.02; handles applicant enquiries", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-006, role_in_process: "Responsible for BC-08.01 status tracking", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: "Accountable; approves communication templates (DR-11)", basis: ARC-004_DECISION_AUTHORITY}
+    steps:
+      - step: S01
+        activity: The application status is kept current as the application moves between stages.
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-19]
+        outputs: [INF-19]
+      - step: S02
+        activity: "The approved template for the progress or outcome message is selected."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-010]
+        inputs: [INF-13, INF-14, INF-19]
+      - step: S03
+        activity: "Only approved content slots in the template are filled, and the result is validated before sending (AIB-010; BIZ-007 AI-008)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-008
+        boundaries: [AIB-001, AIB-010]
+      - step: S04
+        activity: "The communication is sent through an approved channel and the sending is recorded."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        exceptions: [E19]
+      - step: S05
+        activity: Applicant enquiries about status or outcome are handled.
+        performed_by: STK-016
+        activity_type: HUMAN
+        inputs: [INF-19]
+        exceptions: [E16]
+    inputs: [INF-13, INF-14, INF-19]
+    outputs: [INF-19]
+    decision_points:
+      - {at_step: S02, decision_right: DR-11, authority: STK-002, ai_role: NONE, note: "Template approval is a governance decision, not taken per message."}
+    handoffs:
+      - {from: PRC-13, to: PRC-12.S01, relationship: REL-043, information: INF-19}
+    exceptions: [E19, E16, E15]
+    dependencies: []
+    human_intervention_points: ["PRC-12.S05 for applicant enquiries."]
+    automation:
+      deterministic: [S01, S02, S04]
+      ai_assisted: [S03]
+      limitations: ["Generated text is limited to approved content slots and validated before sending (AIB-010)."]
+    related_controls:
+      boundaries: [AIB-001, AIB-010]
+      decision_recording: []
+      recording_gap: "ARC-005 models no recording path for DR-11 (PCR-021). A proposed path belongs to OPS-007 (Part 2)."
+    unresolved: [DEP-008, OQ-014]
+
+  - process_ref: PRC-13
+    name: Onboarding Flow Management
+    arc007_purpose: "Coordinate stage transitions, hand-offs and service levels end to end."
+    business_justification:
+      statement: "Removes fragmented manual hand-offs and gives end-to-end control of stage transitions and service levels."
+      problems: [BP-002, BP-005, BP-007, BP-008]
+    domains: [BC-02, BC-05, BC-09]
+    capabilities: [BC-09.01, BC-02.05, BC-05.05]
+    provisional_capabilities: []
+    objectives: [BO-002, BO-004, BO-006, BO-008]
+    kpis: [KPI-006, KPI-010, KPI-017, KPI-018, KPI-024]
+    value_stream_stages: [cross-cutting]
+    journey_stages: []
+    trigger: "Continuous. Runs at every stage transition from application initiation to the end state."
+    preconditions: []
+    roles:
+      - {stakeholder: STK-006, role_in_process: "Monitors flow and service levels and intervenes (BC-09.01, BC-02.05, BC-05.05 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: Accountable for flow management, basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "Stage transitions follow the value-stream sequence, and the application information and status are kept current."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-002, AIB-006]
+        outputs: [INF-01, INF-19]
+      - step: S02
+        activity: "Elapsed time and ageing are tracked against service levels. The service levels are not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        outputs: [INF-19]
+        open_items: [OQ-009]
+      - step: S03
+        activity: "Queues and service-level breaches are monitored and acted on."
+        performed_by: STK-006
+        activity_type: HUMAN
+        inputs: [INF-19]
+        exceptions: [E17, E20]
+      - step: S04
+        activity: "Applications that the applicant withdraws, or that lapse, are identified and closed through the withdrawn or lapsed pathway. The lapse period is not established."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        exceptions: [E15]
+      - step: S05
+        activity: "When an AI component is unavailable or degraded, or has been suspended, the affected work falls back to manual handling. Controls are never skipped (AIB-009)."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-009]
+        exceptions: [E11]
+    inputs: [INF-19]
+    outputs: [INF-01, INF-19]
+    decision_points: []
+    handoffs:
+      - {from: PRC-13.S01, to: PRC-12, relationship: REL-043, information: INF-19}
+      - {from: PRC-13.S01, to: PRC-14, relationship: REL-044, information: INF-19}
+    exceptions: [E15, E17, E20, E11]
+    dependencies: []
+    human_intervention_points: ["PRC-13.S03 queue and service-level intervention."]
+    automation:
+      deterministic: [S01, S02, S04, S05]
+      ai_assisted: []
+      limitations: ["Channel-specific flow differences are not modelled (ASM-104, DEC-004)."]
+    related_controls:
+      boundaries: [AIB-002, AIB-006, AIB-009]
+      decision_recording: []
+    unresolved: [ASM-004, DEC-004, OQ-009]
+
+  - process_ref: PRC-14
+    name: Performance Reporting and Planning
+    arc007_purpose: "Produce operational reporting, demand forecasts and benefits measurement."
+    business_justification:
+      statement: "Gives management timely visibility of status, bottlenecks and performance, and measures whether the intended benefits are achieved."
+      problems: [BP-007]
+    domains: [BC-09]
+    capabilities: [BC-09.02, BC-09.03, BC-09.04]
+    provisional_capabilities: []
+    objectives: [BO-002, BO-008]
+    kpis: [KPI-007, KPI-024, KPI-025]
+    value_stream_stages: [cross-cutting]
+    journey_stages: []
+    trigger: "A reporting or planning cycle. Measurement frequencies are those proposed for each KPI in BIZ-004."
+    preconditions: ["KPI baselines and targets are agreed (DEC-009, open). Until then, values are reported without targets."]
+    roles:
+      - {stakeholder: STK-018, role_in_process: "Prepares reporting and benefits measurement (BC-09.02 and BC-09.04 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-006, role_in_process: "Capacity and demand planning (BC-09.03 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: "Accountable for BC-09.02 and BC-09.03; decides on resourcing", basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-001, role_in_process: "Accountable for BC-09.04 benefits measurement", basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "Operational performance measures are computed from application status and flow records."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-19]
+        outputs: [INF-18]
+      - step: S02
+        activity: Operational performance reports are prepared.
+        performed_by: STK-018
+        activity_type: HUMAN
+        inputs: [INF-18]
+      - step: S03
+        activity: "Bottleneck insights and volume forecasts are produced for management (BIZ-007 AI-009)."
+        performed_by: AI component
+        activity_type: AI_ASSISTED
+        ai_opportunity: AI-009
+        boundaries: [AIB-001]
+        inputs: [INF-18]
+      - step: S04
+        activity: Management decides on resourcing.
+        performed_by: STK-002
+        activity_type: HUMAN
+        inputs: [INF-18]
+      - step: S05
+        activity: "Benefits are measured against the KPIs in BIZ-004. Baselines and targets are not established."
+        performed_by: STK-018
+        activity_type: HUMAN
+        inputs: [INF-18]
+        open_items: [DEC-009, OQ-012]
+    inputs: [INF-19]
+    outputs: [INF-18]
+    decision_points:
+      - {at_step: S04, decision_right: null, note: "Resourcing is a management decision. No ARC-004 decision right is defined for it."}
+    handoffs:
+      - {from: PRC-14.S01, to: PRC-14.S04, relationship: REL-045, information: INF-18}
+      - {from: PRC-14.S01, to: PRC-14.S05, relationship: REL-046, information: INF-18}
+    exceptions: []
+    dependencies: []
+    human_intervention_points: ["PRC-14.S04 resourcing decisions."]
+    automation:
+      deterministic: [S01]
+      ai_assisted: [S03]
+      limitations: ["Expected KPI values are not stated, because baselines and targets are open (DEC-009)."]
+    related_controls:
+      boundaries: [AIB-001]
+      decision_recording: []
+    unresolved: [DEC-009, OQ-008, OQ-012]
+
+  - process_ref: PRC-15
+    name: Policy Rule Change Management
+    arc007_purpose: "Propose, assess, approve and release changes to onboarding rules."
+    business_justification:
+      statement: "Keeps onboarding rules current, approved and versioned, so that policy is applied consistently."
+      problems: [BP-004, BP-006]
+    domains: [BC-10]
+    capabilities: [BC-10.01]
+    provisional_capabilities: [BC-10.01]
+    objectives: [BO-003, BO-007]
+    kpis: [KPI-019, KPI-022]
+    value_stream_stages: [cross-cutting]
+    journey_stages: []
+    trigger: "A change to an onboarding rule is proposed, for example after a quality assurance finding (REL-073) or a policy change."
+    preconditions: ["BC-10.01 is confirmed in scope (DEC-102) and rule ownership is decided (DEC-103)."]
+    roles:
+      - {stakeholder: STK-007, role_in_process: "Proposed authority to approve rule changes (DR-10); accountable and responsible for BC-10.01", basis: ARC-004_DECISION_AUTHORITY}
+    steps:
+      - step: S01
+        activity: "A rule change is proposed. Who may propose a change is not established."
+        performed_by: Not established
+        activity_type: HUMAN
+        inputs: [INF-17, INF-20]
+      - step: S02
+        activity: "The impact of the proposed change is assessed."
+        performed_by: STK-007
+        activity_type: HUMAN
+        inputs: [INF-17]
+      - step: S03
+        activity: "An authorised human approves or rejects the rule change."
+        performed_by: STK-007
+        activity_type: HUMAN_DECISION
+        decision_right: DR-10
+        open_items: [DEC-103]
+      - step: S04
+        activity: "The approved, versioned rule set is released for use in onboarding."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-006]
+        outputs: [INF-17]
+    inputs: [INF-17, INF-20]
+    outputs: [INF-17]
+    decision_points:
+      - {at_step: S03, decision_right: DR-10, authority: STK-007, ai_role: NONE, note: "Governance decision. Ownership pending DEC-103."}
+    handoffs:
+      - {from: PRC-17, to: PRC-15.S01, relationship: REL-073, information: INF-20}
+    exceptions: []
+    dependencies: []
+    human_intervention_points: ["PRC-15.S03 (DR-10)."]
+    automation:
+      deterministic: [S04]
+      ai_assisted: []
+      limitations: ["No AI role in rule approval (DR-10 ai_role NONE)."]
+    related_controls:
+      boundaries: [AIB-006]
+      decision_recording: []
+      recording_gap: "ARC-005 models no recording path for DR-10 (PCR-021). A proposed path belongs to OPS-007 (Part 2)."
+    unresolved: [ASM-007, DEC-102, DEC-103, DEC-010]
+
+  - process_ref: PRC-16
+    name: AI Performance Review and Fallback
+    arc007_purpose: "Review AI performance against thresholds and invoke fallback or revalidation."
+    business_justification:
+      statement: "Keeps AI assistance reliable and accountable. Detects degradation and invokes manual fallback so that controls are never skipped."
+      problems: [BP-004, BP-006]
+    domains: [BC-10]
+    capabilities: [BC-10.03]
+    provisional_capabilities: [BC-10.03]
+    objectives: [BO-003, BO-007]
+    kpis: [KPI-009, KPI-023]
+    value_stream_stages: [cross-cutting]
+    journey_stages: []
+    trigger: "A periodic AI performance review, or a signal that an AI contribution is degraded or unavailable."
+    preconditions: ["BC-10.03 is confirmed in scope (DEC-102). AI governance thresholds are set (DEC-007, DEC-104)."]
+    roles:
+      - {stakeholder: STK-010, role_in_process: "Reviews AI performance; may suspend an AI contribution (DR-12)", basis: ARC-004_DECISION_AUTHORITY}
+      - {stakeholder: STK-002, role_in_process: "May also suspend an AI contribution for operational reasons (ARC-004 DR-12)", basis: ARC-004_DECISION_AUTHORITY}
+    steps:
+      - step: S01
+        activity: "AI contribution records and override data are collected."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-007]
+        inputs: [INF-16]
+      - step: S02
+        activity: "AI performance is reviewed against thresholds. The thresholds are not established."
+        performed_by: STK-010
+        activity_type: HUMAN
+        inputs: [INF-16]
+        outputs: [INF-21]
+        open_items: [DEC-007, DEC-104, OQ-006]
+      - step: S03
+        activity: "An authorised human suspends an AI contribution and invokes manual fallback where warranted."
+        performed_by: STK-010
+        activity_type: HUMAN_DECISION
+        decision_right: DR-12
+        inputs: [INF-21]
+        outputs: [INF-21]
+      - step: S04
+        activity: "The affected processes fall back to manual handling (AIB-009; PRC-13.S05)."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        boundaries: [AIB-009]
+      - step: S05
+        activity: "The suspended AI contribution is revalidated before any reinstatement. Who decides reinstatement, and on what evidence, is not established (TOQ-008)."
+        performed_by: STK-010
+        activity_type: HUMAN
+        inputs: [INF-21]
+    inputs: [INF-16]
+    outputs: [INF-21]
+    decision_points:
+      - {at_step: S03, decision_right: DR-12, authority: STK-010, ai_role: NONE, note: "STK-002 may also suspend for operational reasons. Thresholds pending DEC-007 and DEC-104."}
+    handoffs:
+      - {from: PRC-16.S03, to: PRC-13.S05, relationship: null, information: INF-21, note: "Fallback instruction. ARC-005 has no capability relationship from BC-10.03 to BC-09.01."}
+    exceptions: [E11]
+    dependencies: [{capability: XC-06, relationship: REL-076, information: INF-21}]
+    human_intervention_points: ["PRC-16.S03 (DR-12) (OPS-003 pathway P4)."]
+    automation:
+      deterministic: [S01, S04]
+      ai_assisted: []
+      limitations: ["AI does not assess or suspend itself (DR-12 ai_role NONE)."]
+    related_controls:
+      boundaries: [AIB-004, AIB-007, AIB-009]
+      decision_recording: [REL-072]
+    unresolved: [DEC-007, DEC-102, DEC-104, OQ-006]
+
+  - process_ref: PRC-17
+    name: Onboarding Quality Assurance
+    arc007_purpose: "Sample and test outcomes; report findings; drive remediation."
+    business_justification:
+      statement: "Provides assurance that onboarding outcomes follow policy and drives correction of the causes of errors."
+      problems: [BP-004, BP-006]
+    domains: [BC-10]
+    capabilities: [BC-10.04]
+    provisional_capabilities: [BC-10.04]
+    objectives: [BO-003, BO-007]
+    kpis: [KPI-008, KPI-022]
+    value_stream_stages: [cross-cutting]
+    journey_stages: []
+    trigger: "A quality assurance cycle. The sampling approach and frequency are not established."
+    preconditions: ["BC-10.04 is confirmed in scope (DEC-102). Its ownership and independence arrangements are decided (deferred under HRD-011)."]
+    roles:
+      - {stakeholder: STK-007, role_in_process: "Proposed accountable and responsible role for BC-10.04. Ownership and independence are deferred (HRD-011).", basis: ARC-004_ACCOUNTABLE}
+    steps:
+      - step: S01
+        activity: "Onboarding outcomes are sampled. The sampling method is not established."
+        performed_by: STK-007
+        activity_type: HUMAN
+        inputs: [INF-13, INF-08, INF-11]
+      - step: S02
+        activity: "Sampled outcomes are tested against policy, and findings are recorded."
+        performed_by: STK-007
+        activity_type: HUMAN
+        outputs: [INF-20]
+      - step: S03
+        activity: "Findings are reported, including to rule management where a rule change may be needed."
+        performed_by: STK-007
+        activity_type: HUMAN
+        outputs: [INF-20]
+      - step: S04
+        activity: "Remediation is driven to completion. The remediation owner is not established."
+        performed_by: Not established
+        activity_type: HUMAN
+        inputs: [INF-20]
+    inputs: [INF-08, INF-11, INF-13]
+    outputs: [INF-20]
+    decision_points: []
+    handoffs:
+      - {from: PRC-17.S03, to: PRC-15, relationship: REL-073, information: INF-20}
+    exceptions: []
+    dependencies: []
+    human_intervention_points: ["All steps are human."]
+    automation:
+      deterministic: []
+      ai_assisted: []
+      limitations: ["No AI opportunity is assigned to BC-10.04."]
+    related_controls:
+      boundaries: []
+      decision_recording: []
+    unresolved: [DEC-102]
+    unresolved_unidentified: ["BC-10.04 ownership and independence (deferred under HRD-011; no register identifier)."]
+
+  - process_ref: PRC-18
+    name: Decision Audit Review
+    arc007_purpose: "Retrieve and review decision records for assurance and audit requests."
+    business_justification:
+      statement: "Makes each human-accountable decision retrievable and reviewable, with its evidence, for assurance and audit."
+      problems: [BP-006]
+    domains: [BC-10]
+    capabilities: [BC-10.02]
+    provisional_capabilities: []
+    objectives: [BO-007]
+    kpis: [KPI-021]
+    value_stream_stages: [cross-cutting]
+    journey_stages: []
+    trigger: "An assurance or audit request for decision records (for example from internal audit, STK-013)."
+    preconditions: []
+    roles:
+      - {stakeholder: STK-006, role_in_process: "Retrieves and reviews decision records (BC-10.02 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: Accountable for BC-10.02, basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-013, role_in_process: "Example requester (internal audit). Not allocated in ARC-004.", basis: BIZ-003_ROLE}
+    steps:
+      - step: S01
+        activity: An assurance or audit request is received and its scope is confirmed.
+        performed_by: STK-006
+        activity_type: HUMAN
+      - step: S02
+        activity: "The decision records, AI contribution records and governance records in scope are retrieved. Recording paths are modelled for DR-01 to DR-05, DR-08, DR-09, DR-12 and DR-13 only."
+        performed_by: Governed workflow
+        activity_type: DETERMINISTIC
+        inputs: [INF-08, INF-10, INF-11, INF-12, INF-13, INF-14, INF-16, INF-21, INF-22]
+      - step: S03
+        activity: The retrieved records are reviewed and the response is reported.
+        performed_by: STK-006
+        activity_type: HUMAN
+    inputs: [INF-08, INF-10, INF-11, INF-12, INF-13, INF-14, INF-16, INF-21, INF-22]
+    outputs: []
+    decision_points: []
+    handoffs: []
+    exceptions: []
+    dependencies: [{capability: XC-09, relationship: null, information: null, note: "Records retention (OQ-011). ARC-005 links XC-09 to BC-02.04 (REL-078), not to BC-10.02."}]
+    human_intervention_points: ["PRC-18.S01 and PRC-18.S03."]
+    automation:
+      deterministic: [S02]
+      ai_assisted: []
+      limitations: ["Complete audit coverage is not claimed. DR-06, DR-07, DR-10 and DR-11 have no modelled recording path (ARC-005, PCR-021)."]
+    related_controls:
+      boundaries: [AIB-007]
+      decision_recording: [REL-064, REL-065, REL-066, REL-067, REL-068, REL-069, REL-070, REL-071, REL-072]
+    unresolved: [OQ-011]
+
+  - process_ref: PRC-19
+    name: Provider Service Review
+    arc007_purpose: "Review provider service levels and quality; manage fallback arrangements."
+    business_justification:
+      statement: "Keeps the verification and screening services that onboarding depends on performing, with fallback arrangements when they are unavailable."
+      problems: [BP-002, BP-006]
+    domains: [BC-10]
+    capabilities: [BC-10.05]
+    provisional_capabilities: [BC-10.05]
+    objectives: [BO-004, BO-007]
+    kpis: [KPI-011, KPI-020]
+    value_stream_stages: [VS-04]
+    journey_stages: [JS-06, JS-08]
+    trigger: "A periodic provider review, or a provider service issue."
+    preconditions: ["BC-10.05 is confirmed in scope (DEC-102). Its classification is deferred (HRD-011)."]
+    roles:
+      - {stakeholder: STK-014, role_in_process: "Reviews provider service (BC-10.05 responsible)", basis: ARC-004_RESPONSIBLE}
+      - {stakeholder: STK-002, role_in_process: Accountable for BC-10.05, basis: ARC-004_ACCOUNTABLE}
+      - {stakeholder: STK-019, role_in_process: Provider under review, basis: ARC-003_PARTICIPANT}
+    steps:
+      - step: S01
+        activity: "Provider service levels and quality are reviewed. The service levels are not established."
+        performed_by: STK-014
+        activity_type: HUMAN
+        open_items: [DEP-004, OQ-007]
+      - step: S02
+        activity: "Fallback arrangements for provider unavailability are maintained and invoked when needed."
+        performed_by: STK-014
+        activity_type: HUMAN
+        exceptions: [E06]
+      - step: S03
+        activity: "Provider service issues are reported to the accountable role."
+        performed_by: STK-014
+        activity_type: HUMAN
+    inputs: []
+    outputs: []
+    decision_points: []
+    handoffs: []
+    exceptions: [E06]
+    dependencies:
+      - {capability: XC-03, relationship: REL-074, information: null}
+      - {capability: XC-04, relationship: REL-075, information: null}
+    human_intervention_points: ["All steps are human."]
+    automation:
+      deterministic: []
+      ai_assisted: []
+      limitations: ["What a fallback arrangement consists of is not established (DEP-004)."]
+    related_controls:
+      boundaries: []
+      decision_recording: []
+    unresolved: [DEC-102, DEP-004, OQ-007]
+    unresolved_unidentified: ["BC-10.05 classification (deferred under HRD-011; no register identifier)."]

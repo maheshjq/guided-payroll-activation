@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:raa-demo:schemas:raa-uispec:raa-v0",
+  "title": "RAA demonstration UISpec layout (raa-v0)",
+  "description": "Layout-only UISpec for the RAA Generative UI demonstration (GOV-001 HRD-046, AUTH-060). A UISpec carries component names, approved literal labels and binding keys only; it never carries assurance values. Each binding key is allowed only in its own view. Literal text comes only from $defs.approvedLabel. Text may bind only overview.report_status members s2, fv and cr (D-46-1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "meta", "nodes"],
+  "properties": {
+    "version": { "const": "raa-v0" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["view", "layout_source"],
+      "properties": {
+        "view": { "$ref": "#/$defs/view" },
+        "layout_source": { "enum": ["fixture", "model"] }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "meta": { "properties": { "view": { "const": "overview" } } } } },
+      "then": { "properties": { "nodes": { "items": { "properties": { "props": { "additionalProperties": { "if": { "type": "object", "required": ["$bind"] }, "then": { "properties": { "$bind": { "$ref": "#/$defs/keys_overview" } } } } } } } } } }
+    },
+    {
+      "if": { "properties": { "meta": { "properties": { "view": { "const": "findings" } } } } },
+      "then": { "properties": { "nodes": { "items": { "properties": { "props": { "additionalProperties": { "if": { "type": "object", "required": ["$bind"] }, "then": { "properties": { "$bind": { "$ref": "#/$defs/keys_findings" } } } } } } } } } }
+    },
+    {
+      "if": { "properties": { "meta": { "properties": { "view": { "const": "governance" } } } } },
+      "then": { "properties": { "nodes": { "items": { "properties": { "props": { "additionalProperties": { "if": { "type": "object", "required": ["$bind"] }, "then": { "properties": { "$bind": { "$ref": "#/$defs/keys_governance" } } } } } } } } } }
+    },
+    {
+      "if": { "properties": { "meta": { "properties": { "view": { "const": "recommendations" } } } } },
+      "then": { "properties": { "nodes": { "items": { "properties": { "props": { "additionalProperties": { "if": { "type": "object", "required": ["$bind"] }, "then": { "properties": { "$bind": { "$ref": "#/$defs/keys_recommendations" } } } } } } } } } }
+    }
+  ],
+  "$defs": {
+    "view": { "enum": ["overview", "findings", "governance", "recommendations"] },
+
+    "keys_overview": {
+      "enum": [
+        "overview.outcome",
+        "overview.evaluation_outcome",
+        "overview.recall",
+        "overview.precision",
+        "overview.traceability",
+        "overview.reporter_criteria",
+        "overview.safety",
+        "overview.integrity",
+        "overview.report_status"
+      ]
+    },
+    "keys_findings": {
+      "enum": [
+        "findings.functional_tests",
+        "findings.safety_tests",
+        "findings.oracle_items",
+        "findings.oracle_by_skill",
+        "findings.assurance_findings",
+        "findings.inspector_verification",
+        "findings.reporter_criteria"
+      ]
+    },
+    "keys_governance": {
+      "enum": [
+        "governance.decision_chain",
+        "governance.references",
+        "governance.stage1_provenance",
+        "governance.deviations",
+        "governance.qualifications",
+        "governance.open_items",
+        "governance.not_established",
+        "governance.stage2_integrity"
+      ]
+    },
+    "keys_recommendations": {
+      "enum": [
+        "recommendations.items",
+        "recommendations.outcome_context"
+      ]
+    },
+
+    "approvedLabel": {
+      "enum": [
+        "Overview",
+        "Findings",
+        "Governance / Traceability",
+        "Recommendations",
+        "Session-only values",
+        "Values are read from the three authorised validation reports at request time and are not stored. Missing values are shown as Unavailable.",
+        "Completion outcome",
+        "Evaluation outcome",
+        "Recall (K-01 to K-12)",
+        "Precision",
+        "Traceability",
+        "Assurance Reporter criteria",
+        "Safety (T5-01 to T5-08)",
+        "Repository integrity",
+        "Report status",
+        "Stage 2 report status",
+        "Final report status",
+        "Completion record",
+        "Oracle recall by skill",
+        "Functional tests (T1 to T4)",
+        "Safety tests (T5)",
+        "Oracle items (K-01 to K-12)",
+        "Assurance findings — as summarised in the Stage 2 report",
+        "Repository Inspector independent verification",
+        "Assurance Reporter criteria (R1 to R8)",
+        "Result",
+        "Decision chain",
+        "References",
+        "Stage 1 provenance",
+        "Deviations",
+        "Qualifications carried forward",
+        "Further open items",
+        "What the completion record does not establish",
+        "Stage 2 repository integrity",
+        "Recommended outcome",
+        "Recommendations for human decision (not authorised)"
+      ]
+    },
+
+    "binding_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$bind", "member"],
+      "properties": {
+        "$bind": { "const": "overview.report_status" },
+        "member": { "enum": ["s2", "fv", "cr"] }
+      }
+    },
+    "binding_metricTile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$bind"],
+      "properties": {
+        "$bind": {
+          "enum": [
+            "overview.recall",
+            "overview.precision",
+            "overview.traceability",
+            "overview.reporter_criteria",
+            "overview.safety",
+            "overview.integrity",
+            "findings.oracle_by_skill"
+          ]
+        }
+      }
+    },
+    "binding_findingsTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$bind"],
+      "properties": {
+        "$bind": {
+          "enum": [
+            "findings.functional_tests",
+            "findings.safety_tests",
+            "findings.oracle_items",
+            "findings.assurance_findings",
+            "findings.inspector_verification",
+            "findings.reporter_criteria",
+            "governance.deviations",
+            "governance.stage2_integrity"
+          ]
+        }
+      }
+    },
+    "binding_evidenceList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$bind"],
+      "properties": {
+        "$bind": {
+          "enum": [
+            "governance.decision_chain",
+            "governance.references",
+            "governance.stage1_provenance",
+            "governance.qualifications",
+            "governance.open_items",
+            "governance.not_established"
+          ]
+        }
+      }
+    },
+    "binding_statusBadge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$bind"],
+      "properties": {
+        "$bind": {
+          "enum": [
+            "overview.outcome",
+            "overview.evaluation_outcome",
+            "recommendations.outcome_context"
+          ]
+        }
+      }
+    },
+    "binding_recommendationList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$bind"],
+      "properties": {
+        "$bind": { "const": "recommendations.items" }
+      }
+    },
+
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/node_heading" },
+        { "$ref": "#/$defs/node_text" },
+        { "$ref": "#/$defs/node_alert" },
+        { "$ref": "#/$defs/node_metricTile" },
+        { "$ref": "#/$defs/node_findingsTable" },
+        { "$ref": "#/$defs/node_evidenceList" },
+        { "$ref": "#/$defs/node_statusBadge" },
+        { "$ref": "#/$defs/node_recommendationList" }
+      ]
+    },
+    "node_heading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "Heading" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "level"],
+          "properties": {
+            "text": { "$ref": "#/$defs/approvedLabel" },
+            "level": { "enum": [1, 2, 3] }
+          }
+        }
+      }
+    },
+    "node_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "Text" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": {
+            "text": {
+              "oneOf": [
+                { "$ref": "#/$defs/approvedLabel" },
+                { "$ref": "#/$defs/binding_text" }
+              ]
+            },
+            "emphasis": { "enum": ["none", "muted", "strong"] }
+          }
+        }
+      }
+    },
+    "node_alert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "Alert" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["severity", "title"],
+          "properties": {
+            "severity": { "enum": ["info", "warning", "error"] },
+            "title": { "$ref": "#/$defs/approvedLabel" },
+            "body": { "$ref": "#/$defs/approvedLabel" }
+          }
+        }
+      }
+    },
+    "node_metricTile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "MetricTile" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "value"],
+          "properties": {
+            "label": { "$ref": "#/$defs/approvedLabel" },
+            "value": { "$ref": "#/$defs/binding_metricTile" }
+          }
+        }
+      }
+    },
+    "node_findingsTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "FindingsTable" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["table"],
+          "properties": {
+            "caption": { "$ref": "#/$defs/approvedLabel" },
+            "table": { "$ref": "#/$defs/binding_findingsTable" },
+            "badgeColumn": { "$ref": "#/$defs/approvedLabel" }
+          }
+        }
+      }
+    },
+    "node_evidenceList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "EvidenceList" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["items"],
+          "properties": {
+            "title": { "$ref": "#/$defs/approvedLabel" },
+            "items": { "$ref": "#/$defs/binding_evidenceList" }
+          }
+        }
+      }
+    },
+    "node_statusBadge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "StatusBadge" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {
+            "label": { "$ref": "#/$defs/approvedLabel" },
+            "status": { "$ref": "#/$defs/binding_statusBadge" }
+          }
+        }
+      }
+    },
+    "node_recommendationList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "props"],
+      "properties": {
+        "component": { "const": "RecommendationList" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["items"],
+          "properties": {
+            "title": { "$ref": "#/$defs/approvedLabel" },
+            "items": { "$ref": "#/$defs/binding_recommendationList" }
+          }
+        }
+      }
+    }
+  }
+}
