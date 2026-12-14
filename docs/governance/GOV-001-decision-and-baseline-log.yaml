@@ -549,3 +549,66 @@ records:
       - Applies only to this update. It covers no later task.
     status: RECORDED
     cross_references: [HRD-015]
+
+  - id: HRD-016
+    type: HRD
+    title: Retrospective record of the RAA Plugin manifest and four text-only Skills under raa-plugin/ (HD-11 Option B implementation); not an approval
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: both
+    evidence:
+      - Conversational, the reviewer's instruction on 2026-12-11 to draft the missing authorisation record, and the reviewer's statement that HRD-016 to HRD-019 do not exist locally
+      - docs/prompts/task-08-9-raa-post-planning-controlled-recording-prompt.md
+      - docs/prompts/task-08-8-raa-implementation-plan-only-prompt.md
+      - Read-only Git history of raa-plugin/ on 2026-12-11, commits 1a2f96e, 3fc8f15, 2609cbd, 6b555c6, cef0577, 207ab3e and 1f24b8f (files added) and 70a401d (a duplicate manifest file with a Windows path in its name removed), at repository HEAD d105f34
+      - raa-plugin/.claude-plugin/plugin.json and raa-plugin/skills/{repository-inspector,governance-auditor,specification-analyst,assurance-reporter}/SKILL.md, read on 2026-12-11
+    scope:
+      - Records that five files exist in the repository: the Plugin manifest raa-plugin/.claude-plugin/plugin.json (name raa-plugin, version 0.1.0, with name, version and description keys only) and four text-only SKILL.md files, repository-inspector, governance-auditor, specification-analyst and assurance-reporter, each with name and description frontmatter, no allowed-tools field and nine numbered sections.
+      - They are the project-local Plugin of HD-11 Option B selected in HRD-015, limited to text-only Skills. They carry no Hooks, MCP servers, scripts or validators, consistent with RAA-D3, HRD-014 and HRD-015.
+      - Retrospective. The files were created by the reviewer's team outside a governed Claude Code session on 2026-12-11. No HRD or AUTH record preceded their creation, although HRD-015 required one. This record states the position found. It does not authorise the creation as of an earlier date.
+      - The location, raa-plugin/ at the repository root and not under .claude/, is recorded as found. Whether it is acceptable remains open (REPO-001 question 3, E81-DR-06).
+      - RAA-D1 to RAA-D6 (HRD-010) still govern the Skills. GOV-001 stays the single source of authority for scope (HRD-012). The root CLAUDE.md stays the only Rules file and is unchanged (HRD-013).
+    exclusions:
+      - Does not approve, validate or declare production-ready the Plugin or any Skill. The Skills have not been functionally tested.
+      - Does not authorise enabling, installing, loading, updating or syncing the Plugin, or any claude plugin command.
+      - Does not authorise any change to the manifest or the Skills, including correcting their references.
+      - Does not authorise Hooks, MCP servers, scripts, validators, dependency installation, persistent reports (RAA-D5) or any file under .claude/.
+      - Does not change CLAUDE.md, README.md, REPO-001, settings, permissions or operating mode.
+      - Does not decide REPO-001 question 3, E81-DR-05, E81-DR-06, E81-DR-07, HD-07a, HD-07b or HD-08, and does not create or change any PCR.
+      - Does not authorise the practical evaluation of the Skills, Task 09 or any application work, which need their own records.
+      - Does not set any artefact to APPROVED.
+    limitations:
+      - Retrospective. The creation preceded this record. This record cannot repair that sequence.
+      - The four Skills cite HRD-015 to HRD-019. HRD-016 is defined by this record and its content may differ from what the Skills' author intended. HRD-017, HRD-018 and HRD-019 do not exist, and HRD-019 is cited by all four Skills as the basis for session-only reports (RAA-D5 is the recorded basis). These dangling references are reported, not corrected.
+      - Plugin discovery, enablement and project-scope installation are unverified (HRD-015).
+      - A Plugin manifest in a repository that CLAUDE.md describes as documents and diagrams only depends on REPO-001 question 3 and E81-DR-06.
+      - The Plugin and Skills were read, not executed. Their file contents were checked for structure, not for behaviour.
+      - Drafted by an AI assistant at the reviewer's request on a review branch. It points to AI-authored and team-authored sources and is not an independent human sign-off (R07-F-05). It takes effect only if the reviewer accepts it.
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003, HRD-010, HRD-012, HRD-013, HRD-014, HRD-015, AUTH-006, AUTH-007]
+
+  - id: AUTH-007
+    type: AUTH
+    title: Additions-only GOV-001 update recording the Plugin and Skills implementation, retrospectively
+    date: '2026-12-11'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's instruction on 2026-12-11 to draft the missing authorisation record on a new branch cut from claude/magical-mayer-itgbof
+    scope:
+      - Append HRD-016 and AUTH-007 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - No other change to GOV-001 and no change to any other file.
+    exclusions:
+      - Creating or changing any Plugin, manifest, Skill, Hook, script, validator, or any file under .claude/ or .claude-plugin/
+      - Enabling, installing or running the Plugin or any claude plugin command
+      - Settings and permission changes at project, user or managed level
+      - Task 09 onward, the practical evaluation of the Skills, or any RAA capability change
+      - Creating or changing GOV-002, or any PCR
+      - Git staging, commits, or other Git write operations in the governed RAA session
+      - Altering, reordering, reformatting or deleting any existing GOV-001 record or the header
+    limitations:
+      - Applies only to this update. It covers no later task.
+      - The drafting session ran in Auto mode, which HRD-003 says is not used for governed work. The reviewer's review of the branch before it is merged is the control for this departure, and it does not satisfy HRD-003.
+      - The reviewer reviews the draft on branch claude/gov-001-raa-plugin-authorisation-record before it is merged. YAML validity was checked with a YAML parser, and the additions were checked as insert-only against the previous file.
+    status: RECORDED
+    cross_references: [HRD-016]

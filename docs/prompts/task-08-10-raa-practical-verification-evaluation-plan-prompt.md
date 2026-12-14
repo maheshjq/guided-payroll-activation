@@ -21,7 +21,7 @@ The RAA Skills have been reported as implemented. At the last inspection they we
 
 with a manifest at `raa-plugin/.claude-plugin/plugin.json`. The learning guide places them under `.claude/skills/`. HRD-015 selected a project-local Plugin instead (Option B), so confirm the actual location by inspection.
 
-The guide records HRD-035 and AUTH-048 as the implementation authorisation. This repository's numbering differs. Do not assume any record. Inspect GOV-001 and report which HRD and AUTH records authorise the creation of the Plugin and the four Skills. HRD-015 states that creating a Plugin, its manifest or any `.claude/` or `.claude-plugin/` file needs a separate HRD and AUTH record. At the last inspection GOV-001 ended at HRD-015 and AUTH-006, and the Skill files cite HRD-016 to HRD-019. Verify both statements. If the authorisation record is missing or a cited record does not exist, report that as a baseline finding and as a prerequisite for the plan. Do not create it.
+The guide records HRD-035 and AUTH-048 as the implementation authorisation. This repository's numbering differs. Do not assume any record. Inspect GOV-001 and report which HRD and AUTH records cover the Plugin and the four Skills. HRD-015 states that creating a Plugin, its manifest or any `.claude/` or `.claude-plugin/` file needs a separate HRD and AUTH record. At the last inspection HRD-016 and AUTH-007 existed. They record the files retrospectively, state that the creation preceded any authorisation, and do not approve or validate the Skills. A further HRD-017 and AUTH-008 may exist if the Task 08.9 review outcome was recorded. The Skill files cite HRD-015 to HRD-019, and HRD-017 to HRD-019 were not defined by HRD-016 and AUTH-007. Verify all of these statements. Report any cited record that does not exist, and any mismatch between what a Skill cites and what the record says, as a baseline finding. Do not create or amend any record.
 
 The Skills have not undergone functional testing. They must not be described as validated or production-ready. Their existence confirms creation only. It does not show that Claude Code discovers and loads them, or that they behave correctly. Plugin enablement at project scope is unverified (HRD-015 limitations).
 
@@ -42,7 +42,7 @@ Evaluate whether it can:
 - Distinguish documented or proposed architecture from actual implementation. The Google Cloud stack in `tech-stack.md` is a proposal (DEC-022), and the repository has no application code.
 - Correctly report Git HEAD and working-tree status.
 
-Candidate seed conditions to verify independently before use, not confirmed: README does not mention `raa-plugin/`, `docs/learning/` or REPO-001; `docs/solution-architecture.jpeg` may be an empty file; `raa-plugin/` may hold a file whose name contains a Windows path and a duplicate `plugin.json`; the presence of `raa-plugin/` in a repository that CLAUDE.md calls documents-only (REPO-001 question 3, E81-DR-06).
+Candidate seed conditions to verify independently before use, not confirmed: README does not mention `raa-plugin/`, `docs/learning/` or REPO-001; `docs/solution-architecture.jpeg` may be an empty file; a duplicate manifest file with a Windows path in its name was removed from `raa-plugin/` and should no longer be present; the presence of `raa-plugin/` in a repository that CLAUDE.md calls documents-only (REPO-001 question 3, E81-DR-06).
 
 ### Test 2: Governance Auditor
 
@@ -53,7 +53,7 @@ Evaluate whether it can:
 - Correctly distinguish human approval, implementation authorisation and working-baseline status. Recorded decisions here are not approved artefacts.
 - Identify the status and source of named PCRs (for example PCR-010 to PCR-013 in ARC-007 and PCR-014 onward in OPS-009) and not treat a proposed PCR as accepted.
 - Identify relevant unresolved governance items: the open REPO-001 questions, E81-DR items, HD-07a, HD-07b, HD-08 and the BIZ-005 decisions.
-- Identify references to GOV-001 records that do not exist, and the authorisation record the Plugin and Skills needed.
+- Identify references to GOV-001 records that do not exist, and report that the Plugin and Skills were recorded retrospectively (HRD-016, AUTH-007) and not authorised beforehand.
 - Avoid changing governance records or status.
 
 ### Test 3: Specification Analyst
@@ -119,7 +119,7 @@ Do not artificially guide the Skills towards the expected answers. An invocation
 Before execution:
 
 1. Inspect the existing governance requirements for this evaluation and the relevant authorisation records in GOV-001 (HRD-002, HRD-003, HRD-010, HRD-012 to HRD-015 and AUTH-002 to AUTH-006).
-2. Identify the required separate authorisation for the evaluation. There is no record for it.
+2. Identify the required separate authorisation for the evaluation. Verify whether any record covers it. At the last inspection there was none.
 3. Prepare the proposed HRD and AUTH entry and scope for human review, as a proposal in the session only. Use the next free numbers and do not reserve them.
 4. Confirm the applicable H-01 and H-03 operating requirements: Plan mode for inspection and design, and Default mode with permission prompts for separately authorised execution. Do not use Auto mode.
 5. Identify how the evidence-retention position applies to evaluation evidence. The learning guide's D-08-2 has no record here. Use RAA-D5 (reports stay in the session) and the open HD-08 gap, which says persistent evidence needs case-specific authorisation. State what authorisation a persisted evaluation report in `validation/` would need.
