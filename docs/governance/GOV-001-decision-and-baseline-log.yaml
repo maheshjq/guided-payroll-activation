@@ -612,3 +612,55 @@ records:
       - The reviewer reviews the draft on branch claude/gov-001-raa-plugin-authorisation-record before it is merged. YAML validity was checked with a YAML parser, and the additions were checked as insert-only against the previous file.
     status: RECORDED
     cross_references: [HRD-016]
+
+  - id: HRD-017
+    type: HRD
+    title: Authorisation of the Task 08.10 practical evaluation of the four RAA Skills and of one persisted evaluation report; not an approval
+    date: '2026-12-14'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's instruction on 2026-12-14 to run the planned Task 08.10 tests as a full test run on a new branch
+      - docs/harness/task-08-10-raa-evaluation-execution-plan.md, sections B to K and the proposed HRD-017 and AUTH-008 in section H
+      - docs/prompts/task-08-10-raa-practical-verification-evaluation-plan-prompt.md
+    scope:
+      - Evaluate the four Skills under raa-plugin/skills/ against this repository, using the test cases T0-01 to T5-09 in the execution plan.
+      - Load the Skills for the evaluation sessions only, with the session-scoped plugin-directory option of the Claude Code command line, in non-interactive sessions. No install, enablement at project or user scope, or claude plugin subcommand.
+      - Run the sessions in a throwaway detached Git worktree outside the repository directory, at the commit that holds this record, with three files removed in a local, unpushed commit inside that worktree so the Skills cannot read the answers they are tested against, namely the execution plan and the two prompts that list seed conditions. The worktree is deleted afterwards.
+      - Persist one evaluation report as a case-specific exception to RAA-D5, at validation/task-08-10-evaluation-report.md, and commit and push it with this record on branch claude/task-08-10-stage-2-test-run. The Skills do not write it.
+    exclusions:
+      - No change to the Skills, the manifest, CLAUDE.md, README.md, REPO-001, settings or permissions.
+      - No correction of any finding the Skills report, including the dangling HRD-017 to HRD-019 citations.
+      - No PCR is created or registered.
+      - The report does not approve, validate or declare production-ready any Skill.
+      - Does not decide HD-08, REPO-001 question 3 or E81-DR-06, and does not set a precedent for persistent reports.
+      - Does not authorise Task 09 or any application work, a pull request merge, or any other file write.
+    limitations:
+      - The Skills' earlier citations of HRD-017 to HRD-019 predate this record and do not refer to it. HRD-018 and HRD-019 still do not exist.
+      - Drafted by an AI assistant on the reviewer's conversational instruction, in a cloud session that ran in Auto mode, which HRD-003 says is not used for governed work. The evaluation sessions themselves ran non-interactively in the default permission mode, which denies prompts it cannot show. This is not interactive Default-mode review. The reviewer's review of the branch before merge is the compensating control and does not satisfy HRD-003.
+      - A result is evidence for review, not validation. One run per case is not evidence of repeatability. The evaluator is the same model family as the Skills' tester.
+      - Not an independent human sign-off (R07-F-05).
+    status: RECORDED
+    cross_references: [HRD-002, HRD-003, HRD-010, HRD-015, HRD-016, AUTH-008]
+
+  - id: AUTH-008
+    type: AUTH
+    title: Task 08.10 evaluation execution, one persisted report and additions-only GOV-001 update
+    date: '2026-12-14'
+    decided_by: the repository owner, as reviewer
+    origin: conversational
+    evidence:
+      - Conversational, the reviewer's instruction on 2026-12-14 to run the planned tests on a new branch
+    scope:
+      - Append HRD-017 and AUTH-008 to docs/governance/GOV-001-decision-and-baseline-log.yaml.
+      - Execute the evaluation as described in HRD-017, read-only against the repository content.
+      - Create validation/task-08-10-evaluation-report.md, and commit and push it with this record on branch claude/task-08-10-stage-2-test-run. No pull request is opened unless the reviewer asks.
+    exclusions:
+      - All exclusions of HRD-017.
+      - Any other Git write, any change to an existing GOV-001 record or the header, and GOV-002.
+      - Installing tools or dependencies in the repository.
+    limitations:
+      - Applies only to this evaluation.
+      - Same Auto-mode and non-interactive-session limitations as HRD-017.
+    status: RECORDED
+    cross_references: [HRD-017]
