@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import type { LeadInput } from '../api/types';
 import { GEOGRAPHIES, INCOME_BANDS, OCCUPATION_CATEGORIES, PRODUCTS } from '../domain/constants';
-import { humanise } from '../domain/labels';
-import { emptyLead, validateLead, type LeadErrors } from '../domain/validation';
+import { codeLabel } from '../domain/labels';
+import { emptyLead, firstInvalidField, plainFieldError, validateLead, type LeadErrors } from '../domain/validation';
 
 interface Props {
   onSubmit: (lead: LeadInput) => void;
@@ -30,7 +30,8 @@ const SELECTS: { name: Field; label: string; options: readonly string[] }[] = [
 export function LeadForm({ onSubmit, today, busy = false, serverErrors = {} }: Props) {
   const [lead, setLead] = useState<LeadInput>(emptyLead);
   const [errors, setErrors] = useState<LeadErrors>({});
-  const shown: Record<string, string | undefined> = { ...serverErrors, ...errors };
+  const plainServer = Object.fromEntries(Object.entries(serverErrors).map(([k, v]) => [k, plainFieldError(k, v)]));
+  const shown: Record<string, string | undefined> = { ...plainServer, ...errors };
 
   const set = (name: Field, value: string) => setLead((l) => ({ ...l, [name]: value }));
 
@@ -38,10 +39,17 @@ export function LeadForm({ onSubmit, today, busy = false, serverErrors = {} }: P
     e.preventDefault();
     const found = validateLead(lead, today);
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    const first = firstInvalidField(found);
+    if (first) {
+      document.getElementById(first)?.focus();
+      return;
+    }
     const trimmed = Object.fromEntries(Object.entries(lead).map(([k, v]) => [k, v.trim()])) as unknown as LeadInput;
     onSubmit(trimmed);
   }
+
+  const describedBy = (name: Field, hint?: string) =>
+    [hint ? `${name}-hint` : '', shown[name] ? `${name}-error` : ''].filter(Boolean).join(' ') || undefined;
 
   const errorFor = (name: Field) =>
     shown[name] ? (
@@ -61,11 +69,15 @@ export function LeadForm({ onSubmit, today, busy = false, serverErrors = {} }: P
             type={f.type}
             autoComplete={f.autoComplete}
             value={lead[f.name]}
-            placeholder={f.hint}
             aria-invalid={shown[f.name] ? true : undefined}
-            aria-describedby={shown[f.name] ? `${f.name}-error` : undefined}
+            aria-describedby={describedBy(f.name, f.hint)}
             onChange={(e) => set(f.name, e.target.value)}
           />
+          {f.hint && (
+            <span className="muted small" id={`${f.name}-hint`} data-testid={`hint-${f.name}`}>
+              Format: {f.hint}
+            </span>
+          )}
           {errorFor(f.name)}
         </div>
       ))}
@@ -83,7 +95,7 @@ export function LeadForm({ onSubmit, today, busy = false, serverErrors = {} }: P
             {s.name !== 'product' && <option value="">Select</option>}
             {s.options.map((o) => (
               <option key={o} value={o}>
-                {humanise(o)}
+                {codeLabel(o)}
               </option>
             ))}
           </select>

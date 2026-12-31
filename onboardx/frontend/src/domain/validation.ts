@@ -38,6 +38,36 @@ const ENUMS: [keyof LeadInput, readonly string[]][] = [
   ['geography', GEOGRAPHIES],
 ];
 
+/** Plain-language messages for the select fields (WCAG 3.3.3): no internal codes. */
+export const SELECT_MESSAGES: Partial<Record<keyof LeadInput, string>> = {
+  product: 'Select a product',
+  income_band: 'Select an income band',
+  occupation_category: 'Select an occupation',
+  geography: 'Select a geography',
+};
+
+/** Field order on the form, used to move focus to the first invalid field. */
+export const LEAD_FIELD_ORDER: (keyof LeadInput)[] = [
+  'full_name',
+  'email',
+  'phone',
+  'date_of_birth',
+  'product',
+  'income_band',
+  'occupation_category',
+  'geography',
+];
+
+export function firstInvalidField(errors: Partial<Record<string, string | undefined>>): keyof LeadInput | null {
+  return LEAD_FIELD_ORDER.find((f) => errors[f]) ?? null;
+}
+
+/** Replaces a server enum message ("must be one of A, B") with the plain message for that field. */
+export function plainFieldError(field: string, message: string): string {
+  const plain = SELECT_MESSAGES[field as keyof LeadInput];
+  return plain && message.startsWith('must be one of') ? plain : message;
+}
+
 /** Mirrors lead-capture_spec.md and the backend messages. `today` is an ISO date. */
 export function validateLead(lead: LeadInput, today: string): LeadErrors {
   const errors: LeadErrors = {};
@@ -49,7 +79,7 @@ export function validateLead(lead: LeadInput, today: string): LeadErrors {
   if (!isIsoDate(dob)) errors.date_of_birth = 'must be an ISO date (YYYY-MM-DD)';
   else if (dob >= today) errors.date_of_birth = 'must be in the past';
   for (const [field, allowed] of ENUMS) {
-    if (!allowed.includes(lead[field])) errors[field] = `must be one of ${allowed.join(', ')}`;
+    if (!allowed.includes(lead[field])) errors[field] = SELECT_MESSAGES[field];
   }
   return errors;
 }

@@ -34,6 +34,22 @@ const FLAG_LABELS: Record<string, string> = {
   AMBIGUOUS_CLASSIFICATION: 'Low confidence classification',
 };
 
+/** Readable labels for products and lead enumerations; the code stays visible beside them for staff. */
+const CODE_LABELS: Record<string, string> = {
+  SAVINGS: 'Savings',
+  CURRENT: 'Current',
+  NRE: 'NRE',
+  BELOW_3L: 'Below 3 lakh',
+  '3L_TO_10L': '3 to 10 lakh',
+  '10L_TO_25L': '10 to 25 lakh',
+  ABOVE_25L: 'Above 25 lakh',
+  CASH_INTENSIVE_BUSINESS: 'Cash-intensive business',
+  FATF_GREY_LIST: 'FATF grey list',
+  FATF_BLACK_LIST: 'FATF black list',
+  SANCTIONS: 'Sanctions',
+  PEP: 'Politically exposed person',
+};
+
 /** "SOME_CODE" to "Some code"; keeps tokens with digits as written. */
 export function humanise(code: string): string {
   const words = code.split('_').map((w) => (/\d/.test(w) ? w : w.toLowerCase()));
@@ -64,4 +80,14 @@ export function flagLabel(flag: string): string {
 
 export function itemLabel(item: string): string {
   return item === 'ID_PROOF' ? 'ID proof' : humanise(item);
+}
+
+/** Readable label for a product, income band, occupation, geography or list type code. */
+export function codeLabel(code: string): string {
+  return CODE_LABELS[code] ?? humanise(code);
+}
+
+/** True when the value looks like an internal code (upper case with underscores or digits). */
+export function isCode(value: string): boolean {
+  return /^[A-Z0-9]+(_[A-Z0-9]+)*$/.test(value) && /[A-Z]/.test(value);
 }
