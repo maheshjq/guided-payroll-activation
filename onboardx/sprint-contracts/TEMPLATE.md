@@ -2,6 +2,7 @@
 
 - Goal: <one sentence outcome>
 - Branch: `sprint/NN-<name>`
+- Base branch: `claude/capstone-bc-019-onboardx` (state it in the agent prompt; worktrees start from the default branch, see PM-001)
 - Planner: <agent or session>
 - Owners: <agents that do the work, see AGENTS.md>
 
