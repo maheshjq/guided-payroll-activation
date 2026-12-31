@@ -49,50 +49,54 @@ export function Reports() {
           </section>
           <section className="panel" data-testid="report-tat">
             <h2>Turnaround by product</h2>
-            <table className="table">
-              <thead>
-                <tr>
-                  <th scope="col">Product</th>
-                  <th scope="col">Decided cases</th>
-                  <th scope="col">Average</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(s.tat_by_product).map(([product, t]) => (
-                  <tr key={product}>
-                    <td>{product}</td>
-                    <td>{t.decided_cases}</td>
-                    <td data-testid="duration">{formatDuration(t.avg_seconds)}</td>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Decided cases</th>
+                    <th scope="col">Average</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {Object.entries(s.tat_by_product).map(([product, t]) => (
+                    <tr key={product}>
+                      <td>{product}</td>
+                      <td>{t.decided_cases}</td>
+                      <td data-testid="duration">{formatDuration(t.avg_seconds)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
           <section className="panel" data-testid="report-stages">
             <h2>Average time per stage</h2>
             {s.avg_time_per_stage.length === 0 ? (
               <p className="muted">No transitions yet.</p>
             ) : (
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th scope="col">From</th>
-                    <th scope="col">To</th>
-                    <th scope="col">Count</th>
-                    <th scope="col">Average</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.avg_time_per_stage.map((st) => (
-                    <tr key={`${st.from}-${st.to}`}>
-                      <td>{stateLabel(st.from)}</td>
-                      <td>{stateLabel(st.to)}</td>
-                      <td>{st.count}</td>
-                      <td data-testid="duration">{formatDuration(st.avg_seconds)}</td>
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">From</th>
+                      <th scope="col">To</th>
+                      <th scope="col">Count</th>
+                      <th scope="col">Average</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {s.avg_time_per_stage.map((st) => (
+                      <tr key={`${st.from}-${st.to}`}>
+                        <td>{stateLabel(st.from)}</td>
+                        <td>{stateLabel(st.to)}</td>
+                        <td>{st.count}</td>
+                        <td data-testid="duration">{formatDuration(st.avg_seconds)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </section>
           <section className="panel wide" data-testid="report-reasons">

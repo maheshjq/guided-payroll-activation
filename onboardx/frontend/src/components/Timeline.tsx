@@ -7,7 +7,14 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
   return (
     <ol className="timeline" data-testid="timeline">
       {events.map((e, i) => (
-        <li key={`${e.at}-${i}`} className="timeline-item" data-testid="timeline-event" data-event={e.event}>
+        <li
+          key={`${e.at}-${i}`}
+          className="timeline-item"
+          data-testid="timeline-event"
+          data-event={e.event}
+          data-from={e.from ?? undefined}
+          data-to={e.to ?? undefined}
+        >
           <span className="timeline-time" data-testid="timestamp">
             {formatDateTime(e.at)}
           </span>

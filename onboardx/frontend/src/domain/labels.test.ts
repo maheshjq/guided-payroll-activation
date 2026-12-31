@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flagLabel, humanise, itemLabel, reasonLabel, stateLabel, stateTone } from './labels';
+import { codeLabel, flagLabel, humanise, isCode, itemLabel, reasonLabel, stateLabel, stateTone } from './labels';
 
 describe('labels', () => {
   it('AC-04 labels every lifecycle state', () => {
@@ -33,5 +33,29 @@ describe('labels', () => {
     expect(itemLabel('ID_PROOF')).toBe('ID proof');
     expect(itemLabel('OVERSEAS_ADDRESS_PROOF')).toBe('Overseas address proof');
     expect(humanise('3L_TO_10L')).toBe('3L to 10L');
+  });
+
+  it('AC-01 labels products with NRE kept as an acronym', () => {
+    expect(codeLabel('NRE')).toBe('NRE');
+    expect(codeLabel('SAVINGS')).toBe('Savings');
+  });
+
+  it('AC-06 labels income bands, occupations and geographies for staff', () => {
+    expect(codeLabel('10L_TO_25L')).toBe('10 to 25 lakh');
+    expect(codeLabel('DOMESTIC_METRO')).toBe('Domestic metro');
+    expect(codeLabel('FATF_GREY_LIST')).toBe('FATF grey list');
+    expect(codeLabel('CASH_INTENSIVE_BUSINESS')).toBe('Cash-intensive business');
+  });
+
+  it('AC-05 labels watchlist types', () => {
+    expect(codeLabel('PEP')).toBe('Politically exposed person');
+  });
+
+  it('detects internal codes but not free text or dates', () => {
+    expect(isCode('DOMESTIC_METRO')).toBe(true);
+    expect(isCode('10L_TO_25L')).toBe(true);
+    expect(isCode('Test Person')).toBe(false);
+    expect(isCode('1990-01-01')).toBe(false);
+    expect(isCode('2026')).toBe(false);
   });
 });

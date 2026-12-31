@@ -9,6 +9,7 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import { SampleDocuments } from '../components/SampleDocuments';
 import { Timeline } from '../components/Timeline';
 import { useLoad } from '../components/useLoad';
+import { uploadAnnouncement } from '../domain/announce';
 import { latestDocument, needsReupload } from '../domain/checklist';
 import { formatDateTime } from '../domain/format';
 import { itemLabel } from '../domain/labels';
@@ -66,7 +67,10 @@ function ItemCard({
       )}
       {canUpload && (
         <div className="upload">
-          <label htmlFor={inputId}>{doc ? 'Replace file' : 'Choose file'}</label>
+          <label htmlFor={inputId}>
+            {doc ? 'Replace file' : 'Choose file'}
+            <span className="sr-only"> for {itemLabel(entry.item)}</span>
+          </label>
           <input
             id={inputId}
             type="file"
@@ -77,10 +81,17 @@ function ItemCard({
               e.target.value = '';
             }}
           />
-          <SampleDocuments onPick={(f) => void send(f)} />
+          <SampleDocuments item={itemLabel(entry.item)} onPick={(f) => void send(f)} />
         </div>
       )}
-      {busy && <p className="muted">Uploading...</p>}
+      {busy && (
+        <p className="muted" aria-hidden="true">
+          Uploading...
+        </p>
+      )}
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid={`upload-status-${entry.item}`}>
+        {uploadAnnouncement(entry.item, doc, busy, reupload && canUpload)}
+      </p>
       <ErrorBanner error={error} />
     </li>
   );
@@ -189,26 +200,28 @@ export function ProspectCase() {
         {notifications.length === 0 ? (
           <p className="muted">No notifications yet.</p>
         ) : (
-          <table className="table" data-testid="notifications">
-            <thead>
-              <tr>
-                <th scope="col">Channel</th>
-                <th scope="col">Template</th>
-                <th scope="col">State</th>
-                <th scope="col">Created</th>
-              </tr>
-            </thead>
-            <tbody>
-              {notifications.map((n, i) => (
-                <tr key={i}>
-                  <td>{n.channel}</td>
-                  <td>{n.template}</td>
-                  <td>{n.state}</td>
-                  <td data-testid="timestamp">{formatDateTime(n.created_at)}</td>
+          <div className="table-wrap">
+            <table className="table" data-testid="notifications">
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col">Template</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Created</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {notifications.map((n, i) => (
+                  <tr key={i}>
+                    <td>{n.channel}</td>
+                    <td>{n.template}</td>
+                    <td>{n.state}</td>
+                    <td data-testid="timestamp">{formatDateTime(n.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

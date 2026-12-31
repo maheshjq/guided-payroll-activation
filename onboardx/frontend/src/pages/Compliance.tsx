@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { complianceQueue, getCase, overrideDecision, overrideRiskBand } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 import { CaseSummary, OverridesList, ProspectDetails, ReasonList, ScreeningHits } from '../components/CaseSummary';
+import { CodeText } from '../components/CodeText';
 import { ClassificationResult } from '../components/ClassificationResult';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { BandBadge } from '../components/StateBadge';
@@ -12,7 +13,7 @@ import { latestDocument } from '../domain/checklist';
 import { COMMENT_MAX, COMMENT_MIN, OVERRIDE_REASON_CODES, RISK_BANDS } from '../domain/constants';
 import { commentError } from '../domain/forms';
 import { formatDateTime } from '../domain/format';
-import { reasonLabel } from '../domain/labels';
+import { itemLabel, reasonLabel } from '../domain/labels';
 
 export function ComplianceQueue() {
   const { staff } = useAuth();
@@ -45,7 +46,9 @@ export function ComplianceQueue() {
                       {row.case_id}
                     </Link>
                   </td>
-                  <td>{row.product}</td>
+                  <td>
+                    <CodeText value={row.product} secondary={false} />
+                  </td>
                   <td>
                     <BandBadge band={row.risk_band} />
                   </td>
@@ -92,11 +95,16 @@ export function ComplianceCaseDetail() {
   const [bandComment, setBandComment] = useState('');
   const [bandErr, setBandErr] = useState<unknown>(null);
   const [bandTouched, setBandTouched] = useState(false);
+  const commentRef = useRef<HTMLTextAreaElement>(null);
+  const bandCommentRef = useRef<HTMLTextAreaElement>(null);
 
   async function submitOverride(e: FormEvent) {
     e.preventDefault();
     setTouched(true);
-    if (commentError(comment)) return;
+    if (commentError(comment)) {
+      commentRef.current?.focus();
+      return;
+    }
     setOverrideErr(null);
     try {
       detail.setData(await overrideDecision(caseId, decision, reason, comment.trim(), token));
@@ -110,7 +118,10 @@ export function ComplianceCaseDetail() {
   async function submitBand(e: FormEvent) {
     e.preventDefault();
     setBandTouched(true);
-    if (commentError(bandComment)) return;
+    if (commentError(bandComment)) {
+      bandCommentRef.current?.focus();
+      return;
+    }
     setBandErr(null);
     try {
       detail.setData(await overrideRiskBand(caseId, band, bandReason, bandComment.trim(), token));
@@ -140,7 +151,7 @@ export function ComplianceCaseDetail() {
               Case <span data-testid="case-id">{data.case_id}</span>
             </h1>
             <div className="two-col">
-              <CaseSummary data={data} />
+              <CaseSummary data={data} staff />
               <ProspectDetails data={data} />
             </div>
           </section>
@@ -169,6 +180,7 @@ export function ComplianceCaseDetail() {
                   <label htmlFor="override-comment">Comment</label>
                   <textarea
                     id="override-comment"
+                    ref={commentRef}
                     rows={3}
                     maxLength={COMMENT_MAX}
                     value={comment}
@@ -211,13 +223,17 @@ export function ComplianceCaseDetail() {
                   <label htmlFor="band-comment">Comment</label>
                   <textarea
                     id="band-comment"
+                    ref={bandCommentRef}
                     rows={2}
                     maxLength={COMMENT_MAX}
                     value={bandComment}
                     aria-invalid={bErr ? true : undefined}
+                    aria-describedby="band-comment-help"
                     onChange={(e) => setBandComment(e.target.value)}
                   />
-                  {bErr && <span className="field-error">{bErr}</span>}
+                  <span id="band-comment-help" className={bErr ? 'field-error' : 'muted small'} data-testid="band-comment-help">
+                    {bErr ?? `${bandComment.trim().length} / ${COMMENT_MAX} characters, at least ${COMMENT_MIN}`}
+                  </span>
                 </div>
                 <div className="form-actions">
                   <button type="submit" className="btn" data-testid="submit-band">
@@ -238,8 +254,9 @@ export function ComplianceCaseDetail() {
               {data.checklist.map((entry) => {
                 const doc = latestDocument(entry, data.documents);
                 return (
-                  <li key={entry.item} className="item-card">
-                    {doc ? <ClassificationResult doc={doc} /> : <p className="muted">{entry.item}: none</p>}
+                  <li key={entry.item} className="item-card" data-testid={`compliance-doc-${entry.item}`}>
+                    <h3>{itemLabel(entry.item)}</h3>
+                    {doc ? <ClassificationResult doc={doc} /> : <p className="muted">No document uploaded.</p>}
                   </li>
                 );
               })}

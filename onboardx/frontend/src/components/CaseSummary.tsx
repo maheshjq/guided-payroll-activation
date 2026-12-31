@@ -1,10 +1,12 @@
 import type { CaseObject } from '../api/types';
 import { formatDateTime } from '../domain/format';
 import { humanise, reasonLabel } from '../domain/labels';
+import { CodeText } from './CodeText';
 import { BandBadge, StateBadge } from './StateBadge';
 
+/** Renders nothing when there are no reason codes, for example on an automatic approval. */
 export function ReasonList({ codes }: { codes: string[] }) {
-  if (codes.length === 0) return <span className="muted">None</span>;
+  if (codes.length === 0) return null;
   return (
     <ul className="reasons" data-testid="reason-codes">
       {codes.map((c) => (
@@ -16,13 +18,16 @@ export function ReasonList({ codes }: { codes: string[] }) {
   );
 }
 
-export function CaseSummary({ data }: { data: CaseObject }) {
+/** `staff` keeps internal codes visible as secondary text beside readable labels. */
+export function CaseSummary({ data, staff = false }: { data: CaseObject; staff?: boolean }) {
   return (
     <dl className="kv summary" data-testid="case-summary">
       <dt>Case</dt>
       <dd data-testid="case-id">{data.case_id}</dd>
       <dt>Product</dt>
-      <dd>{data.product}</dd>
+      <dd data-testid="case-product">
+        <CodeText value={data.product} secondary={staff} />
+      </dd>
       <dt>State</dt>
       <dd>
         <StateBadge state={data.state} />
@@ -61,24 +66,28 @@ export function ScreeningHits({ data }: { data: CaseObject }) {
   if (!data.screening) return <p className="muted">Not screened yet.</p>;
   if (data.screening.hits.length === 0) return <p data-testid="screening-hits">No watchlist hits.</p>;
   return (
-    <table className="table" data-testid="screening-hits">
-      <thead>
-        <tr>
-          <th scope="col">Entry</th>
-          <th scope="col">List</th>
-          <th scope="col">Rule</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.screening.hits.map((h) => (
-          <tr key={h.entry_id}>
-            <td>{h.entry_id}</td>
-            <td>{h.list_type}</td>
-            <td>{h.rule}</td>
+    <div className="table-wrap">
+      <table className="table" data-testid="screening-hits">
+        <thead>
+          <tr>
+            <th scope="col">Entry</th>
+            <th scope="col">List</th>
+            <th scope="col">Rule</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.screening.hits.map((h) => (
+            <tr key={h.entry_id}>
+              <td>{h.entry_id}</td>
+              <td>
+              <CodeText value={h.list_type} />
+            </td>
+              <td>{h.rule}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -89,7 +98,9 @@ export function ProspectDetails({ data }: { data: CaseObject }) {
       {Object.entries(data.prospect).map(([k, v]) => (
         <div key={k} className="kv-row">
           <dt>{humanise(k)}</dt>
-          <dd>{String(v)}</dd>
+          <dd>
+            <CodeText value={String(v)} />
+          </dd>
         </div>
       ))}
     </dl>

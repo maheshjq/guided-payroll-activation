@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyLead, validateLead } from './validation';
+import { emptyLead, firstInvalidField, plainFieldError, validateLead } from './validation';
 
 const TODAY = '2026-06-01';
 const valid = {
@@ -41,7 +41,18 @@ describe('lead validation', () => {
 
   it('AC-01.3 rejects an unknown product and missing enumerations', () => {
     const errors = validateLead({ ...valid, product: 'GOLD', geography: '' }, TODAY);
-    expect(errors.product).toBe('must be one of SAVINGS, CURRENT, NRE');
-    expect(errors.geography).toMatch(/^must be one of/);
+    expect(errors.product).toBe('Select a product');
+    expect(errors.geography).toBe('Select a geography');
+  });
+
+  it('AC-01 picks the first invalid field in form order', () => {
+    expect(firstInvalidField({ geography: 'x', email: 'y' })).toBe('email');
+    expect(firstInvalidField({})).toBeNull();
+  });
+
+  it('AC-01.3 replaces server enum messages with plain wording', () => {
+    expect(plainFieldError('income_band', 'must be one of BELOW_3L, 3L_TO_10L')).toBe('Select an income band');
+    expect(plainFieldError('full_name', 'must be 2 to 100 characters')).toBe('must be 2 to 100 characters');
+    expect(plainFieldError('geography', 'is required')).toBe('is required');
   });
 });

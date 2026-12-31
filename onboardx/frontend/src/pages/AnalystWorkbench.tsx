@@ -4,6 +4,7 @@ import { analystCases, getCase, raiseQuery, reviewDocument } from '../api/client
 import type { CaseDocument } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
 import { CaseSummary, ProspectDetails, ScreeningHits } from '../components/CaseSummary';
+import { CodeText } from '../components/CodeText';
 import { ClassificationResult } from '../components/ClassificationResult';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { StateBadge } from '../components/StateBadge';
@@ -58,7 +59,9 @@ export function AnalystWorkbench() {
                       {row.case_id}
                     </Link>
                   </td>
-                  <td>{row.product}</td>
+                  <td>
+                    <CodeText value={row.product} secondary={false} />
+                  </td>
                   <td>
                     <StateBadge state={row.state} />
                   </td>
@@ -74,7 +77,15 @@ export function AnalystWorkbench() {
   );
 }
 
-function ReviewControls({ doc, onReview }: { doc: CaseDocument; onReview: (d: 'VERIFIED' | 'REJECTED', r: string | null) => Promise<void> }) {
+function ReviewControls({
+  doc,
+  item,
+  onReview,
+}: {
+  doc: CaseDocument;
+  item: string;
+  onReview: (d: 'VERIFIED' | 'REJECTED', r: string | null) => Promise<void>;
+}) {
   const [reason, setReason] = useState<string>(DOCUMENT_REJECTION_REASONS[0]);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
@@ -94,11 +105,18 @@ function ReviewControls({ doc, onReview }: { doc: CaseDocument; onReview: (d: 'V
 
   return (
     <div className="review-controls">
-      <button type="button" className="btn btn-good" disabled={busy} onClick={() => void act('VERIFIED')} data-testid="verify">
+      <button
+        type="button"
+        className="btn btn-good"
+        disabled={busy}
+        onClick={() => void act('VERIFIED')}
+        data-testid="verify"
+        aria-label={`Verify ${item}`}
+      >
         Verify
       </button>
       <label htmlFor={selectId} className="sr-only">
-        Rejection reason
+        Rejection reason for {item}
       </label>
       <select id={selectId} value={reason} onChange={(e) => setReason(e.target.value)} data-testid="reject-reason">
         {DOCUMENT_REJECTION_REASONS.map((r) => (
@@ -107,7 +125,14 @@ function ReviewControls({ doc, onReview }: { doc: CaseDocument; onReview: (d: 'V
           </option>
         ))}
       </select>
-      <button type="button" className="btn btn-bad" disabled={busy} onClick={() => void act('REJECTED')} data-testid="reject">
+      <button
+        type="button"
+        className="btn btn-bad"
+        disabled={busy}
+        onClick={() => void act('REJECTED')}
+        data-testid="reject"
+        aria-label={`Reject ${item}`}
+      >
         Reject
       </button>
       <ErrorBanner error={error} />
@@ -156,7 +181,7 @@ export function AnalystCaseDetail() {
               Case <span data-testid="case-id">{data.case_id}</span>
             </h1>
             <div className="two-col">
-              <CaseSummary data={data} />
+              <CaseSummary data={data} staff />
               <ProspectDetails data={data} />
             </div>
           </section>
@@ -172,7 +197,10 @@ export function AnalystCaseDetail() {
                       <>
                         <ClassificationResult doc={doc} />
                         {doc.status === 'UPLOADED' && (
-                          <ReviewControls doc={doc} onReview={(d, r) => handleReview(doc.document_id, d, r)} />
+                          <ReviewControls
+                            doc={doc}
+                            item={itemLabel(entry.item)}
+                            onReview={(d, r) => handleReview(doc.document_id, d, r)} />
                         )}
                       </>
                     ) : (

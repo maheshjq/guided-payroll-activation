@@ -47,6 +47,9 @@ describe('staff pages', () => {
     renderAt('/analyst/cases/OBX-000042', '/analyst/cases/:caseId', <AnalystCaseDetail />);
     const user = userEvent.setup();
     await user.selectOptions(await screen.findByTestId('reject-reason'), 'DOC_EXPIRED');
+    expect(screen.getByTestId('verify')).toHaveAccessibleName('Verify ID proof');
+    expect(screen.getByTestId('reject')).toHaveAccessibleName('Reject ID proof');
+    expect(screen.getByLabelText('Rejection reason for ID proof')).toBe(screen.getByTestId('reject-reason'));
     await user.click(screen.getByTestId('reject'));
     expect(await screen.findByTestId('doc-rejection')).toHaveTextContent('Document expired');
     const review = calls.find((c) => c.key === 'POST /analyst/documents/1/review');
@@ -85,11 +88,25 @@ describe('staff pages', () => {
     await user.type(screen.getByLabelText('Comment', { selector: '#override-comment' }), 'short');
     await user.click(screen.getByTestId('submit-override'));
     expect(screen.getByTestId('comment-help')).toHaveTextContent('Comment must be 10 to 500 characters');
+    expect(screen.getByLabelText('Comment', { selector: '#override-comment' })).toHaveFocus();
     expect(calls.some((c) => c.key.startsWith('POST'))).toBe(false);
     await user.type(screen.getByLabelText('Comment', { selector: '#override-comment' }), ' but now long enough');
     await user.click(screen.getByTestId('submit-override'));
     expect(await screen.findByTestId('override-record')).toHaveTextContent('CLEARED_FALSE_POSITIVE');
     expect(screen.getByTestId('state-badge')).toHaveTextContent('Approved');
+  });
+
+  it('AC-08.3 links the band comment rule and error, and heads each document card', async () => {
+    saveStaff({ token: 'c', role: 'COMPLIANCE_OFFICER', username: 'compliance' });
+    fakeApi({ 'GET /cases/OBX-000042': caseFixture({ state: 'MANUAL_REVIEW' }) });
+    renderAt('/compliance/cases/OBX-000042', '/compliance/cases/:caseId', <ComplianceCaseDetail />);
+    const band = await screen.findByLabelText('Comment', { selector: '#band-comment' });
+    expect(band).toHaveAccessibleDescription('0 / 500 characters, at least 10');
+    await userEvent.setup().click(screen.getByTestId('submit-band'));
+    expect(band).toHaveFocus();
+    expect(band).toHaveAttribute('aria-invalid', 'true');
+    expect(band).toHaveAccessibleDescription('Comment must be 10 to 500 characters');
+    expect(screen.getByRole('heading', { level: 3, name: 'ID proof' })).toBeInTheDocument();
   });
 
   it('AC-10.1 renders the funnel, backlog and rejection reasons', async () => {

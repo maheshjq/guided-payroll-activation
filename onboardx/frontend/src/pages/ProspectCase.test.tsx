@@ -68,10 +68,16 @@ describe('ProspectCase page', () => {
     });
     renderPage();
     const card = await screen.findByTestId('item-PHOTOGRAPH');
+    expect(screen.getByLabelText('Choose file for Photograph')).toBeInTheDocument();
     const user = userEvent.setup();
     await user.click(card.querySelector('summary') as HTMLElement);
     await user.click(screen.getAllByRole('button', { name: 'holiday_photo.png' })[1]);
     expect(await screen.findByTestId('flag-UNRECOGNISED_DOCUMENT')).toBeInTheDocument();
+    const status = screen.getByTestId('upload-status-PHOTOGRAPH');
+    expect(status).toHaveAttribute('role', 'status');
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).toHaveTextContent('holiday_photo.png classified as Unrecognised');
+    expect(status).toHaveTextContent('Flags: Unrecognised document.');
     expect(calls.some((c) => c.key === 'POST /cases/OBX-000042/documents')).toBe(true);
   });
 
