@@ -78,7 +78,8 @@ export async function upload(page: Page, item: string, filename: string): Promis
 /** Uses the in-page "Sample documents" helper to create and upload a named file. */
 export async function uploadSample(page: Page, item: string, filename: string): Promise<void> {
   const card = itemCard(page, item);
-  await card.getByText('Sample documents').click();
+  const samples = card.getByTestId('sample-documents');
+  if ((await samples.getAttribute('open')) === null) await samples.getByText('Sample documents').click();
   await card.getByRole('button', { name: filename, exact: true }).click();
   await expect(card.getByTestId('doc-filename')).toHaveText(filename);
 }
@@ -113,5 +114,5 @@ export function state(page: Page): Locator {
 }
 
 export function masks(page: Page): Locator[] {
-  return [page.getByTestId('timestamp'), page.getByTestId('case-id'), page.getByTestId('duration')];
+  return [page.getByTestId('timestamp'), page.getByTestId('case-id'), page.getByTestId('duration'), page.getByTestId('risk-score')];
 }

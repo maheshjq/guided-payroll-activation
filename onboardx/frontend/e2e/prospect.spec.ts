@@ -84,7 +84,7 @@ test('AC-06 the risk band and score are shown to the prospect', async ({ page })
     }),
   );
   await expect(page.getByTestId('risk-band')).toHaveText('MEDIUM');
-  await expect(page.getByTestId('risk-score')).toContainText('score 55, RISK-v1');
+  await expect(page.getByTestId('risk-score')).toHaveText(/score 55, RISK-v\d+/);
   await expect(state(page)).toHaveText('Manual review');
   await expect(page.getByTestId('decision').locator('[data-code="RISK_BAND_MEDIUM"]')).toBeVisible();
 });

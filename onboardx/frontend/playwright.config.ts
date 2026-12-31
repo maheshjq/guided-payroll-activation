@@ -46,7 +46,7 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 240_000,
     stdout: 'ignore',
-    stderr: 'pipe',
+    stderr: 'ignore',
     env: { ONBOARDX_DB: process.env.ONBOARDX_DB, E2E_PORT: String(PORT) },
   },
 });
