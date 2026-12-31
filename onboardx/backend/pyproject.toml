@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onboardx"
+version = "0.1.0"
+description = "OnboardX customer onboarding and KYC platform (BC-AINE-019), synthetic data only"
+requires-python = ">=3.13"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "ac(id): acceptance criterion identifier, for example AC-01",
+]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["onboardx"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.importlinter]
+root_package = "onboardx"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture: api > services > repositories > domain"
+type = "layers"
+layers = [
+    "onboardx.api",
+    "onboardx.services",
+    "onboardx.repositories",
+    "onboardx.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain is pure: no infra, web framework or database imports"
+type = "forbidden"
+source_modules = ["onboardx.domain"]
+forbidden_modules = ["onboardx.infra", "onboardx.api", "onboardx.services", "onboardx.repositories", "fastapi", "sqlite3", "starlette"]
+
+[[tool.importlinter.contracts]]
+name = "Services do not depend on the web framework or infra"
+type = "forbidden"
+source_modules = ["onboardx.services"]
+forbidden_modules = ["fastapi", "starlette", "onboardx.infra"]
