@@ -10,14 +10,9 @@ import { Timeline } from '../components/Timeline';
 import { useLoad } from '../components/useLoad';
 import { latestDocument } from '../domain/checklist';
 import { COMMENT_MAX, COMMENT_MIN, OVERRIDE_REASON_CODES, RISK_BANDS } from '../domain/constants';
+import { commentError } from '../domain/forms';
 import { formatDateTime } from '../domain/format';
 import { reasonLabel } from '../domain/labels';
-
-export function commentError(comment: string): string | null {
-  const n = comment.trim().length;
-  if (n < COMMENT_MIN || n > COMMENT_MAX) return `Comment must be ${COMMENT_MIN} to ${COMMENT_MAX} characters`;
-  return null;
-}
 
 export function ComplianceQueue() {
   const { staff } = useAuth();

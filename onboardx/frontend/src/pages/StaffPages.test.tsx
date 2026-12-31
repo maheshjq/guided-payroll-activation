@@ -38,7 +38,7 @@ describe('staff pages', () => {
     saveStaff({ token: 'k', role: 'KYC_ANALYST', username: 'analyst' });
     const calls = fakeApi({
       'GET /cases/OBX-000042': caseFixture({ state: 'CLASSIFIED' }),
-      'POST /analyst/documents/1/review': (init) => {
+      'POST /analyst/documents/1/review': (init: RequestInit | undefined) => {
         const body = JSON.parse(String(init?.body));
         const doc = { ...caseFixture().documents[0], status: body.decision, rejection_reason: body.reason_code };
         return { body: caseFixture({ state: 'CLASSIFIED', documents: [doc] }) };

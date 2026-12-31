@@ -17,12 +17,8 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import { useLoad } from '../components/useLoad';
 import { CHECKLIST_ITEMS, LIST_TYPES, PRODUCTS, STAFF_ROLES } from '../domain/constants';
 import { formatDateTime } from '../domain/format';
+import { parseInteger } from '../domain/forms';
 import { humanise, itemLabel } from '../domain/labels';
-
-/** Parses a whole-number input; returns null for anything that is not an integer (NFR-01). */
-export function parseInteger(value: string): number | null {
-  return /^-?\d+$/.test(value.trim()) ? Number(value.trim()) : null;
-}
 
 function useAction() {
   const [error, setError] = useState<unknown>(null);
