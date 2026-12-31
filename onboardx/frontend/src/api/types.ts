@@ -87,14 +87,13 @@ export interface TimelineEvent {
 }
 
 export interface OverrideRecord {
-  kind?: string;
+  type: 'DECISION' | 'RISK_BAND';
   actor: string;
-  from?: string | null;
-  to?: string | null;
+  from: string | null;
+  to: string | null;
   reason_code: string;
   comment: string;
-  at?: string;
-  [key: string]: unknown;
+  created_at: string;
 }
 
 export interface CaseObject {
