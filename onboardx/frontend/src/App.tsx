@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { RequireArea } from './auth/RequireArea';
 import { NavBar } from './components/NavBar';
+import { RouteFocus } from './components/RouteFocus';
 import { AdminConsole } from './pages/AdminConsole';
 import { AnalystCaseDetail, AnalystWorkbench } from './pages/AnalystWorkbench';
 import { ComplianceCaseDetail, ComplianceQueue } from './pages/Compliance';
@@ -40,8 +41,9 @@ export function App() {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <RouteFocus />
         <NavBar />
-        <main id="main" className="container">
+        <main id="main" className="container" tabIndex={-1}>
           <AppRoutes />
         </main>
       </BrowserRouter>

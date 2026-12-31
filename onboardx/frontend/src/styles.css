@@ -62,6 +62,10 @@ code {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+/* Main receives focus programmatically after navigation; it is not a control. */
+main:focus {
+  outline: none;
+}
 .topbar :focus-visible {
   outline-color: var(--focus-on-dark);
 }
