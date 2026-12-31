@@ -41,6 +41,11 @@ class CaseImmutableError(OnboardXError):
 class ValidationError(OnboardXError):
     code = "VALIDATION_ERROR"
 
+    @classmethod
+    def for_fields(cls, fields: dict[str, str], message: str | None = None) -> "ValidationError":
+        """Build the error with the standard `details.fields` mapping."""
+        return cls(message or "Invalid " + ", ".join(fields), {"fields": dict(fields)})
+
 
 class ChecklistIncompleteError(OnboardXError):
     code = "CHECKLIST_INCOMPLETE"

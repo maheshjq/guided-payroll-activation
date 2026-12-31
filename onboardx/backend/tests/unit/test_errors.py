@@ -24,3 +24,9 @@ def test_checklist_incomplete_carries_missing_items():
 def test_details_default_to_empty_dict():
     assert errors.NotFoundError("missing").details == {}
     assert str(errors.NotFoundError("missing")) == "missing"
+
+
+def test_validation_error_for_fields_builds_details():
+    err = errors.ValidationError.for_fields({"email": "bad"})
+    assert err.details == {"fields": {"email": "bad"}}
+    assert "email" in err.message

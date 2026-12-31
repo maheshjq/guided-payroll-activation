@@ -152,4 +152,4 @@ def validate_rule_values(low_max: Any, medium_max: Any, points: Any) -> None:
             elif not all(_is_int(v) and v >= 0 for v in table.values()):
                 errors[f"points.{factor}"] = "points must be non-negative integers"
     if errors:
-        raise ValidationError("Rule values are invalid", {"fields": errors})
+        raise ValidationError.for_fields(errors, "Rule values are invalid")

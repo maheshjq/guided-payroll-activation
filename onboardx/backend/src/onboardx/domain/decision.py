@@ -56,7 +56,7 @@ def decide(inputs: DecisionInputs) -> DecisionOutcome:
 
 
 def _invalid(field: str, message: str) -> ValidationError:
-    return ValidationError(f"{field} {message}", {"fields": {field: message}})
+    return ValidationError.for_fields({field: message}, f"{field} {message}")
 
 
 def _check_comment(comment: str | None) -> str:

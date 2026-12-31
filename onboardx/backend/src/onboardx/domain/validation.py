@@ -71,7 +71,7 @@ def validate_lead(data: Mapping[str, Any], today: date) -> LeadDetails:
         if _text(data, key) not in allowed:
             errors[key] = "must be one of " + ", ".join(allowed)
     if errors or dob is None:
-        raise ValidationError("Lead details are invalid", {"fields": errors})
+        raise ValidationError.for_fields(errors, "Lead details are invalid")
     return LeadDetails(
         full_name=name,
         email=email,

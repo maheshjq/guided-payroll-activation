@@ -74,7 +74,10 @@ def test_ac10_2_top_rejection_reasons_counts_decisions_and_documents():
     top = report["top_rejection_reasons"]
     assert top[0] == {"reason_code": "DOC_ILLEGIBLE", "count": 2}
     assert len(top) == 5
-    assert {"reason_code": "POLICY_DECLINE", "count": 1} in top or len(top) == 5
+    # Ties at count 1 are ordered by code, so the five-entry cap drops the last codes.
+    assert [r["reason_code"] for r in top] == [
+        "DOC_ILLEGIBLE", "AGE_BELOW_MINIMUM", "DOC_EXPIRED", "DOC_INCOMPLETE", "DOC_MISMATCH",
+    ]
     assert all(r["reason_code"] != "PEP_MATCH" for r in top)
     small = summarise([], [], decisions[:1], [], now=0)
     assert small["top_rejection_reasons"] == [{"reason_code": "POLICY_DECLINE", "count": 1}]
