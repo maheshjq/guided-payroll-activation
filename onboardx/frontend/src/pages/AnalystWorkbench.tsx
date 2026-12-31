@@ -4,6 +4,7 @@ import { analystCases, getCase, raiseQuery, reviewDocument } from '../api/client
 import type { CaseDocument } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
 import { CaseSummary, ProspectDetails, ScreeningHits } from '../components/CaseSummary';
+import { CodeText } from '../components/CodeText';
 import { ClassificationResult } from '../components/ClassificationResult';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { StateBadge } from '../components/StateBadge';
@@ -58,7 +59,9 @@ export function AnalystWorkbench() {
                       {row.case_id}
                     </Link>
                   </td>
-                  <td>{row.product}</td>
+                  <td>
+                    <CodeText value={row.product} secondary={false} />
+                  </td>
                   <td>
                     <StateBadge state={row.state} />
                   </td>
@@ -178,7 +181,7 @@ export function AnalystCaseDetail() {
               Case <span data-testid="case-id">{data.case_id}</span>
             </h1>
             <div className="two-col">
-              <CaseSummary data={data} />
+              <CaseSummary data={data} staff />
               <ProspectDetails data={data} />
             </div>
           </section>
