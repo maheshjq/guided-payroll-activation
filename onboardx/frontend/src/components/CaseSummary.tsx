@@ -61,24 +61,26 @@ export function ScreeningHits({ data }: { data: CaseObject }) {
   if (!data.screening) return <p className="muted">Not screened yet.</p>;
   if (data.screening.hits.length === 0) return <p data-testid="screening-hits">No watchlist hits.</p>;
   return (
-    <table className="table" data-testid="screening-hits">
-      <thead>
-        <tr>
-          <th scope="col">Entry</th>
-          <th scope="col">List</th>
-          <th scope="col">Rule</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.screening.hits.map((h) => (
-          <tr key={h.entry_id}>
-            <td>{h.entry_id}</td>
-            <td>{h.list_type}</td>
-            <td>{h.rule}</td>
+    <div className="table-wrap">
+      <table className="table" data-testid="screening-hits">
+        <thead>
+          <tr>
+            <th scope="col">Entry</th>
+            <th scope="col">List</th>
+            <th scope="col">Rule</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.screening.hits.map((h) => (
+            <tr key={h.entry_id}>
+              <td>{h.entry_id}</td>
+              <td>{h.list_type}</td>
+              <td>{h.rule}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

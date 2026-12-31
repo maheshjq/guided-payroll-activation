@@ -200,26 +200,28 @@ export function ProspectCase() {
         {notifications.length === 0 ? (
           <p className="muted">No notifications yet.</p>
         ) : (
-          <table className="table" data-testid="notifications">
-            <thead>
-              <tr>
-                <th scope="col">Channel</th>
-                <th scope="col">Template</th>
-                <th scope="col">State</th>
-                <th scope="col">Created</th>
-              </tr>
-            </thead>
-            <tbody>
-              {notifications.map((n, i) => (
-                <tr key={i}>
-                  <td>{n.channel}</td>
-                  <td>{n.template}</td>
-                  <td>{n.state}</td>
-                  <td data-testid="timestamp">{formatDateTime(n.created_at)}</td>
+          <div className="table-wrap">
+            <table className="table" data-testid="notifications">
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col">Template</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Created</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {notifications.map((n, i) => (
+                  <tr key={i}>
+                    <td>{n.channel}</td>
+                    <td>{n.template}</td>
+                    <td>{n.state}</td>
+                    <td data-testid="timestamp">{formatDateTime(n.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

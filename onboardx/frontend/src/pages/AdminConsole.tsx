@@ -221,17 +221,19 @@ function RuleReadOnly({ rule }: { rule: RuleVersion }) {
       </p>
       <div className="points-grid">
         {Object.entries(rule.points).map(([factor, vals]) => (
-          <table key={factor} className="table compact">
-            <caption>{humanise(factor)}</caption>
-            <tbody>
-              {Object.entries(vals).map(([k, v]) => (
-                <tr key={k}>
-                  <th scope="row">{k}</th>
-                  <td>{v}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div key={factor} className="table-wrap">
+            <table className="table compact">
+              <caption>{humanise(factor)}</caption>
+              <tbody>
+                {Object.entries(vals).map(([k, v]) => (
+                  <tr key={k}>
+                    <th scope="row">{k}</th>
+                    <td>{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ))}
       </div>
     </div>
