@@ -1,0 +1,36 @@
+{
+  "name": "onboardx-substrate",
+  "version": "0.1.0",
+  "description": "AI-native engineering substrate for OnboardX (BC-AINE-019 customer onboarding and KYC): local stand-in harness agents, KYC domain agents, skills, commands, guard hooks and Playwright MCP.",
+  "author": {
+    "name": "OnboardX capstone"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "kyc",
+    "onboarding",
+    "harness",
+    "spec-driven"
+  ],
+  "agents": [
+    "./.claude/agents/archtest-author-agent.md",
+    "./.claude/agents/audit-tracer-agent.md",
+    "./.claude/agents/compliance-review-agent.md",
+    "./.claude/agents/design-critic.md",
+    "./.claude/agents/doc-writer.md",
+    "./.claude/agents/implementer.md",
+    "./.claude/agents/janitor.md",
+    "./.claude/agents/kyc-orchestrator-agent.md",
+    "./.claude/agents/planner.md",
+    "./.claude/agents/reviewer.md",
+    "./.claude/agents/screening-agent.md",
+    "./.claude/agents/security-reviewer.md",
+    "./.claude/agents/state-machine-validator-agent.md",
+    "./.claude/agents/tester.md",
+    "./.claude/agents/ui-designer.md"
+  ],
+  "skills": "./.claude/skills/",
+  "commands": "./.claude/commands/",
+  "hooks": "./.claude/hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

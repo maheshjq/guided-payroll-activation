@@ -1,0 +1,122 @@
+# OnboardX CI for GitLab. Paths are relative to onboardx/, which is the project root
+# when OnboardX is moved to its own repository. While it lives in a host repository,
+# include this file from the host's root .gitlab-ci.yml (include: local: onboardx/.gitlab-ci.yml)
+# and set ONBOARDX_DIR to "onboardx".
+#
+# CI/CD variables (Settings > CI/CD > Variables):
+#   ANTHROPIC_API_KEY  masked, protected  - used only by claude-review
+#   GITLAB_TOKEN       masked             - project access token with api scope, to post MR notes
+
+variables:
+  ONBOARDX_DIR: "."
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  npm_config_cache: "$CI_PROJECT_DIR/.cache/npm"
+
+stages:
+  - build
+  - test
+  - review
+
+frontend-build:
+  stage: build
+  image: node:22
+  script:
+    - cd "$ONBOARDX_DIR/frontend"
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - $ONBOARDX_DIR/frontend/dist/
+    expire_in: 1 day
+  cache:
+    key: npm
+    paths: [.cache/npm]
+
+backend-test:
+  stage: test
+  image: python:3.13
+  script:
+    - cd "$ONBOARDX_DIR/backend"
+    - pip install -r requirements-dev.txt
+    - lint-imports
+    - python -m pytest --cov=onboardx --cov-report=xml:coverage.xml --cov-report=term --junitxml=report.xml
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    when: always
+    reports:
+      junit: $ONBOARDX_DIR/backend/report.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: $ONBOARDX_DIR/backend/coverage.xml
+  cache:
+    key: pip
+    paths: [.cache/pip]
+
+frontend-test:
+  stage: test
+  image: node:22
+  script:
+    - cd "$ONBOARDX_DIR/frontend"
+    - npm ci
+    - npm test
+    - npm run build
+  cache:
+    key: npm
+    paths: [.cache/npm]
+
+e2e:
+  stage: test
+  # Must match the @playwright/test version pinned in frontend/package.json.
+  image: mcr.microsoft.com/playwright:v1.66.1-noble
+  needs: []
+  script:
+    - apt-get update -qq && apt-get install -y -qq python3 python3-pip python3-venv >/dev/null
+    - cd "$ONBOARDX_DIR"
+    - python3 -m venv .venv && . .venv/bin/activate && pip install -r backend/requirements-dev.txt
+    - cd frontend && npm ci && npx playwright test
+  artifacts:
+    when: on_failure
+    paths:
+      - $ONBOARDX_DIR/frontend/playwright-report/
+      - $ONBOARDX_DIR/frontend/test-results/
+    expire_in: 7 days
+
+# Claude Code review of the merge request diff (GitLab equivalent of the Claude Code Action).
+claude-review:
+  stage: review
+  image: node:22
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  needs: []
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - test -n "$ANTHROPIC_API_KEY" || { echo "ANTHROPIC_API_KEY is not set"; exit 1; }
+    - npm install -g @anthropic-ai/claude-code@2.1.358
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - git diff "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD" -- "$ONBOARDX_DIR" > /tmp/mr.diff
+    - cd "$ONBOARDX_DIR"
+    # Reviewer instructions = body of the reviewer agent without its frontmatter.
+    - awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' .claude/agents/reviewer.md > /tmp/reviewer.md
+    - |
+      {
+        cat /tmp/reviewer.md
+        echo
+        echo "CI mode: review the merge request diff below statically against specs/ and the sprint contract."
+        echo "Do not start the app or use Playwright. Output a Markdown review: verdict, findings table, prioritised required changes."
+        echo
+        echo '```diff'
+        head -c 200000 /tmp/mr.diff
+        echo '```'
+      } > /tmp/prompt.md
+    - claude -p "$(cat /tmp/prompt.md)" --allowedTools "Read,Grep,Glob" --max-turns 15 --output-format text > /tmp/review.md
+    - |
+      curl --fail --silent --show-error --request POST \
+        --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+        --data-urlencode "body@/tmp/review.md" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" > /dev/null
+  artifacts:
+    paths: [review.md]
+    when: always
+  after_script:
+    - cp /tmp/review.md "$CI_PROJECT_DIR/review.md" 2>/dev/null || true
