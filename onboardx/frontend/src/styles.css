@@ -13,6 +13,9 @@
   --warn: #8a5a00;
   --warn-bg: #fff3d6;
   --neutral-bg: #eaeef3;
+  /* Focus ring: at least 3:1 against light surfaces (WCAG 1.4.11). */
+  --focus: #0b5cad;
+  --focus-on-dark: #ffb703;
   --radius: 8px;
   --gap: 1rem;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -56,8 +59,11 @@ code {
 }
 
 :focus-visible {
-  outline: 3px solid #ffb703;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+.topbar :focus-visible {
+  outline-color: var(--focus-on-dark);
 }
 
 .skip-link {
