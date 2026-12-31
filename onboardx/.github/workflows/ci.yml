@@ -1,0 +1,88 @@
+# OnboardX CI for GitHub Actions, equivalent to .gitlab-ci.yml.
+# GitHub reads workflows only from the repository root .github/workflows. While OnboardX
+# lives in a host repository, copy this file there; working-directory is already onboardx.
+# Secret: ANTHROPIC_API_KEY (repository secret), used only by claude-review.
+name: onboardx-ci
+
+on:
+  push:
+    branches: [main, "sprint/**"]
+    paths: ["onboardx/**"]
+  pull_request:
+    paths: ["onboardx/**"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: onboardx
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r backend/requirements-dev.txt
+      - run: lint-imports
+        working-directory: onboardx/backend
+      - run: python -m pytest --cov=onboardx --cov-report=xml:coverage.xml --junitxml=report.xml
+        working-directory: onboardx/backend
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: backend-coverage
+          path: onboardx/backend/coverage.xml
+
+  frontend-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: onboardx/frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    container:
+      # Must match the @playwright/test version pinned in frontend/package.json.
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: apt-get update -qq && apt-get install -y -qq python3 python3-pip python3-venv
+      - run: python3 -m venv .venv && . .venv/bin/activate && pip install -r backend/requirements-dev.txt
+      - run: npm ci && npx playwright test
+        working-directory: onboardx/frontend
+
+  claude-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1.0.298
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Act as the OnboardX reviewer defined in onboardx/.claude/agents/reviewer.md.
+            The project root is onboardx/ (working-directory: onboardx). Review this pull
+            request's diff statically against onboardx/specs/ and the active sprint contract in
+            onboardx/sprint-contracts/. Do not start the app. Post one review comment with a
+            verdict, a findings table and prioritised required changes.
+          claude_args: >-
+            --max-turns 15
+            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
