@@ -60,7 +60,7 @@ def test_real_migrations_seed_spec_data(tmp_path):
     applied = apply_migrations(conn, MIGRATIONS_DIR)
     assert len(applied) >= 5
     items = conn.execute(
-        "SELECT v.product, group_concat(i.item, ',') FROM checklist_versions v "
+        "SELECT v.product, group_concat(i.item, ',' ORDER BY i.position) FROM checklist_versions v "
         "JOIN checklist_items i ON i.checklist_version_id = v.id GROUP BY v.id ORDER BY v.product"
     ).fetchall()
     assert dict(tuple(r) for r in items) == {
