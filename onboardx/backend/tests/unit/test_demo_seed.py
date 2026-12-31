@@ -20,6 +20,7 @@ def test_demo_seed_creates_one_case_per_scenario(tmp_path):
     created = seed(db)
     assert set(created) == {"approved", "watchlist_review", "medium_risk", "initiated", "rejected"}
     conn = connect(db)
+    request_close = conn.close
     states = {k: conn.execute("SELECT state, risk_band FROM cases WHERE case_id = ?", (v,)).fetchone()
               for k, v in created.items()}
     assert tuple(states["approved"]) == ("APPROVED", "LOW")
@@ -31,6 +32,7 @@ def test_demo_seed_creates_one_case_per_scenario(tmp_path):
                         (created["watchlist_review"],)).fetchone()[0]
     assert "WL-" in hits
     assert conn.execute("SELECT COUNT(*) FROM accounts").fetchone()[0] == 1
+    request_close()
 
 
 def test_demo_seed_is_skipped_when_cases_exist(tmp_path):

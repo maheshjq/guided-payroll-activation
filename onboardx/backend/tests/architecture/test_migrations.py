@@ -8,46 +8,60 @@ from onboardx.infra.db import connect
 from onboardx.infra.migrations import MIGRATIONS_DIR, MigrationIntegrityError, apply_migrations
 
 
+@pytest.fixture
+def opened(tmp_path):
+    connections = []
+
+    def _open():
+        conn = connect(tmp_path / "db.sqlite")
+        connections.append(conn)
+        return conn
+
+    yield _open
+    for conn in connections:
+        conn.close()
+
+
 def write(directory, name, sql):
     (directory / name).write_text(sql, encoding="utf-8")
 
 
-def test_runner_applies_in_order_and_records_sha(tmp_path):
+def test_runner_applies_in_order_and_records_sha(tmp_path, opened):
     mig = tmp_path / "m"
     mig.mkdir()
     write(mig, "0002_b.sql", "INSERT INTO t VALUES (2);")
     write(mig, "0001_a.sql", "CREATE TABLE t (v INTEGER);")
-    conn = connect(tmp_path / "db.sqlite")
+    conn = opened()
     assert apply_migrations(conn, mig) == ["0001_a.sql", "0002_b.sql"]
     rows = conn.execute("SELECT filename, length(sha256) FROM schema_migrations ORDER BY filename").fetchall()
     assert [tuple(r) for r in rows] == [("0001_a.sql", 64), ("0002_b.sql", 64)]
     assert apply_migrations(conn, mig) == []
 
 
-def test_arch_changed_applied_migration_fails_startup(tmp_path):
+def test_arch_changed_applied_migration_fails_startup(tmp_path, opened):
     mig = tmp_path / "m"
     mig.mkdir()
     write(mig, "0001_a.sql", "CREATE TABLE t (v INTEGER);")
-    conn = connect(tmp_path / "db.sqlite")
+    conn = opened()
     apply_migrations(conn, mig)
     write(mig, "0001_a.sql", "CREATE TABLE t (v INTEGER, w INTEGER);")
     with pytest.raises(MigrationIntegrityError, match="0001_a.sql"):
         apply_migrations(conn, mig)
 
 
-def test_missing_applied_migration_fails(tmp_path):
+def test_missing_applied_migration_fails(tmp_path, opened):
     mig = tmp_path / "m"
     mig.mkdir()
     write(mig, "0001_a.sql", "CREATE TABLE t (v INTEGER);")
-    conn = connect(tmp_path / "db.sqlite")
+    conn = opened()
     apply_migrations(conn, mig)
     (mig / "0001_a.sql").unlink()
     with pytest.raises(MigrationIntegrityError):
         apply_migrations(conn, mig)
 
 
-def test_schema_migrations_rows_are_append_only(tmp_path):
-    conn = connect(tmp_path / "db.sqlite")
+def test_schema_migrations_rows_are_append_only(tmp_path, opened):
+    conn = opened()
     apply_migrations(conn, MIGRATIONS_DIR)
     with pytest.raises(sqlite3.DatabaseError):
         conn.execute("UPDATE schema_migrations SET sha256 = 'x'")
@@ -55,8 +69,8 @@ def test_schema_migrations_rows_are_append_only(tmp_path):
         conn.execute("DELETE FROM schema_migrations")
 
 
-def test_real_migrations_seed_spec_data(tmp_path):
-    conn = connect(tmp_path / "db.sqlite")
+def test_real_migrations_seed_spec_data(tmp_path, opened):
+    conn = opened()
     applied = apply_migrations(conn, MIGRATIONS_DIR)
     assert len(applied) >= 5
     items = conn.execute(

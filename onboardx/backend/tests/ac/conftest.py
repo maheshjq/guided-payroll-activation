@@ -1,6 +1,8 @@
 """API-level fixtures: a FastAPI TestClient over a fresh temporary database and a controllable clock."""
 
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -50,8 +52,14 @@ class Api:
         self.db_path = db_path
         self._staff: dict[str, dict[str, str]] = {}
 
-    def db(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path)
+    @contextmanager
+    def db(self) -> Iterator[sqlite3.Connection]:
+        """A raw connection that bypasses the application, closed on exit."""
+        conn = sqlite3.connect(self.db_path, isolation_level=None)
+        try:
+            yield conn
+        finally:
+            conn.close()
 
     def count(self, sql: str, *params) -> int:
         with self.db() as conn:
