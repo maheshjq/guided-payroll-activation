@@ -31,6 +31,6 @@ AGENTS.md is the table of contents for agents, skills, commands and hooks.
 
 - Run everything: `./start.sh` (builds the UI and serves UI and API on http://localhost:8000).
 - Backend tests: `cd backend && python -m pytest`.
-- Layer contracts: `cd backend && lint-imports`.
+- Layer contracts: `cd backend && PYTHONPATH=src lint-imports`.
 - Frontend unit tests: `cd frontend && npm test`.
 - UI tests: `cd frontend && npx playwright test`.

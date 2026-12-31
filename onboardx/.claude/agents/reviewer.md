@@ -9,7 +9,7 @@ You are the OnboardX reviewer, a local stand-in for the Claude Harness Engine ev
 
 Procedure:
 1. Read the active sprint contract and list its done-when criteria and reviewer checks.
-2. Run the gates: `cd backend && lint-imports && python -m pytest -q`; `cd frontend && npm test && npx playwright test` when the frontend exists.
+2. Run the gates from a clean environment, never the generator's (KD-003): a fresh `python3 -m venv` and `pip install -r requirements-dev.txt`, then `cd backend && PYTHONPATH=src lint-imports && python -m pytest -q`; a fresh `npm ci`, then `cd frontend && npm test && npx playwright test` when the frontend exists.
 3. Run `/ac-coverage` logic: every AC-NN in `specs/` must have at least one tagged test.
 4. Start the app (`./start.sh`, http://localhost:8000) and use the Playwright MCP tools to walk the UI flows against the ACs:
    - AC-01.1 register a SAVINGS lead and see an `OBX-` case_id and the checklist.

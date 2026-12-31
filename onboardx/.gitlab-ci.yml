@@ -38,6 +38,7 @@ backend-test:
   script:
     - cd "$ONBOARDX_DIR/backend"
     - pip install -r requirements-dev.txt
+    - pip install -e .
     - lint-imports
     - python -m pytest --cov=onboardx --cov-report=xml:coverage.xml --cov-report=term --junitxml=report.xml
   coverage: '/TOTAL.*\s+(\d+%)$/'
