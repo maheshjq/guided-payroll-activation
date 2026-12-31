@@ -1,6 +1,7 @@
 """NFR-08 layering: import-linter contracts pass and the domain imports only the standard library."""
 
 import ast
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -12,7 +13,9 @@ ALLOWED_STDLIB = {"collections", "dataclasses", "datetime", "enum", "re", "typin
 
 def test_arch_import_linter_contracts_are_kept():
     lint = Path(sys.executable).with_name("lint-imports")
-    result = subprocess.run([str(lint)], cwd=BACKEND, capture_output=True, text=True, timeout=120)
+    # FL-002: put src on the path so the check does not depend on an editable install.
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(BACKEND / "src"), os.environ.get("PYTHONPATH")]))}
+    result = subprocess.run([str(lint)], cwd=BACKEND, env=env, capture_output=True, text=True, timeout=120)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "0 broken" in result.stdout
     assert "Layered architecture" in result.stdout
