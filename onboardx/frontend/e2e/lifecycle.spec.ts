@@ -36,8 +36,8 @@ test('AC-04 the timeline shows the allowed lifecycle order and an approved case 
   expect(states).toHaveLength(5);
   expect(OUTCOMES).toContain(states[4]);
   expect(states[4]).toBe('APPROVED');
-  const labels = officer.getByTestId('timeline').getByTestId('timeline-event');
-  await expect(labels.last()).toContainText('Classified to Approved');
+  const approved = officer.getByTestId('timeline').locator('[data-testid="timeline-event"][data-to="APPROVED"]');
+  await expect(approved).toContainText('Classified to Approved');
 
   await expect(officer.getByTestId('override-form')).toHaveCount(0);
   await expect(officer.getByTestId('band-form')).toHaveCount(0);
