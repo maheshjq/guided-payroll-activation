@@ -37,6 +37,12 @@ run "edit committed migration"            2 rules-immutability-check.sh "$(e "$T
 run "Bash SELECT on rule_versions"        0 rules-immutability-check.sh "$(b 'sqlite3 db "SELECT * FROM rule_versions"')"
 run "Bash UPDATE published rule"          2 rules-immutability-check.sh "$(b "sqlite3 db \"UPDATE rule_versions SET low_max=40 WHERE status='PUBLISHED'\"")"
 run "Bash UPDATE draft rule"              0 rules-immutability-check.sh "$(b "sqlite3 db \"UPDATE rule_versions SET low_max=40 WHERE status='DRAFT'\"")"
+# FL-001: tables found in the real schema but missing from the first static list
+run "Bash UPDATE risk_classifications"    2 rules-immutability-check.sh "$(b 'sqlite3 db "UPDATE risk_classifications SET band=1"')"
+run "Bash DELETE FROM queries"            2 rules-immutability-check.sh "$(b 'sqlite3 db "DELETE FROM queries"')"
+run "Bash UPDATE accounts"                2 rules-immutability-check.sh "$(b 'sqlite3 db "UPDATE accounts SET product=1"')"
+run "Bash UPDATE checklist_items"         2 rules-immutability-check.sh "$(b 'sqlite3 db "UPDATE checklist_items SET item=1"')"
+run "Bash UPDATE cases (guarded by trigger only)" 0 rules-immutability-check.sh "$(b 'sqlite3 db "UPDATE cases SET state=1"')"
 run "Bash DELETE FROM decisions"          2 rules-immutability-check.sh "$(b 'sqlite3 db "DELETE FROM decisions WHERE id=1"')"
 run "Bash update screening_results"       2 rules-immutability-check.sh "$(b 'sqlite3 db "update screening_results set hits=0"')"
 run "Bash sed -i on migration"            2 rules-immutability-check.sh "$(b 'sed -i s/x/y/ backend/migrations/0001_init.sql')"

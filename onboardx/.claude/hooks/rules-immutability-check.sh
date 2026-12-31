@@ -6,8 +6,13 @@ tool="$(json_get .tool_name)"
 
 if [ "$tool" = "Bash" ]; then
   cmd="$(json_get .tool_input.command)"
-  # Append-only tables (names per specs; extend when the schema adds one).
-  tables='documents|document_reviews|screening_results|screenings|decisions|decision_records|overrides|override_audit|band_overrides|risk_band_overrides|notifications|timeline_events|watchlist|watchlist_entries|checklist_versions|schema_migrations'
+  # Append-only tables. Derived from the migration triggers so the hook cannot
+  # drift from the schema (fix loop FL-001). cases and rule_versions are
+  # excluded: their triggers guard only terminal cases and PUBLISHED versions.
+  mig_dir="$(cd "$(dirname "$0")/../.." && pwd)/backend/migrations"
+  derived="$(grep -ohE "BEFORE (UPDATE|DELETE) ON [a-z_]+" "$mig_dir"/*.sql 2>/dev/null \
+    | awk '{print $NF}' | grep -vxE 'cases|rule_versions' | sort -u | paste -sd'|' -)"
+  tables="${derived:+$derived|}schema_migrations"
   if printf '%s' "$cmd" | grep -qiE "\b(update|delete[[:space:]]+from)[[:space:]]+[\"'\`]?($tables)\b"; then
     block "UPDATE or DELETE against an append-only table (NFR-02). Insert a new record instead."
   fi
