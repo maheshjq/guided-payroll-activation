@@ -15,4 +15,11 @@ describe('SampleDocuments', () => {
     expect(file.name).toBe('holiday_photo.png');
     expect(file.size).toBeGreaterThan(0);
   });
+
+  it('AC-03 names the checklist item in the summary for screen readers', () => {
+    render(<SampleDocuments onPick={vi.fn()} item="ID proof" />);
+    expect(screen.getByText('Sample documents', { exact: false }).closest('summary')).toHaveTextContent(
+      'Sample documents for ID proof',
+    );
+  });
 });

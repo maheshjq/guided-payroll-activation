@@ -47,6 +47,9 @@ describe('staff pages', () => {
     renderAt('/analyst/cases/OBX-000042', '/analyst/cases/:caseId', <AnalystCaseDetail />);
     const user = userEvent.setup();
     await user.selectOptions(await screen.findByTestId('reject-reason'), 'DOC_EXPIRED');
+    expect(screen.getByTestId('verify')).toHaveAccessibleName('Verify ID proof');
+    expect(screen.getByTestId('reject')).toHaveAccessibleName('Reject ID proof');
+    expect(screen.getByLabelText('Rejection reason for ID proof')).toBe(screen.getByTestId('reject-reason'));
     await user.click(screen.getByTestId('reject'));
     expect(await screen.findByTestId('doc-rejection')).toHaveTextContent('Document expired');
     const review = calls.find((c) => c.key === 'POST /analyst/documents/1/review');

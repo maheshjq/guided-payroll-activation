@@ -67,7 +67,10 @@ function ItemCard({
       )}
       {canUpload && (
         <div className="upload">
-          <label htmlFor={inputId}>{doc ? 'Replace file' : 'Choose file'}</label>
+          <label htmlFor={inputId}>
+            {doc ? 'Replace file' : 'Choose file'}
+            <span className="sr-only"> for {itemLabel(entry.item)}</span>
+          </label>
           <input
             id={inputId}
             type="file"
@@ -78,7 +81,7 @@ function ItemCard({
               e.target.value = '';
             }}
           />
-          <SampleDocuments onPick={(f) => void send(f)} />
+          <SampleDocuments item={itemLabel(entry.item)} onPick={(f) => void send(f)} />
         </div>
       )}
       {busy && (

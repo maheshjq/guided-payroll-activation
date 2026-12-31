@@ -68,6 +68,7 @@ describe('ProspectCase page', () => {
     });
     renderPage();
     const card = await screen.findByTestId('item-PHOTOGRAPH');
+    expect(screen.getByLabelText('Choose file for Photograph')).toBeInTheDocument();
     const user = userEvent.setup();
     await user.click(card.querySelector('summary') as HTMLElement);
     await user.click(screen.getAllByRole('button', { name: 'holiday_photo.png' })[1]);

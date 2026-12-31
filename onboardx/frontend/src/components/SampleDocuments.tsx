@@ -6,10 +6,12 @@ export function sampleFile(filename: string): File {
   return new File([`OnboardX synthetic sample: ${filename}\n`], filename, { type: 'application/octet-stream' });
 }
 
-export function SampleDocuments({ onPick }: { onPick: (file: File) => void }) {
+export function SampleDocuments({ onPick, item }: { onPick: (file: File) => void; item?: string }) {
   return (
     <details className="samples" data-testid="sample-documents">
-      <summary>Sample documents</summary>
+      <summary>
+        Sample documents{item && <span className="sr-only"> for {item}</span>}
+      </summary>
       <p className="muted">
         The classifier is a stub that reads only the file name. Pick a sample to create a synthetic file with that name.
       </p>
