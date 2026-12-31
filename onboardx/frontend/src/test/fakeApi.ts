@@ -11,7 +11,9 @@ export function fakeApi(routes: Record<string, Handler | unknown>) {
     calls.push({ key, init });
     if (!(key in routes)) return new Response(JSON.stringify({ error: 'NOT_FOUND', message: key, details: {} }), { status: 404 });
     const route = routes[key];
-    const result = typeof route === 'function' ? (route as Handler)(init, url) : { body: route };
+    const isResult = (v: unknown): v is { status: number; body: unknown } =>
+      !!v && typeof v === 'object' && 'status' in v && 'body' in v;
+    const result = typeof route === 'function' ? (route as Handler)(init, url) : isResult(route) ? route : { body: route };
     return new Response(JSON.stringify(result.body), { status: result.status ?? 200 });
   });
   vi.stubGlobal('fetch', fn);
