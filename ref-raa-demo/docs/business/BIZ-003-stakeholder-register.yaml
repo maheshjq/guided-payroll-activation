@@ -1,0 +1,358 @@
+# BIZ-003 — Stakeholder Register
+# Stakeholders are role-based. No named individuals are recorded until the bank assigns them.
+document:
+  id: BIZ-003
+  title: Stakeholder Register
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-001, STK-002]
+  notes:
+    - All stakeholders are role archetypes (ILLUSTRATIVE) until confirmed against the bank's organisation structure.
+    - Decision authorities are proposed, not confirmed. Final authority is set by the bank's governance (OQ-005).
+    - Jurisdiction is Sri Lanka (DEC-001, HRD-002). Sri Lankan regulatory and supervisory role titles are to be confirmed (OQ-002).
+
+classification_values:
+  influence: [HIGH, MEDIUM, LOW]
+  interest: [HIGH, MEDIUM, LOW]
+  stakeholder_type: [INTERNAL, EXTERNAL, CUSTOMER]
+  decision_authority: [APPROVE, ENDORSE, CONSULT, INFORM, NONE]
+
+stakeholders:
+  - id: STK-001
+    role: Business Sponsor (e.g. Head of Retail Banking)
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Owns the business case and investment decision.
+      - Sets strategic direction and the priority of onboarding outcomes.
+    business_needs:
+      - Credible, measurable business case.
+      - Revenue growth and cost-to-serve improvement without increased control risk.
+    decision_authority: APPROVE
+    decisions_owned: [Business case approval, Scope approval, Benefit targets approval]
+    influence: HIGH
+    interest: HIGH
+    related_objectives: [BO-001, BO-002, BO-004, BO-008]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: STK-002
+    role: Business Owner — Customer Onboarding (e.g. Head of Retail Operations)
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Accountable for the onboarding process and its performance.
+      - Owns process design, operating model and service levels.
+    business_needs:
+      - Shorter turnaround, lower rework, predictable capacity.
+      - Clear exception management and performance visibility.
+    decision_authority: APPROVE
+    decisions_owned: [Process design, Exception SLAs, KPI definitions, Operating model changes]
+    influence: HIGH
+    interest: HIGH
+    related_objectives: [BO-002, BO-004, BO-005, BO-006, BO-008]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: STK-003
+    role: Prospective Retail Customer (Applicant)
+    stakeholder_type: CUSTOMER
+    responsibilities:
+      - Provides accurate information and documents.
+      - Gives the consents required by the bank's policy.
+    business_needs:
+      - Simple, fast, mobile-friendly application.
+      - Clear requirements, few repeated requests, visible status.
+      - Fair treatment and protection of personal data.
+    decision_authority: NONE
+    decisions_owned: []
+    influence: MEDIUM
+    interest: HIGH
+    related_objectives: [BO-001, BO-004, BO-005]
+    validation_status: ASSUMPTION
+    notes: Customer research is needed to confirm needs (OQ-010).
+
+  - id: STK-004
+    role: Front-line / Branch and Assisted-Channel Staff
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Assists applicants in assisted channels.
+      - Captures information and documents on the customer's behalf.
+    business_needs:
+      - Fast, guided capture; immediate feedback on missing or defective items.
+      - Visibility of application status to answer customer queries.
+    decision_authority: CONSULT
+    decisions_owned: []
+    influence: MEDIUM
+    interest: HIGH
+    related_objectives: [BO-001, BO-005, BO-008]
+    validation_status: ASSUMPTION
+    notes: Relevant only if assisted channels are in scope (DEC-004).
+
+  - id: STK-005
+    role: Onboarding Operations Analyst / Processor
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Reviews applications, verifies data and documents, resolves exceptions.
+      - Prepares cases for approval.
+    business_needs:
+      - Less re-keying and evidence collation.
+      - Clear, prioritised work queues with complete case context.
+      - AI outputs that are explainable and easy to verify.
+    decision_authority: CONSULT
+    decisions_owned: [Case-level resolution within delegated authority]
+    influence: MEDIUM
+    interest: HIGH
+    related_objectives: [BO-002, BO-003, BO-005, BO-006]
+    validation_status: ASSUMPTION
+
+  - id: STK-006
+    role: Onboarding Operations Supervisor / Team Leader
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Manages queues, allocation, SLAs and quality.
+      - Approves applications within delegated authority (if policy allows).
+    business_needs:
+      - Real-time queue and SLA visibility.
+      - Workload balancing and quality metrics.
+    decision_authority: ENDORSE
+    decisions_owned: [Queue management, Delegated approvals as per approval matrix (DEC-005)]
+    influence: MEDIUM
+    interest: HIGH
+    related_objectives: [BO-002, BO-006, BO-008]
+    validation_status: ASSUMPTION
+
+  - id: STK-007
+    role: Compliance Function (KYC / CDD Policy Owner)
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Owns CDD policy and its interpretation.
+      - Confirms jurisdictional regulatory obligations.
+      - Performs compliance monitoring and testing.
+    business_needs:
+      - Consistent, evidenced application of policy.
+      - Assurance that automation and AI do not dilute controls.
+    decision_authority: APPROVE
+    decisions_owned: [CDD policy rules, Regulatory interpretation, Control design sign-off]
+    influence: HIGH
+    interest: HIGH
+    related_objectives: [BO-007]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: STK-008
+    role: Financial Crime / AML Function (incl. screening alert reviewers and the designated money-laundering reporting role or its jurisdictional equivalent)
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Disposition of screening alerts and escalations.
+      - Financial-crime risk methodology and suspicious-activity escalation per policy.
+    business_needs:
+      - Faster, well-evidenced alert review.
+      - Full human control over alert disposition and escalation.
+    decision_authority: APPROVE
+    decisions_owned: [Screening alert disposition policy, Financial-crime escalation, Approval of AI use in screening (DEC-006)]
+    influence: HIGH
+    interest: HIGH
+    related_objectives: [BO-007, BO-006]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: STK-009
+    role: Risk Management (Operational and Enterprise Risk)
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Oversees the risk assessment of the initiative and residual risk acceptance.
+    business_needs:
+      - Identified risks with effective controls; risk-appetite alignment.
+    decision_authority: ENDORSE
+    decisions_owned: [Residual risk acceptance recommendation]
+    influence: HIGH
+    interest: MEDIUM
+    related_objectives: [BO-007]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: STK-010
+    role: Model Risk Management / AI Governance
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Classifies AI use cases by risk, approves validation, monitors model performance.
+    business_needs:
+      - Documented AI use cases with data, performance, oversight and monitoring requirements.
+    decision_authority: APPROVE
+    decisions_owned: [AI use-case risk classification (DEC-007), Model validation approval]
+    influence: HIGH
+    interest: HIGH
+    related_objectives: [BO-007]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+    notes: The bank may not have a dedicated function; this is to be confirmed (OQ-006).
+
+  - id: STK-011
+    role: Information Security
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Security requirements, access control, third-party security assessment.
+    business_needs:
+      - Least-privilege access, including for any AI components (AIB-005).
+    decision_authority: ENDORSE
+    decisions_owned: [Security control requirements]
+    influence: MEDIUM
+    interest: MEDIUM
+    related_objectives: [BO-007]
+    validation_status: ASSUMPTION
+
+  - id: STK-012
+    role: Data Protection / Privacy Officer
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Privacy impact assessment, lawful basis and consent, data minimisation, retention.
+    business_needs:
+      - Compliant processing of personal and, where used, biometric data.
+    decision_authority: APPROVE
+    decisions_owned: [Privacy impact assessment sign-off, Data residency position (DEC-011)]
+    influence: HIGH
+    interest: MEDIUM
+    related_objectives: [BO-007]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: STK-013
+    role: Internal Audit
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Independent assurance over controls and auditability.
+    business_needs:
+      - Complete, tamper-evident audit trail of decisions and AI contributions.
+    decision_authority: CONSULT
+    decisions_owned: []
+    influence: MEDIUM
+    interest: MEDIUM
+    related_objectives: [BO-007]
+    validation_status: ASSUMPTION
+
+  - id: STK-014
+    role: Enterprise / Solution Architecture and IT Platform Owners (core banking, CRM, channels)
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Owns systems of record and integration standards.
+    business_needs:
+      - Solution that integrates with, and does not replace, the core banking and CRM systems.
+    decision_authority: ENDORSE
+    decisions_owned: [Integration approach, Build vs buy recommendation (DEC-008)]
+    influence: HIGH
+    interest: MEDIUM
+    related_objectives: [BO-002, BO-008]
+    validation_status: ASSUMPTION
+
+  - id: STK-015
+    role: Product Management — Retail Deposit Products
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Defines product eligibility rules and product features.
+    business_needs:
+      - Higher conversion of applications to funded accounts.
+    decision_authority: APPROVE
+    decisions_owned: [Product eligibility rules, Initial product scope (DEC-003)]
+    influence: MEDIUM
+    interest: HIGH
+    related_objectives: [BO-001, BO-004]
+    validation_status: ASSUMPTION
+
+  - id: STK-016
+    role: Customer Service / Contact Centre
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Handles customer enquiries about application status.
+    business_needs:
+      - Accurate status information; fewer status-chasing calls.
+    decision_authority: INFORM
+    decisions_owned: []
+    influence: LOW
+    interest: MEDIUM
+    related_objectives: [BO-001, BO-008]
+    validation_status: ASSUMPTION
+
+  - id: STK-017
+    role: Legal
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Legal review of customer terms, consents, e-signature and third-party contracts.
+    business_needs:
+      - Legally valid digital onboarding and AI vendor terms.
+    decision_authority: CONSULT
+    decisions_owned: [Legal opinion on digital consent / e-signature validity (ASM-013)]
+    influence: MEDIUM
+    interest: MEDIUM
+    related_objectives: [BO-007]
+    validation_status: ASSUMPTION
+
+  - id: STK-018
+    role: Data and Analytics / Management Information
+    stakeholder_type: INTERNAL
+    responsibilities:
+      - Provides baseline data and KPI reporting.
+    business_needs:
+      - Agreed KPI definitions and reliable event data.
+    decision_authority: CONSULT
+    decisions_owned: [KPI data source confirmation]
+    influence: MEDIUM
+    interest: MEDIUM
+    related_objectives: [BO-008]
+    validation_status: ASSUMPTION
+
+  - id: STK-019
+    role: Third-Party Service Providers (identity verification, screening data, other data sources)
+    stakeholder_type: EXTERNAL
+    responsibilities:
+      - Provide verification and screening services under contract.
+    business_needs:
+      - Clear integration and service-level expectations.
+    decision_authority: NONE
+    decisions_owned: []
+    influence: MEDIUM
+    interest: MEDIUM
+    related_objectives: [BO-004, BO-007]
+    validation_status: ASSUMPTION
+    notes: Existing providers are retained (SCP-OUT-005); provider identities are unknown (OQ-007).
+
+  - id: STK-020
+    role: Central Bank of Sri Lanka (CBSL), primary banking regulator. Other Sri Lankan authorities, if any, to be identified (OQ-002).
+    stakeholder_type: EXTERNAL
+    responsibilities:
+      - Supervise the bank's compliance with applicable obligations.
+    business_needs:
+      - Effective, evidenced controls (specific expectations depend on jurisdiction).
+    decision_authority: NONE
+    decisions_owned: []
+    influence: HIGH
+    interest: LOW
+    related_objectives: [BO-007]
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+    notes: Indirect stakeholder; any engagement is via Compliance (STK-007) only.
+    regulatory_role_note: CBSL is represented as the external primary banking regulator (HRD-002). It is not the project sponsor, not the project's internal approval authority, not the owner of the onboarding application, and does not approve this hypothetical project's internal business decisions. No direct engagement with CBSL is assumed. Expectations of CBSL depend on the applicable obligations (OQ-002) and the licence category (OQ-017).
+    history:
+      - previous_role: Regulators / Supervisory Authorities (jurisdiction to be determined)
+        changed_by: PCR-012
+        changed_on: "2026-11-02"
+
+raci_summary:
+  # R = Responsible, A = Accountable, C = Consulted, I = Informed. PROPOSED; requires confirmation (OQ-005).
+  - decision: Business case approval
+    A: STK-001
+    R: STK-002
+    C: [STK-007, STK-009, STK-014]
+    I: [STK-013]
+  - decision: CDD and screening control design
+    A: STK-007
+    R: STK-002
+    C: [STK-008, STK-009, STK-013]
+    I: [STK-001]
+  - decision: AI use-case approval and risk classification
+    A: STK-010
+    R: STK-002
+    C: [STK-007, STK-008, STK-011, STK-012]
+    I: [STK-001, STK-013]
+  - decision: Human approval matrix for applications
+    A: STK-002
+    R: STK-006
+    C: [STK-007, STK-008, STK-009]
+    I: [STK-005]
+  - decision: KPI definitions, baselines and targets
+    A: STK-001
+    R: STK-002
+    C: [STK-018, STK-015]
+    I: [STK-006]

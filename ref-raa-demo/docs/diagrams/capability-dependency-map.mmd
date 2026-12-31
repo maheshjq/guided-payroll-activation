@@ -1,0 +1,72 @@
+%% capability-dependency-map.mmd
+%% Status: DRAFT - Task 02. GENERATED from ARC-005 - do not edit by hand.
+
+flowchart LR
+    subgraph DOM["Onboarding business capability domains"]
+        BC_01["BC-01<br/>Customer Engagement and Application"]
+        BC_02["BC-02<br/>Customer Information and Evidence Management"]
+        BC_03["BC-03<br/>Identity Verification and Due Diligence"]
+        BC_04["BC-04<br/>Customer Risk Assessment"]
+        BC_05["BC-05<br/>Case and Exception Management"]
+        BC_06["BC-06<br/>Onboarding Decisioning and Approval"]
+        BC_07["BC-07<br/>Account Establishment"]
+        BC_08["BC-08<br/>Customer Communication and Status Transparency"]
+        BC_09["BC-09<br/>Onboarding Orchestration and Performance Management"]
+        BC_10["BC-10<br/>Onboarding Governance, Risk and Control"]
+    end
+    subgraph EXTC["External capabilities"]
+        XC_01[["XC-01<br/>Core Banking Account Management"]]
+        XC_02[["XC-02<br/>Customer Relationship and Customer Master Management"]]
+        XC_03[["XC-03<br/>Identity Verification Services"]]
+        XC_04[["XC-04<br/>Screening Services"]]
+        XC_05[["XC-05<br/>Financial Crime Investigation and Reporting"]]
+        XC_06[["XC-06<br/>Enterprise Model Risk Management and AI Governance"]]
+        XC_07[["XC-07<br/>Enterprise Data Protection and Privacy Management"]]
+        XC_08[["XC-08<br/>Enterprise Identity and Access Management"]]
+        XC_09[["XC-09<br/>Enterprise Records Retention"]]
+    end
+    BC_01 -->|information flow x3| BC_02
+    BC_01 -.->|governed by x2| BC_10
+    BC_01 ==>|depends on external x1| XC_07
+    BC_02 -->|triggers x1| BC_03
+    BC_02 -->|triggers x1| BC_05
+    BC_02 -->|information flow x1| BC_08
+    BC_02 -.->|governed by x4| BC_10
+    BC_02 ==>|depends on external x1| XC_09
+    BC_03 -->|information flow x1| BC_02
+    BC_03 -->|information flow x2| BC_04
+    BC_03 -.->|governed by x2| BC_10
+    BC_03 -->|information flow x3| BC_10
+    BC_03 ==>|depends on external x1| XC_03
+    BC_03 ==>|depends on external x1| XC_04
+    BC_03 ==>|depends on external x1| XC_05
+    BC_04 -->|information flow x1| BC_03
+    BC_04 -->|information flow x1| BC_06
+    BC_04 -.->|governed by x2| BC_10
+    BC_04 -->|information flow x1| BC_10
+    BC_05 -.->|supports x1| BC_03
+    BC_05 -.->|supports x1| BC_06
+    BC_05 -->|triggers x1| BC_08
+    BC_05 -.->|governed by x4| BC_10
+    BC_05 -->|information flow x1| BC_10
+    BC_06 -->|triggers x1| BC_07
+    BC_06 -->|triggers x1| BC_08
+    BC_06 -.->|governed by x1| BC_10
+    BC_06 -->|information flow x2| BC_10
+    BC_06 ==>|depends on external x1| XC_08
+    BC_07 -->|triggers x1| BC_08
+    BC_07 -.->|governed by x1| BC_10
+    BC_07 -->|information flow x1| BC_10
+    BC_07 ==>|depends on external x1| XC_01
+    BC_07 ==>|depends on external x1| XC_02
+    BC_08 -->|information flow x1| BC_01
+    BC_08 -.->|governed by x2| BC_10
+    BC_09 -->|information flow x1| BC_02
+    BC_09 -.->|governed by x2| BC_10
+    BC_10 ==>|depends on external x1| XC_03
+    BC_10 ==>|depends on external x1| XC_04
+    BC_10 ==>|depends on external x1| XC_06
+    classDef dom fill:#fff4e0,stroke:#c77d00,color:#3a2a00
+    classDef ext fill:#f1f1f1,stroke:#616161,color:#212121
+    class BC_01,BC_02,BC_03,BC_04,BC_05,BC_06,BC_07,BC_08,BC_09,BC_10 dom
+    class XC_01,XC_02,XC_03,XC_04,XC_05,XC_06,XC_07,XC_08,XC_09 ext

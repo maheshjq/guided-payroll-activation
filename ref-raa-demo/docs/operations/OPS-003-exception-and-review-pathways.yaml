@@ -1,0 +1,507 @@
+# OPS-003 — Exception and Human-Review Pathways
+# Situations where normal onboarding processing cannot continue, and the human-review pathways that apply.
+# Created under AUTH-024 (Task 03 Part 1) within the HRD-012 planning baseline. DRAFT for human review.
+#
+# Reading rules:
+#  - Keys are local to this file: exceptions E01..E20, human-review pathways H01..H10, special pathways P1..P4.
+#    Cite them as OPS-003 <key>. They are not enterprise-wide identifiers.
+#  - Processes and steps refer to OPS-002 (for example PRC-03.S03). Decision rights refer to ARC-004.
+#  - Responsible roles are PROPOSED (ARC-004, DEC-101). No referral destination, escalation destination, approval
+#    authority, service level, lapse period or threshold is invented. Where none is established, the field says so.
+#  - The exception list is a PROPOSED working taxonomy. The bank's actual exception categories, ownership and service
+#    levels are unknown (OQ-009, TDEC-002).
+#  - Business rules that will govern these exceptions are catalogued in OPS-005 (Task 03 Part 2). The related_rules
+#    field is therefore a placeholder.
+document:
+  id: OPS-003
+  title: Exception and Human-Review Pathways
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-17"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-005, STK-006, STK-007, STK-008]
+  authorisation: AUTH-024
+  planning_baseline: HRD-012
+  sources: [ARC-003, ARC-004, ARC-005, ARC-008, BIZ-005, BIZ-006, BIZ-007, BIZ-008, OPS-002, HRD-006, HRD-008]
+  knowledge_classification: PROPOSED
+  notes:
+    - "VS-05 return direction is ROUTING (HRD-006 Decision A). Routing criteria are not defined (ARC-003; TOQ-001)."
+    - "Referral destinations and accountable roles are open for every referral type (OQ-104, OPEN, directed_to empty). OQ-104 is kept open; this file does not resolve it."
+    - "Fraud investigation and suspicious-activity case management are out of scope (SCP-OUT-011). Onboarding only escalates, through DR-04."
+
+enumerations:
+  human_review:
+    MANDATORY: A human must act before processing continues.
+    CONDITIONAL: Human review applies only in the stated condition.
+    NOT_REQUIRED: The situation is handled deterministically. A human can still intervene.
+  ai_permission:
+    NONE: No AI contribution.
+    ADVISORY: AI may prepare, summarise, explain or recommend. A human or a rule decides (AIB-001).
+    CONDITIONAL_ADVISORY: Advisory only if a stated open decision permits it.
+  destination_status:
+    ESTABLISHED: The destination is set by an existing Task 01 or Task 02 artifact (cited).
+    NOT_ESTABLISHED: No destination is established. It must not be inferred.
+
+boundary_summary:
+  deterministic_activities: "Detection, classification by approved rules, completeness and format checks, status and routing mechanics, information-request issue through approved templates, fallback switching (OPS-002 DETERMINISTIC steps)."
+  ai_may_assist: "Capture-quality feedback (AI-002), extraction (AI-001), discrepancy explanation (AI-003), alert evidence preparation only if DEC-006 permits (AI-004), risk-factor explanation (AI-005), routing recommendation (AI-006), case summaries (AI-007), approved-slot message drafting (AI-008)."
+  human_review_required: "Critical-field verification, material discrepancies, provider referrals, flagged documents, due-diligence sufficiency, every potential screening match, rating overrides, exception resolution, and every onboarding decision."
+  decisions_reserved_to_authorised_humans: [DR-01, DR-03, DR-04, DR-05, DR-06, DR-07, DR-08, DR-09, DR-10, DR-11, DR-12, DR-13]
+  never_permitted_to_ai: "Approve, decline or make any final onboarding decision (AIB-001); create or activate an account (AIB-002); disposition a screening alert or decide escalation (AIB-003); accept a material discrepancy (BIZ-007 AI-003); resolve an exception (BIZ-007 AI-006); treat confidence as proof (AIB-004); follow instructions in customer content (AIB-008)."
+
+exceptions:
+
+  - key: E01
+    name: Missing or incomplete information or documents
+    description: "Information or documents required at the current point are missing or incomplete."
+    trigger: "A rule-based completeness check fails (PRC-02.S06, PRC-04.S04), or a reviewer needs more information (PRC-06, PRC-09)."
+    related_processes: [PRC-02, PRC-04, PRC-06, PRC-09]
+    value_stream_stages: [VS-02, VS-05]
+    initial_handling: "Before submission, the applicant is told what is missing. After submission, an exception work item is raised and a customer information request is issued through an approved template (PRC-09.S05)."
+    responsible_role: {stakeholder: STK-005, basis: "ARC-004 BC-05.03 and BC-08.03 responsible", status: PROPOSED}
+    human_review: {requirement: CONDITIONAL, condition: "After submission, a human resolves the exception (DR-08)."}
+    ai_permission: ADVISORY
+    escalation: {path: "Supervisor triage and re-routing (PRC-09.S03, STK-006).", destination_status: ESTABLISHED, basis: "ARC-004 BC-05.02"}
+    permitted_outcomes:
+      - The applicant provides the information and processing continues through the VS-05 routing point (P1).
+      - The applicant does not respond and the application follows the withdrawn or lapsed pathway (P3).
+    required_information: [INF-12, INF-15]
+    resolution_evidence: "Exception work item with outcome and rationale (INF-12); the information request and response (INF-15)."
+    related_decision_rights: [DR-08]
+    related_rules: "Required information and document lists (OPS-005, Part 2). Not established (OQ-002)."
+    open_items: [OQ-002, OQ-004, OQ-009, OQ-014]
+
+  - key: E02
+    name: Capture-quality warning overridden by the applicant
+    description: "The applicant chose to submit a document despite a capture-quality warning."
+    trigger: "PRC-02.S05 warning overridden by the applicant."
+    related_processes: [PRC-02]
+    value_stream_stages: [VS-02]
+    initial_handling: "The document is accepted and flagged for manual review (BIZ-007 AI-002)."
+    responsible_role: {stakeholder: STK-005, basis: "ARC-004 BC-02.01 responsible", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Every flagged document is reviewed manually (H10)."}
+    ai_permission: NONE
+    escalation: {path: "Raised as an exception (E01) if the reviewer needs a replacement document.", destination_status: ESTABLISHED, basis: "OPS-002 PRC-09"}
+    permitted_outcomes:
+      - The reviewer accepts the document for processing.
+      - The reviewer requests a replacement document (E01).
+    required_information: [INF-04]
+    resolution_evidence: "Review outcome recorded against the flagged document. Where it is recorded is not modelled in ARC-005."
+    related_decision_rights: []
+    related_rules: "Capture-quality criteria (OPS-005, Part 2)."
+    open_items: [OQ-004]
+
+  - key: E03
+    name: Critical extracted field unverifiable or low confidence
+    description: "An extracted value is low confidence, fails a rule check, or cannot be verified against the source document."
+    trigger: "PRC-03.S02 routes the extraction to a verifier, or the verifier cannot confirm the value at PRC-03.S03."
+    related_processes: [PRC-03]
+    value_stream_stages: [VS-03]
+    initial_handling: "The value is routed to a human verifier, who checks it against the source document."
+    responsible_role: {stakeholder: STK-005, basis: "ARC-004 DR-06 decision authority", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Critical fields are verified by a human for every application (H01)."}
+    ai_permission: ADVISORY
+    escalation: {path: "If the value cannot be confirmed from the document, an exception is raised for an information request (E01).", destination_status: ESTABLISHED, basis: "OPS-002 PRC-09"}
+    permitted_outcomes:
+      - The verifier accepts a verified or corrected value (DR-06).
+      - The value cannot be verified and a replacement document or information is requested (E01).
+    required_information: [INF-04, INF-05, INF-16]
+    resolution_evidence: "Verified value with verifier identity. The recording path for DR-06 is not modelled (ARC-005, PCR-021)."
+    related_decision_rights: [DR-06]
+    related_rules: "Critical-field list and verification standard (OPS-005, Part 2). Not defined."
+    open_items: [OQ-004, RSK-001]
+
+  - key: E04
+    name: Material data discrepancy
+    description: "Information from different sources is inconsistent beyond policy tolerance."
+    trigger: "PRC-04.S01 cross-source checks."
+    related_processes: [PRC-04, PRC-09]
+    value_stream_stages: [VS-03, VS-05]
+    initial_handling: "Discrepancy explanation prepared (AI-003, advisory) and routed to a human."
+    responsible_role: {stakeholder: STK-005, basis: "ARC-004 DR-07 decision authority", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Every discrepancy outside policy tolerance (H02)."}
+    ai_permission: ADVISORY
+    escalation: {path: "Raised as an exception (REL-009) where the discrepancy needs applicant input or wider handling.", destination_status: ESTABLISHED, basis: "ARC-005 REL-009"}
+    permitted_outcomes:
+      - The discrepancy is accepted with rationale (DR-07) and processing continues.
+      - The discrepancy is rejected and handled as an exception, which may include an information request (E01).
+    required_information: [INF-02, INF-05, INF-06]
+    resolution_evidence: "Validation result with the human outcome and rationale (INF-06). The recording path for DR-07 is not modelled (ARC-005, PCR-021)."
+    related_decision_rights: [DR-07, DR-08]
+    related_rules: "Policy tolerance rules (OPS-005, Part 2). Not established."
+    open_items: [RSK-001]
+
+  - key: E05
+    name: Identity verification failed, inconclusive or referred by the provider
+    description: "Identity verification does not return a clear verified result."
+    trigger: "PRC-05.S02 returns a failed, inconclusive or referred result."
+    related_processes: [PRC-05, PRC-09]
+    value_stream_stages: [VS-04, VS-05]
+    initial_handling: "The result is reviewed by a human (BIZ-006 JS-06; BIZ-007 ACT-06)."
+    responsible_role: {stakeholder: STK-005, basis: "ARC-004 BC-03.01 responsible", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Every failed, inconclusive or referred result (H09)."}
+    ai_permission: NONE
+    escalation: {path: "Provider-referral destination and accountable role (P2, RT-2).", destination_status: NOT_ESTABLISHED, basis: "OQ-104"}
+    permitted_outcomes:
+      - "Not established. What a reviewer may conclude (for example a further verification attempt or another method) is bank policy (TOQ-006)."
+    required_information: [INF-02, INF-07]
+    resolution_evidence: "Recorded verification result and review outcome (INF-07)."
+    related_decision_rights: []
+    related_rules: "Identity verification policy (OPS-005, Part 2). Not established."
+    open_items: [OQ-007, OQ-013, OQ-104]
+
+  - key: E06
+    name: External verification or screening service unavailable or degraded
+    description: "An identity verification or screening service that onboarding depends on cannot be used."
+    trigger: "A request at PRC-05.S01 or PRC-07.S01 cannot be completed, or a provider issue is reported (PRC-19)."
+    related_processes: [PRC-05, PRC-07, PRC-19, PRC-13]
+    value_stream_stages: [VS-04]
+    initial_handling: "The affected applications are held and the provider fallback arrangements are invoked (PRC-19.S02). No check is skipped."
+    responsible_role: {stakeholder: STK-014, basis: "ARC-004 BC-10.05 responsible", status: PROPOSED}
+    human_review: {requirement: CONDITIONAL, condition: "Applies when a manual alternative is used, if one exists (DEP-004)."}
+    ai_permission: NONE
+    escalation: {path: "Provider service issues reported to the accountable role (STK-002, BC-10.05).", destination_status: ESTABLISHED, basis: "ARC-004 BC-10.05"}
+    permitted_outcomes:
+      - The service is restored and the held applications continue.
+      - "A fallback arrangement is used, if one exists. What it consists of is not established (DEP-004; TOQ-003)."
+    required_information: [INF-19]
+    resolution_evidence: "Status history of the held applications (INF-19)."
+    related_decision_rights: []
+    related_rules: "Fallback arrangements (OPS-005, Part 2). Not established."
+    open_items: [DEP-004, OQ-007, DEC-102]
+
+  - key: E07
+    name: Potential screening match
+    description: "Screening returns a potential match that needs disposition."
+    trigger: "PRC-07.S02 returns a potential match."
+    related_processes: [PRC-07]
+    value_stream_stages: [VS-04]
+    initial_handling: "Evidence prepared, by AI only if DEC-006 permits, otherwise manually; then routed to an authorised reviewer."
+    responsible_role: {stakeholder: STK-008, basis: "ARC-004 DR-03 decision authority", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Every potential match is dispositioned by an authorised human (AIB-003; H04)."}
+    ai_permission: CONDITIONAL_ADVISORY
+    escalation: {path: "Escalation to the financial-crime process by DR-04 (E08).", destination_status: ESTABLISHED, basis: "ARC-005 REL-016 and REL-017 (BC-03.05 to XC-05)"}
+    permitted_outcomes:
+      - "The match is dispositioned with rationale (DR-03). Disposition categories are bank policy and are not established."
+      - The reviewer considers escalation (E08).
+    required_information: [INF-02, INF-09]
+    resolution_evidence: "Alert disposition record with rationale and reviewer identity (INF-10), recorded for audit (REL-065)."
+    related_decision_rights: [DR-03]
+    related_rules: "Screening alert disposition policy (OPS-005, Part 2). Not established."
+    open_items: [DEC-006, ASM-006, OQ-007]
+
+  - key: E08
+    name: Suspected financial-crime or fraud indicators
+    description: "A screening disposition, document anomaly or other signal suggests possible financial crime or fraud."
+    trigger: "Raised by an authorised reviewer at PRC-07.S05, or by any human reviewer who observes indicators during processing."
+    related_processes: [PRC-07, PRC-03, PRC-05, PRC-09]
+    value_stream_stages: [VS-03, VS-04]
+    initial_handling: "Referred to an authorised financial-crime reviewer (STK-008), who decides whether to escalate (DR-04). AI-002 quality signals route cases to human review and never clear a case (RSK-012)."
+    responsible_role: {stakeholder: STK-008, basis: "ARC-004 DR-04 decision authority", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Escalation is always a human decision (AIB-003; H05)."}
+    ai_permission: NONE
+    escalation: {path: "Financial-crime process (XC-05). The investigation is outside onboarding (SCP-OUT-011).", destination_status: ESTABLISHED, basis: "ARC-005 REL-016 and REL-017"}
+    permitted_outcomes:
+      - The application is escalated to the financial-crime process (DR-04).
+      - The reviewer decides not to escalate, with rationale.
+      - "How the onboarding application proceeds while an escalation is open is not established (TOQ-005)."
+    required_information: [INF-09, INF-10]
+    resolution_evidence: "Escalation decision with rationale (INF-10), recorded for audit (REL-066)."
+    related_decision_rights: [DR-04]
+    related_rules: "Financial-crime escalation policy (OPS-005, Part 2). Not established."
+    open_items: [OQ-015, RSK-012]
+    note: "How non-screening fraud indicators (for example document anomalies) reach STK-008 is not established (TOQ-005)."
+
+  - key: E09
+    name: Due-diligence requirements not satisfied, or enhanced measures indicated
+    description: "Evidence does not yet satisfy the applicable due-diligence requirements, or enhanced measures apply."
+    trigger: "PRC-06.S04."
+    related_processes: [PRC-06, PRC-09]
+    value_stream_stages: [VS-04, VS-05]
+    initial_handling: "Further evidence is gathered, through an information request where needed (E01)."
+    responsible_role: {stakeholder: STK-005, basis: "ARC-004 DR-09 decision authority", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Sufficiency is always a human determination (DR-09; H03)."}
+    ai_permission: ADVISORY
+    escalation: {path: "Enhanced-measure cases may need STK-007 or STK-008 authority (ARC-004 DR-09). When they do is not established.", destination_status: NOT_ESTABLISHED, basis: "ARC-004 DR-09 authority_basis; TDEC-004"}
+    permitted_outcomes:
+      - Requirements are determined to be satisfied (DR-09).
+      - Further evidence is requested (E01).
+      - "Other outcomes are not established."
+    required_information: [INF-07, INF-08, INF-11]
+    resolution_evidence: "Due-diligence file with the determination (INF-08), recorded for audit (REL-064)."
+    related_decision_rights: [DR-09]
+    related_rules: "CDD policy (OPS-005, Part 2). Not established (ASM-007, OQ-002)."
+    open_items: [ASM-007, OQ-002, OQ-017]
+
+  - key: E10
+    name: Computed risk rating considered inappropriate
+    description: "A reviewer considers that the rule-computed risk rating does not reflect the applicant's risk."
+    trigger: "PRC-08.S03."
+    related_processes: [PRC-08]
+    value_stream_stages: [VS-04]
+    initial_handling: "The reviewer examines the rule trace and the AI factor explanation (advisory)."
+    responsible_role: {stakeholder: STK-008, basis: "ARC-004 DR-05 decision authority", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Any override is a human decision with rationale (H06)."}
+    ai_permission: ADVISORY
+    escalation: {path: "Not established. Override rules are pending DEC-010.", destination_status: NOT_ESTABLISHED, basis: "ARC-004 DR-05"}
+    permitted_outcomes:
+      - The computed rating stands.
+      - The rating is overridden with rationale (DR-05).
+    required_information: [INF-08, INF-10, INF-11]
+    resolution_evidence: "Risk rating with override and rationale (INF-11), recorded for audit (REL-067)."
+    related_decision_rights: [DR-05]
+    related_rules: "Risk methodology override rules (OPS-005, Part 2). Pending DEC-010."
+    open_items: [DEC-010, ASM-007]
+
+  - key: E11
+    name: AI component unavailable or degraded, or AI output conflicts with a rule
+    description: "An AI contribution cannot be used, has been suspended, or contradicts a deterministic rule."
+    trigger: "Detected during any AI_ASSISTED step in OPS-002, or a DR-12 suspension (PRC-16.S03)."
+    related_processes: [PRC-02, PRC-03, PRC-04, PRC-06, PRC-07, PRC-08, PRC-09, PRC-10, PRC-12, PRC-13, PRC-14, PRC-16]
+    value_stream_stages: [VS-02, VS-03, VS-04, VS-05, VS-06, VS-08]
+    initial_handling: "The rule prevails and the case is routed to a human (AIB-006). Unavailable or suspended AI falls back to manual handling, and controls are never skipped (AIB-009; P4)."
+    responsible_role: {stakeholder: STK-006, basis: "ARC-004 BC-09.01 responsible (flow management)", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "The affected work is performed or verified manually."}
+    ai_permission: NONE
+    escalation: {path: "AI governance review and suspension (DR-12, STK-010; STK-002 for operational reasons).", destination_status: ESTABLISHED, basis: "ARC-004 DR-12"}
+    permitted_outcomes:
+      - Manual handling continues until the AI contribution is restored or reinstated (TOQ-008).
+    required_information: [INF-16, INF-21]
+    resolution_evidence: "AI contribution records (INF-16) and AI performance assessment (INF-21), recorded as governance records (REL-072)."
+    related_decision_rights: [DR-12]
+    related_rules: "AI governance thresholds (OPS-005, Part 2). Pending DEC-007 and DEC-104."
+    open_items: [DEC-007, DEC-104, OQ-006]
+
+  - key: E12
+    name: Application referred at decision
+    description: "The decision-maker refers the application instead of approving or declining it."
+    trigger: "DR-01 refer outcome at PRC-10.S04."
+    related_processes: [PRC-10]
+    value_stream_stages: [VS-06]
+    initial_handling: "The referral is recorded with rationale (INF-13)."
+    responsible_role: {stakeholder: null, basis: "Not established (OQ-104)", status: NOT_ESTABLISHED}
+    human_review: {requirement: MANDATORY, condition: "A referred application needs a further human decision."}
+    ai_permission: NONE
+    escalation: {path: "Referral pathway RT-1 (P2).", destination_status: NOT_ESTABLISHED, basis: "OQ-104"}
+    permitted_outcomes:
+      - "Not established. Where the referral goes and who decides are open (OQ-104)."
+    required_information: [INF-13]
+    resolution_evidence: "Onboarding decision record with the referral and rationale (INF-13), recorded for audit (REL-070)."
+    related_decision_rights: [DR-01]
+    related_rules: "Approval matrix (OPS-005 and OPS-006, Part 2). Pending DEC-005."
+    open_items: [OQ-104, DEC-005]
+
+  - key: E13
+    name: Pre-qualification not met
+    description: "The applicant does not pass basic product-eligibility pre-qualification."
+    trigger: "PRC-01.S03."
+    related_processes: [PRC-01]
+    value_stream_stages: [VS-01]
+    initial_handling: "The applicant is informed that they cannot proceed with this application, using approved content (AIB-010)."
+    responsible_role: {stakeholder: STK-006, basis: "ARC-004 BC-01.02 responsible", status: PROPOSED}
+    human_review: {requirement: NOT_REQUIRED, condition: "Rule-driven. No human decision is modelled because no application has yet been submitted for a decision."}
+    ai_permission: NONE
+    escalation: {path: "Not established.", destination_status: NOT_ESTABLISHED, basis: "No source establishes one."}
+    permitted_outcomes:
+      - "The application does not proceed. Whether the applicant is offered alternatives is not established (DEC-003)."
+    required_information: [INF-01]
+    resolution_evidence: "Pre-qualification outcome on the application (INF-01)."
+    related_decision_rights: []
+    related_rules: "Pre-qualification criteria (OPS-005, Part 2). Pending DEC-002 and DEC-003."
+    open_items: [DEC-002, DEC-003, OQ-014]
+    note: "Whether a pre-qualification failure is an onboarding decision that needs DR-01 is a question for human review (TDEC-005)."
+
+  - key: E14
+    name: Account establishment or activation failure
+    description: "The customer or account cannot be established, or the account cannot be activated, in the systems of record."
+    trigger: "PRC-11.S03 or PRC-11.S04 does not complete."
+    related_processes: [PRC-11]
+    value_stream_stages: [VS-07]
+    initial_handling: "The application is held at VS-07 and the failure is raised as an exception work item. The account is not activated outside the controlled workflow (AIB-002)."
+    responsible_role: {stakeholder: STK-014, basis: "ARC-004 BC-07.01 and BC-07.02 responsible", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "A human resolves the failure (DR-08)."}
+    ai_permission: NONE
+    escalation: {path: "Accountable role for account establishment (STK-002).", destination_status: ESTABLISHED, basis: "ARC-004 BC-07.01 and BC-07.02"}
+    permitted_outcomes:
+      - The failure is corrected and establishment or activation completes through the controlled workflow.
+      - "Other outcomes are not established."
+    required_information: [INF-13, INF-14]
+    resolution_evidence: "Account activation record (INF-14), recorded for audit (REL-071), and the exception work item (INF-12)."
+    related_decision_rights: [DR-02, DR-08]
+    related_rules: "Release conditions (OPS-005, Part 2)."
+    open_items: [ASM-003, DEP-003, DEC-012]
+
+  - key: E15
+    name: Applicant withdraws or application lapses
+    description: "The applicant withdraws, or the application lapses (for example through no response to an information request), before a decision is recorded."
+    trigger: "An applicant withdrawal at any stage before VS-06, or the lapse condition is met (PRC-13.S04)."
+    related_processes: [PRC-01, PRC-02, PRC-09, PRC-12, PRC-13]
+    value_stream_stages: [VS-01, VS-02, VS-03, VS-04, VS-05]
+    initial_handling: "Follow the withdrawn or lapsed pathway (P3)."
+    responsible_role: {stakeholder: STK-006, basis: "ARC-004 BC-09.01 responsible", status: PROPOSED}
+    human_review: {requirement: NOT_REQUIRED, condition: "Not established whether any human review applies."}
+    ai_permission: NONE
+    escalation: {path: "None modelled.", destination_status: NOT_ESTABLISHED, basis: "ARC-003 alternative end state"}
+    permitted_outcomes:
+      - The application ends in the 'Withdrawn or lapsed before decision' end state (ARC-003).
+    required_information: [INF-01, INF-15, INF-19]
+    resolution_evidence: "Application status history (INF-19)."
+    related_decision_rights: []
+    related_rules: "Lapse period, notification and retention (OPS-005, Part 2). Not established."
+    open_items: [OQ-011]
+
+  - key: E16
+    name: Applicant dispute or complaint
+    description: "The applicant disputes how the application was handled, or its outcome, or makes a complaint."
+    trigger: "Applicant contact at any stage (PRC-12.S05)."
+    related_processes: [PRC-12]
+    value_stream_stages: [VS-08]
+    initial_handling: "Received by customer service (STK-016)."
+    responsible_role: {stakeholder: STK-016, basis: "ARC-004 BC-08.02 responsible (receipt only)", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "Any dispute is handled by people."}
+    ai_permission: NONE
+    escalation: {path: "Not established. No Task 01 or Task 02 capability or process covers disputes or complaints.", destination_status: NOT_ESTABLISHED, basis: "TOQ-002"}
+    permitted_outcomes:
+      - "Not established (TOQ-002)."
+    required_information: [INF-13, INF-19]
+    resolution_evidence: "Not established."
+    related_decision_rights: []
+    related_rules: "Not established."
+    open_items: []
+    note: "Recorded as a gap. Modelling a dispute or complaint process would add a process outside ARC-007 and needs a separately governed PCR (HRD-012 condition 3)."
+
+  - key: E17
+    name: Service-level breach or ageing work item
+    description: "An application or exception work item exceeds its service level or ages beyond expectation."
+    trigger: "PRC-13.S02 ageing tracking."
+    related_processes: [PRC-13, PRC-09]
+    value_stream_stages: [cross-cutting]
+    initial_handling: "Flagged to the supervisor for intervention (PRC-13.S03)."
+    responsible_role: {stakeholder: STK-006, basis: "ARC-004 BC-05.05 responsible", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "The supervisor decides the intervention."}
+    ai_permission: ADVISORY
+    escalation: {path: "Accountable role for service-level management (STK-002).", destination_status: ESTABLISHED, basis: "ARC-004 BC-05.05"}
+    permitted_outcomes:
+      - The work is re-prioritised or re-allocated (PRC-09.S03).
+    required_information: [INF-12, INF-19]
+    resolution_evidence: "Work item and status history (INF-12, INF-19)."
+    related_decision_rights: []
+    related_rules: "Service levels (OPS-005, Part 2). Not established (OQ-009)."
+    open_items: [OQ-009]
+
+  - key: E18
+    name: Required consent not given or withdrawn
+    description: "The applicant does not give a consent required to proceed, or withdraws one."
+    trigger: "PRC-01.S02, or a later withdrawal."
+    related_processes: [PRC-01]
+    value_stream_stages: [VS-01]
+    initial_handling: "The application cannot proceed past VS-01 without the consents required to proceed (ARC-003 VS-01 exit criteria)."
+    responsible_role: {stakeholder: STK-006, basis: "ARC-004 BC-01.04 responsible", status: PROPOSED}
+    human_review: {requirement: NOT_REQUIRED, condition: "Not established."}
+    ai_permission: NONE
+    escalation: {path: "Not established.", destination_status: NOT_ESTABLISHED, basis: "No source establishes one."}
+    permitted_outcomes:
+      - The applicant gives the consent and processing continues.
+      - "Otherwise the application does not proceed. Handling of a later withdrawal is not established (TOQ-011)."
+    required_information: [INF-03]
+    resolution_evidence: "Consent and disclosure record (INF-03)."
+    related_decision_rights: []
+    related_rules: "Required consents (OPS-005, Part 2). Not established (ASM-105, OQ-002, OQ-017)."
+    open_items: [ASM-105, ASM-013, OQ-002, OQ-017, DEC-102]
+
+  - key: E19
+    name: Customer communication cannot be delivered
+    description: "A progress or outcome communication cannot be delivered through the approved channel."
+    trigger: "PRC-12.S04."
+    related_processes: [PRC-12]
+    value_stream_stages: [VS-08]
+    initial_handling: "The failure is recorded against the application."
+    responsible_role: {stakeholder: STK-016, basis: "ARC-004 BC-08.02 responsible", status: PROPOSED}
+    human_review: {requirement: CONDITIONAL, condition: "Not established."}
+    ai_permission: NONE
+    escalation: {path: "Not established.", destination_status: NOT_ESTABLISHED, basis: "OQ-014; DEP-008"}
+    permitted_outcomes:
+      - "Not established. Whether another approved channel may be used depends on OQ-014."
+    required_information: [INF-19]
+    resolution_evidence: "Communication record against the application."
+    related_decision_rights: []
+    related_rules: "Approved channels (OPS-005, Part 2). Not established."
+    open_items: [OQ-014, DEP-008]
+
+  - key: E20
+    name: Work item stalled, lost or in an inconsistent state
+    description: "An application or work item does not progress, or its recorded state is inconsistent with its history (process failure)."
+    trigger: "PRC-13.S03 monitoring."
+    related_processes: [PRC-13]
+    value_stream_stages: [cross-cutting]
+    initial_handling: "The supervisor investigates and restores the correct state through the governed workflow. No check is skipped."
+    responsible_role: {stakeholder: STK-006, basis: "ARC-004 BC-09.01 responsible", status: PROPOSED}
+    human_review: {requirement: MANDATORY, condition: "A human confirms the restored state."}
+    ai_permission: NONE
+    escalation: {path: "Accountable role for flow management (STK-002).", destination_status: ESTABLISHED, basis: "ARC-004 BC-09.01"}
+    permitted_outcomes:
+      - The correct state is restored and processing continues.
+    required_information: [INF-19]
+    resolution_evidence: "Status history with the correction (INF-19)."
+    related_decision_rights: []
+    related_rules: "Not established."
+    open_items: [ASM-004]
+
+human_review_pathways:
+  # Per-application human review. Governance decisions (DR-02 standing authorisation, DR-10, DR-11, DR-12, DR-13)
+  # are not taken per application and are shown in OPS-002 decision_points.
+  - {key: H01, review: Critical-field verification, decision_right: DR-06, step: PRC-03.S03, proposed_authority: STK-005, frequency: Every application, ai_permission: ADVISORY, ai_source: AI-001, evidence: [INF-04, INF-05], recording: "Not modelled (ARC-005, PCR-021)"}
+  - {key: H02, review: Material discrepancy, decision_right: DR-07, step: PRC-04.S03, proposed_authority: STK-005, frequency: Each discrepancy outside tolerance, ai_permission: ADVISORY, ai_source: AI-003, evidence: [INF-06], recording: "Not modelled (ARC-005, PCR-021)"}
+  - {key: H03, review: Due-diligence sufficiency, decision_right: DR-09, step: PRC-06.S04, proposed_authority: "STK-005; enhanced cases may need STK-007 or STK-008", frequency: Every application, ai_permission: ADVISORY, ai_source: AI-007, evidence: [INF-08], recording: REL-064}
+  - {key: H04, review: Screening alert disposition, decision_right: DR-03, step: PRC-07.S04, proposed_authority: STK-008, frequency: Every potential match, ai_permission: CONDITIONAL_ADVISORY, ai_source: AI-004, condition: DEC-006, evidence: [INF-09], recording: REL-065}
+  - {key: H05, review: Financial-crime escalation, decision_right: DR-04, step: PRC-07.S05, proposed_authority: STK-008, frequency: Where escalation is considered, ai_permission: NONE, evidence: [INF-10], recording: REL-066}
+  - {key: H06, review: Risk rating override, decision_right: DR-05, step: PRC-08.S04, proposed_authority: STK-008, frequency: Where an override is justified, ai_permission: ADVISORY, ai_source: AI-005, evidence: [INF-11], recording: REL-067}
+  - {key: H07, review: Exception resolution, decision_right: DR-08, step: PRC-09.S06, proposed_authority: STK-005, frequency: Every exception, ai_permission: ADVISORY, ai_source: "AI-006, AI-007", evidence: [INF-12], recording: REL-068}
+  - {key: H08, review: Onboarding decision, decision_right: DR-01, step: PRC-10.S04, proposed_authority: "STK-006; higher authority for elevated risk not defined (DEC-005)", frequency: Every application, ai_permission: ADVISORY, ai_source: AI-007, evidence: [INF-08, INF-10, INF-11, INF-22], recording: REL-070}
+  - {key: H09, review: Identity provider referral or inconclusive result, decision_right: null, step: PRC-05.S04, proposed_authority: STK-005, frequency: Each failed, inconclusive or referred result, ai_permission: NONE, evidence: [INF-07], recording: "Not modelled", note: "Human review required by BIZ-006 JS-06 and BIZ-007 ACT-06. No destination or accountable owner is established (OQ-104)."}
+  - {key: H10, review: Flagged document after quality-warning override, decision_right: null, step: PRC-02.S05, proposed_authority: STK-005, frequency: Each flagged document, ai_permission: NONE, evidence: [INF-04], recording: "Not modelled", note: "Manual review required by BIZ-007 AI-002."}
+
+special_pathways:
+
+  - key: P1
+    name: VS-05 return routing
+    basis: "ARC-003 VS-05 exit criteria; HRD-006 Decision A (ROUTING); PCR-030."
+    description: "When every open exception is resolved with a recorded outcome and rationale, the application returns to a routing point before proceeding to the appropriate next stage (PRC-09.S07)."
+    routing_direction: ROUTING
+    routing_criteria: "Not defined (TOQ-001). No routing node, criterion, destination or owner is introduced here."
+    known_gap: "The generated value-stream and blueprint diagrams draw VS-05 to VS-06 (HRD-011 limitation A-1). ARC-003 is authoritative."
+
+  - key: P2
+    name: Referral pathways
+    basis: "OQ-104 (OPEN, directed_to empty; blocks_approval false under HRD-008)."
+    description: "Referral types identified in the Task 01 and Task 02 artifacts. For every type, the receiving destination and accountable role are not established."
+    referral_types:
+      - {key: RT-1, referral: "DR-01 'refer' outcome at VS-06", source_step: PRC-10.S04, exception: E12, destination: null, accountable_role: null, destination_status: NOT_ESTABLISHED}
+      - {key: RT-2, referral: "Identity-provider referral", source_step: PRC-05.S04, exception: E05, destination: null, accountable_role: null, destination_status: NOT_ESTABLISHED, existing_human_review: "BIZ-006 JS-06; BIZ-007 ACT-06 (H09)"}
+    other_types: "No other referral type was identified in the sources. OQ-104 also covers any other referral type."
+    existing_controls: "Existing human-review requirements remain in force where already documented (ARC-008 OQ-104 human_review_note)."
+
+  - key: P3
+    name: Withdrawn or lapsed before decision
+    basis: "ARC-003 alternative end state 'Withdrawn or lapsed before decision'; KPI-002."
+    description: "The applicant withdraws, or the application lapses, at any stage before a decision is recorded at VS-06 (E15)."
+    steps:
+      - "The withdrawal is received, or the lapse condition is identified (PRC-13.S04)."
+      - "Open exception work items and information requests for the application are closed."
+      - "The application is recorded in the 'Withdrawn or lapsed before decision' end state, and its status is updated (INF-19)."
+    not_defined: "Notification to the applicant, retention of the application and evidence, and the time allowed before an application lapses. These are bank-specific policy matters and are not assumed (ARC-003; TOQ-007)."
+    kpi_link: [KPI-002]
+
+  - key: P4
+    name: AI fallback
+    basis: "AIB-009; AIB-006; ARC-004 DR-12; OPS-002 PRC-13.S05 and PRC-16."
+    description: "When an AI component is unavailable, degraded or suspended, or its output conflicts with a rule, the affected work is performed or verified manually. Controls are never skipped."
+    triggers:
+      - "AI contribution unavailable or degraded (E11)."
+      - "AI output conflicts with a deterministic rule: the rule prevails and the case is routed to a human (AIB-006)."
+      - "Suspension by an authorised human (DR-12; STK-010, or STK-002 for operational reasons)."
+    steps:
+      - "Processing of the affected AI_ASSISTED steps switches to manual handling (PRC-13.S05)."
+      - "Human verification and decision steps continue unchanged."
+      - "The AI contribution is reinstated only after revalidation (PRC-16.S05). Who decides reinstatement is not established (TOQ-008)."
+    open_items: [DEC-007, DEC-104, OQ-006]

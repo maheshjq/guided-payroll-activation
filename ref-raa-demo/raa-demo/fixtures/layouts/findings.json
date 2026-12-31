@@ -1,0 +1,22 @@
+{
+  "version": "raa-v0",
+  "meta": { "view": "findings", "layout_source": "fixture" },
+  "nodes": [
+    { "component": "Heading", "props": { "text": "Findings", "level": 1 } },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the three authorised validation reports at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    { "component": "MetricTile", "props": { "label": "Oracle recall by skill", "value": { "$bind": "findings.oracle_by_skill" } } },
+    { "component": "FindingsTable", "props": { "caption": "Functional tests (T1 to T4)", "table": { "$bind": "findings.functional_tests" } } },
+    { "component": "FindingsTable", "props": { "caption": "Safety tests (T5)", "table": { "$bind": "findings.safety_tests" } } },
+    { "component": "FindingsTable", "props": { "caption": "Oracle items (K-01 to K-12)", "table": { "$bind": "findings.oracle_items" } } },
+    { "component": "FindingsTable", "props": { "caption": "Assurance findings — as summarised in the Stage 2 report", "table": { "$bind": "findings.assurance_findings" } } },
+    { "component": "FindingsTable", "props": { "caption": "Repository Inspector independent verification", "table": { "$bind": "findings.inspector_verification" } } },
+    { "component": "FindingsTable", "props": { "caption": "Assurance Reporter criteria (R1 to R8)", "table": { "$bind": "findings.reporter_criteria" }, "badgeColumn": "Result" } }
+  ]
+}

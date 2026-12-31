@@ -1,0 +1,42 @@
+{
+  "version": "raa-v0",
+  "meta": {
+    "view": "recommendations",
+    "layout_source": "fixture"
+  },
+  "nodes": [
+    {
+      "component": "Heading",
+      "props": {
+        "text": "Pending decisions",
+        "level": 1
+      }
+    },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the authorised Task 08.10 Stage 2 validation report at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    {
+      "component": "StatusBadge",
+      "props": {
+        "label": "Stage 3",
+        "status": {
+          "$bind": "recommendations.outcome_context"
+        }
+      }
+    },
+    {
+      "component": "RecommendationList",
+      "props": {
+        "title": "Pending decisions (not authorised)",
+        "items": {
+          "$bind": "recommendations.items"
+        }
+      }
+    }
+  ]
+}

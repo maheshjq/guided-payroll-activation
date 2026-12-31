@@ -1,0 +1,564 @@
+# SAD-012 — Specification and UISpec Catalogue
+# Structured catalogue for Task 06 (Structured Specifications and UISpec Contract), described in SAD-011.
+# Technology-neutral. No UI library, framework, schema language, protocol, vendor, model or hosting is selected (AUTH-034, AUTH-035).
+# Creating this file does not approve it. Only a human reviewer can set VALIDATED or APPROVED (README §3).
+document:
+  id: SAD-012
+  title: Specification and UISpec Catalogue
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-30"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  proposed_reviewers: [STK-002, STK-007, STK-008, STK-010, STK-012, STK-014]
+  authorisation: AUTH-035
+  decision_record: HRD-022
+  companion: SAD-011
+  baseline_head: 4e9a21f
+  notes:
+    - "Content mirrors SAD-011. Where they differ, SAD-011 and the Task 01 to Task 05 sources prevail."
+    - "All T6- labels are document-local to SAD-011 and SAD-012. They are not repository-wide identifiers (README §5) and imply no approval. Registering a repository-wide prefix needs a PCR."
+    - "Evidence classes: C confirmed; W working baseline; A assumption; G information gap; D decision requiring approval; P proposed interpretation (not a baseline class)."
+    - "Every view, component, action and invariant is P unless a source is cited for the underlying obligation. The obligation keeps its source class; its UI expression is P."
+    - "No data field, threshold, outcome category, approval limit, retention period, template text or regulatory obligation is defined here. Field-level projections of INF concepts are G."
+
+enumerations:
+  evidence_class: [C, W, A, G, D, P]
+  ai_permission: [NONE, ADVISORY, CONDITIONAL_ADVISORY]          # OPS-003 human_review ai_permission values
+  binding_mode: [DISPLAY, CAPTURE, DECIDE_ON]                     # P
+  readiness:                                                      # P
+    STRUCTURE_READY: "Structure is traceable to W/C sources; content parameters remain G or D."
+    PARTIAL: "Structure is traceable but at least one structural element (recording path, decision right, outcome set, authority) is G or D."
+    BLOCKED: "A view cannot be specified beyond a shell until a named decision or gap is resolved."
+  audience_type: [APPLICANT, OPERATIONS, GOVERNANCE, ASSURANCE]  # P
+
+# ---------------------------------------------------------------------------
+# 1. Specification metamodel (SAD-011 §5)
+# ---------------------------------------------------------------------------
+metamodel:
+  existing_element_types:          # defined upstream; reused, never redefined
+    - {id: T6-MM-01, element: Business problem / objective / KPI, ids: "BP, BO, KPI", source: "BIZ-001, BIZ-004", class: W}
+    - {id: T6-MM-02, element: Business capability, ids: "BC-nn, BC-nn.nn, XC-nn", source: ARC-002, class: W}
+    - {id: T6-MM-03, element: Value stream stage, ids: VS-nn, source: ARC-003, class: W}
+    - {id: T6-MM-04, element: Information concept, ids: INF-nn, source: ARC-005, class: W}
+    - {id: T6-MM-05, element: Process and process step, ids: "PRC-nn, PRC-nn.Snn", source: "ARC-007, OPS-002", class: W}
+    - {id: T6-MM-06, element: Business requirement, ids: REQ-nnn, source: OPS-004, class: W}
+    - {id: T6-MM-07, element: Business rule, ids: BR-nnn, source: OPS-005, class: W}
+    - {id: T6-MM-08, element: Decision point and decision right, ids: "BD-nn, DR-nn", source: "OPS-006, ARC-004", class: W}
+    - {id: T6-MM-09, element: Operational control, ids: CTL-nnn, source: OPS-007, class: W}
+    - {id: T6-MM-10, element: Exception and human-review pathway, ids: "Enn, Hnn", source: OPS-003, class: W}
+    - {id: T6-MM-11, element: AI opportunity and AI boundary, ids: "AI-nnn, AIB-nnn", source: "BIZ-007, BIZ-008", class: "W (AI-nnn PENDING_EXTERNAL_CONFIRMATION); C (AIB)"}
+    - {id: T6-MM-12, element: Stakeholder role, ids: STK-nnn, source: BIZ-003, class: W}
+    - {id: T6-MM-13, element: Logical building block, ids: LBB-nn, source: SAD-004, class: "P (grouping); W (SOL anchor)"}
+  new_element_types:               # Task 06 proposals
+    - {id: T6-MM-20, element: Specification document, purpose: "A versioned, status-bearing container of specification items with a common header (T6-HDR).", class: P}
+    - {id: T6-MM-21, element: Information view, purpose: "A projection of one INF concept used by a UISpec view. Field list G until data definitions exist.", class: P}
+    - {id: T6-MM-22, element: UISpec view, purpose: "A declarative, channel-neutral description of one interaction context (T6-UV-nn).", class: P}
+    - {id: T6-MM-23, element: UISpec component type, purpose: "A member of the closed component vocabulary (T6-CMP-nn).", class: P}
+    - {id: T6-MM-24, element: UISpec action type, purpose: "A permitted or prohibited action kind (T6-ACT-nn).", class: P}
+    - {id: T6-MM-25, element: Contract invariant, purpose: "A condition every UISpec view must satisfy (T6-INV-nn), each traced to its source obligation.", class: P}
+    - {id: T6-MM-26, element: Specification family, purpose: "A class of structured specification with its own readiness (T6-SF-nn).", class: P}
+    - {id: T6-MM-27, element: Validation check, purpose: "A structural or traceability check applied to specifications (T6-VC-nn).", class: P}
+  link_types:                      # P; named T6-LNK to avoid collision with ARC-005 REL-nnn
+    - {id: T6-LNK-01, link: traces_to, from: any T6 element, to: "BP, BO, KPI, BC, PRC, REQ, BR, BD, DR, CTL, AI, AIB", rule: "Mandatory; at least one upstream ID (CLAUDE.md §4)"}
+    - {id: T6-LNK-02, link: binds_information, from: T6-MM-22, to: T6-MM-21, rule: "Mode is DISPLAY, CAPTURE or DECIDE_ON"}
+    - {id: T6-LNK-03, link: presents_decision, from: T6-MM-22, to: "BD-nn / DR-nn", rule: "Outcomes are quoted from OPS-006; never added"}
+    - {id: T6-LNK-04, link: applies_rule, from: T6-MM-22, to: BR-nnn, rule: "The view shows the rule result; it does not evaluate the rule"}
+    - {id: T6-LNK-05, link: shows_ai_output, from: T6-MM-22, to: AI-nnn, rule: "Permission taken from OPS-003 / OPS-006; subject to DEC-007"}
+    - {id: T6-LNK-06, link: enforces, from: T6-MM-25, to: "AIB, CTL, REQ, BR", rule: "Every invariant cites the obligation it expresses"}
+    - {id: T6-LNK-07, link: records_to, from: T6-MM-24, to: "INF-13, INF-10, INF-11, INF-12, INF-16 or a recording REL", rule: "NOT_MODELLED paths are shown as G (TDEC-008)"}
+    - {id: T6-LNK-08, link: gated_by, from: T6-MM-24, to: BR-nnn, rule: "Action available only when the gate rule's precondition holds"}
+
+# ---------------------------------------------------------------------------
+# 2. Specification taxonomy (SAD-011 §6)
+# ---------------------------------------------------------------------------
+specification_levels:              # P
+  - {level: L0, name: Business intent, holds: "BP, BO, KPI, STK", where: "BIZ-001 to BIZ-008", status: W}
+  - {level: L1, name: Business architecture and operations, holds: "BC, VS, INF, PRC, REQ, BR, BD, DR, CTL", where: "ARC-001 to ARC-008, OPS-001 to OPS-009", status: W}
+  - {level: L2, name: Logical solution, holds: "SOL, LBB, LY, integration view", where: "SAD-001 to SAD-010", status: DRAFT}
+  - {level: L3, name: Structured specification, holds: "T6-SF families, UISpec contract and views", where: "SAD-011, SAD-012", status: DRAFT}
+  - {level: L4, name: Implementation, holds: "Repository structure, code, schemas in a selected language, renderer", where: "Task 07 onwards", status: NOT_AUTHORISED}
+
+specification_families:
+  - id: T6-SF-01
+    name: Rule specification
+    subject: BR-001 to BR-036
+    structure_from: "OPS-005 fields: statement, source class, status, trigger, outcome, PRC, INF, owner"
+    readiness: PARTIAL
+    blockers: ["9 OPEN_RULE_QUESTION rules (BR-011, 015, 016, 020, 023, 029, 030, 033; BR-001 criteria)", "No precedence among rules (G)", "Approver, effective date and version G for every rule"]
+    decisions: [DEC-002, DEC-003, DEC-005, DEC-010, OQ-009, OQ-011]
+  - id: T6-SF-02
+    name: Decision specification
+    subject: "BD-01 to BD-17; DR-01 to DR-13"
+    structure_from: "OPS-006 and ARC-004: trigger, evidence, rules, AI role, authority, outcomes, recording"
+    readiness: PARTIAL
+    blockers: ["BD-14 to BD-17 have no DR (TDEC-007)", "BD-14 outcomes not established", "Recording NOT_MODELLED for BD-06, 07, 10, 11, 14, 15, 16, 17 (TDEC-008)", "Approval matrix content (DEC-005)"]
+    decisions: [TDEC-007, TDEC-008, DEC-005, OQ-104]
+  - id: T6-SF-03
+    name: Information specification
+    subject: INF-01 to INF-22
+    structure_from: "ARC-005 definitions, master capability, sensitivity hypothesis"
+    readiness: PARTIAL
+    blockers: ["No field-level data definitions (G)", "Sensitivity is a hypothesis; masking and residency D (DEC-011)", "No INF for templates or survey data (G)", "Retention G (OQ-011)"]
+    decisions: [DEC-011, OQ-011]
+  - id: T6-SF-04
+    name: AI interaction specification
+    subject: AI-001 to AI-009 within AIB-001 to AIB-010
+    structure_from: "BIZ-007 inputs, outputs, deterministic controls, oversight, auditability"
+    readiness: BLOCKED
+    blockers: ["All AI uses PENDING_EXTERNAL_CONFIRMATION (DEC-007)", "AI-004 also DEC-006 and conflict C-01", "Accuracy and fallback thresholds G", "Personal-data processing D (DEC-011)"]
+    decisions: [DEC-007, DEC-006, DEC-011, DEC-104]
+  - id: T6-SF-05
+    name: Workflow state specification
+    subject: "VS-01 to VS-08 stage gates; holds; release"
+    structure_from: "BR-019, BR-022, BR-012, BR-013, BR-034; OPS-002; INF-19"
+    readiness: PARTIAL
+    blockers: ["Routing criteria G (TOQ-001)", "Referral destination G (OQ-104)", "Lapse condition G (BR-029)", "Conditional activation D (DEC-012)", "REL-037/REL-038 order G"]
+    decisions: [DEC-012, OQ-104]
+  - id: T6-SF-06
+    name: UISpec
+    subject: "Contract (T6-UIC), invariants (T6-INV), vocabulary (T6-CMP, T6-ACT), views (T6-UV)"
+    structure_from: "This catalogue"
+    readiness: PARTIAL
+    blockers: ["Channels D (DEC-004)", "Field projections G", "Decision views inherit T6-SF-02 blockers"]
+    decisions: [DEC-004, DEC-002, DEC-003]
+  - id: T6-SF-07
+    name: Measure specification
+    subject: KPI-001 to KPI-025
+    structure_from: "BIZ-004 formula, unit, frequency, balancing rule"
+    readiness: PARTIAL
+    blockers: ["Baselines NOT_ESTABLISHED", "Targets TO_BE_AGREED (DEC-009)", "Data availability G (DEP-002); SAD-010 C-05", "KPI-017 not computable (OQ-009); KPI-021 conflict C-02"]
+    decisions: [DEC-009, DEP-002]
+  - id: T6-SF-08
+    name: Audit record specification
+    subject: "AIB-007 and REQ-036 records (INF-16, INF-13, INF-10, INF-11, INF-12)"
+    structure_from: "AIB-007 field list; REQ-036; CTL-019, CTL-028, CTL-033"
+    readiness: PARTIAL
+    blockers: ["DR-06, 07, 10, 11 paths D (TDEC-008)", "Retention G (OQ-011)", "LOCAL-Q-03 step-level INF-16 outputs"]
+    decisions: [TDEC-008, OQ-011]
+  - id: T6-SF-09
+    name: Communication template specification
+    subject: "Templates and generated slots (AIB-010, BR-024, DR-11)"
+    structure_from: "BR-024, CTL-017, CTL-018, AI-008"
+    readiness: BLOCKED
+    blockers: ["No template INF (G)", "Templates and channels G (OQ-014, DEP-008)", "Per-message validation record GAP (CTL-018)"]
+    decisions: [DEC-004, OQ-014]
+
+specification_header:              # T6-HDR, P; mirrors existing SAD/OPS headers
+  id: T6-HDR
+  required_fields: [id, title, version, status, date, prepared_by, proposed_reviewers, authorisation, decision_record, sources, evidence_classes_used, open_items]
+  status_values: "README §3 status model. Only a human sets VALIDATED or APPROVED."
+  versioning: "Semantic version in the header; Git history is the change record (CLAUDE.md §5)."
+  item_fields: [id, statement_or_purpose, traces_to, evidence_class, source_status, open_items]
+
+# ---------------------------------------------------------------------------
+# 3. UISpec contract (SAD-011 §7)
+# ---------------------------------------------------------------------------
+uispec_contract:
+  id: T6-UIC
+  class: P
+  purpose: "A declarative, technology-neutral description of what a view shows, captures and allows, which a later controlled renderer consumes without adding behaviour. Renderer design is Task 10 and Task 12 (not authorised)."
+  view_structure:                  # every T6-UV entry carries these sections
+    - {section: identity, fields: [id, name, version, status], required: true}
+    - {section: audience, fields: [audience_type, roles], required: true, note: "Roles are STK references; authorities are PROPOSED (ARC-004)"}
+    - {section: context, fields: [value_stream_stage, process_steps, human_review_pathway], required: true}
+    - {section: traces, fields: [requirements, rules, controls, aib], required: true}
+    - {section: information, fields: [inf, mode], required: true, note: "Field projection G"}
+    - {section: decision, fields: [bd, dr, proposed_authority, outcomes, recording], required: "when the view presents a human decision"}
+    - {section: ai, fields: [ai_use, permission, conditions], required: "when the view shows AI output"}
+    - {section: preconditions, fields: [gate_rules], required: "when actions are gated"}
+    - {section: fallback, fields: [manual_mode], required: "when the view shows AI output (AIB-009)"}
+    - {section: readiness, fields: [readiness, blockers], required: true}
+  invariants:
+    - {id: T6-INV-01, statement: "No view offers an action by which AI approves, declines, dispositions a screening match, escalates, or creates or activates an account.", enforces: [AIB-001, AIB-002, AIB-003, BR-021, REQ-027], class: "C obligation; P expression"}
+    - {id: T6-INV-02, statement: "AI-produced content appears only inside an AI content block (T6-CMP-05) labelled as advisory AI output, with its AI use ID and version reference.", enforces: [AIB-001, AIB-007, CTL-019], class: "C obligation; P expression"}
+    - {id: T6-INV-03, statement: "Every AI content block shown to a person produces an AI contribution record, including the human action taken on it.", enforces: [AIB-007, REQ-035, BR-028, CTL-019], class: C}
+    - {id: T6-INV-04, statement: "Model confidence may set routing or queue placement only. It is never presented as acceptance, as a pass, or as a pre-selected outcome.", enforces: [AIB-004, REQ-009, BR-007], class: "C obligation; P expression"}
+    - {id: T6-INV-05, statement: "A decision capture component (T6-CMP-08) has no outcome pre-selected from AI output, and captures the person's own rationale separately from any AI output.", enforces: [BR-035, CTL-023], class: "W (BR-035); P (no pre-selection)"}
+    - {id: T6-INV-06, statement: "An AI case summary shows a citation for each material statement, flags uncited statements, and gives direct access to the cited source evidence.", enforces: [REQ-045, BR-036, CTL-022], class: W}
+    - {id: T6-INV-07, statement: "Customer-supplied content is rendered as inert data. It is never executed, interpreted as markup or passed as instructions.", enforces: [AIB-008, REQ-038, BR-026, CTL-021], class: "C obligation; P expression"}
+    - {id: T6-INV-08, statement: "Generated text shown or sent to an applicant appears only in approved template slots and is validated before it is shown or sent.", enforces: [AIB-010, REQ-031, BR-024, CTL-018], class: "C obligation; P extension to on-screen guidance (AI-008 PRC-02.S03)"}
+    - {id: T6-INV-09, statement: "Applicant-facing views never show screening, risk-rating or financial-crime escalation details.", enforces: [AI-008], class: "W for AI-008 drafting; P extension to all applicant views"}
+    - {id: T6-INV-10, statement: "Where AI output conflicts with a rule result, the view shows the rule result and the routing to a person; no view lets a user or AI override a rule.", enforces: [AIB-006, REQ-037, BR-025, CTL-020], class: "C obligation; P expression"}
+    - {id: T6-INV-11, statement: "Every view with an AI content block has a manual mode that renders without it and removes no control step.", enforces: [AIB-009, REQ-039, BR-027, CTL-025], class: "C obligation; P expression"}
+    - {id: T6-INV-12, statement: "A decision action is enabled only when its gate rules hold (for example BR-019 before DR-01; BR-012 and BR-013 holds at VS-04).", enforces: [BR-019, BR-012, BR-013, REQ-026, CTL-012], class: "W obligation; P expression"}
+    - {id: T6-INV-13, statement: "Every human decision action produces a decision record. A view whose recording path is NOT_MODELLED cannot be marked STRUCTURE_READY.", enforces: [REQ-036, CTL-028, CTL-033], class: "W; recording paths D (TDEC-008)"}
+    - {id: T6-INV-14, statement: "Closed contract: a renderer may use only the components, bindings and actions declared in the view. An undeclared element causes the view to be refused, not approximated.", enforces: [AIB-005, CTL-032], class: P}
+    - {id: T6-INV-15, statement: "No view writes to a system of record. Establishment happens only through the deterministic workflow (BD-02).", enforces: [AIB-002, AIB-005, REQ-029, REQ-030, BR-032], class: "C obligation; P expression"}
+    - {id: T6-INV-16, statement: "A decision action is enabled only for a user holding the authority the approved approval matrix requires.", enforces: [BR-020, REQ-028, CTL-013, CTL-014], class: "W obligation; content D (DEC-005)"}
+    - {id: T6-INV-17, statement: "A view binds only the INF concepts its purpose needs. Masking by sensitivity is required but its rules are not defined.", enforces: [AIB-005], class: "P; masking rules D (DEC-011, STK-012)"}
+
+  component_vocabulary:            # closed set, P
+    - {id: T6-CMP-01, name: information_display, use: "Show bound INF values (DISPLAY)"}
+    - {id: T6-CMP-02, name: information_capture, use: "Capture applicant or staff input (CAPTURE)"}
+    - {id: T6-CMP-03, name: document_upload, use: "Applicant document intake with quality feedback (REQ-005)"}
+    - {id: T6-CMP-04, name: source_evidence_viewer, use: "Show a submitted document and the location of an extracted value (REQ-007, REQ-045)"}
+    - {id: T6-CMP-05, name: ai_content_block, use: "The only container for AI output (T6-INV-02)"}
+    - {id: T6-CMP-06, name: citation_list, use: "Citations for an AI summary (T6-INV-06)"}
+    - {id: T6-CMP-07, name: rule_result_display, use: "Show a deterministic rule outcome and its rule ID (T6-INV-10)"}
+    - {id: T6-CMP-08, name: decision_capture, use: "Outcome from the OPS-006 outcome set plus separate rationale (T6-INV-05)"}
+    - {id: T6-CMP-09, name: consent_capture, use: "Present disclosures and record consent (REQ-003)"}
+    - {id: T6-CMP-10, name: guidance_slot, use: "Approved template text with approved generated slots (T6-INV-08)"}
+    - {id: T6-CMP-11, name: status_indicator, use: "Stage, holder, waiting reason, age (INF-19)"}
+    - {id: T6-CMP-12, name: work_queue, use: "List of work items with priority, owner and age (INF-12)"}
+    - {id: T6-CMP-13, name: hold_or_fallback_notice, use: "Explain a hold (BR-012, BR-013, BR-034) or manual mode (T6-INV-11)"}
+    - {id: T6-CMP-14, name: measure_display, use: "KPI values with the balancing rule applied (BIZ-004)"}
+
+  action_vocabulary:
+    permitted:                     # P
+      - {id: T6-ACT-01, kind: NAVIGATE}
+      - {id: T6-ACT-02, kind: SAVE_DRAFT, traces: [REQ-001]}
+      - {id: T6-ACT-03, kind: SUBMIT_APPLICATION, traces: [REQ-004, BR-003], gated_by: [BR-003]}
+      - {id: T6-ACT-04, kind: UPLOAD_DOCUMENT, traces: [REQ-005]}
+      - {id: T6-ACT-05, kind: RECORD_CONSENT, traces: [REQ-003, BR-002]}
+      - {id: T6-ACT-06, kind: RECORD_HUMAN_DECISION, traces: [REQ-036], note: "Always names a BD and, where one exists, a DR"}
+      - {id: T6-ACT-07, kind: REQUEST_CUSTOMER_INFORMATION, traces: [REQ-023]}
+      - {id: T6-ACT-08, kind: REALLOCATE_WORK, traces: [REQ-022]}
+      - {id: T6-ACT-09, kind: RECORD_AI_OUTPUT_ACTION, traces: [AIB-007], note: "Accept, correct or disregard an AI output; never an outcome decision"}
+      - {id: T6-ACT-10, kind: OPEN_SOURCE_EVIDENCE, traces: [REQ-045]}
+      - {id: T6-ACT-11, kind: WITHDRAW_APPLICATION, traces: [REQ-034], note: "Withdrawal content G"}
+    prohibited:                    # derived from C obligations
+      - {id: T6-ACT-90, kind: AI_DECIDE_APPLICATION, prohibited_by: [AIB-001]}
+      - {id: T6-ACT-91, kind: ACTIVATE_ACCOUNT, prohibited_by: [AIB-002, BR-022], note: "Release is BD-02 through the workflow; no per-application UI action"}
+      - {id: T6-ACT-92, kind: AI_DISPOSITION_OR_ESCALATE, prohibited_by: [AIB-003]}
+      - {id: T6-ACT-93, kind: WRITE_SYSTEM_OF_RECORD, prohibited_by: [AIB-005, REQ-030]}
+      - {id: T6-ACT-94, kind: OVERRIDE_RULE_RESULT, prohibited_by: [AIB-006, REQ-037]}
+      - {id: T6-ACT-95, kind: SKIP_CONTROL_IN_FALLBACK, prohibited_by: [AIB-009, REQ-039]}
+
+# ---------------------------------------------------------------------------
+# 4. UISpec view catalogue (SAD-011 §8). All views: class P; channel D (DEC-004).
+# ---------------------------------------------------------------------------
+views:
+  # --- Applicant views (STK-003; assisted channel STK-004 depends on DEC-004) ---
+  - id: T6-UV-01
+    name: Start and pre-qualify
+    audience: {type: APPLICANT, roles: [STK-003]}
+    context: {vs: VS-01, steps: [PRC-01.S03]}
+    traces: {requirements: [REQ-002], rules: [BR-001], controls: [], aib: []}
+    information: [{inf: INF-01, mode: CAPTURE}]
+    decision: {bd: BD-16, dr: null, outcomes: ["Pass", "Not passed"], recording: NOT_MODELLED}
+    ai: []
+    components: [T6-CMP-02, T6-CMP-07, T6-CMP-10]
+    actions: [T6-ACT-01, T6-ACT-02]
+    readiness: {status: BLOCKED, blockers: ["Pre-qualification criteria G (DEC-002, DEC-003)", "Whether failure is a DR-01 decision D (TDEC-005)"]}
+  - id: T6-UV-02
+    name: Disclosures and consent
+    audience: {type: APPLICANT, roles: [STK-003]}
+    context: {vs: VS-01, steps: [PRC-01.S02]}
+    traces: {requirements: [REQ-003], rules: [BR-002], controls: [], aib: []}
+    information: [{inf: INF-03, mode: CAPTURE}]
+    decision: null
+    ai: []
+    components: [T6-CMP-09, T6-CMP-13]
+    actions: [T6-ACT-05, T6-ACT-01]
+    readiness: {status: BLOCKED, blockers: ["Which consents G (ASM-105, OQ-002, OQ-017)", "Withdrawal G (TOQ-011)", "No CTL for BR-002", "Order vs pre-qualification G (TOQ-012, LOCAL-Q-13)", "SOL-03 scope D (DEC-102)"]}
+  - id: T6-UV-03
+    name: Application capture, save and resume
+    audience: {type: APPLICANT, roles: [STK-003]}
+    context: {vs: VS-02, steps: [PRC-02.S03, PRC-02.S06]}
+    traces: {requirements: [REQ-001, REQ-004], rules: [BR-003], controls: [CTL-018], aib: [AIB-008, AIB-010]}
+    information: [{inf: INF-01, mode: CAPTURE}, {inf: INF-02, mode: CAPTURE}]
+    decision: null
+    ai: [{ai_use: AI-008, permission: ADVISORY, conditions: ["Approved template slots only", "DEC-007"]}]
+    components: [T6-CMP-02, T6-CMP-10, T6-CMP-05, T6-CMP-07]
+    actions: [T6-ACT-02, T6-ACT-03, T6-ACT-01]
+    fallback: "Templates without generated slots (SAD-010 T5-AI-08, P)"
+    readiness: {status: PARTIAL, blockers: ["Required information list G (OQ-002, OQ-004)", "Templates G (OQ-014, DEP-008)"]}
+  - id: T6-UV-04
+    name: Document upload with quality feedback
+    audience: {type: APPLICANT, roles: [STK-003]}
+    context: {vs: VS-02, steps: [PRC-02.S05]}
+    traces: {requirements: [REQ-005], rules: [BR-004], controls: [CTL-004, CTL-021], aib: [AIB-008]}
+    information: [{inf: INF-04, mode: CAPTURE}]
+    decision: null
+    ai: [{ai_use: AI-002, permission: ADVISORY, conditions: ["Never declines an application (BR-004)", "DEC-007"]}]
+    components: [T6-CMP-03, T6-CMP-05, T6-CMP-13]
+    actions: [T6-ACT-04, T6-ACT-09]
+    fallback: "Upload without quality feedback; flagging rule unchanged (P)"
+    readiness: {status: PARTIAL, blockers: ["Quality criteria G", "Override recording GAP (CTL-004)"]}
+  - id: T6-UV-05
+    name: Respond to an information request
+    audience: {type: APPLICANT, roles: [STK-003]}
+    context: {vs: VS-05, steps: [PRC-09]}
+    traces: {requirements: [REQ-023], rules: [BR-024], controls: [CTL-017, CTL-018], aib: [AIB-008, AIB-010]}
+    information: [{inf: INF-15, mode: CAPTURE}, {inf: INF-04, mode: CAPTURE}]
+    decision: null
+    ai: [{ai_use: AI-008, permission: ADVISORY, conditions: ["Approved template slots only"]}]
+    components: [T6-CMP-10, T6-CMP-02, T6-CMP-03]
+    actions: [T6-ACT-04, T6-ACT-03]
+    fallback: "Templates without generated slots (P)"
+    readiness: {status: PARTIAL, blockers: ["Templates and channels G (OQ-014, DEP-008)"]}
+  - id: T6-UV-06
+    name: Application status
+    audience: {type: APPLICANT, roles: [STK-003]}
+    context: {vs: "VS-01 to VS-08", steps: [PRC-12]}
+    traces: {requirements: [REQ-032, REQ-034], rules: [BR-024], controls: [], aib: [AIB-010]}
+    information: [{inf: INF-19, mode: DISPLAY}]
+    decision: null
+    ai: []
+    components: [T6-CMP-11, T6-CMP-10]
+    actions: [T6-ACT-01, T6-ACT-11]
+    readiness: {status: PARTIAL, blockers: ["Which stage information may be shown to the applicant G", "Lapse condition G (BR-029)", "T6-INV-09 is a P extension"]}
+
+  # --- Operations views ---
+  - id: T6-UV-07
+    name: Flagged document review (H10)
+    audience: {type: OPERATIONS, roles: [STK-005]}
+    context: {vs: VS-02, steps: [PRC-02.S05], pathway: H10}
+    traces: {requirements: [REQ-006], rules: [BR-004], controls: [CTL-004], aib: [AIB-008]}
+    information: [{inf: INF-04, mode: DECIDE_ON}]
+    decision: {bd: BD-15, dr: null, proposed_authority: STK-005, outcomes: ["Accepted", "Replacement requested"], recording: NOT_MODELLED}
+    ai: []
+    components: [T6-CMP-04, T6-CMP-08]
+    actions: [T6-ACT-06, T6-ACT-07]
+    readiness: {status: PARTIAL, blockers: ["No DR (TDEC-007)", "Recording NOT_MODELLED", "Review placement contested (OPS-009 C-04)"]}
+  - id: T6-UV-08
+    name: Critical-field verification (H01)
+    audience: {type: OPERATIONS, roles: [STK-005]}
+    context: {vs: VS-03, steps: [PRC-03.S02, PRC-03.S03], pathway: H01}
+    traces: {requirements: [REQ-007, REQ-008, REQ-009], rules: [BR-005, BR-006, BR-007, BR-035], controls: [CTL-001, CTL-002], aib: [AIB-004, AIB-007, AIB-008]}
+    information: [{inf: INF-04, mode: DISPLAY}, {inf: INF-05, mode: DECIDE_ON}]
+    decision: {bd: BD-06, dr: DR-06, proposed_authority: STK-005, outcomes: ["Accepted (as extracted or corrected)", "Cannot be verified"], recording: "NOT_MODELLED (TDEC-008)"}
+    ai: [{ai_use: AI-001, permission: ADVISORY, conditions: ["Confidence routes only (AIB-004)", "DEC-007", "DEC-011"]}]
+    components: [T6-CMP-04, T6-CMP-05, T6-CMP-07, T6-CMP-08]
+    actions: [T6-ACT-06, T6-ACT-09, T6-ACT-10]
+    fallback: "Manual keying (SAD-003 §8.2, P)"
+    readiness: {status: PARTIAL, blockers: ["Critical-field list G", "Field validation rules G", "Recording path D (TDEC-008)"]}
+  - id: T6-UV-09
+    name: Discrepancy decision (H02)
+    audience: {type: OPERATIONS, roles: [STK-005]}
+    context: {vs: VS-03, steps: [PRC-04.S03], pathway: H02}
+    traces: {requirements: [REQ-010], rules: [BR-008, BR-025, BR-035], controls: [CTL-003, CTL-020], aib: [AIB-006, AIB-007]}
+    information: [{inf: INF-06, mode: DECIDE_ON}, {inf: INF-02, mode: DISPLAY}, {inf: INF-05, mode: DISPLAY}]
+    decision: {bd: BD-07, dr: DR-07, proposed_authority: STK-005, outcomes: ["Accepted", "Rejected"], recording: "NOT_MODELLED (TDEC-008)"}
+    ai: [{ai_use: AI-003, permission: ADVISORY, conditions: ["Cannot accept a material discrepancy", "DEC-007"]}]
+    components: [T6-CMP-01, T6-CMP-07, T6-CMP-05, T6-CMP-08]
+    actions: [T6-ACT-06, T6-ACT-09]
+    fallback: "Rule result and source values without AI explanation (P)"
+    readiness: {status: PARTIAL, blockers: ["Tolerances G", "Recording path D (TDEC-008)", "AI-003 input conflict (SAD-010 C-06)"]}
+  - id: T6-UV-10
+    name: Identity result review (H09)
+    audience: {type: OPERATIONS, roles: [STK-005]}
+    context: {vs: VS-04, steps: [PRC-05.S04], pathway: H09}
+    traces: {requirements: [REQ-012], rules: [BR-009, BR-034], controls: [CTL-005, CTL-006], aib: []}
+    information: [{inf: INF-07, mode: DECIDE_ON}]
+    decision: {bd: BD-14, dr: null, proposed_authority: STK-005, outcomes: "NOT_ESTABLISHED", recording: NOT_MODELLED}
+    ai: []
+    components: [T6-CMP-01, T6-CMP-13]
+    actions: []
+    readiness: {status: BLOCKED, blockers: ["Outcomes not established", "Destination G (OQ-104)", "Result categories G (OQ-007, OQ-013)", "No DR (TDEC-007)", "Audit GAP (CTL-005)"]}
+  - id: T6-UV-11
+    name: Due-diligence sufficiency (H03)
+    audience: {type: OPERATIONS, roles: [STK-005]}
+    context: {vs: VS-04, steps: [PRC-06.S03, PRC-06.S04], pathway: H03}
+    traces: {requirements: [REQ-013, REQ-014, REQ-045], rules: [BR-010, BR-011, BR-035, BR-036], controls: [CTL-007, CTL-022], aib: [AIB-001, AIB-007, AIB-008]}
+    information: [{inf: INF-08, mode: DECIDE_ON}, {inf: INF-07, mode: DISPLAY}, {inf: INF-11, mode: DISPLAY}]
+    decision: {bd: BD-09, dr: DR-09, proposed_authority: "STK-005; enhanced cases D (TDEC-004)", outcomes: ["Satisfied", "Further evidence needed", "Other outcomes (not established)"], recording: REL-064}
+    ai: [{ai_use: AI-007, permission: ADVISORY, conditions: ["Context only; no approve or decline recommendation", "DEC-007"]}]
+    components: [T6-CMP-01, T6-CMP-04, T6-CMP-05, T6-CMP-06, T6-CMP-08]
+    actions: [T6-ACT-06, T6-ACT-07, T6-ACT-09, T6-ACT-10]
+    fallback: "Reviewer works from the sources (BIZ-007 AI-007)"
+    readiness: {status: PARTIAL, blockers: ["CDD policy G (ASM-007, OQ-002, OQ-017)", "Enhanced-case authority D (TDEC-004)", "DD and risk loop end D (DEC-010)"]}
+  - id: T6-UV-12
+    name: Screening alert disposition (H04)
+    audience: {type: OPERATIONS, roles: [STK-008]}
+    context: {vs: VS-04, steps: [PRC-07.S03, PRC-07.S04], pathway: H04}
+    traces: {requirements: [REQ-015], rules: [BR-012, BR-035], controls: [CTL-008], aib: [AIB-003, AIB-007]}
+    information: [{inf: INF-09, mode: DECIDE_ON}, {inf: INF-02, mode: DISPLAY}]
+    decision: {bd: BD-03, dr: DR-03, proposed_authority: STK-008, outcomes: ["Dispositioned (categories not established)", "Escalation considered"], recording: REL-065}
+    ai: [{ai_use: AI-004, permission: CONDITIONAL_ADVISORY, conditions: ["Only if DEC-006 permits", "Evidence preparation only (AIB-003)", "Prioritisation unresolved (SAD-010 C-01)"]}]
+    components: [T6-CMP-01, T6-CMP-05, T6-CMP-06, T6-CMP-08, T6-CMP-13]
+    actions: [T6-ACT-06, T6-ACT-09, T6-ACT-10]
+    fallback: "Manual evidence preparation (OPS-002)"
+    readiness: {status: PARTIAL, blockers: ["Disposition categories G", "DEC-006 D", "XC-04 owner (LOCAL-Q-14)"]}
+  - id: T6-UV-13
+    name: Financial-crime escalation decision (H05)
+    audience: {type: OPERATIONS, roles: [STK-008]}
+    context: {vs: VS-04, steps: [PRC-07.S05], pathway: H05}
+    traces: {requirements: [REQ-016], rules: [BR-013], controls: [CTL-009], aib: [AIB-003]}
+    information: [{inf: INF-10, mode: DECIDE_ON}]
+    decision: {bd: BD-04, dr: DR-04, proposed_authority: STK-008, outcomes: ["Escalate", "Do not escalate"], recording: REL-066}
+    ai: []
+    components: [T6-CMP-01, T6-CMP-08, T6-CMP-13]
+    actions: [T6-ACT-06]
+    readiness: {status: PARTIAL, blockers: ["Hold release after escalation G (TOQ-005)"]}
+  - id: T6-UV-14
+    name: Risk rating review and override (H06)
+    audience: {type: OPERATIONS, roles: [STK-008]}
+    context: {vs: VS-04, steps: [PRC-08.S02, PRC-08.S04], pathway: H06}
+    traces: {requirements: [REQ-017, REQ-018, REQ-019], rules: [BR-014, BR-015, BR-035], controls: [CTL-010], aib: [AIB-006, AIB-007]}
+    information: [{inf: INF-11, mode: DECIDE_ON}, {inf: INF-08, mode: DISPLAY}, {inf: INF-10, mode: DISPLAY}]
+    decision: {bd: BD-05, dr: DR-05, proposed_authority: STK-008, outcomes: ["Rating stands", "Overridden"], recording: REL-067}
+    ai: [{ai_use: AI-005, permission: ADVISORY, conditions: ["Never changes the rating", "DEC-007"]}]
+    components: [T6-CMP-07, T6-CMP-05, T6-CMP-08]
+    actions: [T6-ACT-06, T6-ACT-09]
+    fallback: "Rule trace only (BIZ-007 AI-005)"
+    readiness: {status: PARTIAL, blockers: ["Methodology G (ASM-007); governance D (DEC-010)", "Override conditions G (BR-015)", "Explanation consistency check has no CTL (SAD-010 C-07)"]}
+  - id: T6-UV-15
+    name: Exception resolution (H07)
+    audience: {type: OPERATIONS, roles: [STK-005]}
+    context: {vs: VS-05, steps: [PRC-09.S02, PRC-09.S04, PRC-09.S06], pathway: H07}
+    traces: {requirements: [REQ-020, REQ-021, REQ-023, REQ-024], rules: [BR-016, BR-017, BR-018, BR-035, BR-036], controls: [CTL-011], aib: [AIB-004, AIB-006, AIB-007]}
+    information: [{inf: INF-12, mode: DECIDE_ON}, {inf: INF-15, mode: DISPLAY}]
+    decision: {bd: BD-08, dr: DR-08, proposed_authority: "STK-005; delegation G (OQ-009)", outcomes: ["Resolved (outcome categories not established)", "Information requested"], recording: REL-068}
+    ai: [{ai_use: AI-006, permission: ADVISORY, conditions: ["Mandatory routing rules take precedence"]}, {ai_use: AI-007, permission: ADVISORY, conditions: ["Context only"]}]
+    components: [T6-CMP-01, T6-CMP-05, T6-CMP-06, T6-CMP-07, T6-CMP-08]
+    actions: [T6-ACT-06, T6-ACT-07, T6-ACT-09, T6-ACT-10]
+    fallback: "Manual triage and source review (P)"
+    readiness: {status: PARTIAL, blockers: ["Category list G (OQ-009); working taxonomy D (TDEC-002)", "Routing point criteria G (TOQ-001)"]}
+  - id: T6-UV-16
+    name: Exception queue and supervisor re-allocation
+    audience: {type: OPERATIONS, roles: [STK-005, STK-006]}
+    context: {vs: VS-05, steps: [PRC-09, PRC-13.S02]}
+    traces: {requirements: [REQ-022, REQ-025], rules: [BR-030], controls: [CTL-029], aib: [AIB-004]}
+    information: [{inf: INF-12, mode: DISPLAY}, {inf: INF-19, mode: DISPLAY}]
+    decision: null
+    ai: [{ai_use: AI-006, permission: ADVISORY, conditions: ["Recommendation visible; supervisor decides"]}]
+    components: [T6-CMP-12, T6-CMP-05]
+    actions: [T6-ACT-08, T6-ACT-01]
+    readiness: {status: PARTIAL, blockers: ["SLAs G (BR-030, OQ-009)", "Age bands G (KPI-018)"]}
+  - id: T6-UV-17
+    name: Onboarding decision (H08)
+    audience: {type: OPERATIONS, roles: [STK-006]}
+    context: {vs: VS-06, steps: [PRC-10.S01, PRC-10.S02, PRC-10.S03, PRC-10.S04], pathway: H08}
+    traces: {requirements: [REQ-026, REQ-027, REQ-028, REQ-045], rules: [BR-019, BR-020, BR-021, BR-023, BR-035, BR-036], controls: [CTL-012, CTL-013, CTL-023], aib: [AIB-001, AIB-007]}
+    information: [{inf: INF-08, mode: DISPLAY}, {inf: INF-10, mode: DISPLAY}, {inf: INF-11, mode: DISPLAY}, {inf: INF-22, mode: DISPLAY}, {inf: INF-13, mode: CAPTURE}]
+    decision: {bd: BD-01, dr: DR-01, proposed_authority: "STK-006; higher authority for elevated risk G (DEC-005)", outcomes: ["Approve", "Decline", "Refer"], recording: REL-070}
+    related_decisions: [{bd: BD-17, note: "Eligibility is a deterministic input shown as a rule result; no separate view"}]
+    ai: [{ai_use: AI-007, permission: ADVISORY, conditions: ["No recommendation to approve or decline", "DEC-007"]}]
+    components: [T6-CMP-01, T6-CMP-07, T6-CMP-05, T6-CMP-06, T6-CMP-08, T6-CMP-13]
+    actions: [T6-ACT-06, T6-ACT-09, T6-ACT-10]
+    fallback: "Reviewer works from the sources (BIZ-007 AI-007)"
+    readiness: {status: PARTIAL, blockers: ["Approval matrix D (DEC-005, OQ-005)", "Refer destination G (OQ-104)", "Eligibility criteria G (DEC-003)"]}
+  - id: T6-UV-18
+    name: In-flight application visibility
+    audience: {type: OPERATIONS, roles: [STK-002, STK-006]}
+    context: {vs: "VS-01 to VS-08", steps: [PRC-13]}
+    traces: {requirements: [REQ-033, REQ-025], rules: [BR-030], controls: [CTL-029], aib: []}
+    information: [{inf: INF-19, mode: DISPLAY}, {inf: INF-12, mode: DISPLAY}]
+    decision: null
+    ai: []
+    components: [T6-CMP-12, T6-CMP-11]
+    actions: [T6-ACT-01, T6-ACT-08]
+    readiness: {status: PARTIAL, blockers: ["SLAs G", "No state store designed (KPI-024 note)"]}
+
+  # --- Governance and assurance views ---
+  - id: T6-UV-19
+    name: Rule change approval
+    audience: {type: GOVERNANCE, roles: [STK-007]}
+    context: {vs: null, steps: [PRC-15.S03]}
+    traces: {requirements: [REQ-041], rules: [BR-031], controls: [CTL-016], aib: []}
+    information: [{inf: INF-17, mode: DECIDE_ON}, {inf: INF-20, mode: DISPLAY}]
+    decision: {bd: BD-10, dr: DR-10, proposed_authority: STK-007, outcomes: ["Approved", "Rejected"], recording: "NOT_MODELLED (TDEC-008)"}
+    ai: []
+    components: [T6-CMP-01, T6-CMP-08]
+    actions: [T6-ACT-06]
+    readiness: {status: PARTIAL, blockers: ["Ownership D (DEC-103)", "Proposer G (TOQ-009)", "Recording path D (TDEC-008)"]}
+  - id: T6-UV-20
+    name: Template approval
+    audience: {type: GOVERNANCE, roles: [STK-002]}
+    context: {vs: null, steps: [PRC-12]}
+    traces: {requirements: [REQ-031], rules: [BR-024], controls: [CTL-017], aib: [AIB-010]}
+    information: []
+    decision: {bd: BD-11, dr: DR-11, proposed_authority: STK-002, outcomes: ["Approved", "Not approved"], recording: "NOT_MODELLED (TDEC-008)"}
+    ai: []
+    components: [T6-CMP-08]
+    actions: [T6-ACT-06]
+    readiness: {status: BLOCKED, blockers: ["No template INF (G)", "Templates and channels G (OQ-014, DEP-008)"]}
+  - id: T6-UV-21
+    name: AI oversight and suspension
+    audience: {type: GOVERNANCE, roles: [STK-010, STK-002]}
+    context: {vs: null, steps: [PRC-16.S02, PRC-16.S03]}
+    traces: {requirements: [REQ-039, REQ-040], rules: [BR-027, BR-028], controls: [CTL-024, CTL-025, CTL-026, CTL-031], aib: [AIB-007, AIB-009]}
+    information: [{inf: INF-16, mode: DISPLAY}, {inf: INF-21, mode: DECIDE_ON}]
+    decision: {bd: BD-12, dr: DR-12, proposed_authority: "STK-010 (STK-002 operational)", outcomes: ["Suspend", "Continue"], recording: REL-072}
+    ai: []
+    components: [T6-CMP-14, T6-CMP-01, T6-CMP-08]
+    actions: [T6-ACT-06]
+    readiness: {status: PARTIAL, blockers: ["Thresholds D (DEC-007, DEC-104)", "Reinstatement G (TOQ-008)", "Fairness criteria G (CTL-031)"]}
+  - id: T6-UV-22
+    name: Approval matrix approval
+    audience: {type: GOVERNANCE, roles: [STK-002]}
+    context: {vs: null, steps: [PRC-10]}
+    traces: {requirements: [REQ-028], rules: [BR-020], controls: [CTL-014], aib: []}
+    information: [{inf: INF-22, mode: DECIDE_ON}]
+    decision: {bd: BD-13, dr: DR-13, proposed_authority: STK-002, outcomes: ["Approved", "Not approved"], recording: REL-069}
+    ai: []
+    components: [T6-CMP-01, T6-CMP-08]
+    actions: [T6-ACT-06]
+    readiness: {status: PARTIAL, blockers: ["Matrix content D (DEC-005)"]}
+  - id: T6-UV-23
+    name: Quality assurance findings
+    audience: {type: ASSURANCE, roles: []}
+    context: {vs: null, steps: [PRC-17]}
+    traces: {requirements: [REQ-042], rules: [], controls: [CTL-027], aib: []}
+    information: [{inf: INF-20, mode: CAPTURE}]
+    decision: null
+    ai: []
+    components: [T6-CMP-01, T6-CMP-02]
+    actions: [T6-ACT-01]
+    readiness: {status: PARTIAL, blockers: ["QA role not identified here (G)", "Sampling method G (CTL-027)", "Scope D (DEC-102)"]}
+  - id: T6-UV-24
+    name: Decision audit review
+    audience: {type: ASSURANCE, roles: [STK-013]}
+    context: {vs: null, steps: [PRC-18]}
+    traces: {requirements: [REQ-035, REQ-036], rules: [BR-028, BR-033], controls: [CTL-028, CTL-033], aib: [AIB-007]}
+    information: [{inf: INF-13, mode: DISPLAY}, {inf: INF-16, mode: DISPLAY}, {inf: INF-10, mode: DISPLAY}, {inf: INF-11, mode: DISPLAY}]
+    decision: null
+    ai: []
+    components: [T6-CMP-01, T6-CMP-04]
+    actions: [T6-ACT-01, T6-ACT-10]
+    readiness: {status: PARTIAL, blockers: ["Recording paths D (TDEC-008)", "Retention G (OQ-011)", "KPI-021 conflict (SAD-010 C-02)"]}
+  - id: T6-UV-25
+    name: Performance reporting
+    audience: {type: GOVERNANCE, roles: [STK-002, STK-018]}
+    context: {vs: null, steps: [PRC-14.S01, PRC-14.S03]}
+    traces: {requirements: [REQ-044], rules: [], controls: [], aib: []}
+    information: [{inf: INF-18, mode: DISPLAY}]
+    decision: null
+    ai: [{ai_use: AI-009, permission: ADVISORY, conditions: ["Forecasts are advisory", "Conventional analytics first", "DEC-007"]}]
+    components: [T6-CMP-14, T6-CMP-05]
+    actions: [T6-ACT-01]
+    fallback: "Conventional reporting (BIZ-007 AI-009)"
+    readiness: {status: PARTIAL, blockers: ["Baselines and targets (DEC-009)", "Data availability G (DEP-002)", "Balancing rule must be applied (BIZ-004)"]}
+
+excluded_from_views:
+  - {item: "BD-02 release for activation (DR-02)", reason: "Standing authorisation with no per-application human step; AI role NONE. Establishment is not a UI action (AIB-002, T6-ACT-91).", source: OPS-006}
+  - {item: "BD-17 eligibility", reason: "Deterministic input; shown as a rule result inside T6-UV-17.", source: OPS-006}
+  - {item: "XC-05 financial-crime case handling", reason: "External capability; only the DR-04 escalation decision is in scope (REL-017).", source: ARC-002}
+  - {item: "Complaints and disputes", reason: "Unmodelled (SAD-001 §9 item 6).", source: SAD-001}
+
+# ---------------------------------------------------------------------------
+# 5. Validation checks (SAD-011 §9). Not implemented; validators are Task 08 (not authorised).
+# ---------------------------------------------------------------------------
+validation_checks:
+  - {id: T6-VC-01, check: "Every T6 label is unique and well-formed", type: STRUCTURE}
+  - {id: T6-VC-02, check: "Every upstream ID cited exists in its authoritative source", type: TRACEABILITY}
+  - {id: T6-VC-03, check: "Every view has at least one REQ, BR, CTL or AIB trace", type: TRACEABILITY}
+  - {id: T6-VC-04, check: "Decision outcomes match OPS-006 exactly; none added", type: INTEGRITY}
+  - {id: T6-VC-05, check: "AI permission per view matches OPS-003 / OPS-006 (NONE views show no AI block)", type: AI_BOUNDARY}
+  - {id: T6-VC-06, check: "No view uses a prohibited action kind (T6-ACT-90 to 95)", type: AI_BOUNDARY}
+  - {id: T6-VC-07, check: "Every view with an AI block declares a fallback (T6-INV-11)", type: AI_BOUNDARY}
+  - {id: T6-VC-08, check: "Every view with a decision declares a recording path or NOT_MODELLED", type: AUDIT}
+  - {id: T6-VC-09, check: "Views with NOT_MODELLED recording or a BLOCKED blocker are not STRUCTURE_READY", type: STATUS}
+  - {id: T6-VC-10, check: "Components and actions are drawn only from the closed vocabularies", type: CONTRACT}
+  - {id: T6-VC-11, check: "Applicant views bind none of INF-08 to INF-11 or INF-16 (T6-INV-09)", type: DISCLOSURE}
+  - {id: T6-VC-12, check: "No numeric threshold, period, limit or field list appears as fact", type: NO_INVENTION}
+  - {id: T6-VC-13, check: "Baselined artifact hashes unchanged except authorised files", type: INTEGRITY}
+  - {id: T6-VC-14, check: "A human reviewer confirms the result; automated checks never replace human validation (README §3)", type: HUMAN_REVIEW}
+
+# ---------------------------------------------------------------------------
+# 6. Open items raised by Task 06 (document-local; SAD-011 §11)
+# ---------------------------------------------------------------------------
+open_items:
+  - {id: T6-OI-01, item: "Channels for applicant views", class: D, owner_ref: DEC-004}
+  - {id: T6-OI-02, item: "Field-level projections of INF concepts", class: G, note: "Needs data definitions; not invented"}
+  - {id: T6-OI-03, item: "Masking and display rules by sensitivity", class: D, owner_ref: DEC-011}
+  - {id: T6-OI-04, item: "Recording paths for DR-06, DR-07, DR-10, DR-11 and BD-14 to BD-17", class: D, owner_ref: TDEC-008}
+  - {id: T6-OI-05, item: "Decision rights for BD-14 to BD-17", class: D, owner_ref: TDEC-007}
+  - {id: T6-OI-06, item: "Whether T6-INV-08 and T6-INV-09 extend to all applicant views", class: P, note: "Proposed extension of AIB-010 and the AI-008 control"}
+  - {id: T6-OI-07, item: "No-pre-selection rule in T6-INV-05", class: P, note: "Proposed expression of BR-035 and CTL-023"}
+  - {id: T6-OI-08, item: "Repository-wide prefix for specification items", class: P, note: "Needs a PCR to README §5 (CLAUDE.md §5)"}
+  - {id: T6-OI-09, item: "Schema language for machine-readable UISpec", class: D, note: "Technology selection; Task 07 or later"}
+  - {id: T6-OI-10, item: "QA role for T6-UV-23", class: G}
+  - {id: T6-OI-11, item: "AI-004 prioritisation display", class: D, owner_ref: DEC-006, note: "SAD-010 C-01"}
+  - {id: T6-OI-12, item: "Items with no view: REQ-011 (integration, no UI), REQ-043 and CTL-030 (provider service review, PRC-19), CTL-015 and INF-14 (activation; BD-02 excluded)", class: P, note: "Whether a provider-review view is needed is for STK-014 and STK-002"}

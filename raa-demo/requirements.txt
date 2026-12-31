@@ -1,0 +1,12 @@
+jsonschema>=4.20
+fastapi>=0.111
+uvicorn>=0.30
+
+# Runtime only (ref-raa-demo GOV-001 AUTH-059; plain uvicorn per HRD-046 D-46-5).
+# Test dependencies belong in requirements-dev.txt, created under a separate
+# authority.
+
+# Model SDK (ref-raa-demo GOV-001 AUTH-069, Ph6): Claude via Vertex AI. Installed set
+# confirmed at the AUTH-069 E-hold. Live model calls are NOT authorised
+# until Ph7; model, project and region have no default.
+anthropic[vertex]==2.20.0

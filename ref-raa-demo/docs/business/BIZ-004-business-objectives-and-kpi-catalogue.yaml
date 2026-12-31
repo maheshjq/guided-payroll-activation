@@ -1,0 +1,437 @@
+# BIZ-004 — Business Objectives and KPI Catalogue
+# No actual bank baselines or approved targets exist. All baselines are NOT_ESTABLISHED
+# and all targets are TO_BE_AGREED. Numbers must not be added until supplied by the bank (DEC-009).
+document:
+  id: BIZ-004
+  title: Business Objectives and KPI Catalogue
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-001, STK-002, STK-018, STK-007]
+  notes:
+    - Objectives follow the pattern "direction + measure + (target pending)". They become fully SMART only once baselines and targets are agreed (DEC-009).
+    - Straight-through means processing without manual intervention within the automation boundary set by policy. It never means bypassing a mandatory human approval (AIB-001, AIB-002).
+
+enumerations:
+  baseline_status: [NOT_ESTABLISHED, MEASUREMENT_PLANNED, ESTABLISHED]
+  target_status: [TO_BE_AGREED, PROPOSED, APPROVED]
+  measurement_frequency: [REAL_TIME, DAILY, WEEKLY, MONTHLY, QUARTERLY]
+
+business_problems:
+  # Authoritative definitions are in BIZ-001 section 3.1. This section holds the machine-readable trace.
+  - id: BP-001
+    title: Lengthy, repetitive and unclear journey causes abandonment and dissatisfaction
+    objectives: [BO-001, BO-004]
+  - id: BP-002
+    title: Long and unpredictable onboarding turnaround time
+    objectives: [BO-004, BO-002]
+  - id: BP-003
+    title: Heavy manual, repetitive document and data handling effort
+    objectives: [BO-002, BO-003]
+  - id: BP-004
+    title: Incomplete, inaccurate or inconsistent customer information causes rework
+    objectives: [BO-003, BO-005]
+  - id: BP-005
+    title: Exceptions identified late, categorised inconsistently and routed ad hoc
+    objectives: [BO-006, BO-004]
+  - id: BP-006
+    title: Inconsistent application and evidencing of due diligence, screening and risk assessment
+    objectives: [BO-007]
+  - id: BP-007
+    title: Limited visibility of application status, bottlenecks and performance
+    objectives: [BO-008, BO-001]
+  - id: BP-008
+    title: Fragmented, manual hand-offs between channels, teams and systems
+    objectives: [BO-002, BO-004, BO-008]
+
+business_objectives:
+  - id: BO-001
+    theme: Customer experience
+    statement: Improve the applicant experience by reducing effort and abandonment and increasing satisfaction and transparency.
+    addresses_problems: [BP-001, BP-007]
+    kpis: [KPI-001, KPI-002, KPI-003, KPI-004]
+    owner: STK-002
+    status: DRAFT
+
+  - id: BO-002
+    theme: Operational efficiency
+    statement: Reduce manual handling effort per application and increase the share of applications processed without avoidable manual intervention.
+    addresses_problems: [BP-002, BP-003, BP-008]
+    kpis: [KPI-005, KPI-006, KPI-007]
+    owner: STK-002
+    status: DRAFT
+
+  - id: BO-003
+    theme: Information accuracy
+    statement: Increase the accuracy and completeness of customer information captured and recorded in systems of record.
+    addresses_problems: [BP-003, BP-004]
+    kpis: [KPI-008, KPI-009]
+    owner: STK-002
+    status: DRAFT
+
+  - id: BO-004
+    theme: Onboarding turnaround time
+    statement: Reduce and stabilise the elapsed time from application submission to account activation.
+    addresses_problems: [BP-001, BP-002, BP-005, BP-008]
+    kpis: [KPI-010, KPI-011, KPI-012]
+    owner: STK-002
+    status: DRAFT
+
+  - id: BO-005
+    theme: First-time-right processing
+    statement: Increase the share of applications that pass through onboarding without rework or additional customer contact.
+    addresses_problems: [BP-004]
+    kpis: [KPI-013, KPI-014]
+    owner: STK-002
+    status: DRAFT
+
+  - id: BO-006
+    theme: Exception management
+    statement: Detect exceptions earlier, categorise them consistently, route them to the right owner and resolve them within agreed service levels.
+    addresses_problems: [BP-005]
+    kpis: [KPI-015, KPI-016, KPI-017, KPI-018]
+    owner: STK-006
+    status: DRAFT
+
+  - id: BO-007
+    theme: Risk and compliance effectiveness
+    statement: Apply due diligence, screening and risk assessment consistently with bank policy, with complete and explainable evidence, and with governed, monitored use of AI.
+    addresses_problems: [BP-006]
+    kpis: [KPI-019, KPI-020, KPI-021, KPI-022, KPI-023]
+    owner: STK-007
+    status: DRAFT
+
+  - id: BO-008
+    theme: Management visibility
+    statement: Provide timely, reliable end-to-end visibility of onboarding status, bottlenecks and performance to management and operational teams.
+    addresses_problems: [BP-007, BP-008]
+    kpis: [KPI-024, KPI-025]
+    owner: STK-002
+    status: DRAFT
+
+kpis:
+  # ---------------- BO-001 Customer experience ----------------
+  - id: KPI-001
+    name: Application completion rate
+    definition: Share of started applications that are submitted.
+    formula: submitted_applications / started_applications * 100
+    unit: percent
+    objective: BO-001
+    direction: INCREASE
+    potential_data_source: Channel / application analytics events
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  - id: KPI-002
+    name: Post-submission abandonment rate
+    definition: Share of submitted applications withdrawn or lapsed by the applicant before a decision (e.g. not responding to information requests).
+    formula: (withdrawn_applications + lapsed_applications) / submitted_applications * 100
+    unit: percent
+    objective: BO-001
+    direction: DECREASE
+    potential_data_source: Onboarding workflow case status
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  - id: KPI-003
+    name: Onboarding customer satisfaction (CSAT)
+    definition: Average post-onboarding survey satisfaction score.
+    formula: sum(survey_scores) / count(survey_responses)
+    unit: score (scale to be agreed, e.g. 1–5)
+    objective: BO-001
+    direction: INCREASE
+    potential_data_source: Customer survey platform
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+    notes: The survey instrument and response-rate threshold need agreement (OQ-010).
+
+  - id: KPI-004
+    name: Status enquiries per application
+    definition: Customer-initiated contacts asking about application status, per submitted application.
+    formula: status_enquiry_contacts / submitted_applications
+    unit: contacts per application
+    objective: BO-001
+    direction: DECREASE
+    potential_data_source: Contact-centre and CRM contact reason codes
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  # ---------------- BO-002 Operational efficiency ----------------
+  - id: KPI-005
+    name: Average manual handling time per application
+    definition: Average active staff effort (not elapsed time) spent per application across all stages.
+    formula: sum(active_handling_minutes) / count(decided_applications)
+    unit: minutes per application
+    objective: BO-002
+    direction: DECREASE
+    potential_data_source: Workflow task timestamps; time-and-motion sampling for baseline
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  - id: KPI-006
+    name: Straight-through processing rate (within policy boundary)
+    definition: Share of decided applications that needed no manual intervention other than mandatory human steps set by policy.
+    formula: applications_without_discretionary_manual_intervention / decided_applications * 100
+    unit: percent
+    objective: BO-002
+    direction: INCREASE
+    potential_data_source: Workflow case history
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+    notes: Mandatory approvals under DEC-005 are excluded from the "intervention" count so that this KPI never rewards bypassing them.
+
+  - id: KPI-007
+    name: Applications decided per operations FTE
+    definition: Productivity of onboarding operations.
+    formula: decided_applications / onboarding_operations_FTE
+    unit: applications per FTE per month
+    objective: BO-002
+    direction: INCREASE
+    potential_data_source: Workflow data; HR / workforce management
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  # ---------------- BO-003 Information accuracy ----------------
+  - id: KPI-008
+    name: Recorded customer data accuracy rate
+    definition: Share of sampled data fields in systems of record that match verified source evidence.
+    formula: correct_sampled_fields / total_sampled_fields * 100
+    unit: percent
+    objective: BO-003
+    direction: INCREASE
+    potential_data_source: Quality assurance sampling
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  - id: KPI-009
+    name: Document extraction field-level accuracy
+    definition: Share of fields extracted from documents (by any method, manual or AI-assisted) that match human-verified ground truth.
+    formula: correctly_extracted_fields / total_extracted_fields * 100
+    unit: percent
+    objective: BO-003
+    direction: INCREASE
+    potential_data_source: Verification step outcomes; ground-truth sample sets
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+    notes: Report by document type and critical-field category. This KPI also supports model monitoring for AI-001.
+
+  # ---------------- BO-004 Turnaround time ----------------
+  - id: KPI-010
+    name: End-to-end onboarding turnaround time
+    definition: Elapsed time from application submission to account activation, reported as median and 90th percentile.
+    formula: median and P90 of (activation_timestamp - submission_timestamp)
+    unit: hours (business and calendar hours, to be agreed)
+    objective: BO-004
+    direction: DECREASE
+    potential_data_source: Workflow and core banking activation events
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  - id: KPI-011
+    name: Time to decision
+    definition: Elapsed time from submission to an approve / decline / refer decision.
+    formula: median and P90 of (decision_timestamp - submission_timestamp)
+    unit: hours
+    objective: BO-004
+    direction: DECREASE
+    potential_data_source: Workflow decision events
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  - id: KPI-012
+    name: Approval-to-activation time
+    definition: Elapsed time from approval to account activation.
+    formula: median of (activation_timestamp - approval_timestamp)
+    unit: hours
+    objective: BO-004
+    direction: DECREASE
+    potential_data_source: Workflow and core banking events
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  # ---------------- BO-005 First-time-right ----------------
+  - id: KPI-013
+    name: First-time-right rate
+    definition: Share of decided applications that needed no rework loop and no additional information request to the customer.
+    formula: applications_without_rework_or_reinformation_request / decided_applications * 100
+    unit: percent
+    objective: BO-005
+    direction: INCREASE
+    potential_data_source: Workflow case history
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  - id: KPI-014
+    name: Additional information requests per application
+    definition: Average number of times the bank must go back to the customer for information or documents.
+    formula: count(additional_information_requests) / submitted_applications
+    unit: requests per application
+    objective: BO-005
+    direction: DECREASE
+    potential_data_source: Workflow / customer communication logs
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  # ---------------- BO-006 Exception management ----------------
+  - id: KPI-015
+    name: Exception rate by category
+    definition: Share of applications raising at least one exception, broken down by exception category.
+    formula: applications_with_exception[category] / submitted_applications * 100
+    unit: percent
+    objective: BO-006
+    direction: MONITOR
+    potential_data_source: Exception records (taxonomy to be defined — OQ-009)
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  - id: KPI-016
+    name: Exception resolution time
+    definition: Elapsed time from exception creation to resolution, by category.
+    formula: median and P90 of (resolved_timestamp - created_timestamp)
+    unit: hours
+    objective: BO-006
+    direction: DECREASE
+    potential_data_source: Exception records
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+
+  - id: KPI-017
+    name: Exception SLA adherence
+    definition: Share of exceptions resolved within the agreed SLA for their category.
+    formula: exceptions_resolved_within_sla / exceptions_resolved * 100
+    unit: percent
+    objective: BO-006
+    direction: INCREASE
+    potential_data_source: Exception records; SLA configuration
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: DAILY
+    notes: Exception SLAs do not yet exist and must be defined by STK-002 (OQ-009).
+
+  - id: KPI-018
+    name: Exception backlog ageing
+    definition: Count of open exceptions grouped by age band.
+    formula: count(open_exceptions) grouped by age_band
+    unit: count per age band
+    objective: BO-006
+    direction: DECREASE
+    potential_data_source: Exception records
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: DAILY
+
+  # ---------------- BO-007 Risk and compliance effectiveness ----------------
+  - id: KPI-019
+    name: Due diligence file completeness at approval
+    definition: Share of approved applications whose due-diligence file holds every element the bank's policy requires for the assigned risk level.
+    formula: approved_applications_with_complete_cdd_file / approved_applications * 100
+    unit: percent
+    objective: BO-007
+    direction: INCREASE
+    potential_data_source: Compliance QA testing; workflow evidence records
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  - id: KPI-020
+    name: Screening alert review time
+    definition: Elapsed time from screening alert generation to human disposition.
+    formula: median and P90 of (disposition_timestamp - alert_timestamp)
+    unit: hours
+    objective: BO-007
+    direction: DECREASE
+    potential_data_source: Screening case management records
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+    notes: Must be read together with KPI-022 so that speed is not gained at the expense of quality.
+
+  - id: KPI-021
+    name: Decision audit evidence completeness
+    definition: Share of decided applications with a complete audit record (inputs, rules applied, AI contributions, human decision-maker, rationale, timestamps).
+    formula: decisions_with_complete_audit_record / decided_applications * 100
+    unit: percent
+    objective: BO-007
+    direction: INCREASE
+    potential_data_source: Audit log completeness checks
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  - id: KPI-022
+    name: Quality assurance exception rate
+    definition: Share of QA-sampled onboarding cases with a material finding (policy breach, incorrect decision, missing evidence).
+    formula: qa_cases_with_material_finding / qa_cases_sampled * 100
+    unit: percent
+    objective: BO-007
+    direction: DECREASE
+    potential_data_source: Compliance / operations QA programme
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+  - id: KPI-023
+    name: AI recommendation override and error rate
+    definition: For each AI opportunity, the share of AI outputs that human reviewers corrected or overrode, plus the share later found incorrect in QA.
+    formula: overridden_or_corrected_ai_outputs / total_ai_outputs_reviewed * 100 (reported per AI-xxx)
+    unit: percent
+    objective: BO-007
+    direction: MONITOR
+    potential_data_source: Workflow review actions; QA results
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: WEEKLY
+    notes: A governance KPI. Very low override rates can signal automation bias (RSK-002) and are investigated as well as high ones.
+
+  # ---------------- BO-008 Management visibility ----------------
+  - id: KPI-024
+    name: Status visibility coverage
+    definition: Share of in-flight applications whose current stage, owner and age are visible in real time.
+    formula: in_flight_applications_with_trackable_state / in_flight_applications * 100
+    unit: percent
+    objective: BO-008
+    direction: INCREASE
+    potential_data_source: Workflow state store
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: DAILY
+
+  - id: KPI-025
+    name: Management information latency
+    definition: Time between an operational event and its appearance in management reporting.
+    formula: median of (report_availability_timestamp - event_timestamp)
+    unit: hours
+    objective: BO-008
+    direction: DECREASE
+    potential_data_source: Reporting pipeline metadata
+    baseline_status: NOT_ESTABLISHED
+    target_status: TO_BE_AGREED
+    measurement_frequency: MONTHLY
+
+measurement_approach:
+  baseline_establishment:
+    - Agree KPI definitions with STK-002 and STK-018 (DEC-009).
+    - Extract historical data for a representative period, to be agreed (e.g. 3–6 months — ILLUSTRATIVE).
+    - Where systems lack data (e.g. handling effort), run a time-boxed time-and-motion or sampling study.
+    - Record data-quality caveats against each baseline.
+  target_setting:
+    - Targets are proposed by STK-002 using the baselines and pilot evidence, and approved by STK-001.
+    - Risk and compliance KPIs (KPI-019 – KPI-023) need STK-007 concurrence.
+  balancing_rule: Efficiency and speed KPIs (KPI-005, KPI-006, KPI-010, KPI-020) are always reported alongside quality and control KPIs (KPI-013, KPI-019, KPI-021, KPI-022) to prevent perverse incentives.

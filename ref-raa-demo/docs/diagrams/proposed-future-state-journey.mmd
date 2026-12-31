@@ -1,0 +1,99 @@
+%% proposed-future-state-journey.mmd
+%% Status: DRAFT - PROPOSED. Business-level journey only; not a technical architecture.
+%% Dotted arrows show ADVISORY AI contributions. AI never approves, declines, disposes of alerts or activates accounts (AIB-001 - AIB-003).
+%% Referenced from BIZ-006.
+flowchart TD
+    subgraph CUSTOMER["Customer"]
+        F01["JS-01 Start or resume application"]
+        F02["JS-02 Guided information capture"]
+        F03["JS-03 Upload documents"]
+        F13["JS-13 Receive status updates and outcome"]
+    end
+
+    subgraph WORKFLOW["Governed workflow and deterministic rules"]
+        W01["Eligibility pre-check rules"]
+        W05["JS-05 Deterministic validation<br/>formats, dates, cross-field rules"]
+        W06["JS-06 Coordinate identity verification"]
+        W07["JS-07 Determine CDD requirements<br/>from policy and risk level"]
+        W08["JS-08 Coordinate applicable screening"]
+        W09["JS-09 Risk rating by approved<br/>rules methodology"]
+        D01{"Exception raised, or<br/>human approval required<br/>by policy?"}
+        W11["JS-11 Apply eligibility rules<br/>and record decision"]
+        W12["JS-12 Controlled account<br/>activation request"]
+        W13["JS-13 Template-based notification"]
+        AUD[("CAP-013 Decision audit<br/>and evidence record")]
+    end
+
+    subgraph AI["AI assistance - advisory only"]
+        A02["AI-002 Document quality check"]
+        A01["AI-001 Classify and extract fields"]
+        A03["AI-003 Consistency assistance"]
+        A04["AI-004 Alert evidence preparation"]
+        A05["AI-005 Risk factor explanation"]
+        A06["AI-006 Exception triage recommendation"]
+        A07["AI-007 Source-cited case summary"]
+        A08["AI-008 Guidance and message drafting"]
+    end
+
+    subgraph HUMAN["Human review and accountable decisions"]
+        H04["Verify critical extracted fields"]
+        H08["Screening alert disposition"]
+        H10["JS-10 Exception resolution"]
+        H11["JS-11 Approval decision<br/>per approval matrix DEC-005"]
+    end
+
+    subgraph SYSTEMS["Existing providers and systems of record"]
+        IDV[["Identity verification providers"]]
+        SCR[["Screening capability"]]
+        CBS[["Core banking and CRM"]]
+        FCP[["Existing financial crime<br/>escalation process"]]
+    end
+
+    F01 --> W01 --> F02 --> F03 --> A02
+    A02 -->|re-capture needed| F03
+    A02 -->|acceptable| A01 --> H04 --> W05
+    A08 -.-> F02
+    A03 -.-> W05
+    W05 -->|material mismatch| H10
+    W05 -->|valid| W06
+    W06 <--> IDV
+    W06 --> W07 --> W08
+    W08 <--> SCR
+    W08 -->|potential match| A04 -.-> H08
+    W08 -->|potential match| H08
+    H08 -->|escalate| FCP
+    H08 -->|cleared| W09
+    W08 -->|no alert| W09
+    A05 -.-> W09
+    W09 --> D01
+    D01 -->|exception| A06 -.-> H10
+    D01 -->|exception| H10
+    H10 -->|resolved| D01
+    D01 -->|approval required| H11
+    D01 -->|no exception and policy permits rules-only path| W11
+    A07 -.-> H10
+    A07 -.-> H11
+    H11 -->|approved| W11
+    H11 -->|declined| W13
+    W11 --> W12 --> CBS
+    CBS -->|activated| W13
+    A08 -.-> W13
+    W13 --> F13
+
+    W05 -.-> AUD
+    W09 -.-> AUD
+    H08 -.-> AUD
+    H10 -.-> AUD
+    H11 -.-> AUD
+    W12 -.-> AUD
+
+    classDef cust fill:#e8f1fb,stroke:#2b5c8a,color:#10263d
+    classDef wf fill:#eef6ee,stroke:#2e7d32,color:#163b18
+    classDef ai fill:#f3eefb,stroke:#6a4c9c,color:#2a1a45
+    classDef human fill:#fff4e0,stroke:#c77d00,color:#3a2a00
+    classDef sys fill:#f1f1f1,stroke:#616161,color:#212121
+    class F01,F02,F03,F13 cust
+    class W01,W05,W06,W07,W08,W09,D01,W11,W12,W13,AUD wf
+    class A01,A02,A03,A04,A05,A06,A07,A08 ai
+    class H04,H08,H10,H11 human
+    class IDV,SCR,CBS,FCP sys

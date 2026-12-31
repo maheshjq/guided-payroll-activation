@@ -1,0 +1,350 @@
+# BIZ-007 — AI Opportunity and Decision Assessment
+# Assesses, per onboarding activity, which approach fits best, then details each proposed AI opportunity.
+# Every AI opportunity is subject to the AI and automation boundaries AIB-001 – AIB-010 (BIZ-008)
+# and to the bank's AI risk classification (DEC-007), which has not yet been made.
+document:
+  id: BIZ-007
+  title: AI Opportunity and Decision Assessment
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-010, STK-007, STK-008, STK-002, STK-012]
+  notes:
+    - The approach classifications are recommendations. Each AI opportunity is PENDING_EXTERNAL_CONFIRMATION by AI governance (STK-010).
+    - Expected value is qualitative until baselines exist (CON-006). Quantification uses the BIZ-002 methodology.
+    - Impact tier is a PROPOSED internal indicator (HIGH = can affect a customer outcome or a control; MEDIUM = affects efficiency or data quality and is verified downstream; LOW = advisory or internal only). It is not a regulatory classification.
+
+approach_types:
+  DETERMINISTIC_RULES: Explicit, policy-derived rules with predictable, explainable outcomes.
+  CONVENTIONAL_ANALYTICS: Descriptive or statistical reporting and analysis.
+  AI_ML: Predictive or classification models (including computer vision / OCR).
+  GENERATIVE_AI: Language-model generation, summarisation or interpretation.
+  HUMAN_JUDGEMENT: Accountable decision by an authorised person.
+  HYBRID: A combination; the components are listed.
+
+activity_assessment:
+  - id: ACT-01
+    journey_stage: JS-01
+    activity: Application initiation
+    recommended_approach: DETERMINISTIC_RULES
+    components: [DETERMINISTIC_RULES]
+    rationale: Product selection and basic eligibility pre-checks are policy rules. AI adds no justified value here.
+    ai_opportunities: []
+  - id: ACT-02
+    journey_stage: JS-02
+    activity: Customer information capture
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, GENERATIVE_AI]
+    rationale: Required fields and formats are rules. Optional generative guidance can explain requirements in plain language.
+    ai_opportunities: [AI-008]
+  - id: ACT-03
+    journey_stage: JS-03
+    activity: Document submission
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, AI_ML]
+    rationale: Accepted-document rules are deterministic. Image-quality and completeness checks at capture benefit from ML.
+    ai_opportunities: [AI-002]
+  - id: ACT-04
+    journey_stage: JS-04
+    activity: Document interpretation and extraction
+    recommended_approach: HYBRID
+    components: [AI_ML, GENERATIVE_AI, DETERMINISTIC_RULES, HUMAN_JUDGEMENT]
+    rationale: Varied document layouts suit AI extraction. Outputs are validated by rules, and critical fields are verified by humans.
+    ai_opportunities: [AI-001]
+  - id: ACT-05
+    journey_stage: JS-05
+    activity: Information validation
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, AI_ML]
+    rationale: Validation is primarily deterministic. ML-assisted fuzzy matching helps with name and address variants. Mismatches go to humans.
+    ai_opportunities: [AI-003]
+  - id: ACT-06
+    journey_stage: JS-06
+    activity: Identity verification
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, HUMAN_JUDGEMENT]
+    rationale: Performed by existing specialist providers (SCP-OUT-005). The application coordinates calls and applies result-handling rules. Referrals go to humans. No new AI is proposed.
+    ai_opportunities: []
+  - id: ACT-07
+    journey_stage: JS-07
+    activity: Customer due diligence
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, HUMAN_JUDGEMENT, GENERATIVE_AI]
+    rationale: CDD requirements derive from policy and risk level (rules). Enhanced measures need human judgement. Evidence summaries can help reviewers.
+    ai_opportunities: [AI-007]
+  - id: ACT-08
+    journey_stage: JS-08
+    activity: Applicable screening
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, AI_ML, GENERATIVE_AI, HUMAN_JUDGEMENT]
+    rationale: Screening is run by existing capabilities. Alert evidence preparation can be AI-assisted. Disposition stays human (AIB-003).
+    ai_opportunities: [AI-004]
+  - id: ACT-09
+    journey_stage: JS-09
+    activity: Risk assessment
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, CONVENTIONAL_ANALYTICS, GENERATIVE_AI, HUMAN_JUDGEMENT]
+    rationale: The risk rating must follow the approved, explainable methodology (rules). AI may only explain factors. Overrides are human.
+    ai_opportunities: [AI-005]
+  - id: ACT-10
+    journey_stage: JS-10
+    activity: Exception handling and human review
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, AI_ML, GENERATIVE_AI, HUMAN_JUDGEMENT]
+    rationale: Exception detection is rule-based. Triage and routing suggestions and case summaries reduce effort. Resolution is human.
+    ai_opportunities: [AI-006, AI-007]
+  - id: ACT-11
+    journey_stage: JS-11
+    activity: Eligibility and approval
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, HUMAN_JUDGEMENT, GENERATIVE_AI]
+    rationale: Eligibility is rules-based. Approval follows the approval matrix (DEC-005). AI is deliberately excluded from the decision (AIB-001). The approver may see an AI-007 case summary as context only.
+    ai_opportunities: [AI-007]
+  - id: ACT-12
+    journey_stage: JS-12
+    activity: Account creation and activation
+    recommended_approach: DETERMINISTIC_RULES
+    components: [DETERMINISTIC_RULES]
+    rationale: A controlled transaction with systems of record. AI is deliberately excluded (AIB-002, AIB-005).
+    ai_opportunities: []
+  - id: ACT-13
+    journey_stage: JS-13
+    activity: Customer notification and status visibility
+    recommended_approach: HYBRID
+    components: [DETERMINISTIC_RULES, GENERATIVE_AI, CONVENTIONAL_ANALYTICS]
+    rationale: Notification triggers and templates are deterministic. Generative content is limited to approved slots (AIB-010). Pipeline reporting uses analytics.
+    ai_opportunities: [AI-008, AI-009]
+
+ai_opportunities:
+  - id: AI-001
+    name: Document classification and data extraction
+    journey_stages: [JS-04]
+    capability: CAP-003
+    approach: HYBRID (AI_ML + GENERATIVE_AI, validated by DETERMINISTIC_RULES and HUMAN_JUDGEMENT)
+    business_problems: [BP-003, BP-004]
+    objectives: [BO-002, BO-003, BO-005]
+    proposed_capability: Identify the document type and extract the required fields, each linked to its source location in the document image.
+    expected_business_value: Less manual re-keying and handling time; fewer transcription errors.
+    benefits: [BEN-002, BEN-003]
+    kpis: [KPI-005, KPI-009, KPI-008]
+    required_data: [Document images, Labelled ground-truth samples by document type, Accepted document list (OQ-004)]
+    reliability_requirements: Field-level accuracy thresholds per document type and field criticality, set by STK-002 and STK-010 from pilot results (not yet defined).
+    failure_modes:
+      - Misread characters or transposed fields
+      - Wrong document type identified
+      - Fields fabricated by generative components
+      - Instructions embedded in a document (RSK-016)
+    human_oversight: Human verification of policy-defined critical fields for every application. Low-confidence or rule-failing extractions are routed to a verifier.
+    deterministic_controls: [Format and check-digit rules, Date logic (e.g. expiry), Cross-field consistency (AI-003), Mandatory-field completeness]
+    auditability: Record the source image reference, extracted value, model or version, verifier identity, corrections and timestamps.
+    related_risks: [RSK-001, RSK-006, RSK-013, RSK-016]
+    impact_tier: MEDIUM
+    status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: AI-002
+    name: Document quality and completeness check at capture
+    journey_stages: [JS-03]
+    capability: CAP-003
+    approach: HYBRID (AI_ML + DETERMINISTIC_RULES)
+    business_problems: [BP-001, BP-004]
+    objectives: [BO-001, BO-005]
+    proposed_capability: Detect illegible, cropped, glared, wrong-type or incomplete document images while the customer is still in the journey, and prompt an immediate re-capture.
+    expected_business_value: Fewer later information requests and rework; faster journeys.
+    benefits: [BEN-001, BEN-003]
+    kpis: [KPI-013, KPI-014, KPI-002]
+    required_data: [Document images with quality labels, Re-capture outcome data]
+    reliability_requirements: False-rejection rate kept low enough not to frustrate customers. Thresholds come from the pilot.
+    failure_modes:
+      - Good documents rejected (customer friction)
+      - Poor documents accepted (downstream rework)
+      - Systematic poorer performance for some document types or devices (RSK-004)
+    human_oversight: The customer can override and submit anyway. The item is then flagged for manual review. The check never declines an application.
+    deterministic_controls: [Accepted document type rules, Expiry date rules after extraction]
+    auditability: Log quality results and customer override actions.
+    related_risks: [RSK-004, RSK-012]
+    impact_tier: LOW
+    status: PENDING_EXTERNAL_CONFIRMATION
+    notes: Not a fraud or authenticity control. Authenticity remains with identity verification providers (ASM-005).
+
+  - id: AI-003
+    name: Cross-source data consistency assistance
+    journey_stages: [JS-05]
+    capability: CAP-004
+    approach: HYBRID (DETERMINISTIC_RULES primary + AI_ML fuzzy matching)
+    business_problems: [BP-004]
+    objectives: [BO-003, BO-005]
+    proposed_capability: Compare application data, extracted document data and provider results. Normalise name, transliteration and address variants, and explain the differences found.
+    expected_business_value: Fewer false mismatches sent to manual review; earlier detection of real discrepancies.
+    benefits: [BEN-003, BEN-004]
+    kpis: [KPI-013, KPI-015, KPI-008]
+    required_data: [Application data, Extracted data, Provider results, Labelled mismatch examples]
+    reliability_requirements: The match/no-match explanation must be reproducible. Material discrepancies must never be suppressed.
+    failure_modes:
+      - Treating a genuine discrepancy as a variant (false match)
+      - Flagging trivial variants (noise)
+    human_oversight: Any discrepancy outside the policy tolerances is routed to a human. The AI cannot accept a material discrepancy.
+    deterministic_controls: [Exact-match rules for critical identifiers, Policy tolerance rules]
+    auditability: Record compared values, the match result, rule or model version and the explanation.
+    related_risks: [RSK-001, RSK-004]
+    impact_tier: MEDIUM
+    status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: AI-004
+    name: Screening alert evidence preparation
+    journey_stages: [JS-08]
+    capability: CAP-006
+    approach: HYBRID (AI_ML + GENERATIVE_AI assistance; HUMAN_JUDGEMENT decides)
+    business_problems: [BP-006, BP-005, BP-002]
+    objectives: [BO-007, BO-006]
+    proposed_capability: For each potential screening match, assemble and summarise the comparison evidence (identifiers that match or differ, source references) and suggest a review priority. No disposition.
+    expected_business_value: Shorter alert review time with consistent, documented rationale.
+    benefits: [BEN-005, BEN-004]
+    kpis: [KPI-020, KPI-022, KPI-023]
+    required_data: [Screening alerts, Customer data, Historical dispositions with rationale (subject to policy)]
+    reliability_requirements: Evidence must be complete and correctly cited. Prioritisation must not demote true matches. Recall-oriented evaluation is needed.
+    failure_modes:
+      - Omitting or misrepresenting evidence relevant to a true match
+      - Priority set too low on a true match
+      - Reviewer automation bias (RSK-002)
+    human_oversight: Every alert is dispositioned by an authorised human reviewer (AIB-003). AI output is advisory and shown alongside the raw evidence.
+    deterministic_controls: [Screening thresholds set by policy, Mandatory review of all alerts, Escalation rules]
+    auditability: Record the alert, AI summary and version, reviewer, disposition, rationale and timestamps.
+    related_risks: [RSK-002, RSK-003, RSK-004, RSK-011]
+    impact_tier: HIGH
+    status: PENDING_EXTERNAL_CONFIRMATION
+    notes: Proceeds only if STK-008 approves under DEC-006.
+
+  - id: AI-005
+    name: Explainable risk factor summary
+    journey_stages: [JS-09]
+    capability: CAP-007
+    approach: HYBRID (DETERMINISTIC_RULES compute the rating; GENERATIVE_AI explains)
+    business_problems: [BP-006]
+    objectives: [BO-007]
+    proposed_capability: Produce a plain-language explanation of which policy risk factors drove the rule-computed risk rating, citing the input data.
+    expected_business_value: Faster, more consistent reviewer understanding; better-documented risk decisions.
+    benefits: [BEN-005]
+    kpis: [KPI-019, KPI-022]
+    required_data: [Risk factor inputs, Rule outputs, Risk methodology documentation (DEP-001)]
+    reliability_requirements: The explanation must be faithful to the rule outputs. Any divergence is a defect.
+    failure_modes:
+      - Explanation inconsistent with the computed rating
+      - Implied causal claims not in the methodology
+    human_oversight: Reviewers see the rule trace alongside the explanation. Rating overrides are human, with rationale.
+    deterministic_controls: [Rating computed only by the approved rules methodology (DEC-010), Automated consistency check between explanation and rule trace]
+    auditability: Record the rule trace, explanation and version, and any override with rationale.
+    related_risks: [RSK-002, RSK-003, RSK-004]
+    impact_tier: MEDIUM
+    status: PENDING_EXTERNAL_CONFIRMATION
+    notes: Using ML to compute or adjust the risk rating is explicitly NOT proposed at this stage.
+
+  - id: AI-006
+    name: Exception triage and routing recommendation
+    journey_stages: [JS-10]
+    capability: CAP-008
+    approach: HYBRID (DETERMINISTIC_RULES + AI_ML classification)
+    business_problems: [BP-005, BP-002]
+    objectives: [BO-006, BO-004]
+    proposed_capability: Classify exceptions against the agreed taxonomy, recommend a queue or skill and a priority, and suggest the next best action.
+    expected_business_value: Faster exception resolution; fewer misrouted cases.
+    benefits: [BEN-004]
+    kpis: [KPI-016, KPI-017, KPI-018, KPI-023]
+    required_data: [Exception records with categories and outcomes (taxonomy — OQ-009)]
+    reliability_requirements: Mandatory-routing rules (e.g. to financial crime) can never be overridden by the model.
+    failure_modes:
+      - Misclassification that delays resolution
+      - High-risk exceptions routed to a low-priority queue
+    human_oversight: Supervisors can re-route. Exceptions resolve only through human action.
+    deterministic_controls: [Mandatory routing rules take precedence (AIB-006), SLA timers]
+    auditability: Record the recommendation, the routing applied and any re-routing.
+    related_risks: [RSK-002, RSK-004, RSK-013]
+    impact_tier: MEDIUM
+    status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: AI-007
+    name: Case summary for human reviewers
+    journey_stages: [JS-07, JS-10, JS-11]
+    capability: CAP-008
+    approach: GENERATIVE_AI (with DETERMINISTIC_RULES citation checks)
+    business_problems: [BP-002, BP-005, BP-006, BP-003]
+    objectives: [BO-004, BO-006, BO-007, BO-002]
+    proposed_capability: Compile a structured, source-cited summary of the application, evidence, check results, open issues and policy requirements for the reviewer.
+    expected_business_value: Less time spent collating evidence; more consistent reviews (HYP-010).
+    benefits: [BEN-004, BEN-005, BEN-002]
+    kpis: [KPI-005, KPI-011, KPI-022, KPI-023]
+    required_data: [Application record, Check results, Evidence documents, Policy checklists]
+    reliability_requirements: Every material statement must cite a source. Uncited statements are flagged or suppressed. No recommendation to approve or decline.
+    failure_modes:
+      - Fabricated or unsupported statements (RSK-003)
+      - Omission of adverse information
+      - Manipulation by document content (RSK-016)
+    human_oversight: The decision stays with the accountable human reviewer, who has direct access to all source evidence.
+    deterministic_controls: [Citation verification, Completeness checklist from policy rules]
+    auditability: Store the summary as shown, with model or version and source references.
+    related_risks: [RSK-002, RSK-003, RSK-006, RSK-016]
+    impact_tier: HIGH
+    status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: AI-008
+    name: Customer guidance and communication drafting
+    journey_stages: [JS-02, JS-13]
+    capability: CAP-011
+    approach: HYBRID (DETERMINISTIC_RULES templates + GENERATIVE_AI within approved slots)
+    business_problems: [BP-001, BP-007]
+    objectives: [BO-001]
+    proposed_capability: Explain requirements and missing items in plain language during capture, and draft status or information-request messages within approved templates.
+    expected_business_value: Fewer customer errors and enquiries; better experience.
+    benefits: [BEN-001, BEN-006]
+    kpis: [KPI-001, KPI-004, KPI-014]
+    required_data: [Approved templates (DEP-008), Application status, Requirement rules]
+    reliability_requirements: No commitments, advice or outcome statements outside approved content. Tone and language checks.
+    failure_modes:
+      - Inaccurate guidance or promises (RSK-003)
+      - Inadvertent disclosure of sensitive information (e.g. screening status)
+    human_oversight: Template content is approved by the business and compliance. Messages are sampled for review. Outcome communications use fixed templates.
+    deterministic_controls: [Template enforcement, Prohibited-content checks, No disclosure of screening or risk details]
+    auditability: Record messages sent, template version and generated content.
+    related_risks: [RSK-003, RSK-006]
+    impact_tier: MEDIUM
+    status: PENDING_EXTERNAL_CONFIRMATION
+
+  - id: AI-009
+    name: Operational bottleneck insight and volume forecasting
+    journey_stages: [JS-13]
+    capability: CAP-012
+    approach: CONVENTIONAL_ANALYTICS first; AI_ML forecasting as an optional later enhancement
+    business_problems: [BP-007]
+    objectives: [BO-008, BO-002]
+    proposed_capability: Identify bottlenecks from workflow events and forecast queue volumes for capacity planning.
+    expected_business_value: Proactive resource planning; fewer SLA breaches.
+    benefits: [BEN-007]
+    kpis: [KPI-024, KPI-025, KPI-017]
+    required_data: [Workflow event history]
+    reliability_requirements: Forecasts are advisory; accuracy is tracked.
+    failure_modes:
+      - Inaccurate forecasts leading to under-resourcing
+    human_oversight: Management decides on resourcing.
+    deterministic_controls: [Not applicable — advisory only]
+    auditability: Record forecast versions and actual outcomes.
+    related_risks: [RSK-013]
+    impact_tier: LOW
+    status: PENDING_EXTERNAL_CONFIRMATION
+    notes: The ML component is justified only if conventional analytics proves insufficient.
+
+rejected_or_deferred_ai_uses:
+  - use: AI-based approval or decline of applications
+    decision: REJECTED
+    reason: Conflicts with AIB-001 and CON-003.
+  - use: AI-initiated account creation or activation
+    decision: REJECTED
+    reason: Conflicts with AIB-002 and AIB-005.
+  - use: Autonomous screening alert disposition
+    decision: REJECTED
+    reason: Conflicts with AIB-003; regulatory accountability stays human.
+  - use: ML-computed customer risk rating
+    decision: DEFERRED
+    reason: Needs an approved methodology change, model validation and regulatory review (DEC-010, DEC-007).
+  - use: AI-based document authenticity / forgery determination built in-house
+    decision: DEFERRED
+    reason: Overlaps existing identity verification providers (SCP-OUT-005); revisit only with STK-008.

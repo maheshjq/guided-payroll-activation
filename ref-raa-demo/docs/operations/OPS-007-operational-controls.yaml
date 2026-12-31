@@ -1,0 +1,532 @@
+# OPS-007 — Operational Controls and Audit-Path Map
+# Business controls over onboarding decisions, rules and AI assistance, with the evidence each produces and where that evidence is recorded.
+# Created under AUTH-026 (Task 03 Part 5) within the HRD-012 planning baseline. DRAFT for human review.
+#
+# Reading rules:
+#  - Controls are business controls. No system, record store, tool or record location is named. A recording path is an ARC-005
+#    capability relationship (REL-nnn) to decision audit (BC-10.02) where one is modelled; otherwise a gap or a PROPOSED path.
+#  - status distinguishes controls required by a binding boundary or decision right from baseline mitigations and Task 03 proposals.
+#    No control is claimed to be implemented, effective or sufficient, or to meet any obligation (OQ-002).
+#  - nature (preventive, detective, corrective) is a Task 03 assessment of the activity described; the sources do not classify controls.
+#  - Responsible roles are ARC-004 proposed roles (DEC-101). Where none exists, the role is NOT_ESTABLISHED.
+#  - Proposed recording paths for DR-06, DR-07, DR-10 and DR-11 (HRD-012 OPS-007 purpose) are proposals only. Adding them to the business
+#    architecture needs a separately governed PCR to ARC-005 (TDEC-008). ARC-005 itself is unchanged.
+document:
+  id: OPS-007
+  title: Operational Controls and Audit-Path Map
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-18"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-007, STK-008, STK-009, STK-010, STK-011, STK-013]
+  authorisation: AUTH-026
+  planning_baseline: HRD-012
+  sources: [BIZ-005, BIZ-007, BIZ-008, ARC-004, ARC-005, OPS-002, OPS-003, OPS-004, OPS-005, OPS-006]
+  knowledge_classification: PROPOSED
+
+enumerations:
+  status:
+    ESTABLISHED_REQUIREMENT: "Required by a binding boundary (AIB, HRD-001), an ARC-004 decision right or a BIZ-007 human-oversight statement in the accepted baseline. The control is required; its design is not confirmed."
+    BASELINE_MITIGATION: "Listed as a risk mitigation in BIZ-005 (accepted working baseline). Design and adoption not confirmed."
+    PROPOSED: Proposed in Task 03. Needs human confirmation.
+  nature: [PREVENTIVE, DETECTIVE, CORRECTIVE]
+  recording_status:
+    MODELLED_IN_ARC-005: "An ARC-005 relationship carries the evidence to decision audit (BC-10.02), or, for AI contribution records (INF-16, mastered by BC-10.02), to AI oversight (BC-10.03; REL-053 to REL-063)."
+    PROPOSED_PATH: "Not in ARC-005. A path is proposed here (TDEC-008)."
+    GAP: No recording path is modelled or proposed. The gap is recorded, not filled.
+
+controls:
+
+  - id: CTL-001
+    objective: "Extracted values that fail validation, or that are uncertain, are never accepted without human verification."
+    addresses: {risks: [RSK-001], requirements: [REQ-007, REQ-009], rules: [BR-005, BR-007], decisions: [BD-06]}
+    activity: "Deterministic validation rules are applied to every extracted field; failing or low-confidence extractions are routed to a verifier."
+    trigger_frequency: "Every extracted field (PRC-03.S02)."
+    nature: PREVENTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-005, basis: "ARC-004 BC-02.02 responsible", status: PROPOSED}
+    evidence: "Validation outcome and routing of each field, with source references (INF-05)."
+    recording: {path: null, status: GAP, note: "INF-05 has no modelled flow to BC-10.02; see CTL-002."}
+    processes: [PRC-03]
+    information: [INF-05, INF-16]
+    gaps: ["Validation rules per field", "Routing confidence level (pilot, BIZ-007 AI-001)"]
+
+  - id: CTL-002
+    objective: "Critical fields are correct before they are accepted."
+    addresses: {risks: [RSK-001], requirements: [REQ-008], rules: [BR-006], decisions: [BD-06]}
+    activity: "A person verifies each policy-defined critical field against the source document and accepts the verified value (DR-06)."
+    trigger_frequency: "Every application (PRC-03.S03; OPS-003 H01)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-005, basis: "ARC-004 DR-06 decision authority", status: PROPOSED}
+    evidence: "Verified value per critical field, with verifier identity and time."
+    recording:
+      path: null
+      status: PROPOSED_PATH
+      proposed_path: "INFORMATION_FLOW from BC-02.02 to BC-10.02 carrying INF-05 (verified values with verifier identity). Not in ARC-005 (PCR-021); would need a PCR (TDEC-008)."
+    processes: [PRC-03, PRC-18]
+    information: [INF-04, INF-05]
+    gaps: ["Critical-field list and verification standard (ARC-004 DR-06)"]
+
+  - id: CTL-003
+    objective: "No material discrepancy is accepted without an accountable human decision."
+    addresses: {risks: [RSK-001], requirements: [REQ-010], rules: [BR-008], decisions: [BD-07]}
+    activity: "A person accepts or rejects each discrepancy outside policy tolerance, with rationale (DR-07)."
+    trigger_frequency: "Each discrepancy outside tolerance (PRC-04.S03; OPS-003 H02)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-005, basis: "ARC-004 DR-07 decision authority", status: PROPOSED}
+    evidence: "Validation result with human outcome, rationale and reviewer identity (INF-06)."
+    recording:
+      path: null
+      status: PROPOSED_PATH
+      proposed_path: "INFORMATION_FLOW from BC-02.03 to BC-10.02 carrying INF-06. Not in ARC-005 (PCR-021); would need a PCR (TDEC-008)."
+    processes: [PRC-04, PRC-18]
+    information: [INF-06]
+    gaps: ["Policy tolerance rules"]
+
+  - id: CTL-004
+    objective: "A document accepted after an applicant's quality override is not relied on until a person has reviewed it."
+    addresses: {risks: [RSK-001, RSK-012], requirements: [REQ-006], rules: [BR-004], decisions: [BD-15]}
+    activity: "Manual review of each flagged document."
+    trigger_frequency: "Each flagged document (OPS-003 E02, H10)."
+    nature: DETECTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-005, basis: "ARC-004 BC-02.01 responsible", status: PROPOSED}
+    evidence: "Review outcome against the flagged document."
+    recording: {path: null, status: GAP, note: "No information concept or path (Part 4 Q-06)."}
+    processes: [PRC-02]
+    information: [INF-04]
+    gaps: ["Placement of the review step (Part 4 C-04; HRD-013 direction only)", "Decision authority (BD-15; Part 4 Q-01)"]
+
+  - id: CTL-005
+    objective: "No application proceeds on a failed, inconclusive or referred identity result without human review."
+    addresses: {risks: [RSK-012], requirements: [REQ-012], rules: [BR-009], decisions: [BD-14]}
+    activity: "A person reviews each non-clear identity verification result."
+    trigger_frequency: "Each non-clear result (PRC-05.S04; OPS-003 H09)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-005, basis: "ARC-004 BC-03.01 responsible", status: PROPOSED}
+    evidence: "Recorded result and review outcome (INF-07)."
+    recording: {path: null, status: GAP, note: "INF-07 has no modelled flow to BC-10.02."}
+    processes: [PRC-05]
+    information: [INF-07]
+    gaps: ["Permitted conclusions (TOQ-006)", "Referral destination and accountable role (OQ-104)", "Decision authority (Part 4 Q-01)"]
+
+  - id: CTL-006
+    objective: "Unavailability of a verification or screening service never results in an application being approved without the check."
+    addresses: {risks: [RSK-010], requirements: [REQ-043], rules: [BR-034], decisions: []}
+    activity: "Applications awaiting an unavailable check are paused until the check completes or a defined fallback is used."
+    trigger_frequency: "Each provider unavailability (OPS-003 E06)."
+    nature: PREVENTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-014, basis: "ARC-004 BC-10.05 responsible (provisional, DEC-102)", status: PROPOSED}
+    evidence: "Status history of paused applications (INF-19)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-05, PRC-07, PRC-19, PRC-13]
+    information: [INF-19]
+    gaps: ["Fallback arrangements (DEP-004, TOQ-003)"]
+
+  - id: CTL-007
+    objective: "No application is decided without a human determination that due-diligence requirements are satisfied."
+    addresses: {risks: [RSK-005, RSK-011], requirements: [REQ-013, REQ-014], rules: [BR-010, BR-011], decisions: [BD-09]}
+    activity: "A person determines that the applicable due-diligence requirements are satisfied (DR-09)."
+    trigger_frequency: "Every application (PRC-06.S04; OPS-003 H03)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-005, basis: "ARC-004 DR-09 decision authority", status: PROPOSED}
+    evidence: "Due-diligence file with the determination (INF-08)."
+    recording: {path: REL-064, status: MODELLED_IN_ARC-005}
+    processes: [PRC-06, PRC-18]
+    information: [INF-08]
+    gaps: ["CDD policy (ASM-007, OQ-002)", "Enhanced-case authority (TDEC-004)"]
+
+  - id: CTL-008
+    objective: "Every potential screening match is dispositioned by an authorised person."
+    addresses: {risks: [RSK-004, RSK-007], requirements: [REQ-015], rules: [BR-012], decisions: [BD-03]}
+    activity: "Authorised disposition of each potential match, with rationale and reviewer identity (DR-03); the application is held at VS-04 until all matches are dispositioned."
+    trigger_frequency: "Every potential match (PRC-07.S04; OPS-003 H04)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-008, basis: "ARC-004 DR-03 decision authority", status: PROPOSED}
+    evidence: "Alert disposition record (INF-10)."
+    recording: {path: REL-065, status: MODELLED_IN_ARC-005}
+    processes: [PRC-07, PRC-18]
+    information: [INF-09, INF-10]
+    gaps: ["Disposition categories", "DEC-006"]
+
+  - id: CTL-009
+    objective: "Escalation to the financial-crime process is a human decision, and no escalated application proceeds while the escalation is unresolved."
+    addresses: {risks: [RSK-007, RSK-012], requirements: [REQ-016], rules: [BR-013], decisions: [BD-04]}
+    activity: "Authorised escalation decision with rationale (DR-04); hold at VS-04 while unresolved."
+    trigger_frequency: "Wherever escalation is considered (PRC-07.S05; OPS-003 H05)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-008, basis: "ARC-004 DR-04 decision authority", status: PROPOSED}
+    evidence: "Escalation decision with rationale (INF-10)."
+    recording: {path: REL-066, status: MODELLED_IN_ARC-005, note: "Escalation itself flows by REL-016 and REL-017 to XC-05."}
+    processes: [PRC-07, PRC-18]
+    information: [INF-10]
+    gaps: ["Meaning of 'resolved' (TOQ-005)", "Route for non-screening indicators (TOQ-005; Part 4 C-08)"]
+
+  - id: CTL-010
+    objective: "A computed risk rating is changed only by an authorised person with rationale."
+    addresses: {risks: [RSK-011], requirements: [REQ-019], rules: [BR-015], decisions: [BD-05]}
+    activity: "Authorised override with rationale (DR-05)."
+    trigger_frequency: "Each override (PRC-08.S04; OPS-003 H06)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-008, basis: "ARC-004 DR-05 decision authority", status: PROPOSED}
+    evidence: "Risk rating with original value, override and rationale (INF-11)."
+    recording: {path: REL-067, status: MODELLED_IN_ARC-005}
+    processes: [PRC-08, PRC-18]
+    information: [INF-11]
+    gaps: ["Override rules (DEC-010)"]
+
+  - id: CTL-011
+    objective: "Exceptions are resolved only through accountable human action."
+    addresses: {risks: [RSK-007, RSK-011], requirements: [REQ-021], rules: [BR-017], decisions: [BD-08]}
+    activity: "A person resolves each exception and records outcome and rationale (DR-08)."
+    trigger_frequency: "Every exception (PRC-09.S06; OPS-003 H07)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-005, basis: "ARC-004 DR-08 decision authority", status: PROPOSED}
+    evidence: "Exception work item with outcome and rationale (INF-12)."
+    recording: {path: REL-068, status: MODELLED_IN_ARC-005}
+    processes: [PRC-09, PRC-18]
+    information: [INF-12, INF-15]
+    gaps: ["Delegated authority by category (OQ-009)"]
+
+  - id: CTL-012
+    objective: "No application is decided before verification and assessment are complete and while an exception is open."
+    addresses: {risks: [RSK-011], requirements: [REQ-014, REQ-026], rules: [BR-019], decisions: [BD-01, BD-17]}
+    activity: "Decision-readiness check before an application is presented at VS-06."
+    trigger_frequency: "Every application before VS-06."
+    nature: PREVENTIVE
+    status: PROPOSED
+    responsible: {stakeholder: STK-006, basis: "ARC-004 BC-09.01 responsible", status: PROPOSED}
+    evidence: "Status history showing VS-04 exit and no open exception at decision time (INF-19)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-10, PRC-13]
+    information: [INF-19, INF-12]
+    gaps: []
+
+  - id: CTL-013
+    objective: "Every onboarding outcome is an accountable human decision at the required authority."
+    addresses: {risks: [RSK-007, RSK-011], requirements: [REQ-027], rules: [BR-020, BR-021], decisions: [BD-01]}
+    activity: "Authorised approve, decline or refer decision with rationale at the authority the approval matrix requires (DR-01)."
+    trigger_frequency: "Every application (PRC-10.S04; OPS-003 H08)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-006, basis: "ARC-004 DR-01 decision authority", status: PROPOSED}
+    evidence: "Onboarding decision record with outcome, decision-maker, authority level and rationale (INF-13)."
+    recording: {path: REL-070, status: MODELLED_IN_ARC-005}
+    processes: [PRC-10, PRC-18]
+    information: [INF-13, INF-22]
+    gaps: ["Approval matrix (DEC-005)", "Referral destination (OQ-104)"]
+
+  - id: CTL-014
+    objective: "Decision authority is defined by an approved approval matrix."
+    addresses: {risks: [RSK-011], requirements: [REQ-028], rules: [BR-020], decisions: [BD-13]}
+    activity: "Approval of each approval-matrix version before use (DR-13)."
+    trigger_frequency: "Each matrix version."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-002, basis: "ARC-004 DR-13 decision authority", status: PROPOSED}
+    evidence: "Approved matrix version (INF-22)."
+    recording: {path: REL-069, status: MODELLED_IN_ARC-005}
+    processes: [PRC-10, PRC-18]
+    information: [INF-22]
+    gaps: ["Governance structure (OQ-005)"]
+
+  - id: CTL-015
+    objective: "No account becomes active outside the authorised workflow or before every check and approval is complete."
+    addresses: {risks: [RSK-007], requirements: [REQ-029], rules: [BR-022], decisions: [BD-02]}
+    activity: "Per-application execution gate against the standing release conditions (DR-02)."
+    trigger_frequency: "Every approved application (PRC-11.S01)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-002, basis: "ARC-004 DR-02 decision authority (standing authorisation)", status: PROPOSED}
+    evidence: "Account activation record referencing the approval and completed checks (INF-14)."
+    recording: {path: REL-071, status: MODELLED_IN_ARC-005}
+    processes: [PRC-11, PRC-18]
+    information: [INF-13, INF-14]
+    gaps: ["Full release-condition list", "DEC-012"]
+
+  - id: CTL-016
+    objective: "Only approved, versioned rules are used."
+    addresses: {risks: [RSK-005], requirements: [REQ-041], rules: [BR-031], decisions: [BD-10]}
+    activity: "Approval of each rule change before release (DR-10)."
+    trigger_frequency: "Each rule change (PRC-15.S03)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-007, basis: "ARC-004 DR-10 decision authority", status: PROPOSED}
+    evidence: "Approved rule-set version with approver and date (INF-17)."
+    recording:
+      path: null
+      status: PROPOSED_PATH
+      proposed_path: "INFORMATION_FLOW from BC-10.01 to BC-10.02 carrying INF-17 (approved versions with approval details). Not in ARC-005 (PCR-021); would need a PCR (TDEC-008)."
+    processes: [PRC-15, PRC-18]
+    information: [INF-17]
+    gaps: ["BC-10.01 ownership (DEC-103) and scope (DEC-102)"]
+
+  - id: CTL-017
+    objective: "Only approved templates are used for customer communication."
+    addresses: {risks: [RSK-003], requirements: [REQ-031], rules: [BR-024], decisions: [BD-11]}
+    activity: "Approval of each template before use (DR-11)."
+    trigger_frequency: "Each template and template change."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-002, basis: "ARC-004 DR-11 decision authority", status: PROPOSED}
+    evidence: "Approved template version with approver."
+    recording:
+      path: null
+      status: PROPOSED_PATH
+      proposed_path: "INFORMATION_FLOW from BC-08.02 to BC-10.02 carrying a template approval record. ARC-005 has no information concept for templates, so a PCR would need to add one (TDEC-008)."
+    processes: [PRC-12, PRC-18]
+    information: []
+    gaps: ["Information concept for approved templates", "OQ-014, DEP-008"]
+
+  - id: CTL-018
+    objective: "Generated content in a communication stays within approved slots and is correct before sending."
+    addresses: {risks: [RSK-003, RSK-016], requirements: [REQ-031, REQ-023], rules: [BR-024], decisions: [BD-11]}
+    activity: "Each filled template is validated before sending."
+    trigger_frequency: "Every communication containing generated content (PRC-12.S03)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-016, basis: "ARC-004 BC-08.02 responsible", status: PROPOSED}
+    evidence: "Validation result per communication; AI contribution record (INF-16)."
+    recording: {path: null, status: GAP, note: "INF-16 is governed by BC-10.03 (REL-061) but no per-message validation record is modelled."}
+    processes: [PRC-12]
+    information: [INF-16, INF-19]
+    gaps: ["Validation checks before sending"]
+
+  - id: CTL-019
+    objective: "Every AI contribution can be reconstructed."
+    addresses: {risks: [RSK-011, RSK-007], requirements: [REQ-035], rules: [BR-028], decisions: []}
+    activity: "Each AI contribution is recorded with model or version identifier, inputs reference, output, timestamp and human action."
+    trigger_frequency: "Every AI contribution (all OPS-002 AI_ASSISTED steps)."
+    nature: DETECTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: null, basis: "No ARC-004 responsible role for recording; BC-10.02 responsible is STK-006 for retrieval", status: NOT_ESTABLISHED}
+    evidence: "AI contribution record (INF-16)."
+    recording: {path: "REL-053 to REL-063 (GOVERNED_BY BC-10.03, INF-16)", status: MODELLED_IN_ARC-005, note: "INF-16 is mastered by BC-10.02 (ARC-005)."}
+    processes: [PRC-02, PRC-03, PRC-04, PRC-06, PRC-07, PRC-08, PRC-09, PRC-10, PRC-12, PRC-14, PRC-18]
+    information: [INF-16]
+    gaps: ["Retention (OQ-011)"]
+
+  - id: CTL-020
+    objective: "AI output never overrides a rule."
+    addresses: {risks: [RSK-007, RSK-016], requirements: [REQ-037], rules: [BR-025], decisions: [BD-05, BD-07]}
+    activity: "Where an AI output conflicts with a rule, the rule prevails and the case is routed to a person."
+    trigger_frequency: "Every conflict (OPS-003 E11)."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-006, basis: "OPS-003 E11 responsible (ARC-004 BC-09.01 responsible)", status: PROPOSED}
+    evidence: "Conflict and human review recorded with the AI contribution (INF-16)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-03, PRC-04, PRC-08, PRC-09]
+    information: [INF-16]
+    gaps: []
+
+  - id: CTL-021
+    objective: "Text in customer documents cannot manipulate AI outputs or outcomes."
+    addresses: {risks: [RSK-016], requirements: [REQ-038], rules: [BR-026], decisions: []}
+    activity: "Customer content is handled as data only; adversarial testing before deployment (RSK-016 mitigation)."
+    trigger_frequency: "Every AI processing of customer content; testing before deployment."
+    nature: PREVENTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-011, basis: "BIZ-005 RSK-016 owner", status: PROPOSED}
+    evidence: "Adversarial test results (testing approach belongs to a later task)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-02, PRC-03, PRC-06, PRC-09, PRC-10]
+    information: [INF-02, INF-04]
+    gaps: ["Test approach (later task)"]
+
+  - id: CTL-022
+    objective: "AI case summaries cannot substitute for evidence."
+    addresses: {risks: [RSK-003, RSK-002], requirements: [REQ-045], rules: [BR-036], decisions: [BD-01, BD-08, BD-09]}
+    activity: "Material statements in summaries cite sources; uncited statements are flagged; the reviewer has direct access to all sources."
+    trigger_frequency: "Every AI-007 summary."
+    nature: DETECTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-010, basis: "BIZ-005 RSK-003 owner", status: PROPOSED}
+    evidence: "Summary with citations (AI contribution record, INF-16)."
+    recording: {path: "REL-053 to REL-063 (INF-16)", status: MODELLED_IN_ARC-005}
+    processes: [PRC-06, PRC-09, PRC-10]
+    information: [INF-16]
+    gaps: []
+
+  - id: CTL-023
+    objective: "Human oversight of AI-assisted decisions is real, not nominal."
+    addresses: {risks: [RSK-002], requirements: [REQ-027, REQ-036], rules: [BR-035], decisions: [BD-01, BD-03, BD-05, BD-06, BD-07, BD-08, BD-09]}
+    activity: "The decision-maker records their own rationale, separate from the AI output."
+    trigger_frequency: "Each exercise of a decision right with ai_role ADVISORY."
+    nature: PREVENTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-002, basis: "BIZ-005 RSK-002 owner", status: PROPOSED}
+    evidence: "Rationale field in each decision record."
+    recording: {path: "With each decision's recording path (REL-064 to REL-070; gaps for DR-06 and DR-07)", status: MODELLED_IN_ARC-005}
+    processes: [PRC-03, PRC-04, PRC-06, PRC-07, PRC-08, PRC-09, PRC-10]
+    information: [INF-06, INF-08, INF-10, INF-11, INF-12, INF-13]
+    gaps: ["Definition of high-impact decisions (RSK-002)"]
+
+  - id: CTL-024
+    objective: "Degradation of an AI contribution is detected and acted on."
+    addresses: {risks: [RSK-013], requirements: [REQ-040], rules: [BR-027], decisions: [BD-12]}
+    activity: "Periodic review of AI performance against thresholds, with suspension where warranted (DR-12)."
+    trigger_frequency: "Each review cycle and each degradation signal (PRC-16)."
+    nature: DETECTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-010, basis: "ARC-004 DR-12 decision authority", status: PROPOSED}
+    evidence: "AI performance assessment and any suspension decision (INF-21)."
+    recording: {path: REL-072, status: MODELLED_IN_ARC-005}
+    processes: [PRC-16, PRC-18]
+    information: [INF-16, INF-21]
+    gaps: ["Thresholds (DEC-007, DEC-104)", "Review frequency", "Reinstatement authority (TOQ-008)"]
+
+  - id: CTL-025
+    objective: "Controls are never skipped when AI is unavailable."
+    addresses: {risks: [RSK-013], requirements: [REQ-039], rules: [BR-027], decisions: [BD-12]}
+    activity: "Affected AI-assisted steps switch to manual handling; human verification and decision steps continue unchanged (OPS-003 P4)."
+    trigger_frequency: "Each AI unavailability, degradation or suspension."
+    nature: CORRECTIVE
+    status: ESTABLISHED_REQUIREMENT
+    responsible: {stakeholder: STK-006, basis: "ARC-004 BC-09.01 responsible", status: PROPOSED}
+    evidence: "Status history showing manual handling (INF-19)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-13, PRC-16]
+    information: [INF-19, INF-21]
+    gaps: ["The fallback instruction from PRC-16 to PRC-13 has no ARC-005 relationship (Part 4 D-03)"]
+
+  - id: CTL-026
+    objective: "Unusually low or high override rates are seen as a warning signal about oversight or AI quality."
+    addresses: {risks: [RSK-002, RSK-013], requirements: [REQ-040], rules: [], decisions: [BD-12]}
+    activity: "Override and error rates are monitored for each AI opportunity (KPI-023); very low override rates are treated as a warning signal."
+    trigger_frequency: "Each reporting cycle (BIZ-004 measurement frequency)."
+    nature: DETECTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-010, basis: "BIZ-005 RSK-013 owner", status: PROPOSED}
+    evidence: "KPI-023 measures per AI opportunity."
+    recording: {path: REL-072, status: MODELLED_IN_ARC-005, note: "Via the AI performance assessment (INF-21)."}
+    processes: [PRC-16, PRC-14]
+    information: [INF-16, INF-21, INF-18]
+    gaps: ["Warning levels (DEC-007)"]
+
+  - id: CTL-027
+    objective: "Onboarding outcomes follow policy, and causes of errors are corrected."
+    addresses: {risks: [RSK-002, RSK-001], requirements: [REQ-042], rules: [], decisions: []}
+    activity: "Sampling and testing of outcomes, including AI-assisted decisions, with findings reported to rule management (REL-073)."
+    trigger_frequency: "Each QA cycle (frequency not established)."
+    nature: DETECTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-007, basis: "ARC-004 BC-10.04 responsible (ownership and independence deferred, HRD-011)", status: PROPOSED}
+    evidence: "QA findings (INF-20)."
+    recording: {path: null, status: GAP, note: "INF-20 flows to BC-10.01 (REL-073), not to BC-10.02."}
+    processes: [PRC-17, PRC-15]
+    information: [INF-20]
+    gaps: ["Sampling method and frequency", "Remediation owner (TOQ-009)", "Independence (HRD-011)"]
+
+  - id: CTL-028
+    objective: "Decision records can be retrieved and reviewed for assurance and audit."
+    addresses: {risks: [RSK-011], requirements: [REQ-036], rules: [], decisions: []}
+    activity: "Retrieval and review of decision, AI contribution and governance records on request (PRC-18)."
+    trigger_frequency: "Each assurance or audit request."
+    nature: DETECTIVE
+    status: PROPOSED
+    responsible: {stakeholder: STK-006, basis: "ARC-004 BC-10.02 responsible", status: PROPOSED}
+    evidence: "Retrieved records and review response."
+    recording: {path: "REL-064 to REL-072", status: MODELLED_IN_ARC-005, note: "DR-06, DR-07, DR-10 and DR-11 not covered (CTL-002, CTL-003, CTL-016, CTL-017)."}
+    processes: [PRC-18]
+    information: [INF-08, INF-10, INF-11, INF-12, INF-13, INF-14, INF-16, INF-21, INF-22]
+    gaps: ["Retention (OQ-011)"]
+
+  - id: CTL-029
+    objective: "Ageing exceptions and service-level breaches are acted on."
+    addresses: {risks: [], requirements: [REQ-025], rules: [BR-030], decisions: [BD-08]}
+    activity: "Exception ageing is tracked and breaches are flagged to the supervisor for intervention."
+    trigger_frequency: "Continuous (PRC-13.S02 and S03; OPS-003 E17)."
+    nature: DETECTIVE
+    status: PROPOSED
+    responsible: {stakeholder: STK-006, basis: "ARC-004 BC-05.05 responsible", status: PROPOSED}
+    evidence: "Work item and status history (INF-12, INF-19)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-13, PRC-09]
+    information: [INF-12, INF-19]
+    gaps: ["Service levels (OQ-009)"]
+
+  - id: CTL-030
+    objective: "Provider service problems are detected."
+    addresses: {risks: [RSK-010], requirements: [REQ-043], rules: [BR-034], decisions: []}
+    activity: "Provider service levels and quality are monitored and reviewed (RSK-010 mitigation: provider SLA monitoring)."
+    trigger_frequency: "Periodic, and on each provider issue (PRC-19)."
+    nature: DETECTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-014, basis: "ARC-004 BC-10.05 responsible (classification deferred, HRD-011)", status: PROPOSED}
+    evidence: "Provider review results."
+    recording: {path: null, status: GAP}
+    processes: [PRC-19]
+    information: []
+    gaps: ["Provider service levels (DEP-004)", "BC-10.05 scope (DEC-102)"]
+
+  - id: CTL-031
+    objective: "AI outputs do not systematically disadvantage groups of applicants."
+    addresses: {risks: [RSK-004], requirements: [], rules: [], decisions: []}
+    activity: "Exclusion of protected characteristics from AI inputs per policy; fairness testing before deployment and periodically; human review of adverse outcomes (RSK-004 mitigation)."
+    trigger_frequency: "Before deployment and periodically (frequency not established)."
+    nature: DETECTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-010, basis: "BIZ-005 RSK-004 owner", status: PROPOSED}
+    evidence: "Fairness test results; adverse-outcome reviews."
+    recording: {path: null, status: GAP}
+    processes: [PRC-16]
+    information: [INF-21]
+    gaps: ["Protected-characteristic definition (PENDING_EXTERNAL_CONFIRMATION)", "Testing approach (later task; Task 13 subject)"]
+
+  - id: CTL-032
+    objective: "AI components act only within their mandate."
+    addresses: {risks: [RSK-007], requirements: [REQ-030], rules: [BR-032], decisions: [BD-02]}
+    activity: "Least-privilege access, all writes through the authorised workflow, full action logging and periodic access review (RSK-007 mitigation)."
+    trigger_frequency: "Continuous; periodic access review."
+    nature: PREVENTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-011, basis: "BIZ-005 RSK-007 owner", status: PROPOSED}
+    evidence: "Access reviews and action logs (design deferred to a later task)."
+    recording: {path: null, status: GAP}
+    processes: [PRC-11]
+    information: [INF-16]
+    gaps: ["Enforcement design (Task 04 not authorised)"]
+
+  - id: CTL-033
+    objective: "Gaps in decision audit records are detected."
+    addresses: {risks: [RSK-011], requirements: [REQ-036], rules: [], decisions: []}
+    activity: "Audit completeness is monitored (KPI-021)."
+    trigger_frequency: "Each reporting cycle."
+    nature: DETECTIVE
+    status: BASELINE_MITIGATION
+    responsible: {stakeholder: STK-013, basis: "BIZ-005 RSK-011 owner", status: PROPOSED}
+    evidence: "KPI-021 measure."
+    recording: {path: null, status: GAP}
+    processes: [PRC-18, PRC-14]
+    information: [INF-18]
+    gaps: ["Full completeness unattainable while DR-06, DR-07, DR-10 and DR-11 lack recording paths (Part 4 K-09)"]
+
+audit_path_summary:
+  # Recording path for each decision right (ARC-004) to decision audit (BC-10.02).
+  decision_rights:
+  - {decision_right: DR-01, path: REL-070, status: MODELLED_IN_ARC-005, control: CTL-013}
+  - {decision_right: DR-02, path: REL-071, status: MODELLED_IN_ARC-005, control: CTL-015}
+  - {decision_right: DR-03, path: REL-065, status: MODELLED_IN_ARC-005, control: CTL-008}
+  - {decision_right: DR-04, path: REL-066, status: MODELLED_IN_ARC-005, control: CTL-009}
+  - {decision_right: DR-05, path: REL-067, status: MODELLED_IN_ARC-005, control: CTL-010}
+  - {decision_right: DR-06, path: null, status: PROPOSED_PATH, control: CTL-002}
+  - {decision_right: DR-07, path: null, status: PROPOSED_PATH, control: CTL-003}
+  - {decision_right: DR-08, path: REL-068, status: MODELLED_IN_ARC-005, control: CTL-011}
+  - {decision_right: DR-09, path: REL-064, status: MODELLED_IN_ARC-005, control: CTL-007}
+  - {decision_right: DR-10, path: null, status: PROPOSED_PATH, control: CTL-016}
+  - {decision_right: DR-11, path: null, status: PROPOSED_PATH, control: CTL-017}
+  - {decision_right: DR-12, path: REL-072, status: MODELLED_IN_ARC-005, control: CTL-024}
+  - {decision_right: DR-13, path: REL-069, status: MODELLED_IN_ARC-005, control: CTL-014}
+  not_decision_rights:
+    - {decision: BD-14, path: null, status: GAP, control: CTL-005}
+    - {decision: BD-15, path: null, status: GAP, control: CTL-004}

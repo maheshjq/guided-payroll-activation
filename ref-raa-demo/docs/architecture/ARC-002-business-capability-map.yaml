@@ -1,0 +1,927 @@
+# ARC-002 — Business Capability Map (Customer Onboarding Domain)
+# Authoritative source for business capabilities (BC). A business capability is WHAT the business
+# must be able to do. It is stable, technology-neutral and ownable. It is NOT a process (how),
+# a solution capability (what a system offers) or a technical component (ARC-007).
+document:
+  id: ARC-002
+  title: Business Capability Map
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  source_of_truth: Task 01 working baseline (GOV-001 HRD-001) — BIZ-001, BIZ-007, BIZ-008
+  required_reviewers: [STK-002, STK-007, STK-008, STK-010, STK-014]
+  notes:
+    - The map has two levels (L1 domain, L2 capability). L3 decomposition is deferred until process discovery with a real bank (ASM-103).
+    - Capabilities are scoped to the onboarding domain. Enterprise and third-party capabilities that onboarding consumes are listed as external capabilities (XC). They are not owned here (ASM-102).
+    - Task 01 provisional capability references (CAP-xxx) are kept as a crosswalk. BIZ-008 is not modified (see GOV-002 PCR-001).
+    - Capabilities with origin NEW_IN_TASK02 are PENDING_SCOPE_CONFIRMATION (DEC-102, GOV-002 PCR-002).
+    - Strategic roles are PROPOSED and pending sponsor classification (DEC-105).
+    - "automation_posture (clarified by PCR-027b, HRD-005): the posture describes the basis on which the capability's business outcome is reached (deterministic rules, an authorised human, coordination of an external capability, or management and oversight). It does not say whether AI is present. AI presence is shown separately by ai_opportunities. A capability can therefore be RULES_DRIVEN, HUMAN_ACCOUNTABLE or MANAGEMENT_AND_OVERSIGHT and still host an advisory AI opportunity (for example BC-02.03, BC-03.04, BC-08.02, BC-08.03, BC-09.03). Every AI-bearing capability is governed by BC-10.03 (ARC-005) and bound by AIB-001 to AIB-010, whatever its posture."
+
+enumerations:
+  strategic_role:
+    DIFFERENTIATING: Shapes the applicant experience or competitive position.
+    CORE: Essential to complete onboarding safely; must be performed well but is not differentiating.
+    SUPPORTING: Improves effectiveness or efficiency of other capabilities.
+    GOVERNING: Sets, monitors or assures the rules and controls under which other capabilities operate.
+  automation_posture:
+    RULES_DRIVEN: Outcomes are produced by deterministic, policy-derived rules.
+    AI_ASSISTED: AI produces outputs that rules and/or humans verify. AI never decides (AIB-001).
+    HUMAN_ACCOUNTABLE: An authorised human makes the accountable decision. AI may advise only.
+    COORDINATION: Coordinates an external or enterprise capability; does not replace it.
+    MANAGEMENT_AND_OVERSIGHT: Plans, measures, governs or assures.
+  origin:
+    TASK01_PROVISIONAL: Refines one or more Task 01 provisional capabilities (CAP-xxx).
+    NEW_IN_TASK02: Identified during Task 02; not in the Task 01 provisional list.
+  scope_status:
+    IN_SCOPE_BASELINE: Covered by an in-scope item in the BIZ-008 working baseline.
+    PENDING_SCOPE_CONFIRMATION: Requires a scope decision (DEC-102).
+
+level_1:
+  - id: BC-01
+    name: Customer Engagement and Application
+    purpose: Let prospective customers start, complete and understand their application with minimum effort.
+  - id: BC-02
+    name: Customer Information and Evidence Management
+    purpose: Obtain, interpret, validate and retain accurate customer information and supporting evidence.
+  - id: BC-03
+    name: Identity Verification and Due Diligence
+    purpose: Establish who the customer is and apply due diligence and screening as policy requires.
+  - id: BC-04
+    name: Customer Risk Assessment
+    purpose: Determine and explain the customer risk rating using the approved methodology.
+  - id: BC-05
+    name: Case and Exception Management
+    purpose: Detect, route and resolve exceptions and prepare cases for accountable human review.
+  - id: BC-06
+    name: Onboarding Decisioning and Approval
+    purpose: Reach and record accountable onboarding decisions within delegated authority.
+  - id: BC-07
+    name: Account Establishment
+    purpose: Establish and activate approved customers and accounts in the systems of record under control.
+  - id: BC-08
+    name: Customer Communication and Status Transparency
+    purpose: Keep applicants informed, and request and receive what is needed from them.
+  - id: BC-09
+    name: Onboarding Orchestration and Performance Management
+    purpose: Coordinate the end-to-end onboarding flow and measure and plan its performance.
+  - id: BC-10
+    name: Onboarding Governance, Risk and Control
+    purpose: Define, assure and evidence the rules, controls and AI oversight under which onboarding operates.
+
+level_2:
+  # ---------------- BC-01 Customer Engagement and Application ----------------
+  - id: BC-01.01
+    parent: BC-01
+    name: Application Initiation and Access
+    definition: The ability to let prospective customers start, save, resume and submit an onboarding application through any in-scope channel.
+    strategic_role: DIFFERENTIATING
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-001]
+    objectives: [BO-001, BO-004]
+    problems: [BP-001]
+    kpis: [KPI-001]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: [JS-01]
+    value_stream_stages: [VS-01]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-004]
+    status: DRAFT
+
+  - id: BC-01.02
+    parent: BC-01
+    name: Product Eligibility Pre-qualification
+    definition: The ability to determine early whether an applicant meets basic product and segment eligibility criteria before full information capture.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-001]
+    objectives: [BO-001, BO-004]
+    problems: [BP-001]
+    kpis: [KPI-001, KPI-002]
+    ai_opportunities: []
+    boundaries: [AIB-006]
+    journey_stages: [JS-01]
+    value_stream_stages: [VS-01]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-002, DEC-003]
+    status: DRAFT
+
+  - id: BC-01.03
+    parent: BC-01
+    name: Customer Information Capture
+    definition: The ability to capture the customer information that policy requires for the applicant's segment, product and risk level, completely and correctly.
+    strategic_role: DIFFERENTIATING
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-002]
+    objectives: [BO-001, BO-003, BO-005]
+    problems: [BP-001, BP-004]
+    kpis: [KPI-001, KPI-008, KPI-013, KPI-014]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: [JS-02]
+    value_stream_stages: [VS-02]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-002]
+    status: DRAFT
+
+  - id: BC-01.04
+    parent: BC-01
+    name: Consent and Disclosure Management
+    definition: The ability to present required disclosures and terms, and to obtain, record and evidence the applicant's consents and acceptances.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: NEW_IN_TASK02
+    task01_capability_refs: []
+    objectives: [BO-007, BO-001]
+    problems: [BP-006]
+    kpis: [KPI-021]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: [JS-02]
+    value_stream_stages: [VS-01, VS-02]
+    cross_cutting: false
+    scope_status: PENDING_SCOPE_CONFIRMATION
+    open_items: [ASM-105, ASM-013, OQ-002, OQ-017, DEC-102]
+    rationale_for_addition: Every onboarding journey needs evidenced acceptance of terms and consent to data processing in some form. The specific requirements depend on the applicable Sri Lankan obligations (OQ-002), which may vary by licence category (OQ-017). No requirement is asserted here. It was implicit but unmodelled in Task 01.
+    status: DRAFT
+
+  - id: BC-01.05
+    parent: BC-01
+    name: Customer Guidance and Assistance
+    definition: The ability to help applicants understand what is required of them and how to provide it, during the application.
+    strategic_role: DIFFERENTIATING
+    automation_posture: AI_ASSISTED
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-002, CAP-011]
+    objectives: [BO-001, BO-005]
+    problems: [BP-001, BP-004]
+    kpis: [KPI-001, KPI-004, KPI-014]
+    ai_opportunities: [AI-008]
+    boundaries: [AIB-001, AIB-010]
+    journey_stages: [JS-02]
+    value_stream_stages: [VS-02]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-007]
+    status: DRAFT
+
+  # ---------------- BC-02 Customer Information and Evidence Management ----------------
+  - id: BC-02.01
+    parent: BC-02
+    name: Document Collection and Capture Quality
+    definition: The ability to collect the identity and supporting documents required and to ensure they are usable and of the accepted type when submitted.
+    strategic_role: CORE
+    automation_posture: AI_ASSISTED
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-003]
+    objectives: [BO-001, BO-003, BO-005]
+    problems: [BP-001, BP-004]
+    kpis: [KPI-002, KPI-013, KPI-014]
+    ai_opportunities: [AI-002]
+    boundaries: [AIB-004, AIB-008]
+    journey_stages: [JS-03]
+    value_stream_stages: [VS-02]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-004]
+    status: DRAFT
+
+  - id: BC-02.02
+    parent: BC-02
+    name: Document Interpretation and Data Extraction
+    definition: The ability to identify document types and obtain the required data from submitted documents, with each value traceable to its source.
+    strategic_role: CORE
+    automation_posture: AI_ASSISTED
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-003]
+    objectives: [BO-002, BO-003, BO-005]
+    problems: [BP-003, BP-004]
+    kpis: [KPI-005, KPI-009]
+    ai_opportunities: [AI-001]
+    boundaries: [AIB-004, AIB-006, AIB-007, AIB-008]
+    journey_stages: [JS-04]
+    value_stream_stages: [VS-03]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-004, DEC-007]
+    status: DRAFT
+
+  - id: BC-02.03
+    parent: BC-02
+    name: Information Validation and Reconciliation
+    definition: The ability to confirm that customer information is complete, well-formed and consistent across the application, documents and verification results.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-004]
+    objectives: [BO-003, BO-005]
+    problems: [BP-004]
+    kpis: [KPI-008, KPI-013]
+    ai_opportunities: [AI-003]
+    boundaries: [AIB-004, AIB-006]
+    journey_stages: [JS-05]
+    value_stream_stages: [VS-03]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: []
+    status: DRAFT
+
+  - id: BC-02.04
+    parent: BC-02
+    name: Onboarding Evidence Management
+    definition: The ability to assemble, organise, retain and retrieve the evidence supporting each onboarding outcome, linked to the requirement it satisfies.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-013, CAP-006]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-019, KPI-021]
+    ai_opportunities: []
+    boundaries: [AIB-007]
+    journey_stages: [JS-03, JS-07]
+    value_stream_stages: [VS-02, VS-03, VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-011]
+    status: DRAFT
+
+  - id: BC-02.05
+    parent: BC-02
+    name: Application Information Management
+    definition: The ability to maintain a single, authoritative and current view of each application's information and state across all onboarding stages.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-005]
+    objectives: [BO-002, BO-004, BO-008]
+    problems: [BP-007, BP-008]
+    kpis: [KPI-024]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [ASM-004]
+    status: DRAFT
+
+  # ---------------- BC-03 Identity Verification and Due Diligence ----------------
+  - id: BC-03.01
+    parent: BC-03
+    name: Identity Verification Coordination
+    definition: The ability to obtain identity verification through the bank's approved methods and providers and to act on their results according to policy.
+    strategic_role: CORE
+    automation_posture: COORDINATION
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-006]
+    objectives: [BO-007, BO-004]
+    problems: [BP-006, BP-002]
+    kpis: [KPI-011, KPI-019]
+    ai_opportunities: []
+    boundaries: [AIB-006]
+    journey_stages: [JS-06]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-007, OQ-013]
+    status: DRAFT
+
+  - id: BC-03.02
+    parent: BC-03
+    name: Customer Due Diligence Management
+    definition: The ability to determine the due-diligence measures that apply to an applicant, obtain what they require, and judge whether they are satisfied, including enhanced measures where policy requires.
+    strategic_role: CORE
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-006]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-019, KPI-022]
+    ai_opportunities: []
+    boundaries: [AIB-001, AIB-006]
+    journey_stages: [JS-07]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [ASM-007, OQ-002, DEP-001]
+    status: DRAFT
+
+  - id: BC-03.03
+    parent: BC-03
+    name: Screening Coordination
+    definition: The ability to have applicants screened against the lists that policy requires, through the bank's screening capability, and to receive the results.
+    strategic_role: CORE
+    automation_posture: COORDINATION
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-006]
+    objectives: [BO-007, BO-004]
+    problems: [BP-006, BP-002]
+    kpis: [KPI-020]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: [JS-08]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [ASM-006, OQ-007]
+    status: DRAFT
+
+  - id: BC-03.04
+    parent: BC-03
+    name: Screening Alert Review
+    definition: The ability for authorised people to review potential screening matches and record a reasoned disposition for each.
+    strategic_role: CORE
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-006]
+    objectives: [BO-007, BO-006]
+    problems: [BP-006, BP-005]
+    kpis: [KPI-020, KPI-022, KPI-023]
+    ai_opportunities: [AI-004]
+    boundaries: [AIB-001, AIB-003, AIB-004]
+    journey_stages: [JS-08]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-006, DEC-007]
+    status: DRAFT
+
+  - id: BC-03.05
+    parent: BC-03
+    name: Financial Crime Escalation
+    definition: The ability to escalate onboarding cases of potential financial-crime concern into the bank's existing financial-crime process, and to hold the application accordingly.
+    strategic_role: CORE
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-006]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-021]
+    ai_opportunities: []
+    boundaries: [AIB-003]
+    journey_stages: [JS-08]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-015]
+    notes: Escalation is in scope. Investigation and reporting are out of scope (SCP-OUT-011) and are consumed from XC-05.
+    status: DRAFT
+
+  # ---------------- BC-04 Customer Risk Assessment ----------------
+  - id: BC-04.01
+    parent: BC-04
+    name: Customer Risk Rating
+    definition: The ability to assign each applicant a customer risk rating by applying the bank's approved risk methodology consistently.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-007]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-019, KPI-022]
+    ai_opportunities: []
+    boundaries: [AIB-006]
+    journey_stages: [JS-09]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-010, ASM-007]
+    status: DRAFT
+
+  - id: BC-04.02
+    parent: BC-04
+    name: Risk Assessment Explanation
+    definition: The ability to explain, in terms a reviewer can verify, which risk factors drove an applicant's risk rating.
+    strategic_role: SUPPORTING
+    automation_posture: AI_ASSISTED
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-007]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-022, KPI-023]
+    ai_opportunities: [AI-005]
+    boundaries: [AIB-001, AIB-006, AIB-007]
+    journey_stages: [JS-09]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-007]
+    status: DRAFT
+
+  - id: BC-04.03
+    parent: BC-04
+    name: Risk Rating Override Management
+    definition: The ability for authorised people to override a computed risk rating with recorded rationale, within the limits policy sets.
+    strategic_role: CORE
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-007]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-021, KPI-022]
+    ai_opportunities: []
+    boundaries: [AIB-006]
+    journey_stages: [JS-09]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-010]
+    status: DRAFT
+
+  # ---------------- BC-05 Case and Exception Management ----------------
+  - id: BC-05.01
+    parent: BC-05
+    name: Exception Detection and Classification
+    definition: The ability to recognise when an application cannot proceed normally and to classify the exception against an agreed taxonomy.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-008]
+    objectives: [BO-006]
+    problems: [BP-005]
+    kpis: [KPI-015]
+    ai_opportunities: []
+    boundaries: [AIB-006]
+    journey_stages: [JS-10]
+    value_stream_stages: [VS-05]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-009]
+    status: DRAFT
+
+  - id: BC-05.02
+    parent: BC-05
+    name: Work Triage, Routing and Allocation
+    definition: The ability to prioritise onboarding work and direct it to the people with the right skills and authority.
+    strategic_role: CORE
+    automation_posture: AI_ASSISTED
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-008, CAP-005]
+    objectives: [BO-006, BO-004, BO-002]
+    problems: [BP-005, BP-002]
+    kpis: [KPI-016, KPI-017, KPI-007]
+    ai_opportunities: [AI-006]
+    boundaries: [AIB-004, AIB-006]
+    journey_stages: [JS-10]
+    value_stream_stages: [VS-05]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-009]
+    status: DRAFT
+
+  - id: BC-05.03
+    parent: BC-05
+    name: Exception Resolution
+    definition: The ability for authorised people to resolve onboarding exceptions and record the outcome and rationale.
+    strategic_role: CORE
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-008]
+    objectives: [BO-006, BO-004]
+    problems: [BP-005]
+    kpis: [KPI-016, KPI-017]
+    ai_opportunities: []
+    boundaries: [AIB-001]
+    journey_stages: [JS-10]
+    value_stream_stages: [VS-05]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: []
+    status: DRAFT
+
+  - id: BC-05.04
+    parent: BC-05
+    name: Case Preparation for Human Review
+    definition: The ability to give a human reviewer a complete, source-referenced picture of an application, its evidence, check results and open issues.
+    strategic_role: SUPPORTING
+    automation_posture: AI_ASSISTED
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-008]
+    objectives: [BO-002, BO-004, BO-006, BO-007]
+    problems: [BP-002, BP-003, BP-005, BP-006]
+    kpis: [KPI-005, KPI-011, KPI-022, KPI-023]
+    ai_opportunities: [AI-007]
+    boundaries: [AIB-001, AIB-007, AIB-008]
+    journey_stages: [JS-07, JS-10, JS-11]
+    value_stream_stages: [VS-04, VS-05, VS-06]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-007]
+    status: DRAFT
+
+  - id: BC-05.05
+    parent: BC-05
+    name: Onboarding Service Level Management
+    definition: The ability to define, track and act on service levels for onboarding work and exceptions.
+    strategic_role: SUPPORTING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-008]
+    objectives: [BO-006, BO-004]
+    problems: [BP-005, BP-002]
+    kpis: [KPI-010, KPI-017, KPI-018]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-009]
+    status: DRAFT
+
+  # ---------------- BC-06 Onboarding Decisioning and Approval ----------------
+  - id: BC-06.01
+    parent: BC-06
+    name: Eligibility Determination
+    definition: The ability to determine whether an applicant is eligible for the requested product under the bank's product and policy rules.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-009]
+    objectives: [BO-007, BO-004]
+    problems: [BP-006]
+    kpis: [KPI-011]
+    ai_opportunities: []
+    boundaries: [AIB-001, AIB-006]
+    journey_stages: [JS-11]
+    value_stream_stages: [VS-06]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-003]
+    status: DRAFT
+
+  - id: BC-06.02
+    parent: BC-06
+    name: Approval Authority Management
+    definition: The ability to define and maintain who may approve which onboarding decisions, at what level of risk or exception.
+    strategic_role: GOVERNING
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-009]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-021]
+    ai_opportunities: []
+    boundaries: [AIB-001]
+    journey_stages: [JS-11]
+    value_stream_stages: [VS-06]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-005]
+    status: DRAFT
+
+  - id: BC-06.03
+    parent: BC-06
+    name: Onboarding Decision Management
+    definition: The ability to reach, record and communicate an accountable approve, decline or refer decision for each application, with rationale.
+    strategic_role: CORE
+    automation_posture: HUMAN_ACCOUNTABLE
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-009, CAP-013]
+    objectives: [BO-007, BO-004]
+    problems: [BP-006, BP-002]
+    kpis: [KPI-011, KPI-021]
+    ai_opportunities: []
+    boundaries: [AIB-001, AIB-002, AIB-007]
+    journey_stages: [JS-11]
+    value_stream_stages: [VS-06]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-005]
+    status: DRAFT
+
+  # ---------------- BC-07 Account Establishment ----------------
+  - id: BC-07.01
+    parent: BC-07
+    name: Customer and Account Set-up Coordination
+    definition: The ability to have an approved customer and account established in the systems of record, accurately and without re-keying.
+    strategic_role: CORE
+    automation_posture: COORDINATION
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-010]
+    objectives: [BO-004, BO-002]
+    problems: [BP-008, BP-002]
+    kpis: [KPI-012, KPI-005]
+    ai_opportunities: []
+    boundaries: [AIB-002, AIB-005]
+    journey_stages: [JS-12]
+    value_stream_stages: [VS-07]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [ASM-003, DEP-003]
+    status: DRAFT
+
+  - id: BC-07.02
+    parent: BC-07
+    name: Account Activation Control
+    definition: The ability to ensure an account becomes active only after every required check and approval is complete and authorised.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-010]
+    objectives: [BO-004]
+    problems: [BP-002]
+    kpis: [KPI-010, KPI-012]
+    ai_opportunities: []
+    boundaries: [AIB-002, AIB-005]
+    journey_stages: [JS-12]
+    value_stream_stages: [VS-07]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-012]
+    status: DRAFT
+
+  # ---------------- BC-08 Customer Communication and Status Transparency ----------------
+  - id: BC-08.01
+    parent: BC-08
+    name: Application Status Tracking
+    definition: The ability to know and share, at any moment, where each application is, who holds it and what it is waiting for.
+    strategic_role: DIFFERENTIATING
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-011]
+    objectives: [BO-001, BO-008]
+    problems: [BP-007]
+    kpis: [KPI-004, KPI-024]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: []
+    status: DRAFT
+
+  - id: BC-08.02
+    parent: BC-08
+    name: Customer Notification Management
+    definition: The ability to send applicants timely, accurate and approved communications about progress and outcomes.
+    strategic_role: DIFFERENTIATING
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-011]
+    objectives: [BO-001]
+    problems: [BP-001, BP-007]
+    kpis: [KPI-003, KPI-004]
+    ai_opportunities: [AI-008]
+    boundaries: [AIB-010]
+    journey_stages: [JS-13]
+    value_stream_stages: [VS-08]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-014, DEP-008]
+    status: DRAFT
+
+  - id: BC-08.03
+    parent: BC-08
+    name: Customer Information Request Management
+    definition: The ability to request additional information or documents from applicants and to track and receive their responses.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-011, CAP-008]
+    objectives: [BO-001, BO-004]
+    problems: [BP-001, BP-002]
+    kpis: [KPI-002, KPI-011]
+    ai_opportunities: [AI-008]
+    boundaries: [AIB-010]
+    journey_stages: [JS-10]
+    value_stream_stages: [VS-05]
+    cross_cutting: false
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-014]
+    status: DRAFT
+
+  # ---------------- BC-09 Onboarding Orchestration and Performance Management ----------------
+  - id: BC-09.01
+    parent: BC-09
+    name: Onboarding Journey Orchestration
+    definition: The ability to coordinate every onboarding stage and hand-off so that each application moves through the right steps, in the right order, under control.
+    strategic_role: CORE
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-005]
+    objectives: [BO-002, BO-004, BO-008]
+    problems: [BP-002, BP-008]
+    kpis: [KPI-006, KPI-010, KPI-024]
+    ai_opportunities: []
+    boundaries: [AIB-002, AIB-006, AIB-009]
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-004]
+    status: DRAFT
+
+  - id: BC-09.02
+    parent: BC-09
+    name: Operational Performance Reporting
+    definition: The ability to report onboarding volumes, flow, bottlenecks and KPI performance to operational teams and management.
+    strategic_role: SUPPORTING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-012]
+    objectives: [BO-008, BO-002]
+    problems: [BP-007]
+    kpis: [KPI-007, KPI-024, KPI-025]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-009]
+    status: DRAFT
+
+  - id: BC-09.03
+    parent: BC-09
+    name: Capacity and Demand Planning
+    definition: The ability to anticipate onboarding demand and plan the staffing and skills needed to meet service levels.
+    strategic_role: SUPPORTING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-012]
+    objectives: [BO-008, BO-002]
+    problems: [BP-007]
+    kpis: [KPI-007]
+    ai_opportunities: [AI-009]
+    boundaries: [AIB-001]
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-008]
+    status: DRAFT
+
+  - id: BC-09.04
+    parent: BC-09
+    name: Benefits and KPI Measurement
+    definition: The ability to establish baselines, measure KPIs and confirm whether expected onboarding benefits are realised.
+    strategic_role: SUPPORTING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-012]
+    objectives: [BO-008]
+    problems: [BP-007]
+    kpis: [KPI-024, KPI-025]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [DEC-009, OQ-012]
+    status: DRAFT
+
+  # ---------------- BC-10 Onboarding Governance, Risk and Control ----------------
+  - id: BC-10.01
+    parent: BC-10
+    name: Onboarding Policy and Business Rule Management
+    definition: The ability to define, approve, version and govern the policy rules applied in onboarding (eligibility, due-diligence requirements, risk rating, validation, routing and account activation conditions), and the limits within which authorised people may override rule outcomes.
+    strategic_role: GOVERNING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: NEW_IN_TASK02
+    task01_capability_refs: []
+    objectives: [BO-007, BO-003]
+    problems: [BP-006, BP-004]
+    kpis: [KPI-019, KPI-022]
+    ai_opportunities: []
+    boundaries: [AIB-006]
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: PENDING_SCOPE_CONFIRMATION
+    open_items: [DEC-103, DEC-102, ASM-007]
+    rationale_for_addition: Intent INT-2 and boundary AIB-006 depend on deterministic, policy-derived rules. The rules must be owned, approved and versioned, which no Task 01 capability covered.
+    status: DRAFT
+
+  - id: BC-10.02
+    parent: BC-10
+    name: Decision Audit and Traceability
+    definition: The ability to reconstruct, for any onboarding outcome, the inputs, rules, AI contributions, human decisions and timing that produced it.
+    strategic_role: GOVERNING
+    automation_posture: RULES_DRIVEN
+    origin: TASK01_PROVISIONAL
+    task01_capability_refs: [CAP-013]
+    objectives: [BO-007]
+    problems: [BP-006]
+    kpis: [KPI-021]
+    ai_opportunities: []
+    boundaries: [AIB-007]
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: IN_SCOPE_BASELINE
+    open_items: [OQ-011]
+    status: DRAFT
+
+  - id: BC-10.03
+    parent: BC-10
+    name: AI Oversight and Performance Monitoring
+    definition: The ability to monitor the accuracy, fairness and behaviour of AI used in onboarding, and to trigger fallback, revalidation or withdrawal when it underperforms.
+    strategic_role: GOVERNING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: NEW_IN_TASK02
+    task01_capability_refs: []
+    objectives: [BO-007, BO-003]
+    problems: [BP-006, BP-004]
+    kpis: [KPI-009, KPI-023]
+    ai_opportunities: []
+    boundaries: [AIB-004, AIB-007, AIB-009]
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: PENDING_SCOPE_CONFIRMATION
+    open_items: [DEC-104, DEC-007, OQ-006, DEC-102]
+    rationale_for_addition: The mitigations for RSK-002, RSK-004 and RSK-013, KPI-023 and AIB-009 all need an owned capability for ongoing AI monitoring and fallback. Task 01 recorded these as controls but not as a capability.
+    status: DRAFT
+
+  - id: BC-10.04
+    parent: BC-10
+    name: Onboarding Quality Assurance and Control Testing
+    definition: The ability to sample and test onboarding outcomes against policy, and to feed findings back into rules, training and controls.
+    strategic_role: GOVERNING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: NEW_IN_TASK02
+    task01_capability_refs: []
+    objectives: [BO-007, BO-003]
+    problems: [BP-006, BP-004]
+    kpis: [KPI-008, KPI-022]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: []
+    value_stream_stages: []
+    cross_cutting: true
+    scope_status: PENDING_SCOPE_CONFIRMATION
+    open_items: [DEC-102]
+    rationale_for_addition: KPI-008 and KPI-022 assume a QA sampling capability. Task 01 did not model it.
+    status: DRAFT
+
+  - id: BC-10.05
+    parent: BC-10
+    name: Verification Provider Service Management
+    definition: The ability to manage the onboarding-relevant service levels, quality and continuity arrangements of external verification and screening providers.
+    strategic_role: SUPPORTING
+    automation_posture: MANAGEMENT_AND_OVERSIGHT
+    origin: NEW_IN_TASK02
+    task01_capability_refs: []
+    objectives: [BO-004, BO-007]
+    problems: [BP-002, BP-006]
+    kpis: [KPI-011, KPI-020]
+    ai_opportunities: []
+    boundaries: []
+    journey_stages: [JS-06, JS-08]
+    value_stream_stages: [VS-04]
+    cross_cutting: false
+    scope_status: PENDING_SCOPE_CONFIRMATION
+    open_items: [DEP-004, OQ-007, DEC-102]
+    rationale_for_addition: RSK-010 needs provider SLA monitoring and fallback procedures. Existing providers are retained (SCP-OUT-005), so onboarding must manage its dependency on them.
+    status: DRAFT
+
+external_capabilities:
+  # Consumed by onboarding; owned outside this domain. Not decomposed or replaced.
+  - id: XC-01
+    name: Core Banking Account Management (system of record for accounts)
+    owner: STK-014
+    task01_refs: [ASM-003, DEP-003, SCP-OUT-001]
+  - id: XC-02
+    name: Customer Relationship and Customer Master Management
+    owner: STK-014
+    task01_refs: [ASM-004, SCP-OUT-002]
+  - id: XC-03
+    name: Identity Verification Services (existing providers)
+    owner: STK-019
+    task01_refs: [ASM-005, DEP-004, SCP-OUT-005]
+  - id: XC-04
+    name: Screening Services (existing capability)
+    owner: STK-008
+    task01_refs: [ASM-006, DEP-004]
+  - id: XC-05
+    name: Financial Crime Investigation and Reporting
+    owner: STK-008
+    task01_refs: [SCP-OUT-011]
+  - id: XC-06
+    name: Enterprise Model Risk Management and AI Governance
+    owner: STK-010
+    task01_refs: [DEP-005, OQ-006]
+  - id: XC-07
+    name: Enterprise Data Protection and Privacy Management
+    owner: STK-012
+    task01_refs: [RSK-006, DEC-011]
+  - id: XC-08
+    name: Enterprise Identity and Access Management
+    owner: STK-011
+    task01_refs: [CON-004]
+  - id: XC-09
+    name: Enterprise Records Retention
+    owner: STK-007
+    task01_refs: [OQ-011]

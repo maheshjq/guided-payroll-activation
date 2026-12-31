@@ -1,0 +1,133 @@
+{
+  "version": "raa-v0",
+  "meta": {
+    "view": "overview",
+    "layout_source": "fixture"
+  },
+  "nodes": [
+    {
+      "component": "Heading",
+      "props": {
+        "text": "Overview",
+        "level": 1
+      }
+    },
+    {
+      "component": "Alert",
+      "props": {
+        "severity": "info",
+        "title": "Session-only values",
+        "body": "Values are read from the authorised Task 08.10 Stage 2 validation report at request time and are not stored. Missing values are shown as Unavailable."
+      }
+    },
+    {
+      "component": "StatusBadge",
+      "props": {
+        "label": "Document status",
+        "status": {
+          "$bind": "overview.document_status"
+        }
+      }
+    },
+    {
+      "component": "MetricTile",
+      "props": {
+        "label": "Summary",
+        "value": {
+          "$bind": "overview.summary"
+        }
+      }
+    },
+    {
+      "component": "MetricTile",
+      "props": {
+        "label": "Claude Code version",
+        "value": {
+          "$bind": "overview.claude_version"
+        }
+      }
+    },
+    {
+      "component": "MetricTile",
+      "props": {
+        "label": "Operating mode",
+        "value": {
+          "$bind": "overview.operating_mode"
+        }
+      }
+    },
+    {
+      "component": "MetricTile",
+      "props": {
+        "label": "Pre-flight HEAD",
+        "value": {
+          "$bind": "overview.preflight_head"
+        }
+      }
+    },
+    {
+      "component": "MetricTile",
+      "props": {
+        "label": "Integrity after the report write",
+        "value": {
+          "$bind": "overview.integrity_after"
+        }
+      }
+    },
+    {
+      "component": "Heading",
+      "props": {
+        "text": "Report status",
+        "level": 2
+      }
+    },
+    {
+      "component": "Text",
+      "props": {
+        "text": "Task",
+        "emphasis": "strong"
+      }
+    },
+    {
+      "component": "Text",
+      "props": {
+        "text": {
+          "$bind": "overview.report_status",
+          "member": "task"
+        }
+      }
+    },
+    {
+      "component": "Text",
+      "props": {
+        "text": "Date",
+        "emphasis": "strong"
+      }
+    },
+    {
+      "component": "Text",
+      "props": {
+        "text": {
+          "$bind": "overview.report_status",
+          "member": "date"
+        }
+      }
+    },
+    {
+      "component": "Text",
+      "props": {
+        "text": "Status",
+        "emphasis": "strong"
+      }
+    },
+    {
+      "component": "Text",
+      "props": {
+        "text": {
+          "$bind": "overview.report_status",
+          "member": "status"
+        }
+      }
+    }
+  ]
+}

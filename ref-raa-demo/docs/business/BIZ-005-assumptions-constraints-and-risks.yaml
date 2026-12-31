@@ -1,0 +1,637 @@
+# BIZ-005 — Hypotheses, Assumptions, Constraints, Risks, Dependencies, Open Decisions and Open Questions
+document:
+  id: BIZ-005
+  title: Assumptions, Constraints and Risks Register
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-007, STK-009, STK-010]
+  notes:
+    - Risk ratings are PROVISIONAL qualitative estimates made without bank data. They must be re-assessed using the bank's risk methodology (STK-009).
+    - Nothing in this register asserts a specific legal or regulatory requirement.
+    - Task 02 assumptions, decisions, open questions and risks (the items numbered from 101 upwards) are held in the separate register ARC-008. They are not duplicated or renumbered here (PCR-003, HRD-008).
+    - "blocks_approval: true means the item must be resolved before formal business-case approval. It does not block acceptance of a working baseline, does not automatically block runtime customer onboarding, neutral routing or referral continuation, and is not a general prohibition on downstream activity (HRD-008)."
+
+enumerations:
+  validation_status: [NOT_VALIDATED, VALIDATION_IN_PROGRESS, VALIDATED, INVALIDATED, PENDING_EXTERNAL_CONFIRMATION]
+  rating: [HIGH, MEDIUM, LOW]
+  decision_status: [OPEN, PROPOSED, DECIDED]
+
+hypotheses:
+  - id: HYP-001
+    type: ROOT_CAUSE
+    statement: Applicant abandonment is driven mainly by form length, repeated information requests and unclear document requirements.
+    related_problems: [BP-001]
+    validation_method: Funnel drop-off analysis by step; customer research (OQ-010).
+    validation_status: NOT_VALIDATED
+  - id: HYP-002
+    type: ROOT_CAUSE
+    statement: Manual re-keying of data from documents is a major driver of handling effort and data errors.
+    related_problems: [BP-003, BP-004]
+    validation_method: Time-and-motion sampling; QA error root-cause analysis.
+    validation_status: NOT_VALIDATED
+  - id: HYP-003
+    type: ROOT_CAUSE
+    statement: Poor-quality, expired or incorrect document submissions found only after capture cause rework and delay.
+    related_problems: [BP-001, BP-002, BP-004]
+    validation_method: Rework reason sampling.
+    validation_status: NOT_VALIDATED
+  - id: HYP-004
+    type: ROOT_CAUSE
+    statement: The absence of a standard exception taxonomy, routing rules and SLAs causes queue delays and inconsistent resolution.
+    related_problems: [BP-002, BP-005]
+    validation_method: Exception log analysis; process mining if event data exists.
+    validation_status: NOT_VALIDATED
+  - id: HYP-005
+    type: ROOT_CAUSE
+    statement: Reviewers spend substantial time collating evidence from several systems before deciding.
+    related_problems: [BP-002, BP-003, BP-006]
+    validation_method: Reviewer observation and effort sampling.
+    validation_status: NOT_VALIDATED
+  - id: HYP-006
+    type: ROOT_CAUSE
+    statement: Staff and locations interpret CDD policy differently, which leads to inconsistent outcomes.
+    related_problems: [BP-006]
+    validation_method: Review of compliance testing and QA findings.
+    validation_status: NOT_VALIDATED
+  - id: HYP-007
+    type: ROOT_CAUSE
+    statement: No single authoritative record of application state exists across systems.
+    related_problems: [BP-007, BP-008]
+    validation_method: Systems landscape and data-flow review.
+    validation_status: NOT_VALIDATED
+  - id: HYP-008
+    type: ROOT_CAUSE
+    statement: Hand-offs between front office, operations, compliance and downstream systems are manual.
+    related_problems: [BP-002, BP-008]
+    validation_method: Process walkthroughs.
+    validation_status: NOT_VALIDATED
+  - id: HYP-009
+    type: VALUE
+    statement: AI-assisted document extraction with deterministic validation and human verification of critical fields can reduce handling effort without reducing data accuracy or control effectiveness.
+    related_problems: [BP-003, BP-004]
+    related_ai_opportunities: [AI-001, AI-003]
+    validation_method: Controlled pilot comparing KPI-005, KPI-008 and KPI-009 with a human-only baseline.
+    validation_status: NOT_VALIDATED
+  - id: HYP-010
+    type: VALUE
+    statement: Source-cited AI case summaries reduce reviewer time without reducing decision quality.
+    related_problems: [BP-002, BP-006]
+    related_ai_opportunities: [AI-007]
+    validation_method: Controlled pilot; QA comparison using KPI-022 and KPI-023.
+    validation_status: NOT_VALIDATED
+
+assumptions:
+  - id: ASM-001
+    statement: The initial customer segment is individual (natural-person) retail banking customers.
+    source: Project brief (stated as a provisional assumption)
+    impact_if_false: Scope, journey and due-diligence requirements change materially (e.g. business customers need beneficial-ownership processes).
+    owner: STK-001
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+    related_decision: DEC-002
+  - id: ASM-002
+    statement: The initial product scope is standard retail deposit products (current / savings accounts). Credit products, and the credit decisioning they need, are excluded.
+    impact_if_false: Credit assessment, affordability and lending-specific obligations would enter scope.
+    owner: STK-015
+    validation_status: NOT_VALIDATED
+    related_decision: DEC-003
+  - id: ASM-003
+    statement: The existing core banking system remains the system of record for accounts and can accept customer and account creation requests through a controlled interface.
+    impact_if_false: Activation coordination (CAP-010) may need manual steps; timeline risk (RSK-008).
+    owner: STK-014
+    validation_status: NOT_VALIDATED
+  - id: ASM-004
+    statement: An existing CRM or customer master remains the system of record for customer relationship data.
+    impact_if_false: Customer master data ownership must be defined within scope.
+    owner: STK-014
+    validation_status: NOT_VALIDATED
+  - id: ASM-005
+    statement: The bank uses one or more existing third-party identity verification providers, which will be retained and coordinated rather than replaced.
+    impact_if_false: Identity verification provider selection would be needed (currently out of scope).
+    owner: STK-014
+    validation_status: NOT_VALIDATED
+  - id: ASM-006
+    statement: The bank has existing screening capabilities (in-house or provider-based) that the application coordinates rather than replaces.
+    impact_if_false: Screening capability acquisition would be needed (currently out of scope).
+    owner: STK-008
+    validation_status: NOT_VALIDATED
+  - id: ASM-007
+    statement: The bank has a documented CDD policy and an approved customer risk-rating methodology that can be expressed as rules.
+    impact_if_false: Policy formalisation becomes a prerequisite; rule-based consistency (INT-2) cannot be achieved.
+    owner: STK-007
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+  - id: ASM-008
+    statement: Historical operational data is enough to establish baselines for most KPIs.
+    impact_if_false: A baseline measurement study is needed before benefits can be quantified (RSK-009).
+    owner: STK-018
+    validation_status: NOT_VALIDATED
+  - id: ASM-009
+    statement: The bank permits the use of AI services for onboarding support, subject to its model risk, data protection and information security policies.
+    impact_if_false: The AI opportunities in BIZ-007 would be withdrawn or deferred; the value case would rest on workflow and rules only.
+    owner: STK-010
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+    related_decision: DEC-007
+  - id: ASM-010
+    statement: Customers apply through a digital self-service channel and possibly an assisted (branch / staff) channel.
+    impact_if_false: Journey design and stakeholder scope change.
+    owner: STK-002
+    validation_status: NOT_VALIDATED
+    related_decision: DEC-004
+  - id: ASM-011
+    statement: Bank policy needs human approval for at least some applications (e.g. elevated-risk or exception cases). The exact approval matrix is to be defined.
+    impact_if_false: The approval workflow design changes. Removing human approval entirely would still need explicit policy approval (AIB-001).
+    owner: STK-002
+    validation_status: NOT_VALIDATED
+    related_decision: DEC-005
+  - id: ASM-012
+    statement: The initial scope excludes minors, joint accounts, powers of attorney and other third-party representation.
+    impact_if_false: Additional parties, relationships and verification flows enter scope.
+    owner: STK-015
+    validation_status: NOT_VALIDATED
+    related_decision: DEC-002
+  - id: ASM-013
+    statement: Electronic document submission, electronic consent and electronic signature are legally acceptable for account opening in Sri Lanka.
+    impact_if_false: Physical steps would remain in the journey; digital benefits fall.
+    owner: STK-017
+    validation_status: PENDING_EXTERNAL_CONFIRMATION
+    history:
+      - previous_statement: Electronic document submission, electronic consent and electronic signature are legally acceptable for account opening in the target jurisdiction.
+        changed_by: PCR-013
+        changed_on: "2026-11-02"
+  - id: ASM-014
+    statement: Business stakeholders listed in BIZ-003 will be available for discovery and validation workshops.
+    impact_if_false: Validation of hypotheses and assumptions is delayed.
+    owner: STK-001
+    validation_status: NOT_VALIDATED
+
+constraints:
+  - id: CON-001
+    statement: The institution is modelled as a generic licensed banking institution in Sri Lanka (DEC-001, HRD-002). No specific bank is selected, and the licence category is unresolved (OQ-017). Requirements specific to a particular bank or licence category must not be assumed to apply.
+    source: Project brief; HRD-002
+    type: REGULATORY
+    history:
+      - previous_statement: No bank, country or regulatory jurisdiction is specified. Jurisdiction-specific requirements cannot be finalised until DEC-001 is made.
+        previous_source: Project brief
+        changed_by: PCR-013
+        changed_on: "2026-11-02"
+  - id: CON-002
+    statement: The core banking system and the full CRM ecosystem are not replaced.
+    source: Project brief
+    type: SCOPE
+  - id: CON-003
+    statement: AI must not bypass business rules or banking policies. Authorised approval and account activation must stay within controlled workflows.
+    source: Project brief
+    type: GOVERNANCE
+  - id: CON-004
+    statement: AI agents must not have unrestricted access to banking systems. Any access is least-privilege, scoped and audited.
+    source: Project brief
+    type: SECURITY
+  - id: CON-005
+    statement: Existing identity verification providers are not replaced.
+    source: Project brief
+    type: SCOPE
+  - id: CON-006
+    statement: No actual bank performance or financial data is available. Benefits must be expressed as a calculation methodology, not as invented figures.
+    source: Project brief
+    type: INFORMATION
+  - id: CON-007
+    statement: Task 01 must not produce source code, APIs, database schemas, AI agents or detailed technical architecture.
+    source: Project brief
+    type: DELIVERY
+  - id: CON-008
+    statement: Model confidence scores must not be treated as proof of correctness. They may only inform routing to verification.
+    source: Project brief
+    type: GOVERNANCE
+  - id: CON-009
+    statement: Processing of personal data must follow the bank's data protection, information security and record-retention policies (content to be supplied).
+    source: Derived; specifics PENDING_EXTERNAL_CONFIRMATION
+    type: REGULATORY
+
+risks:
+  - id: RSK-001
+    title: AI extraction errors propagate into customer records
+    description: Incorrectly extracted document data is accepted and written to systems of record.
+    category: AI / data quality
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [AI-001, BO-003]
+    mitigation:
+      - Deterministic validation rules (format, check-digit, date, cross-field consistency) on every extracted field.
+      - Mandatory human verification of policy-defined critical fields, regardless of model confidence (CON-008).
+      - Source-to-field linkage (document region) shown to the verifier.
+      - Field-level accuracy monitoring (KPI-009) with alert thresholds.
+    owner: STK-002
+    status: OPEN
+  - id: RSK-002
+    title: Automation bias — reviewers over-rely on AI recommendations
+    description: Human reviewers accept AI outputs without proper scrutiny, which makes oversight nominal.
+    category: AI / human oversight
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [AI-004, AI-005, AI-006, AI-007]
+    mitigation:
+      - Present AI output as a recommendation with evidence and limitations, never as a decision.
+      - Require the reviewer's own recorded rationale for high-impact decisions.
+      - QA sampling of AI-assisted decisions; monitor override rates (KPI-023), treating very low rates as a warning.
+      - Reviewer training on AI limitations.
+    owner: STK-002
+    status: OPEN
+  - id: RSK-003
+    title: Generative AI produces inaccurate or fabricated content
+    description: Case summaries or customer communications contain statements unsupported by the source evidence.
+    category: AI / generative
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [AI-007, AI-008]
+    mitigation:
+      - Summaries must cite source evidence for each material statement; uncited statements are flagged.
+      - Customer communications use bank-approved templates; generative content is limited to approved slots and checked before sending.
+      - Generated content never decides outcomes (AIB-001).
+      - Periodic sampling and evaluation.
+    owner: STK-010
+    status: OPEN
+  - id: RSK-004
+    title: Unfair or biased outcomes from AI-supported triage or risk support
+    description: AI outputs systematically disadvantage groups of applicants, for example through name-matching or document-quality bias.
+    category: AI / conduct
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [AI-002, AI-004, AI-005, AI-006]
+    mitigation:
+      - Exclude prohibited or protected characteristics from AI inputs per policy (definition PENDING_EXTERNAL_CONFIRMATION).
+      - Fairness testing before deployment and periodically afterwards.
+      - Human review of adverse outcomes; customer-facing outcomes do not rest on AI alone.
+    owner: STK-010
+    status: OPEN
+  - id: RSK-005
+    title: Regulatory non-compliance from unvalidated jurisdictional requirements
+    description: The design rests on assumptions that do not match the obligations that apply in Sri Lanka and under the eventual licence category.
+    category: Compliance
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [DEC-001, OQ-002, CON-001]
+    mitigation:
+      - Keep jurisdiction-specific rules as configurable policy owned by Compliance.
+      - Gate any build activity on the resolution of OQ-002 and OQ-017 and on Compliance review of requirements.
+    owner: STK-007
+    status: OPEN
+    history:
+      - previous_description: The design rests on assumptions that do not match the obligations of the eventual jurisdiction.
+        previous_mitigation_item: Gate any build activity on the DEC-001 decision and Compliance review of requirements.
+        changed_by: PCR-013
+        changed_on: "2026-11-02"
+  - id: RSK-006
+    title: Personal and biometric data privacy breach or unlawful processing
+    description: Sensitive applicant data is exposed, retained too long or processed by AI services without a lawful basis.
+    category: Privacy / security
+    likelihood: LOW
+    impact: HIGH
+    related_items: [AI-001, AI-007, AI-008, DEC-011]
+    mitigation:
+      - Privacy impact assessment before processing (STK-012).
+      - Data minimisation; no use of customer data to train external models without explicit approval.
+      - Encryption, access control and retention rules (OQ-011).
+    owner: STK-012
+    status: OPEN
+  - id: RSK-007
+    title: Unauthorised or excessive actions by AI components
+    description: An AI component acts outside its mandate, for example approving, activating or changing records without authorisation.
+    category: AI / security
+    likelihood: LOW
+    impact: HIGH
+    related_items: [CON-004, AIB-001, AIB-002, AIB-005]
+    mitigation:
+      - AI components hold no authority to approve, decline, activate or dispose of alerts.
+      - Least-privilege, read-mostly access; all write actions go through the deterministic workflow with authorisation checks.
+      - Full action logging and periodic access review.
+    owner: STK-011
+    status: OPEN
+  - id: RSK-008
+    title: Integration dependency on legacy systems delays delivery
+    description: The core banking or CRM interfaces cannot support automated coordination.
+    category: Delivery
+    likelihood: MEDIUM
+    impact: MEDIUM
+    related_items: [ASM-003, ASM-004, DEP-003]
+    mitigation:
+      - Early integration discovery with STK-014.
+      - Phased delivery allowing interim controlled manual steps.
+    owner: STK-014
+    status: OPEN
+  - id: RSK-009
+    title: Missing baselines prevent benefit measurement
+    description: Without baselines the business case cannot be quantified or benefits proven.
+    category: Business case
+    likelihood: HIGH
+    impact: MEDIUM
+    related_items: [ASM-008, CON-006, DEC-009]
+    mitigation:
+      - Baseline measurement study before investment approval (BIZ-004 measurement_approach).
+    owner: STK-018
+    status: OPEN
+  - id: RSK-010
+    title: Third-party provider outage or quality degradation
+    description: Identity verification or screening provider unavailability halts or degrades onboarding.
+    category: Operational resilience
+    likelihood: MEDIUM
+    impact: MEDIUM
+    related_items: [ASM-005, ASM-006, DEP-004]
+    mitigation:
+      - Defined fallback and manual-handling procedures; applications are paused, never auto-approved, when checks are unavailable.
+      - Provider SLA monitoring.
+    owner: STK-002
+    status: OPEN
+  - id: RSK-011
+    title: Insufficient explainability and audit trail for AI-assisted outcomes
+    description: The bank cannot reconstruct how a decision was reached or what AI contributed.
+    category: Governance
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [BO-007, KPI-021, CAP-013]
+    mitigation:
+      - Record inputs, rules applied, AI model / version, AI outputs, human actions, rationale and timestamps for every decision.
+      - Audit completeness monitoring (KPI-021).
+    owner: STK-013
+    status: OPEN
+  - id: RSK-012
+    title: Fraudulent applications using manipulated or synthetic documents and identities
+    description: More sophisticated forgeries, including AI-generated ones, defeat document and identity checks.
+    category: Financial crime
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [JS-04, JS-06, ASM-005, OQ-015]
+    mitigation:
+      - Keep specialised identity verification providers as the primary control (ASM-005).
+      - AI-002 quality and anomaly signals route cases to human review; they never clear a case.
+      - Fraud team engagement on emerging typologies (OQ-015).
+    owner: STK-008
+    status: OPEN
+  - id: RSK-013
+    title: AI performance degradation over time (drift)
+    description: Model accuracy falls as document formats, populations or providers change.
+    category: AI / operations
+    likelihood: MEDIUM
+    impact: MEDIUM
+    related_items: [AI-001, AI-002, AI-006]
+    mitigation:
+      - Continuous performance monitoring against ground-truth samples (KPI-009, KPI-023).
+      - Defined thresholds that trigger fallback to manual processing and revalidation.
+    owner: STK-010
+    status: OPEN
+  - id: RSK-014
+    title: Low adoption by operations staff
+    description: Staff distrust or work around the new process.
+    category: Change
+    likelihood: MEDIUM
+    impact: MEDIUM
+    related_items: [STK-005, STK-006]
+    mitigation:
+      - Involve operations in design and pilots; training; transparent AI limitations.
+    owner: STK-002
+    status: OPEN
+  - id: RSK-015
+    title: Scope creep into excluded areas
+    description: Pressure to include core banking replacement, credit decisioning or non-individual customers.
+    category: Delivery
+    likelihood: MEDIUM
+    impact: MEDIUM
+    related_items: [BIZ-008]
+    mitigation:
+      - Formal scope register (BIZ-008) with change control by STK-001.
+    owner: STK-001
+    status: OPEN
+  - id: RSK-016
+    title: Prompt injection or adversarial content in submitted documents
+    description: Text embedded in customer-supplied documents manipulates generative AI behaviour, for example by suppressing a flag in a summary.
+    category: AI / security
+    likelihood: MEDIUM
+    impact: HIGH
+    related_items: [AI-001, AI-007]
+    mitigation:
+      - Treat all document content as untrusted data, never as instructions.
+      - AI outputs cannot change control flow; deterministic rules and humans decide.
+      - Adversarial testing before deployment.
+    owner: STK-011
+    status: OPEN
+  - id: RSK-017
+    title: Data residency or cross-border processing restrictions for AI services
+    description: AI services hosted outside permitted locations cannot lawfully process applicant data.
+    category: Compliance / privacy
+    likelihood: MEDIUM
+    impact: MEDIUM
+    related_items: [DEC-011, STK-012]
+    mitigation:
+      - Resolve DEC-011 before AI service selection; include residency in vendor assessment.
+    owner: STK-012
+    status: OPEN
+
+dependencies:
+  - id: DEP-001
+    description: Access to the bank's CDD policy, procedures, risk-rating methodology and approval matrix.
+    provider: STK-007
+    needed_for: [CAP-006, CAP-007, CAP-009, AI-005]
+    status: OPEN
+  - id: DEP-002
+    description: Historical operational data (volumes, timestamps, exceptions, rework, QA findings) for baselines.
+    provider: STK-018
+    needed_for: [BIZ-004, BIZ-002]
+    status: OPEN
+  - id: DEP-003
+    description: Business-level understanding of core banking and CRM interface capabilities.
+    provider: STK-014
+    needed_for: [CAP-010]
+    status: OPEN
+  - id: DEP-004
+    description: Contracts and capabilities of existing identity verification and screening providers.
+    provider: STK-019
+    needed_for: [CAP-006, JS-06, JS-08]
+    status: OPEN
+  - id: DEP-005
+    description: The bank's model risk management / AI governance framework.
+    provider: STK-010
+    needed_for: [BIZ-007]
+    status: OPEN
+  - id: DEP-006
+    description: Jurisdictional regulatory interpretation from Compliance and Legal.
+    provider: STK-007
+    needed_for: [DEC-001, OQ-002, OQ-017, all policy rules]
+    status: OPEN
+    history:
+      - previous_needed_for: [DEC-001, all policy rules]
+        changed_by: PCR-013
+        changed_on: "2026-11-02"
+  - id: DEP-007
+    description: Stakeholder availability for discovery and validation workshops.
+    provider: STK-001
+    needed_for: [HYP-001, HYP-002, HYP-003, HYP-004, HYP-005, HYP-006, HYP-007, HYP-008]
+    status: OPEN
+  - id: DEP-008
+    description: Approved customer communication channels and message templates.
+    provider: STK-002
+    needed_for: [CAP-011, AI-008]
+    status: OPEN
+
+open_decisions:
+  - id: DEC-001
+    decision: Target jurisdiction(s) for the initial deployment.
+    decision_owner: STK-001
+    input_from: [STK-007, STK-017]
+    impact: All regulatory, data-protection and document requirements.
+    status: DECIDED
+    outcome: Sri Lanka; primary regulator Central Bank of Sri Lanka (CBSL)
+    decision_ref: HRD-002
+  - id: DEC-002
+    decision: Confirm the initial customer segment and eligible customer types (residency, age, single vs joint).
+    decision_owner: STK-001
+    input_from: [STK-015, STK-007]
+    impact: Journey, CDD scope, ASM-001, ASM-012.
+    status: OPEN
+  - id: DEC-003
+    decision: Initial product scope.
+    decision_owner: STK-015
+    input_from: [STK-002]
+    impact: Eligibility rules; ASM-002.
+    status: OPEN
+  - id: DEC-004
+    decision: Channels in scope (digital self-service, assisted, or both).
+    decision_owner: STK-002
+    input_from: [STK-004, STK-014]
+    impact: Journey design; STK-004 involvement.
+    status: OPEN
+  - id: DEC-005
+    decision: Human approval matrix — which applications need human approval, at what authority level, and whether any low-risk applications may be approved by deterministic rules alone.
+    decision_owner: STK-002
+    input_from: [STK-007, STK-008, STK-009]
+    impact: CAP-009, KPI-006, AIB-001, AIB-002.
+    status: OPEN
+  - id: DEC-006
+    decision: Whether any form of AI assistance in screening alert review is acceptable, and confirmation that human disposition remains mandatory for all alerts.
+    decision_owner: STK-008
+    input_from: [STK-007, STK-010]
+    impact: AI-004 viability.
+    status: OPEN
+  - id: DEC-007
+    decision: The bank's AI risk appetite and the risk classification of each AI opportunity in BIZ-007.
+    decision_owner: STK-010
+    input_from: [STK-007, STK-009, STK-012]
+    impact: Which AI opportunities proceed; the oversight level for each.
+    status: OPEN
+  - id: DEC-008
+    decision: Build vs buy vs reuse for document interpretation and workflow capabilities (to be taken in later tasks; recorded here for visibility).
+    decision_owner: STK-014
+    input_from: [STK-002, STK-010]
+    impact: Cost model in BIZ-002.
+    status: OPEN
+  - id: DEC-009
+    decision: KPI definitions, baseline measurement period and target values.
+    decision_owner: STK-001
+    input_from: [STK-002, STK-018]
+    impact: BIZ-004, BIZ-002.
+    status: OPEN
+  - id: DEC-010
+    decision: Ownership and change governance of the customer risk-rating methodology as implemented in rules.
+    decision_owner: STK-007
+    input_from: [STK-008, STK-009]
+    impact: CAP-007, AI-005.
+    status: OPEN
+  - id: DEC-011
+    decision: Data residency and hosting constraints for processing applicant data, including by AI services.
+    decision_owner: STK-012
+    input_from: [STK-011, STK-017]
+    impact: AI service options; RSK-017.
+    status: OPEN
+  - id: DEC-012
+    decision: Whether bank policy allows any conditional or restricted account activation before all onboarding checks are complete.
+    decision_owner: STK-007
+    input_from: [STK-002, STK-008]
+    impact: JS-12 design; KPI-012.
+    status: OPEN
+    notes: The default assumption is NO — activation only after all required checks and approvals (AIB-002).
+  - id: DEC-013
+    decision: Business case approval authority, investment threshold and required financial evaluation method.
+    decision_owner: STK-001
+    input_from: [STK-002]
+    impact: BIZ-002.
+    status: OPEN
+
+open_questions:
+  - id: OQ-001
+    question: Who are the confirmed Business Sponsor and Business Owner, and do they endorse the vision, intent and problem statement?
+    directed_to: [STK-001]
+    blocks_approval: true
+  - id: OQ-002
+    question: Which regulatory obligations apply in Sri Lanka (primary regulator CBSL) to customer due diligence, screening, risk assessment, digital identity verification, data protection, record retention and the use of AI?
+    directed_to: [STK-007, STK-017]
+    blocks_approval: true
+    research_areas_note: Areas to research in later work. Listing an area does NOT confirm that any requirement in it applies to the hypothetical institution. No instrument has been reviewed or validated.
+    research_areas:
+      - Banking legislation and applicable amendments
+      - Customer Due Diligence (CDD)
+      - Anti-Money Laundering (AML)
+      - Countering the Financing of Terrorism (CFT)
+      - Financial transaction reporting
+      - Data protection and privacy
+      - Technology risk and cybersecurity
+      - Outsourcing and third-party risk
+  - id: OQ-003
+    question: Does bank data confirm business problems BP-001 – BP-008, and how severe is each relative to the others?
+    directed_to: [STK-002, STK-018]
+    blocks_approval: true
+  - id: OQ-004
+    question: Which identity and supporting documents does policy accept for the initial segment?
+    directed_to: [STK-007]
+    blocks_approval: false
+  - id: OQ-005
+    question: What governance structure and RACI apply to this initiative (confirm BIZ-003 raci_summary)?
+    directed_to: [STK-001]
+    blocks_approval: true
+  - id: OQ-006
+    question: Does the bank have a model risk management or AI governance framework and function, and which AI use-case classification scheme applies?
+    directed_to: [STK-010, STK-009]
+    blocks_approval: true
+  - id: OQ-007
+    question: Which identity verification and screening providers are in use, and what are their service capabilities?
+    directed_to: [STK-014, STK-008]
+    blocks_approval: false
+  - id: OQ-008
+    question: What are the current onboarding volumes, channel mix and seasonality?
+    directed_to: [STK-018]
+    blocks_approval: true
+  - id: OQ-009
+    question: What exception categories, ownership and SLAs exist today?
+    directed_to: [STK-002, STK-006]
+    blocks_approval: false
+  - id: OQ-010
+    question: Is customer research available, or can it be commissioned, to validate applicant needs and abandonment drivers?
+    directed_to: [STK-002, STK-015]
+    blocks_approval: false
+  - id: OQ-011
+    question: What record-retention requirements apply to onboarding evidence, decision records and AI interaction logs?
+    directed_to: [STK-007, STK-012]
+    blocks_approval: false
+  - id: OQ-012
+    question: Which financial parameters are approved for the business case (cost per FTE hour, net revenue per account, discount rate, evaluation horizon)?
+    directed_to: [STK-001]
+    blocks_approval: true
+  - id: OQ-013
+    question: Is biometric verification (e.g. liveness) used today, and on what consent basis?
+    directed_to: [STK-012, STK-008]
+    blocks_approval: false
+  - id: OQ-014
+    question: Which customer communication channels and templates are approved for onboarding notifications?
+    directed_to: [STK-002]
+    blocks_approval: false
+  - id: OQ-015
+    question: What is the bank's onboarding fraud experience, and which fraud controls currently operate?
+    directed_to: [STK-008]
+    blocks_approval: false
+  - id: OQ-016
+    question: Do any existing transformation programmes (e.g. CRM, core banking or digital channel upgrades) overlap with this initiative?
+    directed_to: [STK-014, STK-001]
+    blocks_approval: false
+  - id: OQ-017
+    question: Should the hypothetical institution be modelled as a Licensed Commercial Bank (LCB) or a Licensed Specialised Bank (LSB)? The licence category may affect the applicability of specific legal, regulatory, operational and prudential requirements. The generic institution model is not evidence that every requirement applicable to every type of licensed bank applies to this project.
+    directed_to: [STK-001, STK-007, STK-017]
+    blocks_approval: true
+    raised_by: PCR-013 (HRD-004)

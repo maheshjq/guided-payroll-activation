@@ -1,0 +1,376 @@
+# SAD-004 — Logical Building Block Catalogue
+# Structured catalogue of the Task 04 logical building blocks (LBB) and logical layers (LY) described in SAD-003 §5 and §6.
+# Logical, technology-neutral abstractions: a building block is not an application, service, microservice, container, agent or database (SAD-003 §5).
+# Creating this file does not approve it. Only a human reviewer can set VALIDATED or APPROVED (README §3).
+document:
+  id: SAD-004
+  title: Logical Building Block Catalogue
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-25"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-014, STK-010, STK-011]
+  authorisation: AUTH-030
+  decision_record: HRD-017
+  companion: SAD-003
+  notes:
+    - "Content mirrors SAD-003 §5 (catalogue) and §6 (layers). Where they differ, SAD-003 and the Task 01 to Task 03 sources prevail."
+    - "Every building block except LBB-16 is anchored on ARC-007 solution capabilities (SOL). LBB-16 has no SOL anchor and is a proposed addition requiring review (SAD-003 QR-09; VP-14)."
+    - "Evidence classes: C confirmed; W working baseline; A assumption; G information gap; D decision requiring approval; P proposed interpretation (not a baseline class). The grouping of SOLs into LBBs is P."
+    - "No technology, vendor, product or deployment unit is implied (AUTH-029)."
+
+enumerations:
+  evidence_class: [C, W, A, G, D, P]
+  processing_nature: [APPLICANT_INTERACTION, AI_ADVISORY, DETERMINISTIC, HUMAN_DECISION_SUPPORT, ORCHESTRATION, EXTERNAL_COORDINATION, AUDIT_AND_GOVERNANCE, CROSS_CUTTING_BOUNDARY]
+
+building_blocks:
+  - id: LBB-01
+    name: Applicant Interaction and Capture
+    layer: LY-1
+    nature: APPLICANT_INTERACTION
+    purpose: Single applicant-facing capture boundary for application, consent, guidance and documents.
+    responsibilities:
+      - Save and resume (REQ-001)
+      - Present disclosures and record consent before proceeding (REQ-003)
+      - Completeness feedback (REQ-004)
+      - Contextual guidance (AI-008, advisory)
+      - Document intake with quality feedback that never declines (AI-002, REQ-005)
+      - Flag documents accepted after an applicant override (CTL-004)
+    sol: [SOL-01, SOL-03, SOL-04, SOL-05]
+    business_capabilities: [BC-01.01, BC-01.03, BC-01.04, BC-01.05, BC-02.01]
+    processes: [PRC-01, PRC-02]
+    information: {creates: [INF-01, INF-03, INF-04], captures: [INF-02], consumes: []}
+    ai_opportunities: [AI-002, AI-008]
+    interactions: {building_blocks: [LBB-04, LBB-16, LBB-11, LBB-02], external: [REL-077]}
+    controls: {ctl: [CTL-004, CTL-019, CTL-021], aib: [AIB-008, AIB-010]}
+    grouping_rationale: "All four SOLs sit at the applicant boundary; untrusted input enters here (AIB-008)."
+    status: {sol_anchor: W, grouping: P}
+    open_items: [DEC-004, DEC-102, DEC-007, ASM-105, ASM-013, TOQ-011, TOQ-012]
+
+  - id: LBB-02
+    name: Document Interpretation
+    layer: LY-2
+    nature: AI_ADVISORY
+    purpose: Classify documents and extract values with source linkage.
+    responsibilities:
+      - Classification and extraction producing advisory values with source references (AI-001, REQ-007)
+      - Confidence passed to routing only (AIB-004, REQ-009)
+    sol: [SOL-06]
+    business_capabilities: [BC-02.02]
+    processes: [PRC-03]
+    information: {creates: [INF-05], captures: [], consumes: [INF-04]}
+    ai_opportunities: [AI-001]
+    interactions: {building_blocks: [LBB-16, LBB-04, LBB-07, LBB-06], external: []}
+    controls: {ctl: [CTL-001, CTL-002, CTL-019, CTL-020, CTL-021], aib: [AIB-004, AIB-006, AIB-007, AIB-008]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, ai_opportunity: D}
+    open_items: [DEC-007, DEC-008, DEC-011, TDEC-008]
+
+  - id: LBB-03
+    name: Information Matching and Discrepancy Explanation
+    layer: LY-2
+    nature: AI_ADVISORY
+    purpose: Compare information across sources and explain discrepancies; deterministic matching is primary.
+    responsibilities:
+      - Deterministic matching first, with AI fuzzy-matching assistance (AI-003)
+      - Discrepancy explanation for reviewers
+      - Material discrepancies routed to a human decision (REQ-010, DR-07)
+    sol: [SOL-08]
+    business_capabilities: [BC-02.03]
+    processes: [PRC-04]
+    information: {creates: [INF-06], captures: [], consumes: [INF-02, INF-05, INF-07]}
+    ai_opportunities: [AI-003]
+    interactions: {building_blocks: [LBB-04, LBB-16, LBB-06], external: []}
+    controls: {ctl: [CTL-003, CTL-019, CTL-020], aib: [AIB-006]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, ai_opportunity: D}
+    open_items: [DEP-001, TDEC-008, DEC-007]
+
+  - id: LBB-04
+    name: Rules and Policy Evaluation
+    layer: LY-3
+    nature: DETERMINISTIC
+    purpose: Single point for deterministic evaluation of onboarding policy rules, with versioning.
+    responsibilities:
+      - Eligibility and completeness (SOL-02)
+      - Validation tolerances, due-diligence requirement input, risk rating by the approved methodology, exception detection, eligibility at decision
+      - Rule precedence over AI output (AIB-006)
+      - Use only approved, versioned rules (CTL-016)
+    sol: [SOL-02, SOL-07]
+    business_capabilities: [BC-01.02, BC-01.03, BC-02.03, BC-03.02, BC-04.01, BC-05.01, BC-06.01, BC-10.01]
+    processes: [PRC-01, PRC-02, PRC-04, PRC-06, PRC-08, PRC-09, PRC-10, PRC-15]
+    information: {creates: [INF-06, INF-11, INF-12, INF-08], captures: [], consumes: [INF-17, INF-22]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-01, LBB-02, LBB-03, LBB-06, LBB-07, LBB-08, LBB-11, LBB-15], external: []}
+    controls: {ctl: [CTL-016, CTL-020], aib: [AIB-006]}
+    grouping_rationale: "SOL-02 and SOL-07 are both deterministic rule evaluation."
+    status: {sol_anchor: W, grouping: P, rule_content: G}
+    open_items: [VP-04, DEC-103, DEC-010, N-16, TDEC-008, ASM-007, DEP-001]
+
+  - id: LBB-05
+    name: Verification and Screening Coordination
+    layer: LY-8
+    nature: EXTERNAL_COORDINATION
+    purpose: Coordinate requests to identity verification and screening, and track provider service.
+    responsibilities:
+      - Issue verification and screening requests and receive results (PRC-05, PRC-07)
+      - Route failed, inconclusive or referred identity results to human review (CTL-005)
+      - Hold on provider unavailability (CTL-006, BR-034, E06)
+      - Provider service monitoring (CTL-030)
+    sol: [SOL-09]
+    business_capabilities: [BC-03.01, BC-03.03, BC-10.05]
+    processes: [PRC-05, PRC-07, PRC-19]
+    information: {creates: [INF-07, INF-09], captures: [], consumes: [INF-02, INF-06]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-11, LBB-06], external: [REL-011, REL-014, REL-074, REL-075]}
+    controls: {ctl: [CTL-005, CTL-006, CTL-030], aib: []}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, external_capabilities: A}
+    open_items: [OQ-007, DEP-004, Q-03, TOQ-003, TOQ-004, TOQ-006, TOQ-012, DEC-102]
+
+  - id: LBB-06
+    name: Evidence and Case Assembly
+    layer: LY-6
+    nature: HUMAN_DECISION_SUPPORT
+    purpose: Assemble evidence and a reviewer case view; host human review for evidence-centred decision rights.
+    responsibilities:
+      - Evidence management (BC-02.04)
+      - Screening alert review workspace where the human disposition DR-03 is taken (AIB-003)
+      - Risk explanation (AI-005), alert evidence preparation (AI-004), case summaries (AI-007) with direct access to sources (REQ-045)
+      - Summaries never substitute for evidence (CTL-022)
+      - Hosts the DR-06, DR-07 and DR-09 human determinations
+    sol: [SOL-10]
+    business_capabilities: [BC-02.04, BC-03.04, BC-04.02, BC-05.04]
+    processes: [PRC-06, PRC-07, PRC-08, PRC-09, PRC-10]
+    information: {creates: [INF-10, INF-08], captures: [], consumes: [INF-04, INF-05, INF-06, INF-07, INF-09, INF-11]}
+    ai_opportunities: [AI-004, AI-005, AI-007]
+    interactions: {building_blocks: [LBB-16, LBB-08, LBB-12], external: [REL-078]}
+    controls: {ctl: [CTL-002, CTL-003, CTL-007, CTL-008, CTL-019, CTL-022, CTL-023], aib: [AIB-003, AIB-007]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, ai_opportunity: D}
+    open_items: [DEC-006, DEC-007, OQ-011, RSK-002]
+
+  - id: LBB-07
+    name: Work and Exception Management
+    layer: LY-5
+    nature: ORCHESTRATION
+    purpose: Queue, route, allocate and track work and exceptions.
+    responsibilities:
+      - Exceptions recorded and categorised (REQ-020)
+      - Triage recommendation (AI-006, advisory)
+      - Supervisor re-routing (REQ-022)
+      - Human-only resolution (REQ-021, DR-08)
+      - Ageing against service levels (REQ-025, CTL-029)
+      - Return to a routing point (REQ-024)
+    sol: [SOL-11]
+    business_capabilities: [BC-05.01, BC-05.02, BC-05.03, BC-05.05]
+    processes: [PRC-09, PRC-13]
+    information: {creates: [], captures: [], consumes: [INF-12]}
+    ai_opportunities: [AI-006]
+    interactions: {building_blocks: [LBB-04, LBB-16, LBB-06, LBB-10, LBB-11], external: []}
+    controls: {ctl: [CTL-011, CTL-029], aib: [AIB-004]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W}
+    open_items: [OQ-009, TDEC-002, OQ-104, TOQ-001, Q-02, N-07]
+
+  - id: LBB-08
+    name: Decision and Approval Management
+    layer: LY-6
+    nature: HUMAN_DECISION_SUPPORT
+    purpose: Capture accountable human decisions and enforce approval authority.
+    responsibilities:
+      - Onboarding decision approve, decline or refer (DR-01)
+      - Escalation to financial crime (DR-04) with hold (BR-013)
+      - Risk override with rationale (DR-05)
+      - Authority enforcement from the governed approval matrix (DR-13, CTL-014)
+      - Decision only when the application is ready (CTL-012)
+    sol: [SOL-12]
+    business_capabilities: [BC-03.05, BC-04.03, BC-06.02, BC-06.03]
+    processes: [PRC-07, PRC-08, PRC-10]
+    information: {creates: [INF-13], captures: [], consumes: [INF-08, INF-10, INF-11, INF-22]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-06, LBB-04, LBB-11, LBB-12], external: [REL-017, REL-079]}
+    controls: {ctl: [CTL-009, CTL-010, CTL-012, CTL-013, CTL-014, CTL-023], aib: [AIB-001, AIB-003]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, authorities: W, matrix_content: D}
+    open_items: [DEC-005, OQ-104, DEC-101, VP-01, VP-02]
+
+  - id: LBB-09
+    name: Account Establishment Control
+    layer: LY-8
+    nature: DETERMINISTIC
+    purpose: Issue controlled establishment requests to systems of record, only after release.
+    responsibilities:
+      - Verify that every check and approval is complete (PRC-11.S01)
+      - Execute the DR-02 standing-authorisation release rules
+      - Request customer-master and account establishment and activation (PRC-11.S02)
+      - Record the outcome (INF-14)
+    sol: [SOL-13]
+    business_capabilities: [BC-07.01, BC-07.02]
+    processes: [PRC-11]
+    information: {creates: [INF-14], captures: [], consumes: [INF-02, INF-13]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-11, LBB-12], external: [REL-037, REL-038]}
+    controls: {ctl: [CTL-015, CTL-032], aib: [AIB-002, AIB-005]}
+    grouping_rationale: "Single SOL."
+    status: {constraint: C, sol_anchor: W, interfaces: A}
+    open_items: [DEC-012, RSK-008, DEP-003, ASM-003, ASM-004, VP-06]
+
+  - id: LBB-10
+    name: Customer Communication and Information Requests
+    layer: LY-1
+    nature: APPLICANT_INTERACTION
+    purpose: Send template-governed notifications and information requests.
+    responsibilities:
+      - Approved templates only (CTL-017, DR-11)
+      - Generated content only in approved slots, validated before sending (CTL-018, AIB-010; AI-008)
+      - Information requests with responses recorded (REQ-023)
+    sol: [SOL-14]
+    business_capabilities: [BC-08.02, BC-08.03]
+    processes: [PRC-12, PRC-09]
+    information: {creates: [INF-15], captures: [], consumes: [INF-19]}
+    ai_opportunities: [AI-008]
+    interactions: {building_blocks: [LBB-16, LBB-11, LBB-07], external: []}
+    controls: {ctl: [CTL-017, CTL-018, CTL-019], aib: [AIB-010]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, channels: G}
+    open_items: [DEP-008, OQ-014, TOQ-016, TDEC-008, N-21]
+
+  - id: LBB-11
+    name: Onboarding Orchestration and State Management
+    layer: LY-5
+    nature: ORCHESTRATION
+    purpose: Coordinate the value stream, maintain application state and status, and enforce progression gates.
+    responsibilities:
+      - Journey orchestration (BC-09.01)
+      - Application information state (BC-02.05, INF-01)
+      - Status tracking (BC-08.01, INF-19)
+      - Deterministic progression gates (DP-3)
+      - Hold and resume on provider unavailability, escalation or AI fallback
+      - Withdrawn and lapsed end states (REQ-034)
+    sol: [SOL-15]
+    business_capabilities: [BC-02.05, BC-08.01, BC-09.01]
+    processes: [PRC-13, PRC-12]
+    information: {creates: [INF-19], captures: [], consumes: [INF-01]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-01, LBB-04, LBB-05, LBB-06, LBB-07, LBB-08, LBB-09, LBB-10, LBB-13], external: []}
+    controls: {ctl: [CTL-012, CTL-025], aib: [AIB-009]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, state_model: G}
+    open_items: [TOQ-007, OQ-104, DEC-004, EG-13]
+
+  - id: LBB-12
+    name: Decision and AI Contribution Audit
+    layer: LY-9
+    nature: AUDIT_AND_GOVERNANCE
+    purpose: Record and retrieve decision and AI contribution records.
+    responsibilities:
+      - Record every AI contribution (AIB-007, INF-16)
+      - Record human decisions exercising a decision right (REQ-036)
+      - Retrieval for assurance (CTL-028, PROPOSED in OPS-007)
+      - Detect audit gaps (CTL-033)
+    sol: [SOL-16]
+    business_capabilities: [BC-10.02]
+    processes: [PRC-18]
+    information: {creates: [INF-16], captures: [], consumes: [INF-10, INF-11, INF-13, INF-14]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-02, LBB-03, LBB-06, LBB-08, LBB-09, LBB-16, LBB-13, LBB-14, LBB-15], external: []}
+    controls: {ctl: [CTL-019, CTL-028, CTL-033], aib: [AIB-007]}
+    grouping_rationale: "Single SOL. Audit-record retention has no modelled XC-09 relationship and is distinct from REL-078 evidence retention (G)."
+    status: {sol_anchor: W, audit_paths_dr06_dr07_dr10_dr11: G}
+    open_items: [TDEC-008, OQ-011, N-16, VP-11]
+
+  - id: LBB-13
+    name: Operational Analytics and Forecasting
+    layer: LY-9
+    nature: AUDIT_AND_GOVERNANCE
+    purpose: Operational performance reporting, capacity and demand insight, KPI measurement.
+    responsibilities:
+      - Reporting (REQ-044)
+      - Bottleneck insight and forecasting (AI-009; conventional analytics first)
+      - Override-rate signals (CTL-026, shared with LBB-14)
+    sol: [SOL-17]
+    business_capabilities: [BC-09.02, BC-09.03, BC-09.04]
+    processes: [PRC-14]
+    information: {creates: [INF-18], captures: [], consumes: [INF-12, INF-16, INF-19]}
+    ai_opportunities: [AI-009]
+    interactions: {building_blocks: [LBB-11, LBB-07, LBB-12, LBB-14], external: []}
+    controls: {ctl: [CTL-026], aib: []}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W}
+    open_items: [VP-09, DEP-002, DEC-009]
+
+  - id: LBB-14
+    name: AI Oversight and Fallback Control
+    layer: LY-9
+    nature: AUDIT_AND_GOVERNANCE
+    purpose: Monitor AI performance, suspend AI contributions and invoke manual fallback.
+    responsibilities:
+      - Degradation detection (CTL-024)
+      - Suspension through human decision DR-12
+      - Fallback invocation (AIB-009, CTL-025)
+      - Override-rate signals (CTL-026)
+      - Fairness monitoring (CTL-031, proposed mitigation)
+      - Reporting to enterprise AI governance (REL-076)
+    sol: [SOL-18]
+    business_capabilities: [BC-10.03]
+    processes: [PRC-16]
+    information: {creates: [INF-21], captures: [], consumes: [INF-16]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-16, LBB-11], external: [REL-076]}
+    controls: {ctl: [CTL-024, CTL-025, CTL-026, CTL-031], aib: [AIB-009]}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, scope: D, thresholds: D}
+    open_items: [DEC-102, DEC-104, OQ-006, DEC-007, TOQ-008, VP-05]
+
+  - id: LBB-15
+    name: Quality Assurance
+    layer: LY-9
+    nature: AUDIT_AND_GOVERNANCE
+    purpose: QA sampling and findings management.
+    responsibilities:
+      - Outcome sampling and findings (REQ-042, CTL-027)
+      - Remediation feedback to rule governance (PRC-15)
+    sol: [SOL-19]
+    business_capabilities: [BC-10.04]
+    processes: [PRC-17]
+    information: {creates: [INF-20], captures: [], consumes: [INF-13, INF-16]}
+    ai_opportunities: []
+    interactions: {building_blocks: [LBB-12, LBB-04], external: []}
+    controls: {ctl: [CTL-027], aib: []}
+    grouping_rationale: "Single SOL."
+    status: {sol_anchor: W, scope: D}
+    open_items: [DEC-102, TOQ-009]
+
+  - id: LBB-16
+    name: AI Execution Boundary
+    layer: LY-4
+    nature: CROSS_CUTTING_BOUNDARY
+    purpose: Single logical boundary through which all AI-assisted functions execute.
+    responsibilities:
+      - Treat input as untrusted (AIB-008, CTL-021)
+      - Scoped, least-privilege access with no write path to systems of record (AIB-005, CTL-032)
+      - Emit advisory outputs only, to the requesting building block
+      - Record every invocation to LBB-12 (AIB-007, CTL-019)
+      - Honour suspension from LBB-14 (DR-12)
+    sol: []
+    business_capabilities: []
+    processes: []
+    information: {creates: [INF-16], captures: [], consumes: []}
+    ai_opportunities: [AI-001, AI-002, AI-003, AI-004, AI-005, AI-006, AI-007, AI-008, AI-009]
+    interactions: {building_blocks: [LBB-01, LBB-02, LBB-03, LBB-06, LBB-07, LBB-10, LBB-13, LBB-12, LBB-14], external: []}
+    controls: {ctl: [CTL-019, CTL-021, CTL-032], aib: [AIB-005, AIB-007, AIB-008, AIB-009]}
+    grouping_rationale: "No SOL in ARC-007 corresponds. Proposed cross-cutting enforcement responsibility, justified by AIB and CTL items only."
+    status: {overall: P}
+    open_items: [VP-14, DEC-011, DEC-007]
+
+layers:
+  - {id: LY-1, name: Experience and Interaction, building_blocks: [LBB-01, LBB-10], distinct_responsibility: true, basis: "Trust boundary where AIB-008 starts"}
+  - {id: LY-2, name: Intake and Information Processing, building_blocks: [LBB-02, LBB-03], distinct_responsibility: false, basis: Grouping}
+  - {id: LY-3, name: Business Rules and Policy Evaluation, building_blocks: [LBB-04], distinct_responsibility: true, basis: "AIB-006 needs a single precedence point"}
+  - {id: LY-4, name: AI-Assisted Intelligence, building_blocks: [LBB-16], distinct_responsibility: false, basis: "Grouping only. AI functions sit inside LBB-01, LBB-02, LBB-03, LBB-06, LBB-07, LBB-10 and LBB-13 and execute through LBB-16; AI is not a decision layer (AIB-001)."}
+  - {id: LY-5, name: Workflow and Business Orchestration, building_blocks: [LBB-11, LBB-07], distinct_responsibility: true, basis: "DP-3 progression gating"}
+  - {id: LY-6, name: Human Review and Decision Management, building_blocks: [LBB-06, LBB-08], distinct_responsibility: true, basis: "AIB-001, AIB-003"}
+  - {id: LY-7, name: Information and Evidence Management, building_blocks: [LBB-06, LBB-11], distinct_responsibility: false, basis: "Grouping. Evidence is managed in LBB-06 per ARC-007 (BC-02.04 to SOL-10)."}
+  - {id: LY-8, name: Enterprise Integration and Coordination, building_blocks: [LBB-05, LBB-09], distinct_responsibility: false, basis: "Grouping. No integration component is proposed (VP-13). Integration detail: SAD-005, SAD-006."}
+  - {id: LY-9, name: Audit, Monitoring and Governance, building_blocks: [LBB-12, LBB-13, LBB-14, LBB-15], distinct_responsibility: false, basis: Grouping of four distinct building blocks}

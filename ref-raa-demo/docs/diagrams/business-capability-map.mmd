@@ -1,0 +1,92 @@
+%% business-capability-map.mmd
+%% Status: DRAFT - Task 02. GENERATED from ARC-002 - do not edit by hand.
+
+flowchart TB
+    subgraph BC_01["BC-01 Customer Engagement and Application"]
+        direction TB
+        BC_01_01["BC-01.01<br/>Application Initiation and Access"]
+        BC_01_02["BC-01.02<br/>Product Eligibility Pre-qualification"]
+        BC_01_03["BC-01.03<br/>Customer Information Capture"]
+        BC_01_04["BC-01.04<br/>Consent and Disclosure Management"]
+        BC_01_05["BC-01.05<br/>Customer Guidance and Assistance"]
+    end
+    subgraph BC_02["BC-02 Customer Information and Evidence Management"]
+        direction TB
+        BC_02_01["BC-02.01<br/>Document Collection and Capture Quality"]
+        BC_02_02["BC-02.02<br/>Document Interpretation and Data Extraction"]
+        BC_02_03["BC-02.03<br/>Information Validation and Reconciliation"]
+        BC_02_04["BC-02.04<br/>Onboarding Evidence Management"]
+        BC_02_05["BC-02.05<br/>Application Information Management"]
+    end
+    subgraph BC_03["BC-03 Identity Verification and Due Diligence"]
+        direction TB
+        BC_03_01["BC-03.01<br/>Identity Verification Coordination"]
+        BC_03_02["BC-03.02<br/>Customer Due Diligence Management"]
+        BC_03_03["BC-03.03<br/>Screening Coordination"]
+        BC_03_04["BC-03.04<br/>Screening Alert Review"]
+        BC_03_05["BC-03.05<br/>Financial Crime Escalation"]
+    end
+    subgraph BC_04["BC-04 Customer Risk Assessment"]
+        direction TB
+        BC_04_01["BC-04.01<br/>Customer Risk Rating"]
+        BC_04_02["BC-04.02<br/>Risk Assessment Explanation"]
+        BC_04_03["BC-04.03<br/>Risk Rating Override Management"]
+    end
+    subgraph BC_05["BC-05 Case and Exception Management"]
+        direction TB
+        BC_05_01["BC-05.01<br/>Exception Detection and Classification"]
+        BC_05_02["BC-05.02<br/>Work Triage, Routing and Allocation"]
+        BC_05_03["BC-05.03<br/>Exception Resolution"]
+        BC_05_04["BC-05.04<br/>Case Preparation for Human Review"]
+        BC_05_05["BC-05.05<br/>Onboarding Service Level Management"]
+    end
+    subgraph BC_06["BC-06 Onboarding Decisioning and Approval"]
+        direction TB
+        BC_06_01["BC-06.01<br/>Eligibility Determination"]
+        BC_06_02["BC-06.02<br/>Approval Authority Management"]
+        BC_06_03["BC-06.03<br/>Onboarding Decision Management"]
+    end
+    subgraph BC_07["BC-07 Account Establishment"]
+        direction TB
+        BC_07_01["BC-07.01<br/>Customer and Account Set-up Coordination"]
+        BC_07_02["BC-07.02<br/>Account Activation Control"]
+    end
+    subgraph BC_08["BC-08 Customer Communication and Status Transparency"]
+        direction TB
+        BC_08_01["BC-08.01<br/>Application Status Tracking"]
+        BC_08_02["BC-08.02<br/>Customer Notification Management"]
+        BC_08_03["BC-08.03<br/>Customer Information Request Management"]
+    end
+    subgraph BC_09["BC-09 Onboarding Orchestration and Performance Management"]
+        direction TB
+        BC_09_01["BC-09.01<br/>Onboarding Journey Orchestration"]
+        BC_09_02["BC-09.02<br/>Operational Performance Reporting"]
+        BC_09_03["BC-09.03<br/>Capacity and Demand Planning"]
+        BC_09_04["BC-09.04<br/>Benefits and KPI Measurement"]
+    end
+    subgraph BC_10["BC-10 Onboarding Governance, Risk and Control"]
+        direction TB
+        BC_10_01["BC-10.01<br/>Onboarding Policy and Business Rule Management"]
+        BC_10_02["BC-10.02<br/>Decision Audit and Traceability"]
+        BC_10_03["BC-10.03<br/>AI Oversight and Performance Monitoring"]
+        BC_10_04["BC-10.04<br/>Onboarding Quality Assurance and Control Testing"]
+        BC_10_05["BC-10.05<br/>Verification Provider Service Management"]
+    end
+    BC_01 ~~~ BC_03
+    BC_02 ~~~ BC_04
+    BC_03 ~~~ BC_05
+    BC_04 ~~~ BC_06
+    BC_05 ~~~ BC_07
+    BC_06 ~~~ BC_08
+    BC_07 ~~~ BC_09
+    BC_08 ~~~ BC_10
+    classDef differentiating fill:#e8f1fb,stroke:#2b5c8a,color:#10263d
+    classDef core fill:#eef6ee,stroke:#2e7d32,color:#163b18
+    classDef supporting fill:#fff4e0,stroke:#c77d00,color:#3a2a00
+    classDef governing fill:#fdecea,stroke:#b42318,color:#5a1410
+    classDef newcap stroke-dasharray:5 5,stroke-width:2px
+    class BC_01_01,BC_01_03,BC_01_05,BC_08_01,BC_08_02 differentiating
+    class BC_01_02,BC_01_04,BC_02_01,BC_02_02,BC_02_03,BC_02_04,BC_02_05,BC_03_01,BC_03_02,BC_03_03,BC_03_04,BC_03_05,BC_04_01,BC_04_03,BC_05_01,BC_05_02,BC_05_03,BC_06_01,BC_06_03,BC_07_01,BC_07_02,BC_08_03,BC_09_01 core
+    class BC_04_02,BC_05_04,BC_05_05,BC_09_02,BC_09_03,BC_09_04,BC_10_05 supporting
+    class BC_06_02,BC_10_01,BC_10_02,BC_10_03,BC_10_04 governing
+    class BC_01_04,BC_10_01,BC_10_03,BC_10_04,BC_10_05 newcap

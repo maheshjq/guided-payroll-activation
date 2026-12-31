@@ -1,0 +1,175 @@
+# ARC-003 — Customer Onboarding Value Stream
+# A value stream describes the stages through which value is delivered to a stakeholder.
+# It is NOT a process model: stages state the outcome reached, not how the work is done.
+# Processes that realise these stages are listed (names only) in ARC-007.
+document:
+  id: ARC-003
+  title: Customer Onboarding Value Stream
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-10-31"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-005, STK-006, STK-007]
+  notes:
+    - One value stream is modelled for all in-scope channels. Channel differences are process-level concerns (ASM-104, DEC-004).
+    - "Stage VS-05 is conditional. Only applications with exceptions or information requests pass through it. Whether and where any referral is handled remains open under OQ-104 (HRD-006). Previous wording, changed by PCR-030: 'Stage VS-05 is conditional. Only applications with exceptions, referrals or information requests pass through it.'"
+    - Enabling capabilities listed per stage must match ARC-002 (each L2 capability's value_stream_stages). Cross-cutting capabilities enable every stage and are listed once under cross_cutting_capabilities.
+    - "human_control_points (clarified by PCR-020, HRD-005): each stage lists every decision right exercised in its enabling capabilities, so the lists stay consistent with ARC-004. DR-13 (VS-06, approval matrix) and DR-11 (VS-08, communication templates) are GOVERNANCE decision rights (ARC-004 decision_type). They are prerequisites established at design time, so an approved matrix and approved templates must exist before the stage operates. They are not actions performed for each application. All other listed decision rights are OPERATIONAL."
+    - "Business-logic points (recorded by PCR-024, HRD-005; updated by PCR-030, HRD-006). (1) Return after exception resolution: the direction is confirmed as ROUTING (HRD-006). When an exception is resolved, the application returns to a routing point before proceeding to the appropriate next stage, not necessarily to the stage that raised it. This now agrees with the BIZ-006 future-state journey. Detailed routing logic is unresolved: routing criteria, routing ownership, re-verification requirements, rule-based versus human-judgement routing, and retry and loop limits. (2) Referral: no receiving destination, accountable role, team, department or function is assigned to any referral type (HRD-006). This covers VS-06 / DR-01 refer outcomes, identity-provider referrals and any other referral reference. The question is open as OQ-104 (ARC-008). Existing human-review requirements remain in force and do not establish a destination. No referral path is modelled. The generated value-stream and blueprint diagrams still show VS-05 returning only to VS-06. Reconciling them is deferred to a separately authorised stage (GOV-002 PCR-024, PCR-030)."
+
+value_stream:
+  id: VS-ONB
+  name: Onboard an Individual Retail Customer
+  triggering_stakeholder: STK-003
+  trigger: A prospective individual retail customer decides to open an account with the bank.
+  value_proposition: A fast, clear and trustworthy path to an active account, with policy applied consistently and every decision explainable (BIZ-001 §5 vision).
+  end_state_value:
+    customer: An active account the customer can use, and confidence in how they were treated.
+    bank: A correctly onboarded, risk-assessed customer with complete evidence and an accountable decision record.
+  alternative_end_states:
+    # Added by PCR-024 (HRD-005). Terminal states other than an active account. No value item, policy or
+    # communication treatment is defined for them here.
+    - name: Declined
+      description: A decline decision is recorded at VS-06 and the outcome is communicated at VS-08.
+      evidence: VS-06 exit_criteria; VS-08 entry_criteria; DR-01
+    - name: Withdrawn or lapsed before decision
+      description: The applicant withdraws, or the application lapses (for example, through no response to an information request), at any stage before a decision is recorded at VS-06.
+      evidence: KPI-002 definition (BIZ-004); BIZ-006 current-state journey end state "Application declined or abandoned"; BP-001
+      not_defined: Notification to the applicant, retention of the application and evidence, and the time allowed before an application lapses. These are bank-specific policy matters and are not assumed.
+  primary_stakeholders: [STK-003, STK-002, STK-005, STK-006, STK-007, STK-008]
+  related_objectives: [BO-001, BO-002, BO-003, BO-004, BO-005, BO-006, BO-007, BO-008]
+  overall_kpis: [KPI-010, KPI-013, KPI-002, KPI-003]
+
+stages:
+  - id: VS-01
+    name: Initiate Application
+    description: The applicant starts an application for an eligible product and accepts the required initial terms.
+    entry_criteria: The applicant has chosen to apply through an in-scope channel.
+    exit_criteria: An application exists for an applicant who has passed basic eligibility pre-qualification and given the consents required to proceed.
+    value_item: The applicant knows early whether they can apply and has a saved application to continue.
+    participating_stakeholders: [STK-003, STK-004]
+    journey_stages: [JS-01]
+    enabling_capabilities: [BC-01.01, BC-01.02, BC-01.04]
+    human_control_points: []
+    ai_opportunities: []
+    stage_kpis: [KPI-001]
+    conditional: false
+
+  - id: VS-02
+    name: Capture Information and Evidence
+    description: The applicant provides the required information and documents, with immediate feedback on completeness and quality.
+    entry_criteria: Application initiated (VS-01 exit).
+    exit_criteria: All information and documents required at this point are submitted and pass capture-quality checks, or the applicant has knowingly overridden a quality warning (the item is then flagged).
+    value_item: A complete submission, made once, with fewer later requests.
+    participating_stakeholders: [STK-003, STK-004]
+    journey_stages: [JS-02, JS-03]
+    enabling_capabilities: [BC-01.03, BC-01.04, BC-01.05, BC-02.01, BC-02.04]
+    human_control_points: []
+    ai_opportunities: [AI-002, AI-008]
+    stage_kpis: [KPI-001, KPI-014, KPI-013]
+    conditional: false
+
+  - id: VS-03
+    name: Interpret and Validate Information
+    description: Submitted documents are interpreted and all information is validated and reconciled.
+    entry_criteria: Submission complete (VS-02 exit).
+    exit_criteria: Customer information is verified for critical fields, consistent across sources, or routed as an exception.
+    value_item: Accurate, trustworthy customer information without manual re-keying.
+    participating_stakeholders: [STK-005]
+    journey_stages: [JS-04, JS-05]
+    enabling_capabilities: [BC-02.02, BC-02.03, BC-02.04]
+    human_control_points: [DR-06, DR-07]
+    ai_opportunities: [AI-001, AI-003]
+    stage_kpis: [KPI-005, KPI-008, KPI-009]
+    conditional: false
+
+  - id: VS-04
+    name: Verify and Assess Customer
+    description: Identity is verified, due diligence and screening are applied as policy requires, and a customer risk rating is assigned.
+    entry_criteria: Validated customer information (VS-03 exit).
+    exit_criteria: Identity verified, due-diligence requirements met for the assigned risk rating, all screening alerts dispositioned by an authorised human, and no unresolved escalation.
+    value_item: Assurance that the bank knows who the customer is and has applied its controls consistently.
+    participating_stakeholders: [STK-005, STK-007, STK-008, STK-019]
+    journey_stages: [JS-06, JS-07, JS-08, JS-09]
+    enabling_capabilities: [BC-02.04, BC-03.01, BC-03.02, BC-03.03, BC-03.04, BC-03.05, BC-04.01, BC-04.02, BC-04.03, BC-05.04, BC-10.05]
+    human_control_points: [DR-03, DR-04, DR-05, DR-09]
+    ai_opportunities: [AI-004, AI-005, AI-007]
+    stage_kpis: [KPI-019, KPI-020, KPI-011]
+    conditional: false
+
+  - id: VS-05
+    name: Resolve Exceptions and Information Gaps
+    description: Exceptions and information gaps raised at any earlier stage are triaged and resolved by authorised people. Whether and where any referral is handled remains open under OQ-104.
+    entry_criteria: At least one exception or information request is open.
+    exit_criteria: Every open exception is resolved with recorded outcome and rationale, and the application returns to a routing point before proceeding to the appropriate next stage. Routing criteria are not defined.
+    history:
+      - changed_by: PCR-030
+        decision_ref: HRD-006
+        changed_on: "2026-11-05"
+        previous_description: Exceptions, referrals and information gaps raised at any earlier stage are triaged and resolved by authorised people.
+        previous_entry_criteria: At least one exception, referral or information request is open.
+        previous_exit_criteria: Every open exception is resolved with recorded outcome and rationale, and the application returns to the stage that raised it.
+    value_item: Problem cases are resolved quickly and consistently rather than stalling.
+    participating_stakeholders: [STK-005, STK-006, STK-003]
+    journey_stages: [JS-10]
+    enabling_capabilities: [BC-05.01, BC-05.02, BC-05.03, BC-05.04, BC-08.03]
+    human_control_points: [DR-08]
+    ai_opportunities: [AI-006, AI-007, AI-008]
+    stage_kpis: [KPI-015, KPI-016, KPI-017]
+    conditional: true
+
+  - id: VS-06
+    name: Decide
+    description: Eligibility is determined and an accountable onboarding decision is made within delegated authority.
+    entry_criteria: Verification and assessment complete with no open exceptions (VS-04 exit, and VS-05 exit where applicable).
+    exit_criteria: An approve, decline or refer decision is recorded with rationale by the authority the approval matrix requires.
+    value_item: A clear, explainable and accountable decision.
+    participating_stakeholders: [STK-006, STK-008]
+    journey_stages: [JS-11]
+    enabling_capabilities: [BC-05.04, BC-06.01, BC-06.02, BC-06.03]
+    human_control_points: [DR-01, DR-13]
+    ai_opportunities: [AI-007]
+    stage_kpis: [KPI-011, KPI-021]
+    conditional: false
+
+  - id: VS-07
+    name: Establish and Activate Account
+    description: The approved customer and account are established in the systems of record and activated under control.
+    entry_criteria: An approval decision is recorded (VS-06 exit, approved).
+    exit_criteria: The account is active in the system of record, and activation is recorded.
+    value_item: A usable account, available as soon as controls allow.
+    participating_stakeholders: [STK-014]
+    journey_stages: [JS-12]
+    enabling_capabilities: [BC-07.01, BC-07.02]
+    human_control_points: [DR-02]
+    ai_opportunities: []
+    stage_kpis: [KPI-012, KPI-010]
+    conditional: false
+
+  - id: VS-08
+    name: Confirm and Inform
+    description: The applicant is told the outcome and, if approved, how to start using the account.
+    entry_criteria: A decision is recorded (VS-06 exit, declined) or the account is active (VS-07 exit).
+    exit_criteria: The applicant has received the outcome communication through an approved template and channel.
+    value_item: Certainty about the outcome and the next steps.
+    participating_stakeholders: [STK-003, STK-016]
+    journey_stages: [JS-13]
+    enabling_capabilities: [BC-08.02]
+    human_control_points: [DR-11]
+    ai_opportunities: [AI-008]
+    stage_kpis: [KPI-003, KPI-004]
+    conditional: false
+
+cross_cutting_capabilities:
+  # Enable every stage; not tied to a single stage.
+  - BC-02.05
+  - BC-05.05
+  - BC-08.01
+  - BC-09.01
+  - BC-09.02
+  - BC-09.03
+  - BC-09.04
+  - BC-10.01
+  - BC-10.02
+  - BC-10.03
+  - BC-10.04

@@ -1,0 +1,418 @@
+# OPS-006 — Business Decision Model
+# Structured (DMN-style, text only) descriptions of each onboarding business decision: question, inputs, rules, outcomes,
+# accountable authority, human involvement and permitted AI assistance.
+# Created under AUTH-026 (Task 03 Part 5) within the HRD-012 planning baseline. DRAFT for human review.
+#
+# Reading rules:
+#  - BD-01 to BD-13 model the ARC-004 decision rights DR-01 to DR-13 one-to-one. The decision right, its proposed authority and its AI role
+#    are taken from ARC-004 unchanged. Authorities are PROPOSED (DEC-101, OQ-005).
+#  - BD-14 to BD-17 are decision points found in OPS-002 and OPS-003 that have no ARC-004 decision right. No decision right is created here;
+#    whether one is needed is a human decision (TDEC-007; Part 4 Q-01).
+#  - "DMN-style" means a structured text description. No decision product, notation tool, engine or implementation is selected.
+#  - AI is given no decision authority. ai_role values are those in ARC-004. AI is not permitted to approve, decline, activate, disposition
+#    an alert, escalate, resolve an exception or accept a discrepancy (AIB-001, AIB-002, AIB-003; BIZ-007).
+#  - Outcomes not established in the sources are shown as not established.
+document:
+  id: OPS-006
+  title: Business Decision Model
+  version: 0.1.0
+  status: DRAFT
+  date: "2026-11-18"
+  prepared_by: Claude Code (AI-assisted draft for human review)
+  required_reviewers: [STK-002, STK-005, STK-006, STK-007, STK-008, STK-010]
+  authorisation: AUTH-026
+  planning_baseline: HRD-012
+  sources: [ARC-003, ARC-004, ARC-005, BIZ-007, BIZ-008, OPS-002, OPS-003, OPS-004, OPS-005]
+  knowledge_classification: PROPOSED
+
+enumerations:
+  decision_basis:
+    ARC-004_DECISION_RIGHT: Models an ARC-004 decision right. Authority and AI role are ARC-004's (PROPOSED).
+    NO_DECISION_RIGHT: A decision point with no ARC-004 decision right. Authority is not established.
+  ai_role: {NONE: No AI contribution., ADVISORY: "AI may prepare, summarise or recommend; a human decides (AIB-001)."}
+
+decisions:
+
+  - id: BD-01
+    decision_right: DR-01
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Should this onboarding application be approved, declined or referred?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-06, process_step: PRC-10.S04}
+    inputs:
+      - {info: INF-08, source: "PRC-06 (due-diligence file with DR-09 determination)"}
+      - {info: INF-10, source: "PRC-07 (alert dispositions and escalation decisions)"}
+      - {info: INF-11, source: "PRC-08 (risk rating, including any DR-05 override)"}
+      - {info: INF-22, source: "Approval matrix (DR-13)"}
+      - {info: null, source: "Eligibility result (BD-17; no information concept defined, REL-034 carries none)"}
+    rules: [BR-019, BR-020, BR-021, BR-023, BR-035, BR-036]
+    outcomes:
+      - {outcome: Approve, meaning: "The application proceeds to account opening (REL-036; PRC-11)."}
+      - {outcome: Decline, meaning: "The decline is communicated to the applicant (REL-041; PRC-12; ARC-003 'Declined' end state)."}
+      - {outcome: Refer, meaning: "The application goes to a further decision. Destination and accountable role not established (OQ-104; OPS-003 P2 RT-1, E12)."}
+    authority: {stakeholder: STK-006, basis: "ARC-004 DR-01", status: PROPOSED, note: "Higher authority for elevated risk is to be defined (DEC-005)."}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-06.03 accountable", status: PROPOSED}
+    human_involvement: "Every application (OPS-003 H08). Decision recorded with rationale by the authority the approval matrix requires (ARC-003 VS-06 exit)."
+    review_or_escalation: "Refer outcome only; destination not established (OQ-104)."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-007 case summary as context only (ARC-004 DR-01)."}
+    ai_limitations: "AI may not approve, decline, refer or make any final decision (AIB-001; SCP-OUT-003). The summary cites sources (BR-036); the reviewer records their own rationale (BR-035)."
+    deterministic_controls: [CTL-012, CTL-013, CTL-022, CTL-023]
+    related: {requirements: [REQ-026, REQ-027, REQ-036, REQ-045], processes: [PRC-10]}
+    recording: {path: REL-070, information: INF-13, status: MODELLED_IN_ARC-005}
+    unresolved: [DEC-005, OQ-005, OQ-104, DEC-003, TOQ-010]
+
+  - id: BD-02
+    decision_right: DR-02
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Is this approved application released for account activation?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-07, process_step: PRC-11.S01}
+    inputs: [{info: INF-13, source: "PRC-10 (recorded DR-01 approval)"}]
+    rules: [BR-022, BR-032]
+    outcomes:
+      - {outcome: Released, meaning: "Every release condition is met; establishment and activation proceed through the workflow."}
+      - {outcome: Not released, meaning: "A condition is not met; the failure is handled as an exception (OPS-003 E14)."}
+    authority: {stakeholder: STK-002, basis: "ARC-004 DR-02 (standing authorisation of the deterministic release conditions)", status: PROPOSED}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-07.02 accountable", status: PROPOSED}
+    human_involvement: "Standing authorisation of the release conditions by STK-002; no per-application human release step and no discretionary manual release outside the workflow (ARC-004 DR-02 exercise_note, PCR-020)."
+    review_or_escalation: "Release failures: OPS-003 E14."
+    decision_table:
+      columns: ["DR-01 approval recorded", "Every required check and approval complete", "Outcome"]
+      rows:
+        - ["Yes", "Yes", "Released"]
+        - ["Yes", "No", "Not released"]
+        - ["No", "any", "Not released"]
+    ai_assistance: {ai_role: NONE, permitted: "None. AI is excluded from activation (ARC-004 DR-02)."}
+    ai_limitations: "AI cannot create or activate an account or write to systems of record (AIB-002, AIB-005)."
+    deterministic_controls: [CTL-015, CTL-032]
+    related: {requirements: [REQ-029, REQ-030], processes: [PRC-11]}
+    recording: {path: REL-071, information: INF-14, status: MODELLED_IN_ARC-005}
+    unresolved: [DEC-012, "Full list of release conditions"]
+
+  - id: BD-03
+    decision_right: DR-03
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "What is the disposition of this potential screening match?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-04, process_step: PRC-07.S04}
+    inputs: [{info: INF-09, source: "XC-04 screening result (REL-014, REL-015)"}, {info: INF-02, source: "PRC-02 customer profile"}]
+    rules: [BR-012, BR-035]
+    outcomes:
+      - {outcome: "Dispositioned (categories not established)", meaning: "The match has a recorded disposition, rationale and reviewer identity. Disposition categories are bank policy (screening alert disposition policy)."}
+      - {outcome: "Escalation considered", meaning: "The reviewer goes on to BD-04."}
+    authority: {stakeholder: STK-008, basis: "ARC-004 DR-03", status: PROPOSED}
+    accountable_role: {stakeholder: STK-008, basis: "ARC-004 BC-03.04 accountable", status: PROPOSED}
+    human_involvement: "Every potential match (OPS-003 H04)."
+    review_or_escalation: "BD-04."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-004 evidence preparation, only if DEC-006 permits (ARC-004 DR-03)."}
+    ai_limitations: "AI never dispositions an alert (AIB-003; SCP-OUT-004)."
+    deterministic_controls: [CTL-008, CTL-023]
+    related: {requirements: [REQ-015, REQ-036], processes: [PRC-07]}
+    recording: {path: REL-065, information: INF-10, status: MODELLED_IN_ARC-005}
+    unresolved: [DEC-006, ASM-006, "Disposition categories"]
+
+  - id: BD-04
+    decision_right: DR-04
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Should this application be escalated to the financial-crime process?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-04, process_step: PRC-07.S05}
+    inputs: [{info: INF-10, source: "BD-03 disposition record"}]
+    rules: [BR-013]
+    outcomes:
+      - {outcome: Escalate, meaning: "Referred to the financial-crime process (XC-05; REL-016, REL-017). The application stays at VS-04 while the escalation is unresolved (BR-013). Investigation is out of scope (SCP-OUT-011)."}
+      - {outcome: Do not escalate, meaning: "Recorded with rationale; the application continues."}
+    authority: {stakeholder: STK-008, basis: "ARC-004 DR-04", status: PROPOSED}
+    accountable_role: {stakeholder: STK-008, basis: "ARC-004 BC-03.05 accountable", status: PROPOSED}
+    human_involvement: "Wherever escalation is considered (OPS-003 H05)."
+    review_or_escalation: "XC-05 financial-crime process."
+    ai_assistance: {ai_role: NONE, permitted: "None (ARC-004 DR-04)."}
+    ai_limitations: "AI never decides escalation (AIB-003)."
+    deterministic_controls: [CTL-009]
+    related: {requirements: [REQ-016, REQ-036], processes: [PRC-07]}
+    recording: {path: REL-066, information: INF-10, status: MODELLED_IN_ARC-005}
+    unresolved: [TOQ-005, OQ-015]
+    note: "How non-screening fraud indicators reach this decision is not established (TOQ-005; Part 4 C-08)."
+
+  - id: BD-05
+    decision_right: DR-05
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Should the computed customer risk rating be overridden?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-04, process_step: PRC-08.S04}
+    inputs: [{info: INF-11, source: "PRC-08.S01 computed rating and rule trace"}, {info: INF-08, source: PRC-06}, {info: INF-10, source: PRC-07}]
+    rules: [BR-014, BR-015, BR-035]
+    outcomes:
+      - {outcome: Rating stands, meaning: "The computed rating is used."}
+      - {outcome: Overridden, meaning: "A new rating is recorded with the original, the decision-maker and rationale."}
+    authority: {stakeholder: STK-008, basis: "ARC-004 DR-05", status: PROPOSED}
+    accountable_role: {stakeholder: STK-007, basis: "ARC-004 BC-04.03 accountable", status: PROPOSED}
+    human_involvement: "Where an override is considered (OPS-003 H06). When a review is required is not established (Part 4 Q-07)."
+    review_or_escalation: "Not established (DEC-010)."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-005 factor explanation as context only (ARC-004 DR-05)."}
+    ai_limitations: "The AI explanation never changes the rating (AIB-006)."
+    deterministic_controls: [CTL-010, CTL-020, CTL-023]
+    related: {requirements: [REQ-017, REQ-018, REQ-019, REQ-036], processes: [PRC-08]}
+    recording: {path: REL-067, information: INF-11, status: MODELLED_IN_ARC-005}
+    unresolved: [DEC-010, ASM-007]
+
+  - id: BD-06
+    decision_right: DR-06
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Are the verified values for this application's critical extracted fields accepted?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-03, process_step: PRC-03.S03}
+    inputs: [{info: INF-04, source: "PRC-02 submitted documents"}, {info: INF-05, source: "PRC-03.S01 extracted values with source references"}]
+    rules: [BR-005, BR-006, BR-007, BR-035]
+    outcomes:
+      - {outcome: Accepted (as extracted or corrected), meaning: "Verified values move to validation (REL-007)."}
+      - {outcome: Cannot be verified, meaning: "A replacement document or information is requested (OPS-003 E03, E01)."}
+    authority: {stakeholder: STK-005, basis: "ARC-004 DR-06", status: PROPOSED}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-02.02 accountable", status: PROPOSED}
+    human_involvement: "Every application (OPS-003 H01; BIZ-007 AI-001)."
+    review_or_escalation: "Exception handling (PRC-09) where a value cannot be verified."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-001 extracted values with source references (ARC-004 DR-06)."}
+    ai_limitations: "Confidence routes work only (AIB-004); verification is human regardless of confidence (RSK-001 mitigation)."
+    deterministic_controls: [CTL-001, CTL-002, CTL-023]
+    related: {requirements: [REQ-007, REQ-008, REQ-009, REQ-036], processes: [PRC-03]}
+    recording: {path: null, information: INF-05, status: NOT_MODELLED, proposed_path: "OPS-007 CTL-002 (TDEC-008)"}
+    unresolved: ["Critical-field list and verification standard", TDEC-008]
+
+  - id: BD-07
+    decision_right: DR-07
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Is this material data discrepancy accepted or rejected?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-03, process_step: PRC-04.S03}
+    inputs: [{info: INF-06, source: "PRC-04.S01 validation result"}, {info: INF-02, source: PRC-02}, {info: INF-05, source: PRC-03}]
+    rules: [BR-008, BR-025, BR-035]
+    outcomes:
+      - {outcome: Accepted, meaning: "Accepted with rationale; processing continues."}
+      - {outcome: Rejected, meaning: "Handled as an exception, which may include an information request (REL-009; OPS-003 E04, E01)."}
+    authority: {stakeholder: STK-005, basis: "ARC-004 DR-07", status: PROPOSED}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-02.03 accountable", status: PROPOSED}
+    human_involvement: "Every discrepancy outside policy tolerance (OPS-003 H02)."
+    review_or_escalation: "Exception handling (REL-009)."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-003 variant explanation (ARC-004 DR-07)."}
+    ai_limitations: "AI cannot accept a material discrepancy (BIZ-007 AI-003)."
+    deterministic_controls: [CTL-003, CTL-020, CTL-023]
+    related: {requirements: [REQ-010, REQ-036], processes: [PRC-04]}
+    recording: {path: null, information: INF-06, status: NOT_MODELLED, proposed_path: "OPS-007 CTL-003 (TDEC-008)"}
+    unresolved: ["Policy tolerance rules", TDEC-008]
+
+  - id: BD-08
+    decision_right: DR-08
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "How is this onboarding exception resolved?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-05, process_step: PRC-09.S06}
+    inputs: [{info: INF-12, source: "PRC-09 exception work item"}, {info: INF-15, source: "Customer information request and response"}]
+    rules: [BR-016, BR-017, BR-018, BR-035, BR-036]
+    outcomes:
+      - {outcome: "Resolved (outcome categories not established)", meaning: "Outcome and rationale recorded; the application returns to the routing point (BR-018)."}
+      - {outcome: Information requested, meaning: "A customer information request is raised (PRC-09.S05)."}
+    authority: {stakeholder: STK-005, basis: "ARC-004 DR-08", status: PROPOSED, note: "Delegated authority by category pending OQ-009."}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-05.03 accountable", status: PROPOSED}
+    human_involvement: "Every exception work item (OPS-003 H07)."
+    review_or_escalation: "Supervisor triage and re-routing (PRC-09.S03)."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-006 routing recommendation; AI-007 case summary (ARC-004 DR-08)."}
+    ai_limitations: "Exceptions resolve only through human action (BIZ-007 AI-006)."
+    deterministic_controls: [CTL-011, CTL-022, CTL-023, CTL-029]
+    related: {requirements: [REQ-020, REQ-021, REQ-022, REQ-024, REQ-036, REQ-045], processes: [PRC-09]}
+    recording: {path: REL-068, information: INF-12, status: MODELLED_IN_ARC-005}
+    unresolved: [OQ-009, TDEC-002, TOQ-001]
+
+  - id: BD-09
+    decision_right: DR-09
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Are this application's due-diligence requirements, including any enhanced measures, satisfied?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-04, process_step: PRC-06.S04}
+    inputs: [{info: INF-08, source: "PRC-06 due-diligence file"}, {info: INF-07, source: PRC-05}, {info: INF-11, source: "PRC-08 (REL-020)"}]
+    rules: [BR-010, BR-011, BR-035, BR-036]
+    outcomes:
+      - {outcome: Satisfied, meaning: "Determination recorded; the file informs the risk rating and the decision."}
+      - {outcome: Further evidence needed, meaning: "Information request (OPS-003 E09, E01)."}
+      - {outcome: Other outcomes, meaning: "Not established."}
+    authority: {stakeholder: STK-005, basis: "ARC-004 DR-09", status: PROPOSED, note: "Enhanced-measure cases may need STK-007 or STK-008 authority; when is not established (TDEC-004, BR-011)."}
+    accountable_role: {stakeholder: STK-007, basis: "ARC-004 BC-03.02 accountable", status: PROPOSED}
+    human_involvement: "Every application (OPS-003 H03)."
+    review_or_escalation: "Enhanced cases: not established (TDEC-004)."
+    ai_assistance: {ai_role: ADVISORY, permitted: "AI-007 case summary as context only (ARC-004 DR-09)."}
+    ai_limitations: "Sufficiency is always a human determination; the reviewer has direct access to all sources (BIZ-007 AI-007)."
+    deterministic_controls: [CTL-007, CTL-022, CTL-023]
+    related: {requirements: [REQ-013, REQ-014, REQ-036, REQ-045], processes: [PRC-06]}
+    recording: {path: REL-064, information: INF-08, status: MODELLED_IN_ARC-005}
+    unresolved: [ASM-007, OQ-002, OQ-017, TDEC-004]
+
+  - id: BD-10
+    decision_right: DR-10
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Is this change to onboarding policy rules approved?"
+    decision_type: GOVERNANCE
+    stage: {value_stream: cross-cutting, process_step: PRC-15.S03}
+    inputs: [{info: INF-17, source: "Current rule set"}, {info: INF-20, source: "QA findings (REL-073), where they prompted the change"}]
+    rules: [BR-031]
+    outcomes:
+      - {outcome: Approved, meaning: "The changed rule set is versioned and released (PRC-15.S04)."}
+      - {outcome: Rejected, meaning: "The current rule set stays in use."}
+    authority: {stakeholder: STK-007, basis: "ARC-004 DR-10", status: PROPOSED, note: "Ownership of BC-10.01 pending DEC-103."}
+    accountable_role: {stakeholder: STK-007, basis: "ARC-004 BC-10.01 accountable (provisional, DEC-102)", status: PROPOSED}
+    human_involvement: "Every rule change."
+    review_or_escalation: "Not established."
+    ai_assistance: {ai_role: NONE, permitted: "None (ARC-004 DR-10)."}
+    ai_limitations: "No AI role in rule approval."
+    deterministic_controls: [CTL-016]
+    related: {requirements: [REQ-041], processes: [PRC-15]}
+    recording: {path: null, information: INF-17, status: NOT_MODELLED, proposed_path: "OPS-007 CTL-016 (TDEC-008)"}
+    unresolved: [DEC-102, DEC-103, TOQ-009, TDEC-008]
+
+  - id: BD-11
+    decision_right: DR-11
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Is this customer communication template approved for use?"
+    decision_type: GOVERNANCE
+    stage: {value_stream: VS-08, process_step: "PRC-12 (governance, not per message)"}
+    inputs: [{info: null, source: "Proposed template; no information concept is defined for templates in ARC-005"}]
+    rules: [BR-024]
+    outcomes:
+      - {outcome: Approved, meaning: "The template may be used, with its approved content slots."}
+      - {outcome: Not approved, meaning: "The template may not be used."}
+    authority: {stakeholder: STK-002, basis: "ARC-004 DR-11 (STK-007 and STK-017 consulted)", status: PROPOSED}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-08.02 accountable", status: PROPOSED}
+    human_involvement: "Every template and template change."
+    review_or_escalation: "Not established."
+    ai_assistance: {ai_role: NONE, permitted: "None. AI may fill only approved slots at send time (ARC-004 DR-11)."}
+    ai_limitations: "AI does not approve templates or create content outside approved slots (AIB-010)."
+    deterministic_controls: [CTL-017, CTL-018]
+    related: {requirements: [REQ-031, REQ-023], processes: [PRC-12]}
+    recording: {path: null, information: null, status: NOT_MODELLED, proposed_path: "OPS-007 CTL-017 (TDEC-008)"}
+    unresolved: [OQ-014, DEP-008, TDEC-008]
+
+  - id: BD-12
+    decision_right: DR-12
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Should this AI contribution be suspended and manual fallback invoked?"
+    decision_type: GOVERNANCE
+    stage: {value_stream: cross-cutting, process_step: PRC-16.S03}
+    inputs: [{info: INF-16, source: "AI contribution records"}, {info: INF-21, source: "PRC-16.S02 AI performance assessment"}]
+    rules: [BR-027, BR-028]
+    outcomes:
+      - {outcome: Suspend, meaning: "Affected steps fall back to manual handling (PRC-13.S05; OPS-003 P4)."}
+      - {outcome: Continue, meaning: "The contribution remains in use."}
+    authority: {stakeholder: STK-010, basis: "ARC-004 DR-12; STK-002 may also suspend for operational reasons", status: PROPOSED}
+    accountable_role: {stakeholder: null, basis: "BC-10.03 accountability split pending DEC-104", status: NOT_ESTABLISHED}
+    human_involvement: "Each review cycle and each degradation signal."
+    review_or_escalation: "Reinstatement after revalidation; who decides is not established (TOQ-008)."
+    ai_assistance: {ai_role: NONE, permitted: "None (ARC-004 DR-12)."}
+    ai_limitations: "AI does not assess or suspend itself."
+    deterministic_controls: [CTL-024, CTL-025, CTL-026]
+    related: {requirements: [REQ-039, REQ-040], processes: [PRC-16]}
+    recording: {path: REL-072, information: INF-21, status: MODELLED_IN_ARC-005}
+    unresolved: [DEC-007, DEC-104, DEC-102, OQ-006, TOQ-008]
+
+  - id: BD-13
+    decision_right: DR-13
+    decision_basis: ARC-004_DECISION_RIGHT
+    question: "Is this approval matrix, or change to it, approved?"
+    decision_type: GOVERNANCE
+    stage: {value_stream: VS-06, process_step: "PRC-10 precondition (governance, not per application)"}
+    inputs: [{info: INF-22, source: "Proposed approval matrix"}]
+    rules: [BR-020]
+    outcomes:
+      - {outcome: Approved, meaning: "The matrix version is used to determine decision authority (PRC-10.S02)."}
+      - {outcome: Not approved, meaning: "The matrix version is not used."}
+    authority: {stakeholder: STK-002, basis: "ARC-004 DR-13 (STK-007, STK-008 and STK-009 consulted)", status: PROPOSED}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-06.02 accountable", status: PROPOSED}
+    human_involvement: "Every matrix version."
+    review_or_escalation: "Governance structure pending OQ-005."
+    ai_assistance: {ai_role: NONE, permitted: "None (ARC-004 DR-13)."}
+    ai_limitations: "No AI role."
+    deterministic_controls: [CTL-014]
+    related: {requirements: [REQ-028], processes: [PRC-10]}
+    recording: {path: REL-069, information: INF-22, status: MODELLED_IN_ARC-005}
+    unresolved: [DEC-005, OQ-005]
+
+  - id: BD-14
+    decision_right: null
+    decision_basis: NO_DECISION_RIGHT
+    question: "What follows from the human review of a failed, inconclusive or provider-referred identity verification result?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-04, process_step: PRC-05.S04}
+    inputs: [{info: INF-07, source: "XC-03 verification result (REL-011)"}]
+    rules: [BR-009]
+    outcomes: [{outcome: Not established, meaning: "Permitted conclusions are bank policy (TOQ-006). Referral destination not established (OQ-104; OPS-003 P2 RT-2)."}]
+    authority: {stakeholder: null, basis: "No ARC-004 decision right. OPS-003 H09 names STK-005 as the proposed reviewer (BC-03.01 responsible), not as a decision authority.", status: NOT_ESTABLISHED}
+    accountable_role: {stakeholder: STK-007, basis: "ARC-004 BC-03.01 accountable", status: PROPOSED}
+    human_involvement: "Every non-clear result (OPS-003 H09; BIZ-006 JS-06; BIZ-007 ACT-06)."
+    review_or_escalation: "Not established (OQ-104)."
+    ai_assistance: {ai_role: NONE, permitted: "No AI is proposed for identity verification (BIZ-007 ACT-06)."}
+    ai_limitations: "No AI role."
+    deterministic_controls: [CTL-005]
+    related: {requirements: [REQ-012], processes: [PRC-05]}
+    recording: {path: null, information: INF-07, status: NOT_MODELLED}
+    unresolved: [OQ-104, TOQ-006, Q-01, TDEC-007]
+
+  - id: BD-15
+    decision_right: null
+    decision_basis: NO_DECISION_RIGHT
+    question: "Is a document submitted after a capture-quality override acceptable for processing?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-02, process_step: "Not modelled in OPS-002 (Part 4 C-04)"}
+    inputs: [{info: INF-04, source: "PRC-02 flagged document"}]
+    rules: [BR-004]
+    outcomes:
+      - {outcome: Accepted, meaning: "The document is processed."}
+      - {outcome: Replacement requested, meaning: "Information request (OPS-003 E02, E01)."}
+    authority: {stakeholder: null, basis: "No ARC-004 decision right. OPS-003 H10 names STK-005 as the proposed reviewer (BC-02.01 responsible).", status: NOT_ESTABLISHED}
+    accountable_role: {stakeholder: STK-002, basis: "ARC-004 BC-02.01 accountable", status: PROPOSED}
+    human_involvement: "Every flagged document (BIZ-007 AI-002)."
+    review_or_escalation: "Exception handling where a replacement is needed."
+    ai_assistance: {ai_role: NONE, permitted: "None. AI-002 raised the warning; the review is manual."}
+    ai_limitations: "AI-002 is a quality check, not an authenticity or fraud control (BIZ-007; ASM-005)."
+    deterministic_controls: [CTL-004]
+    related: {requirements: [REQ-006], processes: [PRC-02]}
+    recording: {path: null, information: INF-04, status: NOT_MODELLED}
+    unresolved: [C-04, Q-01, Q-06, TDEC-007]
+
+  - id: BD-16
+    decision_right: null
+    decision_basis: NO_DECISION_RIGHT
+    question: "Does the applicant pass basic product-eligibility pre-qualification?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-01, process_step: PRC-01.S03}
+    inputs: [{info: INF-01, source: "PRC-01 application"}]
+    rules: [BR-001]
+    outcomes:
+      - {outcome: Pass, meaning: "The application continues to capture."}
+      - {outcome: Not passed, meaning: "The application does not proceed (OPS-003 E13)."}
+    authority: {stakeholder: null, basis: "Applied by rule (BC-01.02 RULES_DRIVEN). No human decision is modelled; whether DR-01 applies is TDEC-005.", status: NOT_ESTABLISHED}
+    accountable_role: {stakeholder: STK-015, basis: "ARC-004 BC-01.02 accountable", status: PROPOSED}
+    human_involvement: "None modelled (TDEC-005)."
+    review_or_escalation: "Not established."
+    ai_assistance: {ai_role: NONE, permitted: "None."}
+    ai_limitations: "Rules prevail (AIB-006)."
+    deterministic_controls: []
+    related: {requirements: [REQ-002], processes: [PRC-01]}
+    recording: {path: null, information: INF-01, status: NOT_MODELLED}
+    unresolved: [DEC-002, DEC-003, TDEC-005, TDEC-007]
+
+  - id: BD-17
+    decision_right: null
+    decision_basis: NO_DECISION_RIGHT
+    question: "Is the applicant eligible for the requested product?"
+    decision_type: OPERATIONAL
+    stage: {value_stream: VS-06, process_step: PRC-10.S01}
+    inputs: [{info: INF-11, source: "PRC-08 (REL-025)"}, {info: INF-02, source: PRC-02}]
+    rules: [BR-023]
+    outcomes: [{outcome: "Eligible / not eligible", meaning: "Input to BD-01 (REL-034). Criteria not established (DEC-003)."}]
+    authority: {stakeholder: null, basis: "Applied by rule as input to DR-01; no separate decision right.", status: NOT_ESTABLISHED}
+    accountable_role: {stakeholder: STK-015, basis: "ARC-004 BC-06.01 accountable", status: PROPOSED}
+    human_involvement: "Through BD-01."
+    review_or_escalation: "BD-01."
+    ai_assistance: {ai_role: NONE, permitted: "None."}
+    ai_limitations: "Rules prevail (AIB-006)."
+    deterministic_controls: [CTL-012]
+    related: {requirements: [REQ-027], processes: [PRC-10]}
+    recording: {path: null, information: null, status: NOT_MODELLED}
+    unresolved: [DEC-003, TDEC-007]

@@ -1,0 +1,32 @@
+%% onboarding-value-stream.mmd
+%% Status: DRAFT - Task 02. GENERATED from ARC-003 - do not edit by hand.
+
+flowchart LR
+    VS_01["VS-01 Initiate Application<br/><i>The applicant knows early whether they can apply and has a saved application to continue.</i><br/>Enabled by: BC-01.01, BC-01.02, BC-01.04"]
+    VS_02["VS-02 Capture Information and Evidence<br/><i>A complete submission, made once, with fewer later requests.</i><br/>Enabled by: BC-01.03, BC-01.04, BC-01.05, BC-02.01, BC-02.04"]
+    VS_03["VS-03 Interpret and Validate Information<br/><i>Accurate, trustworthy customer information without manual re-keying.</i><br/>Enabled by: BC-02.02, BC-02.03, BC-02.04"]
+    VS_04["VS-04 Verify and Assess Customer<br/><i>Assurance that the bank knows who the customer is and has applied its controls consistently.</i><br/>Enabled by: BC-02.04, BC-03.01, BC-03.02, BC-03.03, BC-03.04, BC-03.05, BC-04.01, BC-04.02, BC-04.03, BC-05.04, BC-10.05"]
+    VS_05{{"VS-05 Resolve Exceptions and Information Gaps<br/><i>Problem cases are resolved quickly and consistently rather than stalling.</i><br/>Enabled by: BC-05.01, BC-05.02, BC-05.03, BC-05.04, BC-08.03"}}
+    VS_06["VS-06 Decide<br/><i>A clear, explainable and accountable decision.</i><br/>Enabled by: BC-05.04, BC-06.01, BC-06.02, BC-06.03"]
+    VS_07["VS-07 Establish and Activate Account<br/><i>A usable account, available as soon as controls allow.</i><br/>Enabled by: BC-07.01, BC-07.02"]
+    VS_08["VS-08 Confirm and Inform<br/><i>Certainty about the outcome and the next steps.</i><br/>Enabled by: BC-08.02"]
+    TRIG(["Trigger: A prospective individual retail customer decides to open an account with the bank."])
+    VALUE(["End state: An active account the customer can use, and confidence in how they were treated."])
+    TRIG --> VS_01 --> VS_02 --> VS_03 --> VS_04 --> VS_06
+    VS_04 -.->|exceptions or gaps| VS_05
+    VS_02 -.->|exceptions or gaps| VS_05
+    VS_03 -.->|exceptions or gaps| VS_05
+    VS_05 -.->|resolved| VS_06
+    VS_06 -->|approved| VS_07 --> VS_08
+    VS_06 -->|declined| VS_08
+    VS_08 --> VALUE
+    XCUT["Cross-cutting capabilities: BC-02.05, BC-05.05, BC-08.01, BC-09.01, BC-09.02, BC-09.03, BC-09.04, BC-10.01, BC-10.02, BC-10.03, BC-10.04"]
+    XCUT -.- VS_04
+    classDef stage fill:#eef6ee,stroke:#2e7d32,color:#163b18
+    classDef cond fill:#fff4e0,stroke:#c77d00,color:#3a2a00,stroke-dasharray:5 5
+    classDef term fill:#e8f1fb,stroke:#2b5c8a,color:#10263d
+    classDef xcut fill:#f1f1f1,stroke:#616161,color:#212121
+    class VS_01,VS_02,VS_03,VS_04,VS_06,VS_07,VS_08 stage
+    class VS_05 cond
+    class TRIG,VALUE term
+    class XCUT xcut
