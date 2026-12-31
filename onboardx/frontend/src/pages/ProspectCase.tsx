@@ -9,6 +9,7 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import { SampleDocuments } from '../components/SampleDocuments';
 import { Timeline } from '../components/Timeline';
 import { useLoad } from '../components/useLoad';
+import { uploadAnnouncement } from '../domain/announce';
 import { latestDocument, needsReupload } from '../domain/checklist';
 import { formatDateTime } from '../domain/format';
 import { itemLabel } from '../domain/labels';
@@ -80,7 +81,14 @@ function ItemCard({
           <SampleDocuments onPick={(f) => void send(f)} />
         </div>
       )}
-      {busy && <p className="muted">Uploading...</p>}
+      {busy && (
+        <p className="muted" aria-hidden="true">
+          Uploading...
+        </p>
+      )}
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid={`upload-status-${entry.item}`}>
+        {uploadAnnouncement(entry.item, doc, busy, reupload && canUpload)}
+      </p>
       <ErrorBanner error={error} />
     </li>
   );
